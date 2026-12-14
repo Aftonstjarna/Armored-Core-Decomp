@@ -1761,6 +1761,56 @@ typedef struct Obj8004F810 {
     void (*unk78)();
 } Obj8004F810;
 
+typedef struct Elem8004FB28 {
+    u8 unk0[0xC];
+} Elem8004FB28;
+
+typedef struct Obj8004FB28 {
+    u8 _pad0[0x5];
+    u8 unk5;
+    u8 _pad6[0x4];
+    s16 unkA;
+    Elem8004FB28 *unkC;
+    u8 _pad10[0x4];
+    s16 unk14;
+    s16 unk16;
+    u8 _pad18[0x28];
+    u16 unk40;
+    u16 unk42;
+    u16 unk44;
+    u8 _pad46[0x2];
+    s32 unk48;
+    s32 unk4C;
+    s32 unk50;
+    u8 _pad54[0x1C];
+    void (*unk70)();
+    void (*unk74)();
+    void (*unk78)();
+    s16 unk7C;
+} Obj8004FB28;
+
+typedef struct Obj8004FDF4 {
+    u8 _pad0[0x2];
+    u8 unk2;
+    u8 unk3;
+    u8 _pad4[0x1];
+    u8 unk5;
+    u8 _pad6[0x66];
+    s32 unk6C;
+    void (*unk70)();
+    void (*unk74)();
+    void (*unk78)();
+    u8 _pad7C[0x1];
+    u8 unk7D;
+} Obj8004FDF4;
+
+typedef struct Rect8004FDF4 {
+    s16 x;
+    s16 y;
+    s16 w;
+    s16 h;
+} Rect8004FDF4;
+
 /* @externs */
 extern Obj8004DEB0 D_801BC4F8;
 Obj8004DEB0 *func_80050078(void (*arg0)());
@@ -1775,7 +1825,7 @@ extern u8 D_80039D20;
 void func_8004DF10(Obj8004DF10 *arg0);
 void func_8004F294(Obj8004DEB0 *arg0);
 void func_8004DCC0();
-void func_8004FB28(s8 arg0);
+Obj8004FB28 *func_8004FB28(s8 arg0);
 void func_8004E0B4(Obj8004E044 *arg0);
 void func_8005C2D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_8004E2BC(Obj8004DEB0 *arg0);
@@ -1835,7 +1885,7 @@ void func_80054D34(Obj8004DEB0 *arg0);
 extern u8 D_8004B22C[];
 void func_800551A0(Obj8004DEB0 *arg0);
 Obj8004DEB0 *func_800A2D0C(u8 arg0);
-void func_8004FDF4(void);
+Obj8004FDF4 *func_8004FDF4(void);
 extern u8 D_8004B27C[];
 s32 func_800685A8(u8 arg0);
 void func_800531B8(Obj8004DEB0 *arg0);
@@ -3039,5 +3089,19 @@ extern Blk800AE7A4 D_80048630;
 extern Blk800AE7A4 D_800BDDA0;
 extern u8 D_80041BB8;
 extern u8 D_80041BBA;
+void func_8004FC2C(void);
+void func_8004FC34(void);
+Obj8004FB28 *func_8004FC3C(s16 arg0);
+void func_80050854(u32 *arg0);
+void LoadImage(Rect8004FDF4 *rect, void *p);
+extern Elem8004FB28 D_800B6E4C[];
+extern Elem8004FB28 D_800B6DF8[];
+extern u8 D_80041B14;
+extern u8 D_80039D21;
+extern Rect8004FDF4 D_8004ADA4;
+extern Rect8004FDF4 D_8004ADAC;
+extern u32 D_8004AC18[];
+extern u32 D_80042B70[];
+extern Rect8004FDF4 D_800CF368;
 
 #endif /* FDAT201_H */
