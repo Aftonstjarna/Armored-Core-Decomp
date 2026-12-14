@@ -18,7 +18,8 @@ typedef struct Obj8004DEB0 {
     u8 unk3;
     u8 unk4;
     u8 unk5;
-    u8 _pad6[0x4];
+    u8 _pad6[0x2];
+    u16 unk8;
     s16 unkA;
     s16 unkC;
     s16 unkE;
@@ -1537,6 +1538,15 @@ typedef struct Obj80086654 {
     s32 unk74;
 } Obj80086654;
 
+typedef struct Elem800517C8 {
+    u8 unk0;
+} Elem800517C8;
+
+typedef struct Elem800B203C {
+    u8 unk0;
+    u8 _pad1[0xF];
+} Elem800B203C;
+
 /* @externs */
 extern Obj8004DEB0 D_801BC4F8;
 Obj8004DEB0 *func_80050078(void (*arg0)());
@@ -1549,10 +1559,13 @@ void func_8004E0B4(Obj8004E044 *arg0);
 void func_8005C2D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_8004E2BC(Obj8004DEB0 *arg0);
 s16 func_800517C8(void);
+extern Elem800517C8 * volatile D_8004A260;
+extern Elem800517C8 * volatile D_8004A264;
 void func_8004FA44(Obj8004F9D8 *arg0);
 extern u8 D_8004AE88[];
 void func_8005D8D4(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3);
 void func_8004FF5C(Obj8004FF14 *arg0);
+void func_8004FFC4(Obj8004FF14 *arg0);
 void func_8004FF14(Obj8004FF14 *arg0);
 void func_8004FFF4(Obj8004FF14 *arg0);
 u32 *func_80051248(s16 arg0, s16 arg1);
@@ -1563,7 +1576,9 @@ void func_800B597C(u32 *arg0);
 extern s16 D_801A2318;
 s16 SsVabOpenHead(u32 *arg0, s32 arg1);
 void SsVabTransBody(u32 *arg0, s16 arg1);
-void SsVabTransCompleted(s32 arg0);
+s16 SsVabTransCompleted(s32 arg0);
+void func_8005D500(Obj8004DEB0 *arg0);
+void func_8005D544(Obj8004DEB0 *arg0);
 extern Obj801A2550 D_801A2550;
 extern s8 D_801A2570;
 extern s32 D_801A2574;
@@ -1725,8 +1740,9 @@ extern u8 D_8004CC08[];
 void func_8008BD94(void);
 extern u8 D_8004CC10[];
 void func_8008BEE4(void);
-extern s8 D_8019C090;
-void func_8008C348(void);
+extern volatile s8 D_8019C090;
+extern u8 D_8019C360[];
+void func_8008C348(u32 *arg0);
 void func_8008DDA0(Obj8004DEB0 *arg0);
 void func_8008EC30(s32 arg0, u8 *arg1);
 s32 func_8008F08C(u8 arg0, u8 arg1);
@@ -2678,7 +2694,11 @@ void func_800A6084();
 void func_800A63D4();
 void func_800A6B88();
 void func_800A7028();
-void func_800A6E54();
+void func_800A6E54(Obj8004DEB0 *arg0);
+s16 func_800B1ED0(void);
+extern Elem800B203C D_8017F58C[];
+u8 func_800B203C(void);
+void func_800B2398(void);
 extern Obj80071A18 D_8004AC38;
 extern Arr80071A18 D_8004BDC0;
 u8 func_80083C00();
