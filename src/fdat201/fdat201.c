@@ -6539,7 +6539,39 @@ void func_800804DC(Obj8004DEB0 *arg0) {
     arg0->unk42 -= 0x20;
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800804F0);
+Obj8004DEB0 *func_800804F0(Obj8004DEB0 *arg0, s32 arg1) {
+    Obj800804F0 *obj;
+    Sub800804F0 *sub;
+
+    obj = func_800501BC(0);
+    obj->unk2 = 0;
+    obj->unk3 = 0;
+    obj->unk5 = 0;
+    obj->unk70 = (void (*)())func_800804F0;
+    obj->unk74 = func_800807CC;
+    obj->unk78 = func_800507F4;
+    obj->unk6C = 0;
+    sub = &obj->unk7C;
+    sub->unk0 = arg0;
+    sub->unk4 = arg1;
+    sub->unk10 = D_80039CA2;
+    if (sub->unk10 < 7) {
+        sub->unk11 = 0;
+    } else {
+        sub->unk11 = sub->unk10 - 6;
+    }
+    sub->unk12 = D_80039CA2;
+    sub->unk8 = func_8005CAE0(D_800B91AC, 4, 0x28, 2);
+    sub->unk8->unk16 = 0xB;
+    if (D_80039CA2 < 8) {
+        sub->unk8->unk2 = 0;
+    }
+    sub->unkC = func_8005CAE0(D_800B91B8, 4, 0xC0, 2);
+    sub->unkC->unk16 = 0xB;
+    func_80080EB0((Obj80080EB0 *)obj);
+    func_80080618((Obj8004DEB0 *)obj);
+    return (Obj8004DEB0 *)obj;
+}
 
 void func_80080618(Obj8004DEB0 *arg0) {
     func_8005D754(3, D_800B8454, 0, 0, 4);
@@ -6736,9 +6768,33 @@ void func_80081BEC(Obj80081BEC *arg0) {
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80081C5C);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8008240C);
+void func_8008240C(Obj8008240C *arg0) {
+    if (arg0->unk94 == 0) {
+        func_800506EC(4);
+        func_8005015C(3)->unk1 = 1;
+        func_800506EC(6);
+        func_8005015C(5)->unk1 = 1;
+        func_8005C2D0(0x18, 0x28, 0x120, 0x88, 3);
+        func_8005C2D0(0x18, 0xB2, 0x90, 0x30, 5);
+        arg0->unk74 = func_80082594;
+    } else if (arg0->unk94 == 1) {
+        arg0->unk74 = func_80081C5C;
+    }
+}
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800824D0);
+void func_800824D0(Obj8008240C *arg0) {
+    if (arg0->unk94 == 0) {
+        func_800506EC(4);
+        func_8005015C(3)->unk1 = 1;
+        func_800506EC(6);
+        func_8005015C(5)->unk1 = 1;
+        func_8005C2D0(0x18, 0x40, 0xC0, 0x58, 3);
+        func_8005C2D0(0x18, 0xB2, 0x90, 0x30, 5);
+        arg0->unk74 = func_80082594;
+    } else if (arg0->unk94 == 1) {
+        arg0->unk74 = func_800813A8;
+    }
+}
 
 void func_80082594(Obj8004DEB0 *arg0) {
     Obj8004DEB0 *parent;
@@ -7344,7 +7400,32 @@ void func_800845F8(Obj800845F8 *arg0) {
     func_80084474(arg0);
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80084670);
+void func_80084670(Obj80084670 *arg0) {
+    Sub80084670 *sub;
+    s32 idx;
+
+    sub = &arg0->unk7C;
+    if (func_800517C8() != 0) {
+        func_80051628();
+    }
+    idx = func_80084364((s32)arg0);
+    if (func_800517C8() == 0) {
+        arg0->unk7C.unk4C = (arg0->unk7C.unk4C == 1) ? 2 : 1;
+        func_80050AF4(arg0->unk7C.unk4C, (idx & 0xFF) + 0x84);
+        func_80051450(0x11, (u8)idx);
+        arg0->unk7C.unk4E = 0;
+        arg0->unk7C.unk4B = 1;
+    } else {
+        arg0->unk7C.unk4E = 1;
+        arg0->unk7C.unk4B = 0;
+        arg0->unk7C.unk4F = (u16)idx + 0x84;
+        arg0->unk7C.unk50 = idx;
+    }
+    func_80084A8C((s32)arg0);
+    func_80084884(arg0);
+    sub->unk44->unk1 = 1;
+    sub->unk4D = func_80084364((s32)arg0);
+}
 
 void func_80084758(Obj8004DEB0 *arg0) {
     if (func_800517C8() == 0) {
@@ -8604,7 +8685,28 @@ INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80090D60);
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80090E88);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80093A20);
+void func_80093A20(Obj8004DEB0 *arg0) {
+    s8 *base;
+    s16 *tbl;
+    s8 a;
+    s16 b;
+    s16 idx;
+
+    base = &D_8019C091;
+    if (*base == 0) {
+        tbl = (s16 *)(base + 0x95);
+        idx = D_8019C0EA[0] + tbl[D_8019C092[0]];
+        a = D_8019C092[0];
+        b = (s8)D_8019C24C[idx];
+    } else {
+        idx = D_8019C0EA[0];
+        b = (s8)D_8019C24C[idx];
+        a = D_8019C1AC[idx];
+    }
+    func_80090E88(a, b);
+    DrawSync(0);
+    arg0->unk74 = func_80093AE8;
+}
 
 void func_80093AE8(Obj8004DEB0 *arg0) {
     if (((D_801A2550.unk18 & 0x1000) && !(D_801A2550.unk1C & 0x1000)) ||

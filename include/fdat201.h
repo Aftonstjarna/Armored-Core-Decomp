@@ -322,7 +322,8 @@ typedef struct Obj800702A8 {
 typedef struct Obj80056EF4 {
     u8 _pad0[0x1];
     u8 unk1;
-    u8 _pad2[0x3];
+    u8 unk2;
+    u8 _pad3[0x2];
     u8 unk5;
     u8 _pad6[0x4];
     s16 unkA;
@@ -1868,6 +1869,54 @@ typedef struct Obj8007C15C {
     s16 unk7E;
 } Obj8007C15C;
 
+typedef struct Sub800804F0 {
+    Obj8004DEB0 *unk0;
+    s32 unk4;
+    Obj80056EF4 *unk8;
+    Obj80056EF4 *unkC;
+    u8 unk10;
+    u8 unk11;
+    u8 unk12;
+} Sub800804F0;
+
+typedef struct Obj800804F0 {
+    u8 _pad0[0x2];
+    u8 unk2;
+    u8 unk3;
+    u8 _pad4[0x1];
+    u8 unk5;
+    u8 _pad6[0x66];
+    s32 unk6C;
+    void (*unk70)();
+    void (*unk74)();
+    void (*unk78)();
+    Sub800804F0 unk7C;
+} Obj800804F0;
+
+typedef struct Obj8008240C {
+    u8 _pad0[0x74];
+    void (*unk74)();
+    u8 _pad78[0x1C];
+    u8 unk94;
+} Obj8008240C;
+
+typedef struct Sub80084670 {
+    u8 _pad0[0x44];
+    Obj8004DEB0 *unk44;
+    u8 _pad48[0x3];
+    u8 unk4B;
+    u8 unk4C;
+    u8 unk4D;
+    u8 unk4E;
+    u8 unk4F;
+    u8 unk50;
+} Sub80084670;
+
+typedef struct Obj80084670 {
+    u8 _pad0[0x7C];
+    Sub80084670 unk7C;
+} Obj80084670;
+
 /* @externs */
 extern Obj8004DEB0 D_801BC4F8;
 Obj8004DEB0 *func_80050078(void (*arg0)());
@@ -2014,7 +2063,7 @@ void func_80073740(void);
 void func_80073904(void);
 void func_80075898();
 void func_80078AAC(Obj80078AAC *arg0);
-void func_800804F0(Obj8004DEB0 *, s32);
+Obj8004DEB0 *func_800804F0(Obj8004DEB0 *, s32);
 Obj8004DEB0 *func_8007D738(Obj8004DEB0 *arg0, s32 arg1);
 Obj8004DEB0 *func_8007CFC0(Obj8004DEB0 *arg0, s32 arg1);
 void func_8007D07C(Obj8004DEB0 *arg0);
@@ -3183,5 +3232,12 @@ extern Elem8006FE38 D_800B815C[];
 void func_8006F8C0(Obj8005EAF8 *arg0);
 extern u8 D_800B83F4[];
 extern u8 D_800B8400[];
+void func_80080618(Obj8004DEB0 *arg0);
+void func_80080EB0(Obj80080EB0 *arg0);
+void func_80082594(Obj8004DEB0 *arg0);
+void func_80084884(Obj80084670 *arg0);
+void func_80084A8C(s32 arg0);
+void func_80090E88();
+extern u8 D_8019C1AC[];
 
 #endif /* FDAT201_H */
