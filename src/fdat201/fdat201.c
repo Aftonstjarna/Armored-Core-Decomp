@@ -9146,7 +9146,32 @@ void func_80096424(void) {
     func_800513F0(0x13, 0x332, func_800963A0);
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8009646C);
+void func_8009646C(void) {
+    s32 i;
+    s32 j;
+    s32 k;
+
+    k = 0x40;
+    j = 0x40;
+    D_8017F790 = 0;
+    D_8017F791 = 0;
+    for (i = 0x3F; i != -1; i--) {
+        D_8017F6D0[i] = 0;
+    }
+    while (--j != -1) {
+        D_8017F710.unk0[j].unk0 = -1;
+        D_8017F710.unk0[j].unk1 = -1;
+    }
+    D_8017F794 = 0;
+    D_8017F795[0] = 0;
+    D_8017F796[0] = 0;
+    while (--k != -1) {
+        D_8017F7A0[k] = -1;
+    }
+    func_80096424();
+    while (func_800517C8() != 0) {
+    }
+}
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80096550);
 
@@ -9224,7 +9249,25 @@ void func_8009795C(s32 arg0) {
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80097A08);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80097B4C);
+Obj8004DEB0 *func_80097B4C(void) {
+    Obj8004DEB0 *task;
+    s32 i;
+
+    task = func_800501BC(6);
+    task->unk70 = func_80097B4C;
+    task->unk74 = func_80097C40;
+    task->unk78 = func_800507F4;
+    task->unk2 = 0;
+    task->unk3 = 0;
+    task->unk6C = 0;
+    task->unk5 = 0;
+    for (i = 1; i != -1; i--) {
+        D_80180860[0]->unk50[i] = func_8005CB94(D_80180860[0]->unk84[i].unk0, 8, (s16)(i * 0x10 + 5), 0xC);
+        D_80180860[0]->unk50[i]->unk16 = 0xC;
+        func_8009795C(i);
+    }
+    return task;
+}
 
 void func_80097C40(Obj8004DEB0 *arg0) {
     if (func_8005015C(0xB) == &D_801BC4F8) {
@@ -9250,9 +9293,48 @@ void func_80097EE8(Obj8004DEB0 *arg0) {
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80097F30);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80097FDC);
+void func_80097FDC(u32 *arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4) {
+    Rect8004FDF4 rect;
+    u16 *ptr;
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800980E4);
+    while (*arg0++ == 0x10) {
+        if (*arg0++ & 8) {
+            ptr = (u16 *)(arg0 + 1);
+            arg0 += *arg0 >> 2;
+            ptr += 2;
+            rect.x = arg3;
+            rect.y = arg4;
+            rect.w = *ptr++;
+            rect.h = *ptr++;
+            LoadImage(&rect, ptr);
+        }
+        ptr = (u16 *)(arg0 + 1);
+        arg0 += *arg0 >> 2;
+        ptr += 2;
+        rect.x = arg1;
+        rect.y = arg2;
+        rect.w = *ptr++;
+        rect.h = *ptr++;
+        LoadImage(&rect, ptr);
+    }
+}
+
+void func_800980E4(u32 *arg0) {
+    switch (D_80180860[0]->unkB) {
+        case 1:
+            func_80097FDC(arg0, 0x380, 0, 0, 0x1E1);
+            break;
+        case 2:
+            func_80097FDC(arg0, 0x3C0, 0, 0, 0x1E2);
+            break;
+        case 3:
+            func_80097FDC(arg0, 0x380, 0x80, 0, 0x1E3);
+            break;
+    }
+    D_80180860[0]->unkB = 0;
+    DrawSync(0);
+    free2(arg0);
+}
 
 void func_800981BC(s32 arg0) {
     D_80180860[0]->unk264[arg0].unk50 = 0;
