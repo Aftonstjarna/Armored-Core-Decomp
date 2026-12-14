@@ -18,7 +18,8 @@ typedef struct Obj8004DEB0 {
     u8 unk3;
     u8 unk4;
     u8 unk5;
-    u8 _pad6[0x2];
+    u8 unk6;
+    u8 _pad7[0x1];
     u16 unk8;
     s16 unkA;
     s16 unkC;
@@ -66,7 +67,9 @@ typedef struct Obj8004DEB0 {
     u8 unkAB;
     u8 _padAC[0x2];
     s8 unkAE;
-    u8 _padAF[0x11];
+    u8 _padAF[0x2];
+    u8 unkB1;
+    u8 _padB2[0xE];
     s32 unkC0;
     s32 unkC4;
     u8 _padC8[0x8];
@@ -1685,11 +1688,85 @@ typedef struct Obj800845F8 {
     Sub800845F8 unk7C;
 } Obj800845F8;
 
+typedef struct Sub8004EDC0 {
+    u8 _pad0[0x20];
+    Obj8004DEB0 *unk20;
+    u8 _pad24[0xC];
+    s16 unk30;
+    s8 unk32;
+} Sub8004EDC0;
+
+typedef struct Obj8004EDC0 {
+    u8 _pad0[0x74];
+    void (*unk74)();
+    u8 _pad78[0x4];
+    Sub8004EDC0 unk7C;
+} Obj8004EDC0;
+
+typedef struct Obj8004F4A4 {
+    u8 _pad0[0x42];
+    u16 unk42;
+    u8 _pad44[0x4];
+    s32 unk48;
+    s32 unk4C;
+    s32 unk50;
+    u8 _pad54[0x20];
+    void (*unk74)();
+    u8 _pad78[0x6];
+    u8 unk7E;
+} Obj8004F4A4;
+
+typedef struct Obj8004F6DC {
+    u8 _pad0[0x6];
+    u8 unk6;
+    u8 _pad7[0x3];
+    s16 unkA;
+    s16 unkC;
+    s16 unkE;
+    u8 _pad10[0x6];
+    s16 unk16;
+    u8 _pad18[0x28];
+    s16 unk40;
+    s16 unk42;
+    s16 unk44;
+    u8 _pad46[0x2];
+    s32 unk48;
+    s32 unk4C;
+    s32 unk50;
+    u8 _pad54[0x18];
+    struct Obj8004F6DC *unk6C;
+    void (*unk70)();
+    void (*unk74)();
+    void (*unk78)();
+} Obj8004F6DC;
+
+typedef struct Obj8004F810 {
+    u8 _pad0[0xA];
+    s16 unkA;
+    u8 *unkC;
+    u8 _pad10[0x4];
+    s16 unk14;
+    s16 unk16;
+    u8 _pad18[0x28];
+    s16 unk40;
+    s16 unk42;
+    s16 unk44;
+    u8 _pad46[0x2];
+    s32 unk48;
+    s32 unk4C;
+    s32 unk50;
+    u8 _pad54[0x1C];
+    void (*unk70)();
+    void (*unk74)();
+    void (*unk78)();
+} Obj8004F810;
+
 /* @externs */
 extern Obj8004DEB0 D_801BC4F8;
 Obj8004DEB0 *func_80050078(void (*arg0)());
 Obj8004F9D8 *func_8004F924(void);
 void func_8004ECAC(Obj8004EC24 *arg0);
+void func_8004EE7C(Obj8004DEB0 *arg0);
 void func_8004EEEC(Obj8004DEB0 *arg0);
 void func_8004F9D8(Obj8004F9D8 *arg0);
 Obj8004DEB0 *func_8005D39C(s32 arg0);
@@ -2737,7 +2814,7 @@ extern Elem8008F08C_30 D_800BABD0[];
 extern Elem8008F08C_60 D_800BACF0[];
 extern Elem8008F08C_30 D_800BAFF0[];
 extern Elem80078D84 D_800BB140[];
-void func_8004F810();
+Obj8004F810 *func_8004F810(Obj8004F810 *arg0, s16 arg1);
 void func_8004FDEC(void);
 u32 *malloc2(s32 arg0);
 extern volatile s32 D_800CF378;

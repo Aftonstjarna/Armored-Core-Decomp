@@ -101,7 +101,24 @@ void func_8004EC24(Obj8004EC24 *arg0) {
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8004ECAC);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8004EDC0);
+void func_8004EDC0(Obj8004EDC0 *arg0) {
+    Sub8004EDC0 *sub;
+
+    sub = &arg0->unk7C;
+    if (sub->unk32 == 0) {
+        if (func_800517C8() != 0) {
+            sub->unk20->unk48 -= 6;
+        } else {
+            sub->unk20->unk48 -= 6;
+        }
+    } else {
+        sub->unk20->unk48 -= 10;
+    }
+    if (sub->unk20->unk48 <= sub->unk30) {
+        sub->unk20->unk48 = sub->unk30;
+        arg0->unk74 = func_8004EE7C;
+    }
+}
 
 void func_8004EE7C(Obj8004DEB0 *arg0) {
     if (func_800517C8() == 0) {
@@ -221,7 +238,39 @@ void func_8004F294(Obj8004DEB0 *arg0) {
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8004F2CC);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8004F4A4);
+void func_8004F4A4(Obj8004F4A4 *arg0) {
+    if (arg0->unk48 == 0 && arg0->unk4C == -0x40 && arg0->unk50 == -0x9DC) {
+        arg0->unk7E = 1;
+        arg0->unk74 = func_800507FC;
+        return;
+    }
+    if (arg0->unk48 != 0) {
+        if (arg0->unk48 > 0) {
+            arg0->unk48 -= 8;
+        } else {
+            arg0->unk48 += 8;
+        }
+    }
+    if (arg0->unk50 != -0x9DC) {
+        if (arg0->unk50 > -0x9DC) {
+            arg0->unk50 -= 8;
+        } else {
+            arg0->unk50 += 8;
+        }
+    }
+    if (arg0->unk4C != -0x40) {
+        if (arg0->unk4C > -0x40) {
+            arg0->unk4C -= 8;
+        } else {
+            arg0->unk4C += 8;
+        }
+    }
+    arg0->unk42 -= 0x40;
+    if (arg0->unk48 == 0 && arg0->unk4C == 0 && arg0->unk50 == -0x9DC) {
+        arg0->unk7E = 1;
+        arg0->unk74 = func_800507FC;
+    }
+}
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8004F588);
 
@@ -252,7 +301,39 @@ void func_8004F624(Obj8004DEB0 *arg0, s16 arg1, s16 arg2, s16 arg3) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8004F6DC);
+Obj8004F6DC *func_8004F6DC(s16 arg0, s16 arg1, Obj8004F6DC *arg2) {
+    Obj8004F6DC *obj;
+    s16 var16;
+
+    obj = func_800501BC(arg0);
+    obj->unk70 = func_8004F6DC;
+    obj->unk74 = func_800507FC;
+    obj->unk78 = func_800507F4;
+    obj->unkA = 0;
+    if (arg1 == 2 && func_80050078(func_8004DCC0)->unkB1 != 0) {
+        arg1 = 7;
+    }
+    obj->unkC = arg1;
+    obj->unkE = 0;
+    obj->unk6 = 1;
+    if (arg2->unk42 == 0) {
+        var16 = 4;
+        obj->unk40 = -0x100;
+        obj->unk42 = 0;
+        obj->unk44 = 0;
+    } else {
+        var16 = 6;
+        obj->unk40 = -0x470;
+        obj->unk42 = 0;
+        obj->unk44 = 0;
+    }
+    obj->unk16 = var16;
+    obj->unk4C = -0x44;
+    obj->unk48 = 0;
+    obj->unk50 = -0x1E0;
+    obj->unk6C = arg2;
+    return obj;
+}
 
 void func_8004F7E8(Obj8004DEB0 *arg0) {
     arg0->unk40 += 0x40;
@@ -260,7 +341,37 @@ void func_8004F7E8(Obj8004DEB0 *arg0) {
     arg0->unk44 += 0x10;
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8004F810);
+Obj8004F810 *func_8004F810(Obj8004F810 *arg0, s16 arg1) {
+    Obj8004F810 *obj;
+
+    obj = func_800501BC(2);
+    obj->unk70 = func_8004F810;
+    obj->unk74 = func_8004FD4C;
+    obj->unk78 = func_800507F4;
+    obj->unkA = 3;
+    obj->unkC = arg0->unkC;
+    switch (arg1) {
+    case 1:
+        obj->unk16 = 1;
+        obj->unk14 = 3;
+        break;
+    case 2:
+        obj->unk16 = 2;
+        obj->unk14 = 4;
+        break;
+    case 3:
+        obj->unk16 = 3;
+        obj->unk14 = 5;
+        break;
+    }
+    obj->unk40 = 0;
+    obj->unk42 = 0;
+    obj->unk44 = 0;
+    obj->unk48 = arg0->unk48 + (arg1 * 0x10);
+    obj->unk4C = arg0->unk4C + (arg1 * 0x10);
+    obj->unk50 = 0;
+    return obj;
+}
 
 Obj8004F9D8 *func_8004F924(void) {
     Obj8004F9D8 *obj;
