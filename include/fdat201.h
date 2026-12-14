@@ -1589,6 +1589,31 @@ typedef struct Elem800B203C {
     u8 _pad1[0xF];
 } Elem800B203C;
 
+typedef struct Sub800728F8 {
+    u8 _pad0[0x40];
+    SVECTOR unk40;
+} Sub800728F8;
+
+typedef struct Obj8007440C {
+    u8 _pad0[0x1];
+    u8 unk1;
+    u8 _pad2[0x7A];
+    u8 *unk7C;
+    u8 *unk80;
+} Obj8007440C;
+
+typedef struct Sub800845F8 {
+    u8 _pad0[0x14];
+    Obj8004DEB0 *unk14[5];
+    u8 _pad28[0x4];
+    Obj8004DEB0 *unk2C[5];
+} Sub800845F8;
+
+typedef struct Obj800845F8 {
+    u8 _pad0[0x7C];
+    Sub800845F8 unk7C;
+} Obj800845F8;
+
 /* @externs */
 extern Obj8004DEB0 D_801BC4F8;
 Obj8004DEB0 *func_80050078(void (*arg0)());
@@ -2828,5 +2853,11 @@ void func_8007BA10();
 void func_8007BB48();
 void func_8007C22C(Obj8004DEB0 *arg0);
 void func_8007C240(Obj8007C240 *arg0);
+extern u8 *D_800B85F4[];
+extern u8 *D_800B8608[];
+void func_80084474(Obj800845F8 *arg0);
+void func_800845F8(Obj800845F8 *arg0);
+extern u8 D_801F3788[];
+s32 func_80086750(void);
 
 #endif /* FDAT201_H */
