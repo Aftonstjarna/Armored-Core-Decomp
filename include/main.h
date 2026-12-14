@@ -2,6 +2,7 @@
 #define MAIN_H
 
 #include "common.h"
+#include "gte.h"
 
 /* @types */
 typedef struct Obj800138F0 {
@@ -108,6 +109,30 @@ typedef struct Obj800131D0 {
     s16 unk6;
 } Obj800131D0;
 
+typedef struct Obj80011FD8 {
+    u32 unk0;
+    u32 *unk4;
+    u32 *unk8;
+    u32 *unkC;
+    u32 *unk10;
+} Obj80011FD8;
+
+typedef struct Sub800162E8 {
+    u8 unk0[4];
+} Sub800162E8;
+
+typedef struct Obj800162E8 {
+    Sub800162E8 unk0;
+    u8 _pad4[0x14];
+} Obj800162E8;
+
+typedef struct Obj800303E8 {
+    u8 _pad0[4];
+    volatile u16 unk4;
+    u8 _pad6[4];
+    volatile u16 unkA;
+} Obj800303E8;
+
 /* @externs */
 void free2(u32 *arg0);
 extern volatile s32 D_80049F98;
@@ -169,6 +194,9 @@ void SetDispMask(s32 arg0);
 void ClearImage(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_800165E4(u16 arg0, u16 arg1, u32 *arg2);
 void func_80011FD8(u32 *arg0);
+s32 OpenTIM(u32 *arg0);
+s32 ReadTIM(Obj80011FD8 *arg0);
+s32 LoadImage(u32 *arg0, u32 *arg1);
 void SetDefDispEnv(Obj800121AC *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void SetDefDrawEnv(Sub800121AC *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void PutDispEnv(Obj800121AC *arg0);
@@ -180,7 +208,8 @@ extern s32 D_80049FA0;
 s32 abs(s32 arg0);
 Obj80015E48 *func_80015E68(Obj80015E48 *arg0, s32 arg1);
 void __main(void);
-void func_80015538(s32 *arg0, s32 arg1, s32 arg2);
+s32 *func_80015538(s32 *arg0, s32 arg1, s32 arg2);
+u16 *func_8001555C(u16 *arg0, u16 arg1, s32 arg2);
 void CdInit(void);
 void func_8002A490(Obj80016A3C *arg0, s32 arg1, s32 arg2);
 void InitPAD(Obj80016A3C *arg0, s32 arg1, Obj80016A3C *arg2, s32 arg3);
@@ -193,5 +222,14 @@ void func_800122A8(void);
 extern s32 D_80039CC0[];
 void func_800145E4(Obj800138F0 *arg0, s32 arg1);
 void func_80015580(Elem80015580 *arg0);
+Obj800162E8 *CdSearchFile(Obj800162E8 *arg0, u8 *arg1);
+extern Obj800303E8 *D_80039BD4;
+extern s32 D_8004080C;
+extern volatile s32 D_80040810;
+extern volatile s32 D_80040814;
+extern volatile s32 D_80040818;
+extern s32 D_8004081C;
+extern volatile s32 D_80040820;
+extern volatile s32 D_80040824;
 
 #endif /* MAIN_H */
