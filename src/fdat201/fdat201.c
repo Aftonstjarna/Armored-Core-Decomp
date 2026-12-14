@@ -1022,7 +1022,29 @@ void func_80051450(u16 arg0, u16 arg1) {
     func_80015B78(0x10, &loc, size, func_80050FC4(size + 4), func_80051830);
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800514AC);
+void func_800514AC(s32 arg0) {
+    Obj800513F0 loc;
+    s32 slot;
+    s32 size;
+    s32 buf;
+
+    slot = D_801BC44C.unk24 == 0;
+    D_801BC44C.unk27 = 1;
+    D_801BC44C.unk26 = 1;
+    D_801BC44C.unk25 = 1;
+    size = func_80015C9C(6, (u16)arg0, &loc);
+    buf = func_80050FC4(size);
+    D_801BC44C.unkC[slot] = (u32 *)buf;
+    func_80015B78(0x10, &loc, size, buf, func_800515F8);
+    size = func_80015C9C(6, (u16)(arg0 + 1), &loc);
+    buf = func_80050FC4(size);
+    D_801BC44C.unk14[slot] = (u32 *)buf;
+    func_80015B78(0x10, &loc, size, buf, func_80051608);
+    size = func_80015C9C(6, (u16)(arg0 + 2), &loc);
+    buf = func_80050FC4(size);
+    D_801BC44C.unk1C[slot] = (u32 *)buf;
+    func_80015B78(0x10, &loc, size, buf, func_80051618);
+}
 
 void func_800515F8(void) {
     D_801BC473 = 0;

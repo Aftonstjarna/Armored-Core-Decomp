@@ -133,6 +133,21 @@ typedef struct Obj8004FF14 {
     u8 unk7C[4];
 } Obj8004FF14;
 
+typedef struct Obj800514AC {
+    u8 unk0;
+    u8 _pad1[0x3];
+    s16 unk4[2];
+    s16 unk8[2];
+    u32 *unkC[2];
+    u32 *unk14[2];
+    u32 *unk1C[2];
+    u8 unk24;
+    u8 unk25;
+    u8 unk26;
+    u8 unk27;
+    u8 unk28;
+} Obj800514AC;
+
 typedef struct Obj800513F0 {
     u8 unk0;
     u8 unk1;
@@ -3314,6 +3329,10 @@ void func_800A74A4(Obj8004DEB0 *arg0);
 void func_800A7818(Obj8004DEB0 *arg0);
 void func_800AC66C(Obj8004DEB0 *arg0);
 void func_80050E94(void);
+extern Obj800514AC D_801BC44C;
+void func_800515F8(void);
+void func_80051608(void);
+void func_80051618(void);
 void func_800AD96C(Obj800AD868 *arg0);
 extern u8 D_800BDD40[];
 void func_800ADC20(Obj800702A8 *arg0);
