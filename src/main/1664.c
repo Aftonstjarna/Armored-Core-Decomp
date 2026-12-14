@@ -35,7 +35,39 @@ void func_80011FD8(u32 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_80012048);
+void func_80012048(void) {
+    s32 c;
+
+    if ((D_80049FA0.unk0 & 0xC0) == 0) {
+        DrawSync(0);
+        c = rsin(D_80049FA0.unk0) / 96 + 100;
+        D_80049FA0.unk4.unkE = 0xC00;
+        D_80049FA0.unk4.unk16 = 0x20;
+        D_80049FA0.unk4.unk8 = 0x20;
+        D_80049FA0.unk4.unkA = 0x60;
+        D_80049FA0.unk4.unk10 = 0x11F;
+        D_80049FA0.unk4.unk12 = 0x60;
+        D_80049FA0.unk4.unk18 = 0x20;
+        D_80049FA0.unk4.unk1A = 0x90;
+        D_80049FA0.unk4.unk20 = 0x11F;
+        D_80049FA0.unk4.unk22 = 0x90;
+        D_80049FA0.unk4.unkC = 0;
+        D_80049FA0.unk4.unkD = 0;
+        D_80049FA0.unk4.unk14 = 0xFF;
+        D_80049FA0.unk4.unk15 = 0;
+        D_80049FA0.unk4.unk1C = 0;
+        D_80049FA0.unk4.unk1D = 0x30;
+        D_80049FA0.unk4.unk24 = 0xFF;
+        D_80049FA0.unk4.unk25 = 0x30;
+        D_80049FA0.unk4.unk3 = 9;
+        D_80049FA0.unk4.unk7 = 0x2C;
+        D_80049FA0.unk4.unk4 = c;
+        D_80049FA0.unk4.unk5 = c;
+        D_80049FA0.unk4.unk6 = c;
+        DrawPrim(&D_80049FA0.unk4);
+    }
+    D_80049FA0.unk0 += 0x40;
+}
 
 void func_800121AC(void) {
     Obj800121AC disp;
@@ -53,7 +85,7 @@ void func_800121AC(void) {
     PutDispEnv(&disp);
     PutDrawEnv(&draw);
     D_80049F98 = (s32)func_80012048;
-    D_80049FA0 = 0;
+    D_80049FA0.unk0 = 0;
     SetDispMask(1);
 }
 
@@ -424,11 +456,163 @@ void func_80013C54(Obj800138F0 *arg0, Obj80013A88 *arg1) {
     MulMatrix2(&m, arg1);
 }
 
-INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_80013CC0);
+void func_80013CC0(Obj800138F0 *arg0, Obj80013A88 *arg1) {
+    Obj80013A88 m;
+    s32 x;
+    s32 y;
+    s32 z;
+    s32 xySq;
+    s32 xyLen;
+    s32 len;
+    s32 sinA;
+    s32 cosA;
+    s32 cosB;
+    s32 sinB;
+    s16 c;
 
-INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_80013E04);
+    x = arg0->unk0;
+    y = arg0->unk2;
+    z = arg0->unk4;
+    xySq = x * x + y * y;
+    xyLen = SquareRoot0(xySq);
+    if (xyLen == 0) {
+        return;
+    }
+    len = SquareRoot0(xySq + z * z);
+    if (len == 0) {
+        return;
+    }
+    sinA = (z << 12) / len;
+    cosA = (xyLen << 12) / len;
+    cosB = (y << 12) / xyLen;
+    sinB = (x << 12) / xyLen;
+    arg1->unk0 = 0x1000;
+    arg1->unk2 = 0;
+    arg1->unk4 = 0;
+    arg1->unk6 = 0;
+    arg1->unkC = 0;
+    c = cosA;
+    arg1->unk8 = c;
+    arg1->unk10 = c;
+    c = cosB;
+    arg1->unkA = -sinA;
+    arg1->unkE = sinA;
+    m.unk2 = sinB;
+    m.unk0 = c;
+    m.unk4 = 0;
+    m.unk6 = -sinB;
+    m.unk8 = c;
+    m.unkA = 0;
+    m.unkC = 0;
+    m.unkE = 0;
+    m.unk10 = 0x1000;
+    MulMatrix(arg1, &m);
+}
 
-INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_80013F5C);
+void func_80013E04(Obj800138F0 *arg0, Obj800138F0 *arg1, Obj80013A88 *arg2) {
+    Obj80013A88 m;
+    s32 dx;
+    s32 dz;
+    s32 dy;
+    s32 xzSq;
+    s32 xzLen;
+    s32 len;
+    s32 sinX;
+    s32 cosX;
+    s32 cosY;
+    s32 sinY;
+    s16 c;
+
+    dx = arg1->unk0 - arg0->unk0;
+    dz = arg1->unk4 - arg0->unk4;
+    xzSq = dx * dx + dz * dz;
+    dy = arg1->unk2 - arg0->unk2;
+    xzLen = SquareRoot0(xzSq);
+    if (xzLen == 0) {
+        return;
+    }
+    len = SquareRoot0(xzSq + dy * dy);
+    if (len == 0) {
+        return;
+    }
+    sinX = (dy << 12) / len;
+    cosX = (xzLen << 12) / len;
+    cosY = (dz << 12) / xzLen;
+    sinY = (dx << 12) / xzLen;
+    arg2->unk0 = 0x1000;
+    arg2->unk2 = 0;
+    arg2->unk4 = 0;
+    arg2->unk6 = 0;
+    arg2->unkC = 0;
+    c = cosX;
+    arg2->unk8 = c;
+    arg2->unk10 = c;
+    c = cosY;
+    arg2->unkA = -sinX;
+    arg2->unkE = sinX;
+    m.unk0 = c;
+    m.unk2 = 0;
+    m.unk4 = -sinY;
+    m.unk6 = 0;
+    m.unk8 = 0x1000;
+    m.unkA = 0;
+    m.unkC = sinY;
+    m.unkE = 0;
+    m.unk10 = c;
+    MulMatrix(arg2, &m);
+}
+
+void func_80013F5C(Obj800138F0 *arg0, Obj800138F0 *arg1, Obj80013A88 *arg2, Obj80013A88 *arg3, Obj80013A88 *arg4) {
+    s32 dx;
+    s32 dz;
+    s32 dy;
+    s32 xzSq;
+    s32 xzLen;
+    s32 len;
+    s32 sinX;
+    s32 cosX;
+    s32 cosY;
+    s32 sinY;
+    s16 c;
+
+    dx = arg1->unk0 - arg0->unk0;
+    dz = arg1->unk4 - arg0->unk4;
+    xzSq = dx * dx + dz * dz;
+    dy = arg1->unk2 - arg0->unk2;
+    xzLen = SquareRoot0(xzSq);
+    if (xzLen == 0) {
+        return;
+    }
+    len = SquareRoot0(xzSq + dy * dy);
+    if (len == 0) {
+        return;
+    }
+    sinX = (dy << 12) / len;
+    cosX = (xzLen << 12) / len;
+    cosY = (dz << 12) / xzLen;
+    sinY = (dx << 12) / xzLen;
+    arg2->unk0 = 0x1000;
+    arg2->unk2 = 0;
+    arg2->unk4 = 0;
+    arg2->unk6 = 0;
+    arg2->unkC = 0;
+    c = cosX;
+    arg2->unk8 = c;
+    arg2->unk10 = c;
+    c = cosY;
+    arg2->unkA = -sinX;
+    arg2->unkE = sinX;
+    arg3->unk0 = c;
+    arg3->unk2 = 0;
+    arg3->unk4 = -sinY;
+    arg3->unk6 = 0;
+    arg3->unk8 = 0x1000;
+    arg3->unkA = 0;
+    arg3->unkC = sinY;
+    arg3->unkE = 0;
+    arg3->unk10 = c;
+    MulMatrix0(arg2, arg3, arg4);
+}
 
 void func_800140C4(Obj80013A88 *arg0, Obj80013A88 *arg1) {
     arg1->unk0 = (arg0->unk8 * arg0->unk10 - arg0->unkA * arg0->unkE) >> 12;
@@ -786,7 +970,38 @@ s32 func_8001514C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
     return ret;
 }
 
-INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_80015258);
+s32 func_80015258(Obj800138F0 *arg0, Obj800138F0 *arg1, s32 arg2, Obj800131D0 *arg3, Obj800138F0 *arg4,
+                  Obj800131D0 *arg5, Obj800138F0 *arg6, s32 arg7) {
+    s32 dx;
+    s32 dy;
+    s32 dz;
+    s32 t;
+
+    *arg5 = *arg3;
+    for (;;) {
+        dx = arg5->unk0 - arg0->unk0;
+        dy = arg5->unk2 - arg0->unk2;
+        dz = arg5->unk4 - arg0->unk4;
+        t = SquareRoot0(dx * dx + dy * dy + dz * dz) / arg2;
+        if (--arg7 == -1) {
+            break;
+        }
+        arg5->unk0 = arg3->unk0 + arg4->unk0 * t;
+        arg5->unk2 = arg3->unk2 + arg4->unk2 * t;
+        arg5->unk4 = arg3->unk4 + arg4->unk4 * t;
+    }
+    if (arg6 != NULL) {
+        func_80014AE4(dx, dy, dz, arg6);
+        if (arg6->unk0 >= 0x800) {
+            arg6->unk0 -= 0x1000;
+        }
+        arg6->unk2 = (arg6->unk2 - arg1->unk2) & 0xFFF;
+        if (arg6->unk2 >= 0x800) {
+            arg6->unk2 -= 0x1000;
+        }
+    }
+    return t;
+}
 
 u8 *func_80015440(u8 *arg0, s32 arg1, s32 arg2, s32 (*arg3)(u8 *, u8 *, s32), s32 arg4) {
     u8 *best = arg0;
@@ -1017,7 +1232,39 @@ void func_80015E48(Obj80015E48 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_80015E68);
+Obj80015E48 *func_80015E68(Obj80015E48 *arg0, u32 arg1) {
+    Obj80015E48 *p;
+    Obj80015E48 *start;
+
+    p = arg0;
+    while (p->unk0 != 0xFF) {
+        if (p->unk0 == 0 && (u32)p->unk4 >= arg1) {
+            return p;
+        }
+        p = (Obj80015E48 *)((u8 *)p + (p->unk4 + sizeof(Obj80015E48)));
+    }
+    p = arg0;
+    while (p->unk0 != 0xFF) {
+        if (p->unk0 == 1) {
+            start = p;
+            while (p->unk0 == 1) {
+                p = (Obj80015E48 *)((u8 *)p + (p->unk4 + sizeof(Obj80015E48)));
+            }
+            if ((u32)((u8 *)p - (u8 *)start) - sizeof(Obj80015E48) >= arg1) {
+                p = start;
+                while (p->unk0 == 1) {
+                    func_80015E48(p);
+                    p = (Obj80015E48 *)((u8 *)p + (p->unk4 + sizeof(Obj80015E48)));
+                }
+                func_80015DC8(start);
+                return start;
+            }
+        } else {
+            p = (Obj80015E48 *)((u8 *)p + (p->unk4 + sizeof(Obj80015E48)));
+        }
+    }
+    return NULL;
+}
 
 void func_80015FB4(Obj80015E48 *arg0) {
     u8 state;

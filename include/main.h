@@ -147,7 +147,43 @@ typedef struct Obj800314A0 {
     s32 unk18;
 } Obj800314A0;
 
+typedef struct Sub80012048 {
+    u8 _pad0[3];
+    u8 unk3;
+    u8 unk4;
+    u8 unk5;
+    u8 unk6;
+    u8 unk7;
+    s16 unk8;
+    s16 unkA;
+    u8 unkC;
+    u8 unkD;
+    u16 unkE;
+    s16 unk10;
+    s16 unk12;
+    u8 unk14;
+    u8 unk15;
+    u16 unk16;
+    s16 unk18;
+    s16 unk1A;
+    u8 unk1C;
+    u8 unk1D;
+    u16 unk1E;
+    s16 unk20;
+    s16 unk22;
+    u8 unk24;
+    u8 unk25;
+    u16 unk26;
+} Sub80012048;
+
+typedef struct Obj80012048 {
+    s32 unk0;
+    Sub80012048 unk4;
+} Obj80012048;
+
 /* @externs */
+void DrawPrim(void *arg0);
+Obj80013A88 *MulMatrix0(Obj80013A88 *arg0, Obj80013A88 *arg1, Obj80013A88 *arg2);
 void free2(u32 *arg0);
 extern volatile s32 D_80049F98;
 s32 rsin(s32 arg0);
@@ -219,9 +255,9 @@ void PutDrawEnv(Sub800121AC *arg0);
 void func_80012048();
 extern u32 *D_800112C8;
 extern u8 D_80039C60[];
-extern s32 D_80049FA0;
+extern Obj80012048 D_80049FA0;
 s32 abs(s32 arg0);
-Obj80015E48 *func_80015E68(Obj80015E48 *arg0, s32 arg1);
+Obj80015E48 *func_80015E68(Obj80015E48 *arg0, u32 arg1);
 void __main(void);
 s32 *func_80015538(s32 *arg0, s32 arg1, s32 arg2);
 u16 *func_8001555C(u16 *arg0, u16 arg1, s32 arg2);
