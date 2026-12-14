@@ -86,12 +86,38 @@ typedef struct Obj8004E044 {
     Obj8004DEB0 *unk98;
 } Obj8004E044;
 
+typedef struct Obj8004EC24 {
+    u8 _pad0[0x74];
+    void (*unk74)();
+    u8 _pad78[0x8];
+    Obj8004DEB0 *unk80[6];
+    Obj8004DEB0 *unk98;
+    u8 _pad9C[0x12];
+    s8 unkAE;
+} Obj8004EC24;
+
 typedef struct Obj8004F9D8 {
     u8 _pad0[0x1];
     u8 unk1;
-    u8 _pad2[0x72];
+    u8 _pad2[0x3];
+    u8 unk5;
+    u8 _pad6[0x4];
+    s16 unkA;
+    u8 _padC[0x8];
+    s16 unk14;
+    s16 unk16;
+    u8 _pad18[0x28];
+    u16 unk40;
+    u16 unk42;
+    u16 unk44;
+    u8 _pad46[0x2];
+    s32 unk48;
+    s32 unk4C;
+    s32 unk50;
+    u8 _pad54[0x1C];
+    void (*unk70)();
     void (*unk74)();
-    u8 _pad78[0x4];
+    void (*unk78)();
     s16 unk7C;
 } Obj8004F9D8;
 
@@ -532,6 +558,22 @@ typedef struct Obj8006FC84 {
     u16 unk7E;
     struct Obj80068A20 *unk80;
 } Obj8006FC84;
+
+typedef struct Sub8006FD24 {
+    s16 unk0;
+    s16 unk2;
+} Sub8006FD24;
+
+typedef struct Obj8006FD24 {
+    u8 _pad0[0xC];
+    Elem8006FE38 *unkC;
+    u8 _pad10[0x38];
+    s32 unk48;
+    s32 unk4C;
+    u8 _pad50[0x2C];
+    Sub8006FD24 unk7C;
+    struct Obj80068A20 *unk80;
+} Obj8006FD24;
 
 typedef struct Obj8004DF10 {
     u8 _pad0[0x74];
@@ -1550,7 +1592,13 @@ typedef struct Elem800B203C {
 /* @externs */
 extern Obj8004DEB0 D_801BC4F8;
 Obj8004DEB0 *func_80050078(void (*arg0)());
-void func_8004F924();
+Obj8004F9D8 *func_8004F924(void);
+void func_8004ECAC(Obj8004EC24 *arg0);
+void func_8004EEEC(Obj8004DEB0 *arg0);
+void func_8004F9D8(Obj8004F9D8 *arg0);
+Obj8004DEB0 *func_8005D39C(s32 arg0);
+extern u16 D_800B6DEC[];
+extern u8 D_80039D20;
 void func_8004DF10(Obj8004DF10 *arg0);
 void func_8004F294(Obj8004DEB0 *arg0);
 void func_8004DCC0();
@@ -1642,11 +1690,12 @@ void StopCARD(void);
 void func_80068930(void);
 void func_80016EE8(s32 arg0);
 s32 func_80068828(void);
+s32 func_800688AC(void);
 extern s32 D_8017E5B4;
 extern s32 D_8017E5B8;
 extern s32 D_8017E5BC;
 extern s32 D_8017E5C0;
-void TestEvent(s32 arg0);
+s32 TestEvent(s32 arg0);
 extern s32 D_8017E5C4;
 extern s32 D_8017E5C8;
 extern s32 D_8017E5CC;
@@ -2041,8 +2090,10 @@ extern Elem8006FE38 D_800B7EB0[];
 extern Elem8006FE38 D_800B7EC8[];
 extern Elem8006FE38 D_800B7ED4[];
 extern Elem8006FE38 D_800B8180[];
-void func_8006FD24();
+void func_8006FD24(Obj8006FD24 *arg0);
 extern Elem8006FE38 D_800B818C[];
+extern Elem8006FE38 D_800B8198[];
+extern Elem8006FE38 D_800B81A4[];
 void func_8006FE38();
 extern Elem8006FE38 D_800B81B0[];
 void func_8007002C();
