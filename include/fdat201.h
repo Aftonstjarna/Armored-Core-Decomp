@@ -811,8 +811,10 @@ typedef struct Obj80088334 {
     u8 _padA[0x1A];
     s16 unk24;
     u8 _pad26[0x36];
-    Sub80088334 unk5C[6];
-    u8 _pad29C[0x54];
+    Sub80088334 unk5C[5];
+    u8 _pad23C[0x3];
+    u8 unk23F[5][0x22];
+    u8 _pad2E9[0x7];
     u8 unk2F0[0x10];
 } Obj80088334;
 
@@ -1669,8 +1671,19 @@ typedef struct Obj80084364 {
 
 typedef struct Obj80086654 {
     s8 unk0;
-    u8 _pad1[0x73];
-    s32 unk74;
+    s8 unk1;
+    s8 unk2;
+    s8 unk3;
+    s8 unk4;
+    s8 unk5;
+    s16 unk6;
+    s16 unk8;
+    s16 unkA[15];
+    s32 unk28;
+    s32 unk2C;
+    s32 unk30;
+    s32 unk34;
+    u8 unk38[0x40];
 } Obj80086654;
 
 typedef struct Elem800517C8 {
