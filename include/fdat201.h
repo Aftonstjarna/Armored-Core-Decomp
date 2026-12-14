@@ -3142,5 +3142,9 @@ void _card_clear(s32 chan);
 void func_80016EF8(s32 chan);
 extern Elem8006FE38 D_800B7EE0[];
 void func_8006B1E8(Obj8006B1E8 *arg0);
+extern u8 D_800B80EC[];
+extern u8 D_800B80F4[];
+extern Elem8006FE38 D_800B815C[];
+void func_8006F8C0(Obj8005EAF8 *arg0);
 
 #endif /* FDAT201_H */
