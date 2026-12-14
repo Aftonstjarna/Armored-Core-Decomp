@@ -6717,7 +6717,20 @@ s32 func_80086750(void) {
     return count;
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800867C4);
+s32 func_800867C4(void) {
+    s32 ret;
+    s32 i;
+
+    ret = 1;
+    for (i = 0x3F; i != -1; i--) {
+        if (i != 0 && i != 0x10 && i != 0x1D && i != 0x27 && i < 0x33) {
+            if (!(D_801F3788[i] & 2)) {
+                ret = 0;
+            }
+        }
+    }
+    return ret;
+}
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80086838);
 
@@ -6758,7 +6771,22 @@ INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80087AEC);
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80087C94);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80087EB8);
+void func_80087EB8(u8 arg0, u8 arg1) {
+    u8 buf[8];
+
+    func_80087C94(D_801F4114[0][arg0] + D_801F4114[1][arg0], buf);
+    if (arg0 == 0x1C) {
+        buf[0] = '-';
+        buf[1] = '-';
+        buf[2] = '-';
+        buf[3] = '-';
+        buf[4] = '-';
+        buf[5] = '-';
+        buf[6] = 0;
+    }
+    func_8005D15C(buf, 0x3C0, arg1 * 0x10 + 0xB0);
+    DrawSync(0);
+}
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80087F58);
 
@@ -6856,13 +6884,38 @@ void func_8008878C(void) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800887B8);
+void func_800887B8(u8 *arg0) {
+    u8 *dst;
+    u8 *src;
+
+    dst = D_801F5094[0]->unk2F0;
+    src = arg0;
+    while (*src != '>') {
+        if (*src == '/') {
+            break;
+        }
+        *dst++ = *src++;
+    }
+    *dst++ = *src;
+    *dst = 0;
+    free2((u32 *)arg0);
+    D_801F5094[0]->unk9 = 0;
+}
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80088838);
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80088940);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80088A18);
+void func_80088A18(s32 arg0) {
+    D_801F5094[0]->unk5C[arg0].unk50 = 0;
+    D_801F5094[0]->unk5C[arg0].unk54 = 0;
+    D_801F5094[0]->unk5C[arg0].unk0[0] = '@';
+    D_801F5094[0]->unk5C[arg0].unk0[1] = '0';
+    D_801F5094[0]->unk5C[arg0].unk0[2] = '>';
+    D_801F5094[0]->unk5C[arg0].unk0[3] = 0;
+    D_801F5094[0]->unk5C[arg0].unk58 = 2;
+    D_801F5094[0]->unk5C[arg0].unk5C = 0;
+}
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80088AC4);
 
@@ -6883,7 +6936,15 @@ void func_80089250(Obj8004DEB0 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800892AC);
+s32 func_800892AC(void) {
+    if (D_80031A5A == 0xFF || D_80031A58[0] == 0xFF || D_80031A5B == 0xFF ||
+        D_80031A63 == 0xFF ||
+        (D_80031A59 == 0xFF ? D_80031A63 < 0x1B : D_80031A63 >= 0x1B) ||
+        D_80031A60 == 0xFF || D_80031A61 == 0xFF) {
+        return 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8008935C);
 
@@ -7442,7 +7503,11 @@ void func_8008CCA8(Obj8004DEB0 *arg0) {
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8008CD38);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8008CFD4);
+s16 func_8008CFD4(s8 arg0, s8 arg1) {
+    S16x10 tbl = D_8004CC2C;
+
+    return tbl.h[arg0] + arg1;
+}
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8008D060);
 
@@ -7620,7 +7685,12 @@ void func_8008F344(u8 arg0, u8 arg1, u8 arg2) {
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8008F3B4);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8008F914);
+s32 func_8008F914(void) {
+    s16 idx;
+
+    idx = D_8019C0EA[0] + D_8019C0EA[D_8019C092[0] + 0x1E];
+    return D_80039CA4 < func_8008F08C(D_8019C092[0], D_8019C24C[idx]);
+}
 
 void func_8008F978(void) {
     D_801A2309 = 1;
@@ -8065,7 +8135,13 @@ INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80096E60);
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80096FFC);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800971AC);
+void func_800971AC(u8 arg0, u8 arg1) {
+    if (!(D_8017F6D0[arg0] & 2)) {
+        D_80180860[0]->unk3C[arg1]->unk2 = 0;
+    } else {
+        D_80180860[0]->unk3C[arg1]->unk2 = 1;
+    }
+}
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8009720C);
 
