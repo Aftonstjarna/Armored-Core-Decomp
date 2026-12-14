@@ -1623,6 +1623,10 @@ typedef struct S16x10 {
     s16 h[10];
 } S16x10;
 
+typedef struct Blk800AE7A4 {
+    u32 unk0[12];
+} Blk800AE7A4;
+
 typedef struct Ptr80078D84 {
     s32 unk0;
     s32 unk4;
@@ -1733,7 +1737,7 @@ s32 func_80015C9C(s32 arg0, s32 arg1, Obj800513F0 *arg2);
 s32 func_80050FC4(s32 arg0);
 void func_80015B78(s32 arg0, Obj800513F0 *arg1, s32 arg2, s32 arg3, void (*arg4)());
 void func_80051830(u32 *arg0);
-void func_800309A8();
+s32 func_800309A8();
 Obj8004DEB0 *func_8005015C(s32 arg0);
 void func_800506EC(s16 arg0);
 void func_80053988(Obj8004DEB0 *arg0);
@@ -2950,5 +2954,13 @@ extern u32 *D_8017F440;
 extern u32 *D_8017F444;
 void func_800A499C(Obj800A4BE8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_800A4DA0(Obj800A4BE8 *arg0);
+extern u8 D_800BDCF0[];
+void func_800A50C4(Obj8004DEB0 *arg0);
+extern s32 D_8004A288;
+void func_80029B80(s32 arg0, u8 *arg1, s32 arg2);
+extern Blk800AE7A4 D_80048630;
+extern Blk800AE7A4 D_800BDDA0;
+extern u8 D_80041BB8;
+extern u8 D_80041BBA;
 
 #endif /* FDAT201_H */
