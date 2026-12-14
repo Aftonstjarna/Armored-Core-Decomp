@@ -138,6 +138,15 @@ typedef struct Obj80030EBC {
     volatile u32 unk4;
 } Obj80030EBC;
 
+typedef struct Obj800314A0 {
+    u32 unk0;
+    u8 _pad4[4];
+    s32 unk8;
+    s32 unkC;
+    u8 _pad10[8];
+    s32 unk18;
+} Obj800314A0;
+
 /* @externs */
 void free2(u32 *arg0);
 extern volatile s32 D_80049F98;
@@ -238,5 +247,9 @@ extern volatile s32 D_80040818;
 extern s32 D_8004081C;
 extern volatile s32 D_80040820;
 extern volatile s32 D_80040824;
+s32 func_800148E4(s32 arg0, s32 arg1, s16 arg2);
+s32 func_80014920(s32 arg0, s32 arg1);
+s32 func_80030448(s32 arg0, s32 arg1);
+s32 func_8003072C(s32 arg0, s32 arg1);
 
 #endif /* MAIN_H */

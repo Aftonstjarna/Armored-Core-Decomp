@@ -271,11 +271,51 @@ s32 func_80013430(Obj80013430 *arg0, Obj80013430 *arg1, s32 arg2, Obj800138F0 *a
     return len;
 }
 
-INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_80013510);
+s32 func_80013510(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    if (func_800148E4((s16)arg0, (s16)arg1, arg3 >> 1) != 0 && arg2 <= arg3 && arg2 >= -arg3) {
+        return arg0 - arg1;
+    }
+    if (arg1 != arg0) {
+        if (func_80014920((s16)arg1, (s16)arg0) != 0) {
+            arg2 -= arg3;
+        } else {
+            arg2 += arg3;
+        }
+    }
+    if (arg2 > 0) {
+        arg2 -= arg4;
+    } else if (arg2 < 0) {
+        arg2 += arg4;
+    }
+    return arg2;
+}
 
 INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_800135E8);
 
-INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_8001380C);
+void func_8001380C(Obj800138F0 *arg0, Obj800138F0 *arg1, s32 arg2) {
+    switch (arg2) {
+    case 0:
+        arg1->unk0 = arg0->unk0;
+        arg1->unk2 = arg0->unk2;
+        arg1->unk4 = arg0->unk4;
+        break;
+    case 1:
+        arg1->unk0 = -arg0->unk4;
+        arg1->unk2 = arg0->unk2;
+        arg1->unk4 = arg0->unk0;
+        break;
+    case 2:
+        arg1->unk0 = -arg0->unk0;
+        arg1->unk2 = arg0->unk2;
+        arg1->unk4 = -arg0->unk4;
+        break;
+    case 3:
+        arg1->unk0 = arg0->unk4;
+        arg1->unk2 = arg0->unk2;
+        arg1->unk4 = -arg0->unk0;
+        break;
+    }
+}
 
 void func_800138F0(Obj800138F0 *arg0, Obj800138F0 *arg1, s32 arg2) {
     s32 s;
@@ -288,7 +328,30 @@ void func_800138F0(Obj800138F0 *arg0, Obj800138F0 *arg1, s32 arg2) {
     arg1->unk2 = arg0->unk2;
 }
 
-INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_800139A4);
+void func_800139A4(Obj80013430 *arg0, Obj80013430 *arg1, s32 arg2) {
+    switch (arg2) {
+    case 0:
+        arg1->unk0 = arg0->unk0;
+        arg1->unk4 = arg0->unk4;
+        arg1->unk8 = arg0->unk8;
+        break;
+    case 1:
+        arg1->unk0 = -arg0->unk8;
+        arg1->unk4 = arg0->unk4;
+        arg1->unk8 = arg0->unk0;
+        break;
+    case 2:
+        arg1->unk0 = -arg0->unk0;
+        arg1->unk4 = arg0->unk4;
+        arg1->unk8 = -arg0->unk8;
+        break;
+    case 3:
+        arg1->unk0 = arg0->unk8;
+        arg1->unk4 = arg0->unk4;
+        arg1->unk8 = -arg0->unk0;
+        break;
+    }
+}
 
 void func_80013A88(s16 arg0, Obj80013A88 *arg1) {
     s16 s;
@@ -427,7 +490,25 @@ s32 func_800143B8(Obj800138F0 *arg0, s32 arg1, s32 arg2, Obj800138F0 *arg3) {
     return len;
 }
 
-INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_800144FC);
+void func_800144FC(Obj80013A88 *arg0, Obj800138F0 *arg1) {
+    s32 sinY;
+    s32 cosY;
+    s32 x;
+    s32 y;
+
+    sinY = arg0->unk4;
+    cosY = SquareRoot0(0x1000000 - sinY * sinY);
+    arg1->unk2 = ratan2(sinY, cosY);
+    if (cosY == 0) {
+        cosY = 1;
+    }
+    x = (arg0->unk10 << 12) / cosY;
+    y = (-arg0->unkA << 12) / cosY;
+    arg1->unk0 = ratan2(y, x);
+    x = (arg0->unk0 << 12) / cosY;
+    y = (-arg0->unk2 << 12) / cosY;
+    arg1->unk4 = ratan2(y, x);
+}
 
 void func_800145E4(Obj800138F0 *arg0, s32 arg1) {
     gte_lddp(arg1);
@@ -603,7 +684,31 @@ s32 func_80014DAC(s32 arg0) {
     return ((r + rand() - 0x8000) * arg0) >> 15;
 }
 
-INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_80014DFC);
+s32 func_80014DFC(s32 arg0, u8 *arg1, s32 arg2) {
+    u8 *p;
+    s32 total;
+    s32 i;
+    s32 r;
+    s32 acc;
+
+    p = arg1;
+    total = 0;
+    for (i = arg0 - 1; i != -1; i--) {
+        total += *p;
+        p += arg2;
+    }
+    r = (rand() * total) >> 15;
+    p = arg1;
+    acc = 0;
+    for (i = 0; i < arg0; i++) {
+        acc += *p;
+        p += arg2;
+        if (r < acc) {
+            return i;
+        }
+    }
+    return -1;
+}
 
 s32 func_80014EC0(s32 arg0, s32 arg1, s32 arg2) {
     return (((arg1 - arg0) * arg2) >> 12) + arg0;
@@ -2323,7 +2428,41 @@ Obj80077854 *func_800313F8(void) {
 
 INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_80031400);
 
-INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_800314A0);
+s32 func_800314A0(Obj800314A0 *arg0, s32 arg1) {
+    s32 ret;
+
+    arg0->unk18 = 0;
+    if (arg1 == 1) {
+        if (arg0->unk0 & 0x8000) {
+            if (func_800303E8(arg0->unk8, arg0->unkC) != 0) {
+                arg0->unk18 = 0x10;
+                return -1;
+            }
+            return 0;
+        }
+        ret = func_80030448(arg0->unk8, arg0->unkC);
+        if (ret < 0) {
+            arg0->unk18 = 5;
+        }
+        return ret;
+    }
+    if (arg1 == 2) {
+        if (arg0->unk0 & 0x8000) {
+            if (func_800306C8(arg0->unk8, arg0->unkC) != 0) {
+                arg0->unk18 = 0x10;
+                return -1;
+            }
+            return 0;
+        }
+        ret = func_8003072C(arg0->unk8, arg0->unkC);
+        if (ret < 0) {
+            arg0->unk18 = 5;
+        }
+        return ret;
+    }
+    arg0->unk18 = 0x16;
+    return -1;
+}
 
 Obj80077854 *func_8003158C(void) {
     return NULL;
