@@ -3103,5 +3103,8 @@ extern Rect8004FDF4 D_8004ADAC;
 extern u32 D_8004AC18[];
 extern u32 D_80042B70[];
 extern Rect8004FDF4 D_800CF368;
+extern Rect8004FDF4 D_800CF370;
+u8 *func_800512D4(u32 *arg0);
+void func_800519A4(u8 *arg0, s16 arg1);
 
 #endif /* FDAT201_H */
