@@ -12360,7 +12360,46 @@ void func_800B26C8(Obj800B26C8 *arg0) {
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800B27A0);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800B29AC);
+void func_800B29AC(u8 *arg0, s32 arg1) {
+    s16 i;
+    s32 div;
+    s32 digit;
+    u8 started;
+    u8 neg;
+
+    started = 0;
+    neg = 0;
+    if (arg1 < 0) {
+        neg = 1;
+        arg1 = -arg1;
+    }
+    if (arg1 > 999999) {
+        arg1 = 999999;
+    }
+    div = 100000;
+    for (i = 0; i < 6; i++) {
+        digit = arg1 / div;
+        if (digit > 0) {
+            *arg0++ = digit + '0';
+            started = 1;
+            arg1 -= digit * div;
+        } else {
+            if (started != 0 || i == 5) {
+                *arg0++ = '0';
+            } else {
+                *arg0++ = ' ';
+            }
+        }
+        div /= 10;
+    }
+    *arg0 = 0;
+    if (neg != 0) {
+        arg0--;
+        while (*arg0-- != ' ') {
+        }
+        *(arg0 + 1) = '-';
+    }
+}
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800B2AC4);
 
