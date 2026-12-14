@@ -220,7 +220,11 @@ typedef struct Obj8005DCDC {
 typedef struct Obj8006AB34 {
     u8 _pad0[0x74];
     void (*unk74)();
-    u8 _pad78[0x4D];
+    u8 _pad78[0x4];
+    u8 unk7C[0x2C];
+    Obj8004DEB0 *unkA8;
+    u8 _padAC[0x18];
+    u8 unkC4;
     u8 unkC5;
     u8 _padC6[0x2];
     u16 unkC8;
@@ -1825,6 +1829,11 @@ typedef struct Rect8004FDF4 {
     s16 h;
 } Rect8004FDF4;
 
+typedef struct Sub8006A2C4 {
+    u8 _pad0[0x4C];
+    u16 unk4C;
+} Sub8006A2C4;
+
 /* @externs */
 extern Obj8004DEB0 D_801BC4F8;
 Obj8004DEB0 *func_80050078(void (*arg0)());
@@ -1939,7 +1948,7 @@ extern s32 D_8017E5CC;
 extern s32 D_8017E5D0;
 extern u8 D_800B7FC4[];
 void func_8006C1B4(Obj8004DEB0 *arg0);
-void func_8006BA08(void);
+void func_8006BA08();
 void func_80068C08(Obj8004DEB0 *arg0);
 void func_800695E8(Obj8004DEB0 *arg0);
 void func_800700D8(void);
@@ -3128,5 +3137,10 @@ extern Rect8004FDF4 D_8017E510;
 extern u8 D_800B7364[];
 extern u8 D_800B736C[];
 void func_8005D9E8(Obj8005D9E8 *arg0);
+void func_80068988(void);
+void _card_clear(s32 chan);
+void func_80016EF8(s32 chan);
+extern Elem8006FE38 D_800B7EE0[];
+void func_8006B1E8(Obj8006B1E8 *arg0);
 
 #endif /* FDAT201_H */
