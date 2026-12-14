@@ -3394,5 +3394,12 @@ extern u16 D_800B70D0;
 extern Blk800AAC20 D_800B70D4;
 extern Blk800AAC20 D_80031B34;
 extern Blk800AAC20 D_800B7174;
+extern u8 D_800B7214[];
+extern u16 D_800B7220;
+extern Blk800AAC20 D_800B7224;
+extern Blk800AAC20 D_800B72C4;
+extern Rect8004FDF4 D_8017E518;
+extern u8 D_800B7374[];
+extern u8 D_800B737C[];
 
 #endif /* FDAT201_H */
