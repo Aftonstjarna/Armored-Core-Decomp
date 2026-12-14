@@ -155,7 +155,84 @@ s32 func_800126D8(Obj800138F0 *arg0, s32 arg1, s32 arg2, Obj800138F0 *arg3) {
     return -1;
 }
 
-INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_80012794);
+s32 func_80012794(Obj800138F0 *arg0, s32 arg1, s32 arg2, Obj800138F0 *arg3, Obj800138F0 *arg4, s32 arg5, s32 arg6) {
+    s32 radSum;
+    s32 dx;
+    s32 dz;
+    s32 distSq;
+    s32 radSq;
+    s32 dy;
+    s32 absDy;
+    s32 absVy;
+    s32 tx;
+    s32 tz;
+    s32 dist;
+    s16 prev;
+
+    radSum = arg1 + arg5;
+    dx = arg4->unk0 - arg0->unk0;
+    if (dx < -radSum || dx > radSum) {
+        return 0;
+    }
+    dz = arg4->unk4 - arg0->unk4;
+    if (dz < -radSum || dz > radSum) {
+        return 0;
+    }
+    if (arg4->unk2 > arg0->unk2) {
+        if (arg0->unk2 >= arg4->unk2 - arg6) {
+            goto in_cyl;
+        }
+        return 0;
+    }
+    if (arg0->unk2 - arg2 > arg4->unk2) {
+        return 0;
+    }
+in_cyl:
+    distSq = dx * dx + dz * dz;
+    radSq = radSum * radSum;
+    if (distSq > radSq) {
+        return 0;
+    }
+    if (arg3 == NULL) {
+    ret1:
+        return 1;
+    }
+    if (arg3->unk2 > 0) {
+        dy = arg0->unk2 - (arg4->unk2 - arg6) + 1;
+    check_y:
+        absDy = abs(dy);
+        absVy = abs(arg3->unk2);
+        tx = (abs(arg3->unk0) * absDy / absVy + abs(dx)) >> 2;
+        tz = (abs(arg3->unk4) * absDy / absVy + abs(dz)) >> 2;
+        if (tx * tx + tz * tz <= (radSq >> 4)) {
+            arg0->unk2 -= dy;
+            arg3->unk2 -= dy;
+            goto ret1;
+        }
+    horiz:
+        dist = SquareRoot0(distSq);
+        if (dist != 0) {
+            radSum += radSum >> 2;
+            dx = (dx * radSum) / dist;
+            dz = (dz * radSum) / dist;
+            prev = arg0->unk0 - arg3->unk0;
+            arg0->unk0 = arg4->unk0 - dx;
+            arg3->unk0 = arg0->unk0 - prev;
+            prev = arg0->unk4 - arg3->unk4;
+            arg0->unk4 = arg4->unk4 - dz;
+            arg3->unk4 = arg0->unk4 - prev;
+            goto ret1;
+        }
+        goto ret0;
+    }
+    if (arg3->unk2 < 0) {
+        dy = (arg0->unk2 - arg2) - arg4->unk2 - 1;
+        goto check_y;
+    }
+    goto horiz;
+ret0:
+    return 0;
+}
 
 INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_80012A78);
 
@@ -322,7 +399,54 @@ s32 func_80013510(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return arg2;
 }
 
-INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_800135E8);
+void func_800135E8(Obj80013A88 *arg0, Obj80013A88 *arg1, s32 arg2) {
+    switch (arg2) {
+    case 0:
+        arg1->unk0 = arg0->unk0;
+        arg1->unk2 = arg0->unk2;
+        arg1->unk4 = arg0->unk4;
+        arg1->unk6 = arg0->unk6;
+        arg1->unk8 = arg0->unk8;
+        arg1->unkA = arg0->unkA;
+        arg1->unkC = arg0->unkC;
+        arg1->unkE = arg0->unkE;
+        arg1->unk10 = arg0->unk10;
+        break;
+    case 1:
+        arg1->unk0 = -arg0->unk4;
+        arg1->unk2 = arg0->unk2;
+        arg1->unk4 = arg0->unk0;
+        arg1->unk6 = -arg0->unkA;
+        arg1->unk8 = arg0->unk8;
+        arg1->unkA = arg0->unk6;
+        arg1->unkC = -arg0->unk10;
+        arg1->unkE = arg0->unkE;
+        arg1->unk10 = arg0->unkC;
+        break;
+    case 2:
+        arg1->unk0 = -arg0->unk0;
+        arg1->unk2 = arg0->unk2;
+        arg1->unk4 = -arg0->unk4;
+        arg1->unk6 = -arg0->unk6;
+        arg1->unk8 = arg0->unk8;
+        arg1->unkA = -arg0->unkA;
+        arg1->unkC = -arg0->unkC;
+        arg1->unkE = arg0->unkE;
+        arg1->unk10 = -arg0->unk10;
+        break;
+    case 3:
+        arg1->unk0 = arg0->unk4;
+        arg1->unk2 = arg0->unk2;
+        arg1->unk4 = -arg0->unk0;
+        arg1->unk6 = arg0->unkA;
+        arg1->unk8 = arg0->unk8;
+        arg1->unkA = -arg0->unk6;
+        arg1->unkC = arg0->unk10;
+        arg1->unkE = arg0->unkE;
+        arg1->unk10 = -arg0->unkC;
+        break;
+    }
+}
 
 void func_8001380C(Obj800138F0 *arg0, Obj800138F0 *arg1, s32 arg2) {
     switch (arg2) {
@@ -1057,7 +1181,32 @@ void func_80015580(Elem80015580 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_800155F0);
+void func_800155F0(void) {
+    Elem80015580 tmp;
+    Elem80015580 *p;
+    Elem80015580 *p2;
+    Elem80015580 **q;
+    s32 i;
+
+    EnterCriticalSection();
+    tmp = *D_8004A264;
+    p = D_80049FE0;
+    for (i = 0; i < 16; p++) {
+        i++;
+        p->unk0 = 0;
+        p->unk1 = 0;
+    }
+    q = &D_8004A260;
+    p2 = (Elem80015580 *)q - 16;
+    D_8004A264 = p2;
+    *q = p2;
+    if (tmp.unk0 != 0) {
+        tmp.unk0 = 0x60;
+        *p2 = tmp;
+        *(Elem80015580 * volatile *)&D_8004A260 += 1;
+    }
+    ExitCriticalSection();
+}
 
 s32 func_80015710(void) {
     Elem80015580 *p;
@@ -1167,7 +1316,37 @@ s32 func_80015B24(u32 *arg0, s32 arg1) {
     return sum != arg0[last];
 }
 
-INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_80015B78);
+Elem80015580 *func_80015B78(s32 arg0, u8 *arg1, u32 arg2, u32 *arg3, void (*arg4)()) {
+    Elem80015580 **q;
+    Elem80015580 *slot;
+
+    q = &D_8004A260;
+    slot = *q;
+    func_80015AC8(&slot->unk0);
+    EnterCriticalSection();
+    slot->unk0 = arg0;
+    slot->unk1 = 0;
+    *(Sub800162E8 *)slot->unk2 = *(Sub800162E8 *)arg1;
+    *(Sub800162E8 *)slot->unk6 = *(Sub800162E8 *)slot->unk2;
+    slot->unkC = arg3;
+    slot->unk10 = (arg2 + 0x7FF) >> 11;
+    slot->unk14 = arg4;
+    {
+        Elem80015580 *next = *q + 1;
+        *q = next;
+        if (next == (Elem80015580 *)q) {
+            *q = next - 16;
+        }
+    }
+    if (D_8004A264 == slot) {
+        ExitCriticalSection();
+        while (CdControl(0x16, arg1, 0) == 0) {
+        }
+    } else {
+        ExitCriticalSection();
+    }
+    return slot;
+}
 
 s32 func_80015C9C(u16 arg0, u16 arg1, u8 *arg2) {
     Elem80015D80 *e;
@@ -1181,7 +1360,7 @@ s32 func_80015C9C(u16 arg0, u16 arg1, u8 *arg2) {
     return (e->unk0[arg1 + 1] - start) << 11;
 }
 
-void func_80015D28(u16 arg0, u16 arg1, s32 arg2, s32 arg3) {
+void func_80015D28(u16 arg0, u16 arg1, u32 *arg2, void (*arg3)()) {
     u8 loc[4];
 
     func_80015B78(0x10, loc, func_80015C9C(arg0, arg1, loc), arg2, arg3);
