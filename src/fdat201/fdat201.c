@@ -3206,7 +3206,7 @@ void func_8007145C(Obj8004DEB0 *arg0) {
     if (func_80050078(func_8005C2D0) == &D_801BC4F8) {
         func_800866FC();
         func_80096230();
-        D_80041B10 = -1;
+        D_80041B10.unk0 = -1;
         func_800866A8();
         D_800411F8 = 0x46;
         D_80039C5D = 0xFF;
@@ -6235,17 +6235,101 @@ void func_80084038(Obj80056FC4 *arg0) {
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8008405C);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800841E8);
+u8 func_800841E8(s32 arg0) {
+    u32 mask;
+    s16 i;
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8008423C);
+    mask = D_800485F0;
+    arg0++;
+    mask >>= arg0;
+    for (i = (u8)arg0; i < 11; mask >>= 1, i++) {
+        if (mask & 1) {
+            return i;
+        }
+    }
+    return 0xFF;
+}
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80084290);
+u8 func_8008423C(s32 arg0) {
+    u32 mask;
+    s16 i;
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800842D4);
+    mask = D_800485F0;
+    for (i = (u8)(arg0 - 1); i >= 0; i--) {
+        if (mask & (1 << i)) {
+            return i;
+        }
+    }
+    return 0xFF;
+}
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80084314);
+u8 func_80084290(void) {
+    s16 i;
+    u32 mask;
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80084364);
+    mask = D_800485F0;
+    for (i = 0; i < 11; mask >>= 1, i++) {
+        if (mask & 1) {
+            return i;
+        }
+    }
+    return 0xFF;
+}
+
+s32 func_800842D4(void) {
+    u8 count;
+    u32 mask;
+    s16 i;
+
+    count = 0;
+    mask = D_800485F0;
+    for (i = 0; i < 11; i++) {
+        if (mask & 1) {
+            count++;
+        }
+        mask >>= 1;
+    }
+    return count;
+}
+
+u8 func_80084314(s32 arg0) {
+    u8 count;
+    u32 mask;
+    s16 i;
+
+    count = 0;
+    mask = D_800485F0;
+    arg0++;
+    mask >>= arg0;
+    for (i = (u8)arg0; i < 11; i++) {
+        if (mask & 1) {
+            count++;
+        }
+        mask >>= 1;
+    }
+    return count;
+}
+
+s32 func_80084364(s32 arg0) {
+    Obj80084364 *obj;
+    u32 mask;
+    u8 idx;
+    u8 rem;
+
+    obj = (Obj80084364 *)arg0;
+    mask = D_800485F0;
+    idx = obj->unkC6;
+    rem = obj->unkC4;
+    mask >>= (idx + 1);
+    while (rem != 0) {
+        if (mask & 1) {
+            rem--;
+        }
+        idx++;
+        mask >>= 1;
+    }
+    return idx;
+}
 
 void func_800843A8(void) {
     s16 i;
@@ -6396,11 +6480,17 @@ void func_8008651C(void) {
     func_8005D80C(2, D_8004CBB4, 0x10, 8, 0x94, 4);
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80086654);
+void func_80086654(void) {
+    D_80041B10 = D_801F3750;
+}
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800866A8);
+void func_800866A8(void) {
+    D_801F3750 = D_80041B10;
+}
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800866FC);
+void func_800866FC(void) {
+    D_80041B10 = D_801F3750;
+}
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80086750);
 
@@ -6427,7 +6517,13 @@ void func_80086E80(void) {
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80086EC8);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80086FD4);
+void func_80086FD4(void) {
+    s32 i;
+
+    for (i = 0x3F; i != -1; i--) {
+        D_801F37D4[i] = -1;
+    }
+}
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80086FFC);
 
@@ -7726,7 +7822,13 @@ INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80096550);
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80096684);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800968C4);
+void func_800968C4(void) {
+    s32 i;
+
+    for (i = 0x3F; i != -1; i--) {
+        D_8017F7A0[i] = -1;
+    }
+}
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800968EC);
 
