@@ -63,7 +63,31 @@ void func_80012298(void) {
 
 INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_800122A8);
 
-INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_800125D0);
+s32 func_800125D0(u8 *arg0, s32 arg1) {
+    s32 div = 100000;
+    s32 len = 0;
+    s32 started = 0;
+    s32 i;
+
+    if (arg1 < 0) {
+        *arg0++ = '-';
+        len = 1;
+        arg1 = -arg1;
+    }
+    for (i = 0; i < 6; i++) {
+        s32 digit = arg1 / div;
+
+        arg1 %= div;
+        if (digit != 0 || started != 0 || i == 5) {
+            *arg0++ = digit + '0';
+            len++;
+            started = 1;
+        }
+        div /= 10;
+    }
+    *arg0 = 0;
+    return len;
+}
 
 void func_80012670(u8 *arg0, s32 arg1, s32 arg2) {
     arg0 += arg2;
@@ -74,7 +98,30 @@ void func_80012670(u8 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_800126D8);
+s32 func_800126D8(Obj800138F0 *arg0, s32 arg1, s32 arg2, Obj800138F0 *arg3) {
+    s32 dx;
+    s32 dz;
+    s32 dy;
+    s32 dist2;
+
+    dx = arg3->unk0 - arg0->unk0;
+    if (dx >= -arg1 && dx <= arg1) {
+        dz = arg3->unk4 - arg0->unk4;
+        if (dz >= -arg1 && dz <= arg1) {
+            dy = arg3->unk2 - arg0->unk2;
+            if (dy >= -arg1 && dy <= arg1) {
+                dx >>= 1;
+                dz >>= 1;
+                dy >>= 1;
+                dist2 = dx * dx + dz * dz + dy * dy;
+                if (dist2 <= arg2) {
+                    return dist2;
+                }
+            }
+        }
+    }
+    return -1;
+}
 
 INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_80012794);
 
@@ -130,7 +177,39 @@ s32 func_800132A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 1;
 }
 
-INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_800132CC);
+s16 func_800132CC(s16 arg0, s16 arg1, s32 arg2) {
+    arg0 &= 0xFFF;
+    arg1 &= 0xFFF;
+    if (arg1 == arg0) {
+        return arg1;
+    }
+    if (arg0 < arg1) {
+        if (arg1 - arg0 <= 0x800) {
+            arg0 += arg2;
+            if (arg0 > arg1) {
+                return arg1;
+            }
+        } else {
+            arg0 = (arg0 - arg2) & 0xFFF;
+            if (arg0 >= 0x800 && arg0 <= arg1) {
+                return arg1;
+            }
+        }
+    } else {
+        if (arg0 - arg1 <= 0x800) {
+            arg0 -= arg2;
+            if (arg0 < arg1) {
+                return arg1;
+            }
+        } else {
+            arg0 = (arg0 + arg2) & 0xFFF;
+            if (arg0 <= 0x800 && arg0 >= arg1) {
+                return arg1;
+            }
+        }
+    }
+    return arg0;
+}
 
 s32 func_80013390(s32 arg0, s32 arg1, s32 arg2) {
     if (arg2 > 0) {
@@ -300,7 +379,22 @@ void func_800140C4(Obj80013A88 *arg0, Obj80013A88 *arg1) {
     arg1->unk10 = (arg0->unk0 * arg0->unk8 - arg0->unk2 * arg0->unk6) >> 12;
 }
 
-INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_8001429C);
+void func_8001429C(Obj800138F0 *arg0) {
+    Obj800138F0 tmp;
+
+    tmp.unk0 = arg0[0].unk0;
+    tmp.unk2 = arg0[0].unk2;
+    tmp.unk4 = arg0[0].unk4;
+    VectorNormalSS(&tmp, &arg0[0]);
+    tmp.unk0 = arg0[1].unk0;
+    tmp.unk2 = arg0[1].unk2;
+    tmp.unk4 = arg0[1].unk4;
+    VectorNormalSS(&tmp, &arg0[1]);
+    tmp.unk0 = arg0[2].unk0;
+    tmp.unk2 = arg0[2].unk2;
+    tmp.unk4 = arg0[2].unk4;
+    VectorNormalSS(&tmp, &arg0[2]);
+}
 
 void func_80014338(Obj80013430 *arg0, s32 arg1, Obj800138F0 *arg2) {
     VectorNormalSS(arg0, arg2);
@@ -435,7 +529,17 @@ s32 func_80014988(s32 arg0, s32 arg1, s32 arg2) {
     return SquareRoot0(arg0 * arg0 + arg1 * arg1 + arg2 * arg2);
 }
 
-INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_800149D4);
+s32 func_800149D4(Obj800138F0 *arg0, Obj800138F0 *arg1) {
+    Obj80013430 vec;
+
+    vec.unk0 = arg1->unk0 - arg0->unk0;
+    vec.unk4 = arg1->unk2 - arg0->unk2;
+    vec.unk8 = arg1->unk4 - arg0->unk4;
+    gte_ldlvl(&vec);
+    gte_sqr0();
+    gte_stlvnl(&vec);
+    return SquareRoot0(vec.unk0 + vec.unk4 + vec.unk8);
+}
 
 s32 func_80014A68(Obj800138F0 *arg0) {
     Obj80013430 vec;
@@ -579,7 +683,17 @@ s32 func_8001514C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
 
 INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_80015258);
 
-INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_80015440);
+u8 *func_80015440(u8 *arg0, s32 arg1, s32 arg2, s32 (*arg3)(u8 *, u8 *, s32), s32 arg4) {
+    u8 *best = arg0;
+
+    for (arg1--; arg1 != 0; arg1--) {
+        arg0 += arg2;
+        if (arg3(best, arg0, arg4) > 0) {
+            best = arg0;
+        }
+    }
+    return best;
+}
 
 s32 *func_800154D8(s32 *arg0, s32 *arg1, s32 arg2) {
     while (arg2--) {
@@ -691,7 +805,13 @@ s32 func_800158C8(Obj800158C8 *arg0) {
     return min * 4500 + sec * 75 + func_8001586C(arg0->unk2);
 }
 
-INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_8001594C);
+void func_8001594C(Obj800158C8 *arg0, u32 arg1) {
+    arg0->unk0 = func_8001588C(arg1 / 4500);
+    arg1 %= 4500;
+    arg0->unk1 = func_8001588C(arg1 / 75);
+    arg0->unk2 = func_8001588C(arg1 % 75);
+    arg0->unk3 = 0;
+}
 
 void func_80015A08(Obj800158C8 *arg0, s32 arg1, Obj800158C8 *arg2) {
     func_8001594C(arg2, func_800158C8(arg0) + arg1);
@@ -2176,7 +2296,18 @@ INCLUDE_RODATA("asm/USA/main/nonmatchings/1664", D_80011E14);
 
 INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_800309A8);
 
-INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_80030EBC);
+s32 func_80030EBC(void) {
+    volatile s32 *flag;
+
+    if (((D_80039BEC->unk0 & D_80039BEC->unk4) & 0x100) == 0) {
+        return 0;
+    }
+    flag = &D_8004080C;
+    if (*flag != 0 && (D_80039BD4->unk4 & 1)) {
+        D_80039BD4->unkA &= ~0x400;
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_80030F38);
 

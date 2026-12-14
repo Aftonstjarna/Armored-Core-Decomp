@@ -40,6 +40,7 @@ typedef struct Obj800158C8 {
     u8 unk0;
     u8 unk1;
     u8 unk2;
+    u8 unk3;
 } Obj800158C8;
 
 typedef struct Obj80015E48 {
@@ -53,7 +54,6 @@ typedef struct Obj80015E48 {
 
 typedef struct Obj8001654C {
     Obj800158C8 unk0;
-    u8 _pad3[0x1];
     s32 unk4;
 } Obj8001654C;
 
@@ -79,7 +79,7 @@ typedef struct Obj80013430 {
 typedef struct Elem80015D80 {
     u16 *unk0;
     Obj800158C8 unk4;
-    u8 _pad7[5];
+    u8 _pad8[4];
 } Elem80015D80;
 
 typedef struct Elem80016D64 {
@@ -133,6 +133,11 @@ typedef struct Obj800303E8 {
     volatile u16 unkA;
 } Obj800303E8;
 
+typedef struct Obj80030EBC {
+    volatile u32 unk0;
+    volatile u32 unk4;
+} Obj80030EBC;
+
 /* @externs */
 void free2(u32 *arg0);
 extern volatile s32 D_80049F98;
@@ -174,9 +179,10 @@ void DelDrv(s32 *arg0);
 void FlushCache(void);
 extern s32 D_80011E14;
 s32 func_80014988(s32 arg0, s32 arg1, s32 arg2);
-void VectorNormalSS(Obj80013430 *arg0, Obj800138F0 *arg1);
+void VectorNormalSS(void *arg0, Obj800138F0 *arg1);
 void func_80013BE8(Obj800138F0 *arg0, Obj80013A88 *arg1);
 void ApplyMatrixSV(Obj80013A88 *arg0, Obj800138F0 *arg1, Obj800138F0 *arg2);
+s32 func_8001588C(u8 arg0);
 s32 func_800158C8(Obj800158C8 *arg0);
 void func_8001594C(Obj800158C8 *arg0, u32 arg1);
 extern Elem80015D80 D_8004A2A4[];
@@ -224,6 +230,7 @@ void func_800145E4(Obj800138F0 *arg0, s32 arg1);
 void func_80015580(Elem80015580 *arg0);
 Obj800162E8 *CdSearchFile(Obj800162E8 *arg0, u8 *arg1);
 extern Obj800303E8 *D_80039BD4;
+extern Obj80030EBC *D_80039BEC;
 extern s32 D_8004080C;
 extern volatile s32 D_80040810;
 extern volatile s32 D_80040814;
