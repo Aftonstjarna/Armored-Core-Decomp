@@ -181,6 +181,16 @@ typedef struct Obj80012048 {
     Sub80012048 unk4;
 } Obj80012048;
 
+typedef struct Elem80031784 {
+    Sub800162E8 unk0;
+    u8 _pad4[0x20];
+} Elem80031784;
+
+typedef struct Elem80042A86 {
+    s16 unk0;
+    u8 _pad2[6];
+} Elem80042A86;
+
 /* @externs */
 void DrawPrim(void *arg0);
 Obj80013A88 *MulMatrix0(Obj80013A88 *arg0, Obj80013A88 *arg1, Obj80013A88 *arg2);
@@ -289,5 +299,22 @@ s32 func_800148E4(s32 arg0, s32 arg1, s16 arg2);
 s32 func_80014920(s32 arg0, s32 arg1);
 s32 func_80030448(s32 arg0, s32 arg1);
 s32 func_8003072C(s32 arg0, s32 arg1);
+s32 func_80012A78(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5, s32 *arg6);
+void func_800162E8(Sub800162E8 *arg0, u8 *arg1);
+extern Elem80031784 D_80031784[];
+extern u8 D_80041720[];
+extern Elem80042A86 D_80042A86[];
+extern u8 D_80041BB8, D_80041BB9, D_80041BBA, D_80041BBB, D_80041BBC, D_80041BBD, D_80041BC0;
+extern u16 D_80041BBE;
+void SsInit(void);
+void SsSetMVol(s16 arg0, s16 arg1);
+s16 SsSetTableSize(void *arg0, s16 arg1, s16 arg2);
+void SsSetTickMode(s32 arg0);
+void SsStart2(void);
+s16 SsUtSetReverbType(s16 arg0);
+void func_800228E4(void);
+void SsUtSetReverbDepth(s16 arg0, s16 arg1);
+void SsSetSerialAttr(s8 arg0, s8 arg1, s8 arg2);
+void SsSetSerialVol(s8 arg0, s16 arg1, s16 arg2);
 
 #endif /* MAIN_H */

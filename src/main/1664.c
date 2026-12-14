@@ -234,9 +234,240 @@ ret0:
     return 0;
 }
 
-INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_80012A78);
+s32 func_80012A78(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5, s32 *arg6) {
+    s32 absDx;
+    s32 absDz;
+    s32 m;
+    s32 b;
+    s32 c2;
+    s32 a;
+    s32 flags;
+    s32 *out6;
 
-INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_80012E5C);
+    absDx = abs(arg2);
+    absDz = abs(arg3);
+    out6 = arg6;
+    if (absDx > absDz) {
+    x_major:
+        {
+            s32 c;
+            s32 disc;
+            s32 root;
+            s32 r1;
+            s32 r2;
+            s32 d1;
+            s32 d2;
+
+            m = (arg3 << 6) / arg2;
+            b = ((-m * arg0) >> 6) + arg1;
+            a = m * m + 0x1000;
+            c2 = (m * b) << 1;
+            c = b * b - arg4;
+            disc = (c2 >> 6) * (c2 >> 6) - (a >> 4) * (c >> 6);
+            if (disc < 0) {
+                return 0;
+            }
+            root = SquareRoot0(disc);
+            root <<= 6;
+            r1 = ((-c2 + root) << 5) / a;
+            flags = 0;
+            r2 = ((-c2 - root) << 5) / a;
+            d1 = r1 - arg0;
+            if (arg2 >= 0) {
+                if (d1 < 0 || d1 > arg2) {
+                    flags = 1;
+                }
+            } else if (d1 > 0 || d1 < arg2) {
+                flags = 1;
+            } else {
+                d1 = -d1;
+            }
+            d2 = r2 - arg0;
+            if (arg2 > 0) {
+                if (d2 < 0 || d2 > arg2) {
+                    flags |= 2;
+                }
+            } else if (d2 > 0 || d2 < arg2) {
+                flags |= 2;
+            } else {
+                d2 = -d2;
+            }
+            switch (flags) {
+            case 0:
+                if (d2 < d1) {
+                    r1 = r2;
+                }
+                break;
+            case 1:
+                r1 = r2;
+                break;
+            case 2:
+                break;
+            case 3:
+                return 0;
+            }
+            *arg5 = r1;
+            *out6 = ((m * r1) >> 6) + b;
+            return 1;
+        }
+    }
+    if (absDz > absDx) {
+        s32 c;
+        s32 disc;
+        s32 root;
+        s32 r1;
+        s32 r2;
+        s32 d1;
+        s32 d2;
+
+        m = (arg2 << 6) / arg3;
+        b = ((-m * arg1) >> 6) + arg0;
+        a = m * m + 0x1000;
+        c2 = (m * b) << 1;
+        c = b * b - arg4;
+        disc = (c2 >> 6) * (c2 >> 6) - (a >> 4) * (c >> 6);
+        if (disc < 0) {
+            return 0;
+        }
+        root = SquareRoot0(disc);
+        root <<= 6;
+        r1 = ((-c2 + root) << 5) / a;
+        flags = 0;
+        r2 = ((-c2 - root) << 5) / a;
+        d1 = r1 - arg1;
+        if (arg3 >= 0) {
+            if (d1 < 0 || d1 > arg3) {
+                flags = 1;
+            }
+        } else if (d1 > 0 || d1 < arg3) {
+            flags = 1;
+        } else {
+            d1 = -d1;
+        }
+        d2 = r2 - arg1;
+        if (arg3 > 0) {
+            if (d2 < 0 || d2 > arg3) {
+                flags |= 2;
+            }
+        } else if (d2 > 0 || d2 < arg3) {
+            flags |= 2;
+        } else {
+            d2 = -d2;
+        }
+        switch (flags) {
+        case 0:
+            if (d2 < d1) {
+                r1 = r2;
+            }
+            break;
+        case 1:
+            r1 = r2;
+            break;
+        case 2:
+            break;
+        case 3:
+            return 0;
+        }
+        *out6 = r1;
+        *arg5 = ((m * r1) >> 6) + b;
+        return 2;
+    }
+    if (arg2 != 0) {
+        goto x_major;
+    }
+    return 0;
+}
+
+s32 func_80012E5C(Obj800138F0 *arg0, Obj800138F0 *arg1, Obj800138F0 *arg2, Obj800138F0 *arg3, s32 arg4, s32 arg5) {
+    s32 min;
+    s32 max;
+    s32 cMin;
+    s32 cMax;
+    s32 radSq;
+    s32 dx;
+    s32 dz;
+    s32 dy;
+    s32 hx;
+    s32 hz;
+    s32 hitX;
+    s32 hitZ;
+
+    if (arg1->unk0 >= 0) {
+        min = arg0->unk0;
+        max = min + arg1->unk0;
+    } else {
+        max = arg0->unk0;
+        min = max + arg1->unk0;
+    }
+    cMin = arg3->unk0 - arg4;
+    cMax = arg3->unk0 + arg4;
+    if (min < cMin ? max < cMin : min > cMax) {
+        return 0;
+    }
+    if (arg1->unk4 >= 0) {
+        min = arg0->unk4;
+        max = min + arg1->unk4;
+    } else {
+        max = arg0->unk4;
+        min = max + arg1->unk4;
+    }
+    cMin = arg3->unk4 - arg4;
+    cMax = arg3->unk4 + arg4;
+    if (min < cMin ? max < cMin : min > cMax) {
+        return 0;
+    }
+    if (arg1->unk2 >= 0) {
+        min = arg0->unk2;
+        max = min + arg1->unk2;
+    } else {
+        max = arg0->unk2;
+        min = max + arg1->unk2;
+    }
+    cMin = arg3->unk2 - arg5;
+    cMax = arg3->unk2;
+    if (min < cMin ? max < cMin : min > cMax) {
+        return 0;
+    }
+    radSq = arg4 * arg4;
+    dx = arg3->unk0 - arg0->unk0;
+    dz = arg3->unk4 - arg0->unk4;
+    if (arg1->unk2 > 0) {
+        dy = arg3->unk2 - arg0->unk2;
+    check_cap:
+        hx = ((arg1->unk0 * dy) / arg1->unk2 + dx) >> 2;
+        hz = ((arg1->unk4 * dy) / arg1->unk2 + dz) >> 2;
+        if (hx * hx + hz * hz <= (radSq >> 4)) {
+            arg2->unk0 = arg0->unk0 + hx;
+            arg2->unk2 = arg0->unk2 + dy;
+            arg2->unk4 = arg0->unk4 + hz;
+            return 1;
+        }
+        if (func_80012A78(-dx, -dz, arg1->unk0, arg1->unk4, radSq, &hitX, &hitZ) == 0) {
+            return 0;
+        }
+        arg2->unk0 = arg3->unk0 + hitX;
+        arg2->unk4 = arg3->unk4 + hitZ;
+        dx = arg2->unk0 - arg0->unk0;
+        dz = arg2->unk4 - arg0->unk4;
+        if (abs(dx) >= abs(dz)) {
+            arg2->unk2 = arg0->unk2 + (arg1->unk2 * dx) / arg1->unk0;
+        } else {
+            arg2->unk2 = arg0->unk2 + (arg1->unk2 * dz) / arg1->unk4;
+        }
+        return 1;
+    }
+    if (arg1->unk2 < 0) {
+        dy = (arg3->unk2 - arg5) - arg0->unk2;
+        goto check_cap;
+    }
+    if (func_80012A78(-dx, -dz, arg1->unk0, arg1->unk4, radSq, &hitX, &hitZ) != 0) {
+        arg2->unk2 = arg0->unk2;
+        arg2->unk0 = arg3->unk0 + hitX;
+        arg2->unk4 = arg3->unk4 + hitZ;
+        return 1;
+    }
+    return 0;
+}
 
 void func_800131D0(Obj800131D0 *arg0, s32 arg1, s32 arg2) {
     s32 tmp;
@@ -1681,7 +1912,71 @@ s32 func_80016A84(void) {
     return (lo & 0xFFFF) | (func_80016A3C(&D_8004A268[1]) << 16);
 }
 
-INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_80016ACC);
+void func_80016ACC(void) {
+    Elem8004C840 *p1;
+    Elem80016D64 *p2;
+    Elem80042A86 *p3;
+    volatile u8 *p4;
+    s32 i;
+
+    func_800162E8(&D_80031784[0].unk0, (u8 *)"\\GG\\BGM\\BGM00.XA;1");
+    func_800162E8(&D_80031784[1].unk0, (u8 *)"\\GG\\BGM\\BGM01.XA;1");
+    func_800162E8(&D_80031784[3].unk0, (u8 *)"\\GG\\BGM\\TALK00.XA;1");
+    func_800162E8(&D_80031784[4].unk0, (u8 *)"\\GG\\BGM\\TALK01.XA;1");
+    func_800162E8(&D_80031784[5].unk0, (u8 *)"\\GG\\BGM\\TALK02.XA;1");
+    func_800162E8(&D_80031784[6].unk0, (u8 *)"\\GG\\BGM\\TALK03.XA;1");
+    func_800162E8(&D_80031784[7].unk0, (u8 *)"\\GG\\BGM\\TALK04.XA;1");
+    func_800162E8(&D_80031784[8].unk0, (u8 *)"\\GG\\BGM\\TALK05.XA;1");
+    func_800162E8(&D_80031784[9].unk0, (u8 *)"\\GG\\BGM\\CPU00.XA;1");
+    func_800162E8(&D_80031784[10].unk0, (u8 *)"\\GG\\BGM\\CPU01.XA;1");
+    func_800162E8(&D_80031784[11].unk0, (u8 *)"\\GG\\BGM\\CPU02.XA;1");
+    func_800162E8(&D_80031784[12].unk0, (u8 *)"\\GG\\BGM\\CPU03.XA;1");
+    func_800162E8(&D_80031784[13].unk0, (u8 *)"\\GG\\BGM\\CPU10.XA;1");
+    func_800162E8(&D_80031784[14].unk0, (u8 *)"\\GG\\BGM\\CPU11.XA;1");
+    func_800162E8(&D_80031784[15].unk0, (u8 *)"\\GG\\BGM\\CPU12.XA;1");
+    func_800162E8(&D_80031784[16].unk0, (u8 *)"\\GG\\BGM\\CPU13.XA;1");
+    func_800162E8(&D_80031784[17].unk0, (u8 *)"\\GG\\BGM\\CPU20.XA;1");
+    func_800162E8(&D_80031784[18].unk0, (u8 *)"\\GG\\BGM\\CPU21.XA;1");
+    func_800162E8(&D_80031784[19].unk0, (u8 *)"\\GG\\BGM\\CPU22.XA;1");
+    func_800162E8(&D_80031784[20].unk0, (u8 *)"\\GG\\BGM\\CPU23.XA;1");
+    SsInit();
+    SsSetMVol(0, 0);
+    SsSetTableSize(D_80041720, 1, 1);
+    SsSetTickMode(1);
+    SsStart2();
+    SsUtSetReverbType(0);
+    func_800228E4();
+    SsUtSetReverbDepth(0, 0);
+    SsSetSerialAttr(0, 0, 1);
+    SsSetSerialVol(0, 0x7F, 0x7F);
+    SsUtAllKeyOff(0);
+    p1 = D_80041BD0;
+    for (i = 65; i != -1; i--) {
+        p1->unk0 = -1;
+        p1->unk4 = NULL;
+        p1++;
+    }
+    p2 = D_80041DE0;
+    for (i = 22; i != -1; i--) {
+        p2->unk2 = -1;
+        p2++;
+    }
+    p3 = D_80042A86;
+    for (i = 3; i != -1; i--) {
+        p3->unk0 = -1;
+        p3++;
+    }
+    p4 = &D_80041BBA;
+    D_80041BBD = 0x7F;
+    D_80041BBC = 0x7F;
+    D_80041BBB = 0x7F;
+    *p4 = 0x7F;
+    D_80041BB9 = 0x7F;
+    D_80041BB8 = 0x7F;
+    *p4 = 0x7F;
+    D_80041BBE = 0xFFFF;
+    D_80041BC0 = 0;
+}
 
 void func_80016D64(void) {
     Elem80016D64 *p;
