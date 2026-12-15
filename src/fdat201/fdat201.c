@@ -10461,9 +10461,60 @@ INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800968EC);
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80096944);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80096E60);
+void func_80096E60(void) {
+    Obj8004DEB0 *task;
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80096FFC);
+    if (D_80180860[0]->unk0 >= 6 && D_8017F796[0] > 0) {
+        if (func_80050078(func_8009A658) == &D_801BC4F8) {
+            func_8009A658();
+        }
+    }
+    if (D_80180860[0]->unk0 >= 6 && D_8017F796[0] <= 0) {
+        task = func_80050078(func_8009A658);
+        if (task != &D_801BC4F8) {
+            task->unk74 = func_8009A708;
+        }
+    }
+    if (D_80180860[0]->unk0 >= 6 && D_80180860[0]->unk0 - 6 >= D_8017F796[0]) {
+        if (func_80050078(func_8009A714) == &D_801BC4F8) {
+            func_8009A714();
+        }
+    }
+    if (D_80180860[0]->unk0 >= 6 && D_8017F796[0] >= D_80180860[0]->unk0 - 5) {
+        task = func_80050078(func_8009A714);
+        if (task != &D_801BC4F8) {
+            task->unk74 = func_8009A7DC;
+        }
+    }
+}
+
+void func_80096FFC(Obj8004DEB0 *arg0) {
+    s32 i;
+
+    if (func_8005015C(3) == &D_801BC4F8 && *(volatile u8 *)&D_8017F794 == 0) {
+        func_80096684();
+        func_800968C4();
+        func_800968EC();
+        D_80180860[0]->unk0 = 0;
+        for (i = 0x3F; i != -1; i--) {
+            if (D_8017F7A0[i] >= 0) {
+                D_80180860[0]->unk0++;
+            }
+        }
+        if (D_80180860[0]->unk0 >= 6) {
+            D_80180860[0]->unk1 = 5;
+        } else {
+            D_80180860[0]->unk1 = D_80180860[0]->unk0;
+        }
+        if (D_80180860[0]->unk0 < D_8017F795[0]) {
+            D_8017F795[0] = D_80180860[0]->unk0 - 1;
+        }
+        D_80180860[0]->unk24 = (5 - D_80180860[0]->unk1) * 0xC;
+        func_8005BA2C(0x20, (s16)(D_80180860[0]->unk24 + 0x5C), 0x100, D_80180860[0]->unk1 * 0x18, 3, 0, 0);
+        SsUtKeyOn(D_801A2318, 0, 6, 0x3C, 0, 0x7F, 0x7F);
+        arg0->unk74 = func_800972A0;
+    }
+}
 
 void func_800971AC(u8 arg0, u8 arg1) {
     if (!(D_8017F6D0[arg0] & 2)) {
