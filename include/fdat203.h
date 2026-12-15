@@ -284,9 +284,10 @@ typedef struct Obj800781F0 {
     u16 unk21A;
     u16 unk21C;
     u8 _pad21E[0x2];
-    u16 unk220;
+    s16 unk220;
     s16 unk222;
-    u8 _pad224[0x30];
+    s16 unk224;
+    u8 _pad226[0x2E];
     s32 unk254;
     u8 _pad258[0x9];
     u8 unk261;
@@ -312,9 +313,10 @@ typedef struct Obj800781F0 {
     u16 unk29C;
     u8 _pad29E[0x2];
     u16 unk2A0;
-    u8 _pad2A2[0x2];
+    u16 unk2A2;
     u16 unk2A4;
-    u8 _pad2A6[0x5];
+    u16 unk2A6;
+    u8 _pad2A8[0x3];
     u8 unk2AB;
     u8 unk2AC;
     u8 unk2AD;
