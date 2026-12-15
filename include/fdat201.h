@@ -3614,5 +3614,24 @@ typedef struct Blk800AE184 {
     u16 unk38[12];
 } Blk800AE184;
 extern u8 D_80039D10;
+typedef struct Sub800B32D4 {
+    u8 _pad0[0x20];
+    u8 *unk20;
+} Sub800B32D4;
+typedef struct Obj800B32D4 {
+    u8 _pad0[0x74];
+    void (*unk74)();
+    u8 _pad78[0x4];
+    u8 unk7C[0x1C];
+    u8 unk98;
+    u8 unk99;
+    u8 _pad9A[0x2];
+    u32 *unk9C;
+} Obj800B32D4;
+extern u8 D_800BDEFC[];
+extern u8 D_800BDF08[][12];
+void func_800B3414(void);
+void func_800B3E98(Obj800B32D4 *arg0);
+void func_800B3FFC(Obj8004DEB0 *arg0);
 
 #endif /* FDAT201_H */
