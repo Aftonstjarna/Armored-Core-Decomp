@@ -60,7 +60,8 @@ typedef struct Obj8004EDA8 {
     u8 unk1;
     u8 unk2;
     u8 unk3;
-    u8 _pad4[0x2];
+    u8 unk4;
+    u8 _pad5[0x1];
     u16 unk6;
     u16 unk8;
     s16 unkA;
@@ -207,11 +208,20 @@ typedef struct Sub80077EAC {
 
 typedef struct Obj80077CD8 {
     s32 unk0;
-    u8 _pad4[0x3C];
+    u8 _pad4[0x4];
+    Obj8004F0B8 unk8;
+    u8 _pad10[0x6];
+    s16 unk16;
+    u8 _pad18[0x8];
+    Obj8004F0B8 unk20;
+    u8 _pad28[0x18];
     u8 unk40;
-    u8 _pad41[0x13];
+    u8 _pad41[0xB];
+    void (*unk4C)(struct Obj80077CD8 *);
+    u8 _pad50[0x4];
     void (*unk54)(struct Obj80077CD8 *, s32);
-    u8 _pad58[0x108];
+    void (*unk58)(struct Obj80077CD8 *);
+    u8 _pad5C[0x104];
     u16 unk160;
 } Obj80077CD8;
 
@@ -2894,6 +2904,32 @@ typedef struct Elem80055350 {
     u8 _pad10[0x10];
 } Elem80055350;
 
+typedef struct Sub800775B8 {
+    s32 unk0;
+} Sub800775B8;
+
+typedef struct Obj80082C54 {
+    Obj8004F0B8 unk0;
+    u8 _pad8[0x6];
+    s16 unkE;
+    u8 _pad10[0x2];
+    s16 unk12;
+    u8 _pad14[0x8];
+    Obj8004F0B8 unk1C;
+    u8 _pad24[0xC];
+    struct Obj80082C54 *unk30;
+} Obj80082C54;
+
+typedef struct Sub80082C54 {
+    u8 _pad0[0x4];
+    u16 unk4;
+    u16 unk6;
+    u8 _pad8[0x10];
+    u8 unk18[3];
+    u8 unk1B;
+    u8 unk1C[4];
+} Sub80082C54;
+
 /* @externs */
 extern volatile s8 D_800893C4;
 void func_800309A8(s32 arg0, s32 arg1, void (*arg2)(void));
@@ -3439,5 +3475,10 @@ extern u8 D_801AB468[];
 void *func_8006C904(void *arg0);
 s32 abs(s32 arg0);
 extern u32 D_8008A044[];
+extern Obj80077CD8 *D_801ADA2C[];
+s32 func_8004E16C(Obj8004F0B8 *arg0, Obj8004F0B8 *arg1, s32 arg2, s32 arg3, s32 arg4);
+Obj80082C54 *func_8008514C(s32 arg0, Obj80082C54 *arg1, Obj8004F0B8 *arg2, s32 arg3, s32 arg4, u8 *arg5, u8 *arg6, Obj8004F0B8 *arg7, Obj8004F0B8 *arg8, s32 arg9);
+void func_80082C54(Obj80082C54 *arg0, Sub80082C54 *arg1, Obj8004F0B8 *arg2, void *arg3, Obj8004F0B8 *arg4);
+void func_800834F4(Obj8004F0B8 *arg0, s32 arg1, s32 arg2, Obj8004F0B8 *arg3);
 
 #endif /* FDAT204_H */
