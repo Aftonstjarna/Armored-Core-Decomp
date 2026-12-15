@@ -6751,7 +6751,41 @@ s32 func_8007AA04(s32 arg0) {
     return 0xFF;
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8007AAF0);
+void func_8007AAF0(Obj800744A8 *arg0) {
+    Sub800744A8 *sub;
+    s16 idx;
+
+    sub = &arg0->unk7C;
+    if (func_800517C8() == 0) {
+        idx = arg0->unk7C.unk1A;
+        arg0->unk7C.unk18 = D_800B8204[idx];
+        arg0->unk7C.unk16 = D_800B8210[idx];
+        arg0->unk7C.unk2F = D_800B821C[idx];
+        arg0->unk7C.unk14 = D_800B8228[idx];
+        arg0->unk7C.unk2A = arg0->unk7C.unk2C = D_80031A58[D_800B8210[idx]];
+        if (D_80031A58[D_800B8210[idx]] == 0xFF) {
+            func_800788C8(arg0->unk7C.unk25, 0x10);
+        } else {
+            func_800788C8(arg0->unk7C.unk25, D_800B8204[idx]);
+        }
+        switch (D_800B8210[idx]) {
+        case 1:
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+        case 10:
+            sub->unk30 = 0;
+            break;
+        default:
+            sub->unk30 = D_800B8240[idx] * D_80039CA2;
+            break;
+        }
+        arg0->unk74 = func_80078A38;
+    }
+}
 
 void func_8007AC74(Obj8004DEB0 *arg0) {
     Obj8004DEB0 *task;
@@ -6772,7 +6806,46 @@ void func_8007AC74(Obj8004DEB0 *arg0) {
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8007AD64);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8007B850);
+void func_8007B850(Obj800744A8 *arg0) {
+    Sub800744A8 *sub;
+    u32 **bufp;
+
+    sub = &arg0->unk7C;
+    if (D_801A2550.unk18 & 0x60) {
+        if (D_801A2550.unk18 & 0x40) {
+            SsUtKeyOn(D_801A2318, 0, 2, 0x3C, 0, 0x7F, 0x7F);
+        } else {
+            SsUtKeyOn(D_801A2318, 0, 0, 0x3C, 0, 0x7F, 0x7F);
+        }
+        D_801A2550.unk0 |= D_801A2550.unk18;
+        func_800506EC(4);
+        func_8005015C(3)->unk1 = 1;
+        func_800506EC(0xA);
+        func_8005015C(0xA)->unk1 = 1;
+        bufp = &D_801F36D4;
+        if (*bufp != NULL) {
+            func_80051078(*bufp);
+            *bufp = NULL;
+            D_801BC47C = 0;
+        }
+        if (D_801F36D8 != NULL) {
+            func_80051078(D_801F36D8);
+            D_801F36D8 = NULL;
+            D_801BC480 = 0;
+        }
+        func_8005C2D0(0x10, 0x28, 0x90, 0x80, 3);
+        if (sub->unk0 == &D_801BC4F8) {
+            arg0->unk74 = func_8007BBC0;
+        } else {
+            func_800506EC(6);
+            func_8005015C(5)->unk1 = 1;
+            func_8005C2D0(0xB0, 0x18, 0x80, 0x90, 5);
+            func_80050078((void (*)())func_80072838)->unk1 = 1;
+            sub->unk0->unk74 = sub->unk4;
+            arg0->unk1 = 1;
+        }
+    }
+}
 
 void func_8007BA10(Obj8004DEB0 *arg0) {
     if (func_800517C8() == 0) {
