@@ -3599,7 +3599,33 @@ void func_8005D76C(s32 arg0, Rgbc80057A00 *arg1, s32 arg2) {
     D_801A5F24[0]->unk8 = (s32)sp->unk4;
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8005DB10);
+void func_8005DB10(s32 arg0, s32 arg1, Sub8004F1D4 *arg2, Sub8004DE88 *arg3, Sub8004DE88 *arg4, Sub8004DE88 *arg5, s32 arg6, s32 arg7) {
+    Sub8004DE88 pos;
+    Sub8004DE88 rot;
+    u8 _pad[0x30];
+    s32 ot;
+
+    ot = arg6;
+    pos.unk0 = arg2->unk0 - D_801A5F28.unk7754.unk14[0];
+    pos.unk2 = arg2->unk2 - D_801A5F28.unk7754.unk14[1];
+    pos.unk4 = arg2->unk4 - D_801A5F28.unk7754.unk14[2];
+    if (pos.unk2 <= 0) {
+        ot = arg7;
+    }
+    D_801A5F28.unk8 = (Blk80055A24 *)((u8 *)D_801A5F28.unkC[arg0] + D_801A5F28.unkC[arg0]->unk8);
+    ApplyMatrix(&D_801A5F28.unk7754, &pos, D_800B1228.unk14);
+    rot.unk0 = arg3->unk0;
+    rot.unk4 = arg3->unk4;
+    rot.unk2 = 0x800 - arg3->unk2;
+    RotMatrixYXZ(&rot, (Sub8006F234 *)&D_800B1228);
+    func_8001462C((Sub8006F234 *)&D_800B1228, arg4);
+    MulMatrix2(&D_801A5F28.unk7784, (Sub8006F234 *)&D_800B1228);
+    D_801987CC = 0;
+    SetRotMatrix((Sub8006F234 *)&D_800B1228);
+    SetTransMatrix((Sub8006F234 *)&D_800B1228);
+    D_801A5F28.unk61C = (SVECTOR *)((Elem80055A24 *)((u8 *)D_801A5F28.unk8->unkC + arg1 * 0x20 - arg1 * 4))->unk0;
+    func_8005D76C(arg1, (Rgbc80057A00 *)arg5, ot);
+}
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8005DC7C);
 
@@ -3623,13 +3649,73 @@ void func_8005E22C(u16 arg0, Sub8004F1D4 *arg1, Light8005C904 *arg2) {
     func_8005A57C(0, 0x1F00);
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8005E300);
+void func_8005E300(u16 arg0, Elem800736AC *arg1, Light8005C904 *arg2) {
+    Sub8006F234 mat;
+    VECTOR vec;
+    s32 flag;
+    s16 *src;
+    s16 *dst;
+    s32 i;
+
+    SetRotMatrix(&D_801A5F28.unk7754);
+    SetTransMatrix((Sub8006F234 *)((u8 *)&D_801A5F28.unk7774 - (u32)((Sub8006F234 *)0)->unk14));
+    RotTrans((Sub8004DE88 *)&arg1->unk0, &vec.vx, &flag);
+    vec.vx >>= 2;
+    vec.vy >>= 2;
+    vec.vz >>= 2;
+    SetTransMatrix((Sub8006F234 *)((u8 *)&vec - (u32)((Sub8006F234 *)0)->unk14));
+    src = &D_801A5F28.unk7754.unk0[0][0];
+    dst = &mat.unk0[0][0];
+    for (i = 9; i != 0; i--) {
+        *dst++ = *src++ << 1;
+    }
+    SetRotMatrix(&mat);
+    SetColorMatrix((Mat8008D3B0 *)arg2->unk50);
+    SetBackColor(arg2->unk62, arg2->unk63, arg2->unk64);
+    SetLightMatrix(arg2->unk0);
+    D_801A5F28.unk8 = (Blk80055A24 *)((u8 *)D_801A5F28.unkC[arg0] + D_801A5F28.unkC[arg0]->unk8);
+    D_801A5F28.unk61C = (SVECTOR *)D_801A5F28.unk8->unkC[0].unk0;
+    func_8005A57C(0, 0x1E00);
+}
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8005E434);
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8005E604);
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8005E7D8);
+void func_8005E7D8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, Word80057A00 *arg4, s32 arg5, s32 arg6) {
+    Poly8005E7D8 *p;
+    Mode8005EF38 *mode;
+    Sub8008C95C *ot;
+
+    p = (Poly8005E7D8 *)D_801A5F24[0]->unk8;
+    ot = (Sub8008C95C *)(D_801A5F28.unk0 + arg5);
+    D_801A5F24[0]->unk8 += sizeof(Poly8005E7D8);
+    if ((u32)D_801A5F24[0]->unk8 > (u32)D_801A5F24[0]->unk4) {
+        return;
+    }
+    p->unk4.w = arg4->w;
+    p->unk8 = p->unk10 = arg0;
+    p->unkC = p->unk14 = arg2;
+    p->unkA = p->unkE = arg1;
+    p->unk12 = p->unk16 = arg3;
+    p->tag.unk0_24 = 5;
+    p->unk4.b[3] = 0x28;
+    if (arg6 != -1) {
+        p->unk4.b[3] = 0x2A;
+    }
+    p->tag.unk0_0 = ot->unk0_0;
+    ot->unk0_0 = (u32)p;
+    if (arg6 != -1) {
+        mode = (Mode8005EF38 *)D_801A5F24[0]->unk8;
+        D_801A5F24[0]->unk8 += sizeof(Mode8005EF38);
+        if ((u32)D_801A5F24[0]->unk8 > (u32)D_801A5F24[0]->unk4) {
+            return;
+        }
+        SetDrawMode(mode, 0, 0, (arg6 & 3) << 5, NULL);
+        mode->tag.unk0_0 = ot->unk0_0;
+        ot->unk0_0 = (u32)mode;
+    }
+}
 
 u8 *func_8005E97C(u8 *arg0, u8 *arg1) {
     arg1[0] = *arg0++;

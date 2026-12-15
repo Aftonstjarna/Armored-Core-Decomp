@@ -1421,7 +1421,8 @@ typedef struct Obj80057A00 {
     u8 _pad7744[0x10];
     Sub8006F234 unk7754;
     Vec8004C98C unk7774;
-    u8 _pad7780[0x24];
+    u8 _pad7780[0x4];
+    Sub8006F234 unk7784;
     Sub8006F234 unk77A4[4];
     Sub8006F234 unk7824[4];
     Mat80058B04 unk78A4;
@@ -3042,7 +3043,7 @@ s32 func_8005C630(Sub8004F1D4 *arg0);
 void func_8005FB90(Sub8004F1D4 *arg0, Sub8004F1D4 *arg1, Elem8006131C *arg2, Pair8006131C *arg3, s32 arg4);
 void func_8006023C(Sub8004F1D4 *arg0, Elem8006131C *arg1, Pair8006131C *arg2, s32 arg3, s32 arg4);
 void func_80060800(Sub8004F1D4 *arg0, Sub8004F1D4 *arg1, Sub8004F1D4 *arg2, s32 arg3);
-void func_8005DB10(u16 arg0, u16 arg1, Sub8004F1D4 *arg2, Sub8004DE88 *arg3, Sub8004DE88 *arg4, Sub8004DE88 *arg5, s32 arg6, s32 arg7);
+void func_8005DB10(s32 arg0, s32 arg1, Sub8004F1D4 *arg2, Sub8004DE88 *arg3, Sub8004DE88 *arg4, Sub8004DE88 *arg5, s32 arg6, s32 arg7);
 void func_800604B8(Sub8004F1D4 *arg0, Elem8006131C *arg1, s32 arg2, s32 arg3, s32 arg4);
 extern Obj80015E48 D_800A1228;
 void *func_8001606C(Obj80015E48 *arg0, s32 arg1, void *arg2, s32 arg3);
@@ -3356,5 +3357,23 @@ s32 func_8004FA44(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5, s
 void func_8004FF48(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u32 *arg4);
 u32 *func_80016190(s32 arg0);
 void StoreImage(u8 *arg0, u32 *arg1);
+
+typedef struct Poly8005E7D8 {
+    Sub8008C95C tag;
+    Word80057A00 unk4;
+    s16 unk8;
+    s16 unkA;
+    s16 unkC;
+    s16 unkE;
+    s16 unk10;
+    s16 unk12;
+    s16 unk14;
+    s16 unk16;
+} Poly8005E7D8;
+
+void ApplyMatrix(Sub8006F234 *m, Sub8004DE88 *v0, s32 *v1);
+void RotMatrixYXZ(Sub8004DE88 *r, Sub8006F234 *m);
+void func_8001462C(Sub8006F234 *arg0, Sub8004DE88 *arg1);
+void func_8005E7D8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, Word80057A00 *arg4, s32 arg5, s32 arg6);
 
 #endif /* FDAT202_H */
