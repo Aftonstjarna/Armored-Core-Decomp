@@ -3785,7 +3785,29 @@ INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8006BA08);
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8006BF84);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8006C1B4);
+void func_8006C1B4(Obj8004DEB0 *arg0) {
+    s16 i;
+    u16 clut[16];
+
+    for (i = 0; i < 0x10; i++) {
+        D_8017E5D8[i] = D_800B7E08[i];
+    }
+    for (i = 0; i < 0x10; i++) {
+        if (i == 0) {
+            clut[0] = 0;
+        } else {
+            clut[i] = 0;
+            clut[i] |= ((D_8017E5D8[i].unk2 >> 3) << 10) | ((D_8017E5D8[i].unk1 >> 3) << 5) |
+                       (D_8017E5D8[i].unk0 >> 3);
+            if (D_8017E5D8[i].unk0 == 0 && D_8017E5D8[i].unk1 == 0 && D_8017E5D8[i].unk2 == 0) {
+                clut[i] |= 0x8000;
+            }
+        }
+    }
+    LoadImage(&D_800B811C, clut);
+    LoadImage(&D_800B8124, clut);
+    DrawSync(0);
+}
 
 void func_8006C324(arg0)
     Obj80068A20 *arg0;
@@ -4719,7 +4741,27 @@ void func_80070A44(Obj800709D4 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80071328);
+void func_80071328(Obj800709D4 *arg0) {
+    if (arg0->unk89 == 0) {
+        if (func_800714FC(D_80048510, D_80031BD4) != 0) {
+            arg0->unk84->unk1 = 1;
+            arg0->unk80->unk1 = 1;
+            func_800506EC(4);
+            func_800506EC(6);
+            func_8005015C(3)->unk1 = 1;
+            func_8005015C(5)->unk1 = 1;
+            func_80050078(func_8005CC48)->unk1 = 1;
+            func_8005C2D0(0x20, 0x28, 0x80, 0xA8, 3);
+            func_8005C2D0(0xB0, 0x18, 0x80, 0x90, 5);
+            arg0->unk74 = func_8007145C;
+        } else {
+            func_8005DED8((Obj8004DEB0 *)arg0, func_80070A44, D_8004BD20, 0xC);
+            arg0->unk74 = func_800507FC;
+        }
+    } else if (arg0->unk89 == 1) {
+        arg0->unk74 = func_80070A44;
+    }
+}
 
 void func_8007145C(Obj8004DEB0 *arg0) {
     if (func_80050078(func_8005C2D0) == &D_801BC4F8) {
@@ -4922,7 +4964,19 @@ void func_80071A18(void) {
 
 const s32 D_8004BE08 = 0;
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80072134);
+void func_80072134(Obj8004DEB0 *arg0) {
+    if (func_80050078(func_8005C2D0) == &D_801BC4F8) {
+        SetDefDrawEnv(&D_801BCEEC, 0, 0, 0x140, 0xF0);
+        SetDefDrawEnv(&D_801D6344, 0, 0xF0, 0x140, 0xF0);
+        D_801BCEEC.ofs[0] = D_801BCEEC.clip.x + (D_801BCEEC.clip.w - 0x140) / 2;
+        D_801BCEEC.ofs[1] = D_801BCEEC.clip.y + (D_801BCEEC.clip.h - 0xF0) / 2;
+        D_801D6344.ofs[0] = D_801D6344.clip.x + (D_801D6344.clip.w - 0x140) / 2;
+        D_801D6344.ofs[1] = D_801D6344.clip.y + (D_801D6344.clip.h - 0xF0) / 2;
+        arg0->unk74 = func_800507FC;
+        func_800506EC(4);
+        func_80068A20((s32)arg0, (s32)func_80072298);
+    }
+}
 
 void func_80072298(Obj8004DEB0 *arg0) {
     arg0->unk74 = func_800709D4;

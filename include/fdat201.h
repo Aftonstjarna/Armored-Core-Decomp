@@ -386,7 +386,8 @@ typedef struct Obj800709D4 {
     Obj80056EF4 *unk80;
     struct Obj800709D4 *unk84;
     u8 unk88;
-    u8 _pad89[0x3];
+    u8 unk89;
+    u8 _pad8A[0x2];
 } Obj800709D4;
 
 typedef struct Obj8007281C {
@@ -3470,5 +3471,17 @@ typedef struct Obj80066454 {
 } Obj80066454;
 void func_80066614(Obj80066454 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6);
 void func_80066898(Obj80066454 *arg0);
+extern Elem8006F708 D_800B7E08[];
+extern Rect8004FDF4 D_800B811C;
+extern Rect8004FDF4 D_800B8124;
+void func_8007145C(Obj8004DEB0 *arg0);
+void func_80072298(Obj8004DEB0 *arg0);
+typedef struct Sub80072134 {
+    Rect8004FDF4 clip;
+    s16 ofs[2];
+} Sub80072134;
+extern Sub80072134 D_801BCEEC;
+extern Sub80072134 D_801D6344;
+void SetDefDrawEnv(Sub80072134 *env, s32 x, s32 y, s32 w, s32 h);
 
 #endif /* FDAT201_H */
