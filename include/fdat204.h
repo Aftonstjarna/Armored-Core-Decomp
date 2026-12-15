@@ -418,7 +418,8 @@ typedef struct Elem8005460C {
 } Elem8005460C;
 
 typedef struct Obj80055E20 {
-    u8 _pad0[0x20];
+    u8 _pad0[0x1C];
+    Obj80052658 *unk1C;
     Elem8005460C *unk20;
 } Obj80055E20;
 
@@ -1216,7 +1217,7 @@ typedef struct Snd8004DC18 {
 } Snd8004DC18;
 
 typedef struct Buf8005C910 {
-    u8 _pad0[0x4];
+    u8 *unk0;
     u8 *unk4;
     u8 *unk8;
 } Buf8005C910;
@@ -2558,6 +2559,33 @@ typedef struct Obj80055A24 {
     Part80055A24 *unk20;
 } Obj80055A24;
 
+typedef struct Sub80055B1C {
+    u8 unk0[8];
+} Sub80055B1C;
+
+typedef struct Elem80055B1C {
+    Sub80055B1C unk0;
+    u16 unk8;
+    u8 unkA;
+    u8 unkB;
+    u8 unkC;
+    u8 unkD;
+    u8 _padE[2];
+} Elem80055B1C;
+
+typedef struct Sub800561A8 {
+    u32 *unk0;
+    u32 *unk4;
+    Elem80056434 unk8[3];
+    Sub80056434 unk11C;
+    Buf8005C910 unk130;
+} Sub800561A8;
+
+typedef struct Obj800561A8 {
+    s32 unk0;
+    Sub800561A8 unk4[2];
+} Obj800561A8;
+
 /* @externs */
 extern s8 D_800893C4;
 void func_800309A8(s32 arg0, s32 arg1, void (*arg2)(void));
@@ -3019,5 +3047,17 @@ extern u8 D_800894B4[];
 extern u8 D_800894D4[];
 extern u8 D_800894D8[];
 void func_8005FB00(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4, s32 arg5);
+extern Elem80055B1C D_801B514C[0x100];
+extern Sub800561A8 *D_801ADCC4[];
+extern s32 D_801B410C[];
+extern s32 D_801B4110[];
+void ClearOTagR(u32 *arg0, s32 arg1);
+void func_8004DDF8(void);
+void func_8004D5C8(void);
+s32 func_800162A0(s32 arg0);
+void PutDispEnv(Sub80056434 *arg0);
+void PutDrawEnv(Elem80056434 *arg0);
+void DrawOTag(u32 *arg0);
+s32 GetRCnt(s32 arg0);
 
 #endif /* FDAT204_H */

@@ -824,7 +824,10 @@ INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_80052020);
 
 INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_80052244);
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_80052330);
+void func_80052330(s32 arg0, s32 arg1, s16 arg2) {
+    D_800895B0[12].unk8 = D_800895B0[13].unk8 = arg2;
+    func_800516F8(arg0, arg1, 2, &D_800895B0[12]);
+}
 
 INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_80052368);
 
@@ -887,7 +890,27 @@ void func_80053658(Elem80053658 *arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_800536AC);
+void func_800536AC(u16 *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
+    s32 count;
+    s32 sum;
+    s32 i;
+    s32 val;
+
+    arg0++;
+    count = (s16)*arg0++;
+    sum = 0;
+    for (i = 0; i < count; i++) {
+        val = (s16)*arg0++;
+        sum += val;
+        if (arg1 < sum) {
+            *arg2 = i - 1;
+            *arg3 = (((arg1 - (sum - val)) << 12) + 0x800) / val;
+            return;
+        }
+    }
+    *arg2 = 0;
+    *arg3 = 0;
+}
 
 s32 func_8005372C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 d1;
@@ -1479,7 +1502,22 @@ s32 func_80054A70(Obj80055A24 *arg0, s32 arg1, Sub8004DE88 *arg2, Sub8004DE88 *a
     return 1;
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_80054E04);
+void func_80054E04(Obj80055E20 *arg0) {
+    s32 i;
+    Elem8005460C *p;
+    Obj80052658 *hdr;
+
+    if (arg0 != NULL && (hdr = arg0->unk1C) != NULL) {
+        i = hdr->unk5;
+        p = arg0->unk20;
+        for (i--; i != -1; i--) {
+            if (p->unk12 < -0x7FF) {
+                p->unk12 += 0x1000;
+            }
+            p++;
+        }
+    }
+}
 
 void func_80054E6C(Obj80055E20 *arg0, u8 *arg1) {
     u32 idx;
@@ -1639,11 +1677,46 @@ void func_80055AA0(void) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_80055B1C);
+void func_80055B1C(u8 *arg0) {
+    Elem80055B1C *dst;
+    u8 *src;
+    s32 i;
+
+    dst = D_801B514C;
+    i = 0x100;
+    src = arg0;
+    do {
+        dst->unk0 = *(Sub80055B1C *)src;
+        src += 8;
+        dst->unk8 = *(u16 *)src;
+        src += 2;
+        dst->unkA = *src++;
+        dst->unkB = *src++;
+        dst->unkC = *src;
+        src += 2;
+        dst->unkD = 0;
+        dst++;
+        i--;
+    } while (i != 0);
+}
 
 INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_80055BA0);
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_80055C7C);
+Elem80056180 *func_80055C7C(void) {
+    Elem80056180 *p;
+    s32 i;
+
+    p = D_801B419C;
+    i = 8;
+    do {
+        if (p->unk0 == 0xFF) {
+            return p;
+        }
+        i--;
+        p++;
+    } while (i != 0);
+    return NULL;
+}
 
 INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_80055CB8);
 
@@ -1662,11 +1735,42 @@ void func_80056180(void) {
     } while (i != 0);
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_800561A8);
+void func_800561A8(void) {
+    Obj800561A8 *db;
+    Sub800561A8 *e;
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8005625C);
+    db = (Obj800561A8 *)&D_801ADA48;
+    db->unk0 = db->unk0 == 0;
+    e = &((Obj800561A8 *)&D_801ADA48)->unk4[db->unk0];
+    D_801ADCC4[0] = e;
+    D_801ADCCC[0] = &e->unk130;
+    ClearOTagR(e->unk0, 0x2000);
+    ClearOTagR(D_801ADCC4[0]->unk4, 0x2000);
+    D_801ADCCC[0]->unk8 = D_801ADCCC[0]->unk0;
+    D_801B4110[0] = 0;
+    D_801B410C[0] = 0;
+    func_8004DDF8();
+}
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_800562FC);
+void func_8005625C(void) {
+    Sub800561A8 **p;
+
+    DrawSync(0);
+    func_8004D5C8();
+    while (func_800162A0(D_801B4108) < 0x2CB) {
+    }
+    p = D_801ADCC4;
+    PutDispEnv(&(*p)->unk11C);
+    PutDrawEnv(&(*p)->unk8[0]);
+    DrawOTag(D_801ADCC4[0]->unk0 + 0x1FFF);
+    D_801B4108 = GetRCnt(0xF2000001);
+    func_800562FC();
+}
+
+void func_800562FC(void) {
+    D_801B614C.unk300 = (s32)D_801B614C.unk0;
+    D_801B614C.unk304 = 0;
+}
 
 INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8005631C);
 
