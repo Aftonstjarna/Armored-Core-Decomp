@@ -289,7 +289,9 @@ typedef struct Obj800781F0 {
     s16 unk220;
     s16 unk222;
     s16 unk224;
-    u8 _pad226[0x2E];
+    u8 _pad226[0x28];
+    s16 unk24E;
+    u8 _pad250[0x4];
     s32 unk254;
     u8 _pad258[0x9];
     u8 unk261;
@@ -853,7 +855,7 @@ typedef struct Elem80056D5C {
 
 typedef struct Sub80072488 {
     void (*unk0)(struct Elem8006DC20 *);
-    void (*unk4)(struct Elem8006DC20 *, s32, s32);
+    void (*unk4)();
 } Sub80072488;
 
 typedef struct Elem8006DC20 {
@@ -900,6 +902,7 @@ typedef struct Elem80071148 {
 
 typedef struct Sub80072A30 {
     void (*unk0)(struct Elem80072A30 *);
+    void (*unk4)();
 } Sub80072A30;
 
 typedef struct Pair80060B3C {
@@ -3962,5 +3965,59 @@ void func_80078FE4(Obj800732FC *arg0, u8 *arg1);
 void func_80079624(Obj800732FC *arg0, u8 *arg1);
 void func_80081AE0(Sub8004F1D4 *arg0, Sub8004DE88 *arg1, Sub8006D560 *arg2, Sub8004DE88 *arg3);
 void func_8008569C(s32 arg0, Sub8004F1D4 *arg1, s32 arg2, s32 arg3, u32 *arg4);
+
+typedef struct Elem80083A58 {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    u8 unk6;
+    u8 unk7;
+    u8 unk8;
+    u8 unk9[5];
+} Elem80083A58;
+
+typedef struct Obj80083A58 {
+    u8 _pad0[0x8];
+    s32 unk8;
+    u8 _padC[0x2];
+    s16 unkE;
+    u8 _pad10[0x2];
+    s16 unk12;
+    u8 _pad14[0x4];
+    Sub8004F1D4 unk18;
+    Sub8004DE88 unk1E;
+    Sub8004DE88 unk26;
+    u16 unk2E;
+    u8 _pad30[0x96];
+    u16 unkC6;
+} Obj80083A58;
+
+typedef struct Elem80084F94 {
+    u8 _pad0[0x2];
+    u16 unk2;
+    u8 _pad4[0x24];
+} Elem80084F94;
+
+typedef struct Obj80084F94 {
+    u8 _pad0[0x12];
+    u16 unk12;
+    void (*unk14)();
+    Sub8004F1D4 unk18;
+    Sub8004DE88 unk1E;
+    Sub8004DE88 unk26;
+    u8 _pad2E[0x2];
+    s32 unk30;
+    void *unk34;
+    s16 unk38;
+    s16 unk3A;
+    s16 unk3C;
+    s16 unk3E;
+    u8 _pad40[0x86];
+    u16 unkC6;
+} Obj80084F94;
+
+extern Elem80083A58 D_8008C044[];
+extern Elem80084F94 D_8008BE8C[];
+s32 func_80083804(Obj80083A58 *arg0, Sub8004DE88 *arg1, Sub8004DE88 *arg2, s32 arg3, s32 arg4);
 
 #endif /* FDAT203_H */
