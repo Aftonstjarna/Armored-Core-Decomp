@@ -1287,7 +1287,8 @@ typedef struct Obj8007618C_fdat202 {
 typedef struct Obj800852B0 {
     u8 _pad0[0x6];
     s16 unk6;
-    u8 _pad8[0x8];
+    u8 _pad8[0x6];
+    s16 unkE;
     u8 unk10;
     u8 _pad11[0x1];
     s16 unk12;
@@ -1312,7 +1313,8 @@ typedef struct Elem800852B0 {
 
 typedef struct Sub800852B0 {
     u8 unk0;
-    u8 _pad1[0x7];
+    u8 _pad1[0x3];
+    u16 *unk4;
 } Sub800852B0;
 
 typedef struct Obj80072330 {
@@ -3165,7 +3167,7 @@ void func_8007F978(Obj80073138 *arg0, s32 arg1, s32 arg2, s32 arg3, s16 *arg4);
 s32 func_80016A84(s32 arg0);
 extern Elem800852B0 D_8008BC44[];
 extern Sub800852B0 D_8008BC80[];
-void func_80083C98();
+void func_80083C98(Obj800852B0 *arg0);
 extern volatile s32 D_800893C0;
 s32 func_80016278(s32);
 s32 func_80052658(Obj80052658 *arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -3480,5 +3482,49 @@ s32 func_8004E16C(Obj8004F0B8 *arg0, Obj8004F0B8 *arg1, s32 arg2, s32 arg3, s32 
 Obj80082C54 *func_8008514C(s32 arg0, Obj80082C54 *arg1, Obj8004F0B8 *arg2, s32 arg3, s32 arg4, u8 *arg5, u8 *arg6, Obj8004F0B8 *arg7, Obj8004F0B8 *arg8, s32 arg9);
 void func_80082C54(Obj80082C54 *arg0, Sub80082C54 *arg1, Obj8004F0B8 *arg2, void *arg3, Obj8004F0B8 *arg4);
 void func_800834F4(Obj8004F0B8 *arg0, s32 arg1, s32 arg2, Obj8004F0B8 *arg3);
+
+typedef struct Sub80083C98 {
+    u8 unk0[3];
+    u8 unk3;
+} Sub80083C98;
+
+typedef struct Obj800843A4 {
+    u8 _pad0[0x10];
+    u8 unk10;
+    u8 _pad11[0x3];
+    void (*unk14)();
+    u8 _pad18[0xA0];
+    Sub80084288 unkB8;
+    s16 unkBC;
+    s16 unkBE;
+    s16 unkC0;
+} Obj800843A4;
+
+typedef struct Obj80084470 {
+    u8 _pad0[0x10];
+    u8 unk10;
+    u8 _pad11[0x3];
+    void (*unk14)();
+    u8 _pad18[0xA0];
+    Obj8004F0B8 unkB8;
+    Sub80084288 unkC0;
+    s16 unkC4;
+    s16 unkC6;
+} Obj80084470;
+
+typedef struct Obj800884DC {
+    u8 _pad0[0x10];
+    u8 unk10;
+    u8 _pad11[0x3];
+    void (*unk14)(Obj8008800C *);
+    u8 _pad18[0xC];
+    Obj8004F0B8 unk24;
+    u8 _pad2C[0x8C];
+    s16 unkB8;
+    s16 unkBA;
+    s16 unkBC;
+} Obj800884DC;
+
+extern Sub80083C98 D_8008B664[];
 
 #endif /* FDAT204_H */
