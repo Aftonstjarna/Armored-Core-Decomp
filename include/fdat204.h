@@ -156,7 +156,7 @@ typedef struct Obj80073138 {
     u8 unk3D;
     u8 _pad3E[0x1];
     u8 unk3F;
-    u8 _pad40[0x1];
+    u8 unk40;
     u8 unk41;
     u8 _pad42[0x6];
     struct Obj80073138 *unk48;
@@ -171,7 +171,11 @@ typedef struct Obj80073138 {
     s16 unkCE;
     s16 unkD0;
     s16 unkD2;
-    u8 _padD4[0x18];
+    u8 _padD4[0x8];
+    u8 unkDC;
+    u8 _padDD[0x3];
+    struct Obj80073138 *unkE0;
+    Obj8004F0B8 unkE4;
     u8 unkEC;
     u8 _padED[0x3];
     struct Obj80073138 *unkF0;
@@ -188,6 +192,8 @@ typedef struct Obj80073138 {
     u8 unk14C;
     u8 _pad14D[0xF];
     s32 unk15C;
+    u16 unk160;
+    u16 unk162;
 } Obj80073138;
 
 typedef struct Obj80074314 {
@@ -3432,5 +3438,6 @@ extern s32 D_8008CA44;
 extern u8 D_801AB468[];
 void *func_8006C904(void *arg0);
 s32 abs(s32 arg0);
+extern u32 D_8008A044[];
 
 #endif /* FDAT204_H */
