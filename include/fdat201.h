@@ -880,7 +880,7 @@ typedef struct Sub80088334 {
 } Sub80088334;
 
 typedef struct Obj80088334 {
-    u8 _pad0[0x1];
+    s8 unk0;
     s8 unk1;
     u8 _pad2[0x7];
     volatile u8 unk9;
@@ -2611,6 +2611,8 @@ extern Obj80086654 D_801F3750;
 void func_800866A8(void);
 extern s8 D_801F37D4[];
 void func_80086FD4(void);
+void func_80086FFC(void);
+void func_80088040();
 extern s8 D_8017F7A0[];
 void func_800968C4(void);
 extern s8 D_800411F8;
