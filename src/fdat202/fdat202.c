@@ -12183,7 +12183,28 @@ void func_80089758(Obj800895B0 *arg0) {
     arg0->unkE = func_8006E6B4(arg0->unkE, arg0);
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_800898A4);
+Obj800898A4 *func_800898A4(Sub8008399C *arg0, s32 *arg1, s32 *arg2, Sub8004DE88 *arg3, Sub8004DE88 *arg4, Sub8004DE88 *arg5, s32 arg6) {
+    Obj800898A4 *obj;
+    s32 type;
+
+    obj = (Obj800898A4 *)func_80089ECC(1);
+    if (obj == (Obj800898A4 *)&D_8008EC88) {
+        return obj;
+    }
+    func_80085764((Obj80085394 *)obj, 0, (s32)arg3, -1);
+    type = (rand() >> 10) >= 0x1E;
+    func_800857EC((Obj800857EC *)obj, type + 0x39, 0, arg5);
+    if (type != 0) {
+        func_8004CE44(0x33, arg3, 0x5A, 0x12C);
+    }
+    obj->unk18 = *arg0;
+    obj->unk30 = *arg1;
+    obj->unk34 = *arg2;
+    obj->unk1E = *arg4;
+    obj->unk12 = arg6;
+    obj->unk14 = func_80089758;
+    return obj;
+}
 
 void func_800899E8(Obj800895B0 *arg0) {
     arg0->unk0[0] += arg0->unk24[0];
@@ -12360,9 +12381,75 @@ void func_8008A3B0(Obj8007618C *arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8008A464);
+s32 func_8008A464(s32 arg0, Sub8004DE88 *arg1) {
+    Sub8004DE88 vec;
+    s32 ret;
+    Elem8008A464 *p;
+    Elem800730DC *prev;
+    Elem800730DC *elem;
+    Sub8008A464 *poly;
+    s32 res;
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8008A5CC);
+    ret = 0;
+    p = (Elem8008A464 *)D_801E8B74;
+    prev = NULL;
+    for (; p->unk0 != NULL; p++) {
+        elem = p->unk4;
+        if (elem != prev) {
+            res = 0;
+        }
+        if (res == 0) {
+            poly = p->unk0;
+            if ((poly->unkC & 7) == 2 || (poly->unkC & 7) == 3) {
+                func_8001380C((Sub8004F1D4 *)arg1, &vec, -elem->unk16 & 3);
+                if (poly->unk2 * vec.unk0 + poly->unk6 * vec.unk4 <= 0xDDAFFF) {
+                    continue;
+                }
+            }
+            if (elem->unk2C != NULL && elem->unk2C->unk4 != NULL) {
+                res = ((s32 (*)())elem->unk2C->unk4)(elem, arg0, p);
+            } else {
+                res = 0;
+            }
+            ret |= res;
+            prev = elem;
+        }
+    }
+    return ret;
+}
+
+s32 func_8008A5CC(Sub8004DE88 *arg0, Sub8004DE88 *arg1) {
+    Sub8004DE88 pos;
+    Sub8004DE88 dir;
+    Sub8004DE88 out;
+    Sub8004DE88 dirCopy;
+    Obj8007618C *obj;
+    Elem800736AC *elem;
+
+    func_80014728(arg1->unk2, &dir);
+    pos.unk0 = arg0->unk0 + ((dir.unk0 * 125) >> 11);
+    pos.unk4 = arg0->unk4 + ((dir.unk4 * 125) >> 11);
+    pos.unk2 = arg0->unk2;
+    obj = (Obj8007618C *)func_80074620((Elem80074728 *)D_801A26B8, (s32)&pos, 0xC8, 0x23F, 0);
+    if (obj != NULL) {
+        if (obj->unk54 != NULL) {
+            return ((s32 (*)())obj->unk54)(obj, 0x8100);
+        }
+        return 0;
+    }
+    elem = (Elem800736AC *)func_800733D8(NULL, (s32)&pos, 0xC8, 0x23F, 0);
+    if (elem != NULL) {
+        if (elem->unk14 != NULL && elem->unk14->unk4 != NULL) {
+            return ((s32 (*)())elem->unk14->unk4)(elem, 0, 0, 0, 0);
+        }
+        return 0;
+    }
+    dirCopy = dir;
+    dir.unk0 >>= 5;
+    dir.unk4 >>= 5;
+    func_80071014(&pos, 0xC8, 0x23F, &dir, &out, -1, 7);
+    return func_8008A464(0x8100, &dirCopy);
+}
 
 void func_8008A778(s16 arg0, s16 arg1, s8 arg2) {
     D_8019F52C = arg0;
