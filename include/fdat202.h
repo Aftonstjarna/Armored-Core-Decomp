@@ -3155,4 +3155,39 @@ void func_8006E7D4(s32 *arg0, Elem800730DC *arg1);
 void func_8006FC88(Vec8004C98C *arg0, Vec8004C98C *arg1, s32 arg2);
 Elem8006DA98 *func_80070F30(Sub8006F4D8 *arg0, s32 arg1, Sub8004DE88 *arg2, s32 arg3, s32 arg4);
 
+typedef struct Sub800739AC {
+    u8 unk0[0x24];
+    u8 unk24[0x4];
+    u16 unk28;
+    u16 unk2A;
+} Sub800739AC;
+
+typedef struct Elem800739AC {
+    u16 unk0;
+    u16 unk2;
+    u8 unk4[0x24];
+    s32 *unk28;
+} Elem800739AC;
+
+typedef struct Tbl800739AC {
+    Elem800739AC unk0[1];
+    u8 _pad2C[0x6828];
+    s32 *unk6854;
+} Tbl800739AC;
+
+typedef struct Obj800743A0 {
+    s32 unk0;
+    s32 unk4;
+    u8 _pad8[0xE];
+    u16 unk16;
+    s16 unk18;
+    s16 unk1A;
+    u8 _pad1C[0x14];
+} Obj800743A0;
+
+extern Tbl800739AC D_8019F564;
+void func_800739AC(u8 *arg0);
+s32 func_800742DC(Obj8007618C *arg0, Sub8004DE88 *arg1);
+s32 func_800743A0(void *arg0, void *arg1, s32 arg2);
+
 #endif /* FDAT202_H */
