@@ -1203,6 +1203,11 @@ typedef struct Elem8006CCB8 {
     s32 unk4;
 } Elem8006CCB8;
 
+typedef struct Sub80070684 {
+    s16 unk0;
+    s16 unk2;
+} Sub80070684;
+
 typedef struct Obj800707D0 {
     s32 unk0[0x12];
     s32 *unk48;
@@ -1225,13 +1230,23 @@ typedef struct Obj800707D0 {
     s32 *unk94;
     Obj8006FBC0 *unk98;
     u32 unk9C;
-    u8 _padA0[0x8];
+    s16 unkA0;
+    s16 unkA2;
+    s32 unkA4;
     Sub800707D0 unkA8[4];
     Elem8006E698 *unkB0;
     Elem8006E698 *unkB4;
     u8 _padB8[0x4];
     s32 unkBC;
     Sub8004DE88 *unkC0[4];
+    u8 _padD0[0x2C];
+    Sub80070684 unkFC[4];
+    s16 unk10C;
+    s16 unk10E;
+    s16 unk110;
+    s16 unk112;
+    s16 unk114;
+    u8 _pad116[0x2];
 } Obj800707D0;
 
 typedef struct Obj8006FB14 {
@@ -1543,6 +1558,22 @@ typedef struct Line8005DEE4 {
     s32 unk8;
     s32 unkC;
 } Line8005DEE4;
+
+typedef struct G48005D5B0 {
+    Tag8005C910 tag;
+    Col8005C910 unk4;
+    s16 unk8;
+    s16 unkA;
+    s32 unkC;
+    s16 unk10;
+    s16 unk12;
+    s32 unk14;
+    s16 unk18;
+    s16 unk1A;
+    s32 unk1C;
+    s16 unk20;
+    s16 unk22;
+} G48005D5B0;
 
 typedef struct Mode8005DEE4 {
     Tag8005C910 tag;
@@ -3170,7 +3201,9 @@ void func_80060050(Sub800507B8 *arg0, s32 *arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_80072598(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 Elem80073290 *func_80073188(Elem80073290 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_8006E1BC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_80070404(Obj800707D0 *arg0, s16 arg1, s16 arg2);
 void func_80070684(s32 arg0, Obj800707D0 *arg1);
+void func_8005D5B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s32 *arg5, s32 *arg6, s32 *arg7, s32 arg8, s32 arg9);
 extern Obj80077EAC D_80040FA0[];
 extern s32 D_80040FA8;
 extern s32 D_80040FAC;
