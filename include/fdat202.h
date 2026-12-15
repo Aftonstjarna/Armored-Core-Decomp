@@ -2397,8 +2397,13 @@ typedef struct Desc80078B14 {
 } Desc80078B14;
 
 typedef struct Tbl80078B14 {
-    Elem80078B14 unk0[288];
-    Obj80078CFC unk3180[1];
+    Elem80078B14 unk0[0x20];
+    Desc80078B14 unk580[0x100];
+    Obj80078CFC unk3180[0x10];
+    u8 _pad4880[0x200C];
+    s32 unk688C;
+    u8 _pad6890[0x10];
+    s32 unk68A0[0x10];
 } Tbl80078B14;
 
 typedef union Un8007EF94 {
@@ -3535,5 +3540,11 @@ typedef struct Elem800731E8 {
 
 Elem8006DA98 *func_80071014(Sub8004DE88 *arg0, s32 arg1, s32 arg2, Sub8004DE88 *arg3, Sub8004DE88 *arg4, s32 arg5, s32 arg6);
 void func_800731E8(u16 *arg0);
+void func_8007863C(void);
+void func_8007909C(u32 *arg0, Obj80078CFC *arg1);
+void func_8007922C(void);
+void func_80079370(void);
+void func_80079524(void);
+void func_8008D69C(void);
 
 #endif /* FDAT202_H */
