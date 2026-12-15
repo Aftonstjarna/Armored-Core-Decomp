@@ -2164,7 +2164,18 @@ void func_80056C84(void) {
     D_801A5DB4.unk304 = 0;
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_80056CA4);
+void func_80056CA4(void) {
+    D_8019D958 = D_80148730;
+    D_8019D8C8 = D_80148730;
+    D_8019D8CC = D_8019D8C8 + 0x1C000;
+    D_8019D948 = D_8019D8C8 + 0x1E000;
+    D_8019D94C = D_8019D948 + 0x1C000;
+    D_8019D854 = D_80184730;
+    D_8019D8D4 = D_8018C730;
+    D_8019D86E = D_8019D8EE = 1;
+    D_8019D870 = D_8019D8F0 = 1;
+    func_8001604C(&D_8009D190, 0x10000);
+}
 
 void func_80056D5C(void) {
     SetGeomOffset(0xA0, 0x78);
@@ -3375,7 +3386,27 @@ INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8005D66C);
 
 INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8005D8B4);
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8005DC1C);
+void func_8005DC1C(u16 arg0, Sub8004F1D4 *arg1, Light8005C2F4 *arg2) {
+    Obj80013A88 mat;
+    Sub80053304 *mdl;
+    Lod800584F4 *lod;
+
+    func_80013BE8(arg1, &mat);
+    MulMatrix2(&D_8019D960.unk72A4, &mat);
+    SetRotMatrix(&mat);
+    mat.unk14 = 0;
+    mat.unk18 = 0x1F4;
+    mat.unk1C = 0;
+    SetTransMatrix(&mat);
+    SetColorMatrix((Obj80013A88 *)arg2->unk50);
+    SetBackColor(arg2->unk62, arg2->unk63, arg2->unk64);
+    SetLightMatrix(arg2->unk0);
+    mdl = D_8019D960.unkC[arg0];
+    lod = (Lod800584F4 *)((u8 *)mdl + mdl->unk8);
+    D_8019D960.unk8 = lod;
+    D_8019D960.unk61C = lod->unkC[0].unk0;
+    func_80059F6C(0, 0x1F00);
+}
 
 INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8005DCF0);
 
@@ -3965,7 +3996,33 @@ void func_80061C54(s32 arg0, s32 arg1, s32 arg2) {
     } while (--arg2 != 0);
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_80061CA8);
+void func_80061CA8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    Cv80067EBC *dst;
+    Cv80067EBC *src;
+    s32 v;
+
+    dst = &((Cv80067EBC (*)[32])D_8008C990)[arg0][arg1];
+    src = &((Cv80067EBC (*)[32])D_80089990)[arg0][arg1];
+    do {
+        v = ((src->unk0 * arg3) >> 12) + 0x40;
+        if (v >= 0x100) {
+            v = 0xFF;
+        }
+        dst->unk0 = v;
+        v = ((src->unk1 * arg3) >> 12) + 0x40;
+        if (v >= 0x100) {
+            v = 0xFF;
+        }
+        dst->unk1 = v;
+        v = ((src->unk2 * arg3) >> 12) + 0x40;
+        if (v >= 0x100) {
+            v = 0xFF;
+        }
+        dst->unk2 = v;
+        dst++;
+        src++;
+    } while (--arg2 != 0);
+}
 
 void func_80061D7C(void) {
     func_80061CA8(0, 1, 8, (rsin(D_801A3DA4 << 9) + 0x1400) >> 1);
@@ -3973,7 +4030,25 @@ void func_80061D7C(void) {
 
 INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_80061DBC);
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_80061F4C);
+void func_80061F4C(void) {
+    Elem8006DC20 *e;
+    s32 n;
+    u16 *p;
+    s32 idx;
+
+    e = D_8019D960.unk7290;
+    if (e != NULL) {
+        func_80061DBC(e, e - D_801C40F0);
+        n = e->unk26;
+        p = e->unk28;
+        while (--n != -1) {
+            idx = *p++;
+            if (D_8019D960.unk6488[(idx & 0x1FF) >> 5] & (1 << (idx & 0x1F))) {
+                func_80061DBC(&D_801C40F0[idx & 0x1FF], idx & 0x1FF);
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_80062020);
 

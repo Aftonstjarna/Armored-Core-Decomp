@@ -3577,5 +3577,25 @@ typedef struct Obj80056550 {
 extern Elem80056354 D_800AD1B0[];
 extern Obj80056550 D_801A3DA8;
 void func_80056354(void);
+extern u8 D_80148730[];
+extern u32 D_80184730[];
+extern u32 D_8018C730[];
+extern u32 *D_8019D854;
+extern u8 D_8019D86E;
+extern u8 D_8019D870;
+extern u8 *D_8019D8C8;
+extern u8 *D_8019D8CC;
+extern u32 *D_8019D8D4;
+extern u8 D_8019D8EE;
+extern u8 D_8019D8F0;
+extern u8 *D_8019D948;
+extern u8 *D_8019D94C;
+extern u8 *D_8019D958;
+void func_8001604C(Obj80015E48 *arg0, s32 arg1);
+void func_80013BE8(Sub8004F1D4 *arg0, Obj80013A88 *arg1);
+Obj80013A88 *MulMatrix2(Obj80013A88 *arg0, Obj80013A88 *arg1);
+void func_80059F6C(s32 arg0, s32 arg1);
+void func_80061DBC(Elem8006DC20 *arg0, s32 arg1);
+void func_80061F4C(void);
 
 #endif /* FDAT203_H */
