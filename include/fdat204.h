@@ -3553,4 +3553,23 @@ typedef struct Elem80085534 {
 
 extern Elem80085534 D_8008C1E0[];
 
+typedef struct Obj80088840 {
+    u8 _pad0[0x10];
+    u8 unk10;
+    u8 unk11;
+    u8 _pad12[0x2];
+    void (*unk14)(Obj8008800C *);
+    u8 _pad18[0xC];
+    Obj8004F0B8 unk24;
+    u8 _pad2C[0x8C];
+    Sub80084288 unkB8;
+    s16 unkBC;
+    s16 unkBE;
+    s16 unkC0;
+} Obj80088840;
+
+extern Sub80084288 D_8008C2B4;
+void func_800701D4(Sub8004DE88 *arg0, s32 arg1, s32 arg2, Sub8004DE88 *arg3, Sub8004DE88 *arg4, s32 arg5, s32 arg6);
+void func_80088E54(s32 arg0, Sub8004DE88 *arg1);
+
 #endif /* FDAT204_H */
