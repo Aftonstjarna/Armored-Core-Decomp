@@ -7575,7 +7575,32 @@ void func_80070C38(Obj800718B4 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_80070C88);
+void func_80070C88(Obj80070994 *arg0, Obj8006D0DC *arg1) {
+    s32 rot;
+
+    rot = -arg0->unk90->unk10.unk6 & 3;
+    arg0->unkEC.unk0 = (arg1->unk0 - arg0->unk90->unk10.unk0) << 2;
+    arg0->unkEC.unk4 = (arg1->unk2 - arg0->unk90->unk10.unk2) << 2;
+    arg0->unkEC.unk8 = (arg1->unk4 - arg0->unk90->unk10.unk4) << 2;
+    func_8006F00C(&arg0->unkEC, (Sub8006F00C *)&arg0->unk5C, rot);
+
+    arg0->unkEC.unk0 = (arg1->unk8 - arg0->unk90->unk10.unk0) << 2;
+    arg0->unkEC.unk4 = (arg1->unkA - arg0->unk90->unk10.unk2) << 2;
+    arg0->unkEC.unk8 = (arg1->unkC - arg0->unk90->unk10.unk4) << 2;
+    func_8006F00C(&arg0->unkEC, (Sub8006F00C *)&arg0->unk68, rot);
+    func_80070C38((Obj800718B4 *)&arg0->unk5C);
+
+    arg0->unkE4.unk0 = (arg0->unk90->unk10.unk8 - arg0->unk90->unk10.unk0) << 2;
+    arg0->unkE4.unk2 = (arg0->unk90->unk10.unkA - arg0->unk90->unk10.unk2) << 2;
+    arg0->unkE4.unk4 = (arg0->unk90->unk10.unkC - arg0->unk90->unk10.unk4) << 2;
+    func_8006EDB4(&arg0->unkE4, (Sub8004F1D4 *)&arg0->unk74, rot);
+
+    arg0->unkE4.unk0 = (arg0->unk90->unk20 - arg0->unk90->unk10.unk0) << 2;
+    arg0->unkE4.unk2 = (arg0->unk90->unk22 - arg0->unk90->unk10.unk2) << 2;
+    arg0->unkE4.unk4 = (arg0->unk90->unk24 - arg0->unk90->unk10.unk4) << 2;
+    func_8006EDB4(&arg0->unkE4, (Sub8004F1D4 *)&arg0->unk7C, rot);
+    func_8006EE98((Obj8006FB14 *)&arg0->unk74);
+}
 
 s32 func_80070E60(Obj8006D0DC *arg0, s32 arg1) {
     Obj80070994 *scr = (Obj80070994 *)0x1F800000;
@@ -7839,7 +7864,38 @@ void func_800726D0(s32 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8007275C);
+Obj800736CC *func_8007275C(Obj800732FC *arg0, s16 *arg1, s32 arg2, s32 arg3, s32 arg4) {
+    Sub8004DE88 saved1;
+    Sub8004DE88 saved2;
+    Obj8007291C **list;
+    Obj8007291C *p;
+    Obj8007291C *found;
+    s32 i;
+
+    found = NULL;
+    list = D_8019B270;
+    saved1 = *(Sub8004DE88 *)arg1;
+    i = D_8019B470;
+    saved2 = *(Sub8004DE88 *)arg4;
+    while (--i != -1) {
+        p = *list++;
+        if ((Obj800732FC *)p != arg0
+            && func_80012794(arg1, arg2, arg3, arg4, (u8 *)&p->unk0, p->unk1E, p->unk20) != 0) {
+            if (arg4 == 0) {
+                return (Obj800736CC *)p;
+            }
+            if (p->unk1C & 0x2000) {
+                *(Sub8004DE88 *)arg1 = saved1;
+                *(Sub8004DE88 *)arg4 = saved2;
+            } else {
+                saved1 = *(Sub8004DE88 *)arg1;
+                saved2 = *(Sub8004DE88 *)arg4;
+            }
+            found = p;
+        }
+    }
+    return (Obj800736CC *)found;
+}
 
 s32 func_8007291C(s32 arg0, s32 arg1, s32 arg2, Obj8006C9D4 *arg3) {
     Obj8007291C **list;
