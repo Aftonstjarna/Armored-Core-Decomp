@@ -8220,7 +8220,30 @@ void func_80083A28(Obj80081010 *arg0) {
     arg0->unk48 = col * 16 + 8;
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80083A58);
+void func_80083A58(void) {
+    Sub80083A58 *ptr;
+    s16 i;
+    s16 j;
+
+    for (i = 0; i < 10; i++) {
+        ptr = D_800B89E8[i];
+        ptr->unk0 = ptr->unk4 = 0;
+        for (j = 0; j < D_800B8A10[i]; j++) {
+            if (j < 32) {
+                if (D_80042AA8[func_8008CFD4(i, j)] != 0) {
+                    ptr->unk0 |= 1 << j;
+                }
+            } else {
+                if (D_80042AA8[func_8008CFD4(i, j)] != 0) {
+                    ptr->unk4 |= 1 << (j - 32);
+                }
+            }
+        }
+    }
+    D_800485B8[0] = D_800485B8[1];
+    D_800485B8[1].unk0 &= 0xFFFF;
+    D_800485B8[0].unk0 >>= 16;
+}
 
 u8 func_80083C00(arg0, arg1)
     u16 arg0;
@@ -8309,7 +8332,48 @@ void func_80084038(Obj80056FC4 *arg0) {
     arg0->unk4C = *arg0->unk7C * 0x18;
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8008405C);
+Obj8008405C *func_8008405C(Obj8004DEB0 *arg0, void (*arg1)()) {
+    Obj8008405C *task;
+    Sub8008405C *sub;
+    s16 i;
+
+    task = func_800501BC(0);
+    sub = &task->unk7C;
+    task->unk70 = func_8008405C;
+    task->unk74 = func_80084758;
+    task->unk78 = func_800507F4;
+    task->unk2 = 0;
+    task->unk3 = 0;
+    task->unk6C = 0;
+    task->unk5 = 0;
+    for (i = 0; i < 5; i++) {
+        sub->unk14[i] = &D_801BC4F8;
+        sub->unk2C[i] = &D_801BC4F8;
+    }
+    sub->unk49 = func_800842D4();
+    sub->unk0 = arg0;
+    sub->unk4 = arg1;
+    sub->unk48 = 0;
+    sub->unk4A = func_80084290();
+    sub->unk4C = 1;
+    sub->unk4D = 0xFF;
+    sub->unk4B = 0;
+    sub->unk4E = 0;
+    D_801A2574 = 2;
+    func_800843A8();
+    func_80084474((Obj800845F8 *)task);
+    func_80084A8C((s32)task);
+    func_80084884((Obj80084670 *)task);
+    sub->unk8 = func_8005CAE0(D_800B91AC, 0xE, 0x30, 2);
+    sub->unk8->unk16 = 0xB;
+    sub->unk8->unk2 = 0;
+    sub->unkC = func_8005CAE0(D_800B91B8, 0xE, 0xB8, 2);
+    sub->unkC->unk16 = 0xB;
+    if ((u8)func_800842D4() < 6) {
+        sub->unkC->unk2 = 0;
+    }
+    return task;
+}
 
 u8 func_800841E8(s32 arg0) {
     u32 mask;
