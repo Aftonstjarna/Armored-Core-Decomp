@@ -2383,13 +2383,14 @@ typedef struct Desc80078B14 {
     u8 unk0;
     u8 unk1;
     u16 unk2;
-    u16 unk4;
-    u16 unk6;
-    u16 unk8;
+    s16 unk4;
+    s16 unk6;
+    s16 unk8;
     s16 unkA;
     Sub8004DE88 unkC;
     u16 unk14;
-    u8 _pad16[0x4];
+    u16 unk16;
+    u8 _pad18[0x2];
     u16 unk1A;
     u8 _pad1C[0x6];
     Sub80078B14 unk22;

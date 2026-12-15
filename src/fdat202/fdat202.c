@@ -8944,7 +8944,33 @@ void func_80076E20(Obj8007618C *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80076F60);
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80077170);
+void func_80077170(Obj8007618C *arg0, s32 arg1, s32 arg2, Sub8004DE88 *arg3, void (*arg4)()) {
+    Sub8004DE88 sp18;
+    Sub8004DE88 sp20;
+    Sub8004DE88 sp28;
+    s32 ret;
+
+    if (arg0->unk3D != 0x12) {
+        arg0->unkCC = D_80039C78;
+    }
+    func_80076548(arg0, 0x12, (s32)arg4);
+    if (arg1 != -1) {
+        func_8004E98C(&arg0->unk64, arg1, arg2, 0);
+    } else {
+        arg0->unk64.unkC = arg2;
+    }
+    sp18.unk0 = arg3->unk0 >> 6;
+    sp18.unk2 = arg3->unk2 >> 6;
+    sp18.unk4 = arg3->unk4 >> 6;
+    sp18.unk2 += SquareRoot0(sp18.unk0 * sp18.unk0 + sp18.unk4 * sp18.unk4) >> 1;
+    ret = func_8004E06C(&sp18, &sp20, arg0->unk28 >> 1, arg0->unk2A >> 1, arg0->unk64.unk4);
+    if (func_800749A0(arg0, &arg0->unk8, &sp28, &sp20) != 0) {
+        arg3->unk0 = (sp20.unk0 << 6) / ret;
+        arg3->unk2 = (sp20.unk2 << 6) / ret;
+        arg3->unk4 = (sp20.unk4 << 6) / ret;
+    }
+    func_8004DFF8(&arg0->unk64, ret, (s16 *)&sp20);
+}
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8007732C);
 
@@ -9234,7 +9260,27 @@ void func_80078EC8(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80078F00);
+void func_80078F00(u32 *arg0, Desc80078B14 *arg1) {
+    Elem800736AC *elem;
+
+    if (arg1->unkA == -1 || arg1->unk0 != 0 || (arg1->unk14 & 0x40)) {
+        return;
+    }
+    if (arg1->unk14 & 1) {
+        elem = &D_80198B08[arg1->unk16];
+        if ((arg0[arg1->unkC.unk6 >> 5] & (1 << (arg1->unkC.unk6 & 0x1F))) ||
+            (arg1->unk4 >= elem->unk0.unk0 + (elem->unk22 << 8) &&
+             arg1->unk4 <= elem->unk0.unk0 + (elem->unk25 << 8) &&
+             arg1->unk6 >= elem->unk0.unk2 + (elem->unk23 << 8) &&
+             arg1->unk6 <= elem->unk0.unk2 + (elem->unk26 << 8) &&
+             arg1->unk8 >= elem->unk0.unk4 + (elem->unk24 << 8) &&
+             arg1->unk8 <= elem->unk0.unk4 + (elem->unk27 << 8))) {
+            func_80078CFC((u8 *)arg1);
+        }
+    } else if (arg0[arg1->unkC.unk6 >> 5] & (1 << (arg1->unkC.unk6 & 0x1F))) {
+        func_80078CFC((u8 *)arg1);
+    }
+}
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8007909C);
 
