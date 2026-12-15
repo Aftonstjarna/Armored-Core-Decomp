@@ -6334,7 +6334,31 @@ void func_8006DA78(void) {
     func_8006DA20();
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8006DA98);
+Elem8006DA98 *func_8006DA98(s32 arg0) {
+    s32 bestDist;
+    Elem8006DA98 *best;
+    Elem8006DA98 *p;
+    s32 dist;
+
+    bestDist = 0x7FFFFFFF;
+    best = NULL;
+    p = (Elem8006DA98 *)D_801E8B74;
+    while (p->unk0 != NULL) {
+        if (!((p->unk0->unkE & 7) & arg0)) {
+            dist = abs(p->unkC.unk0) + abs(p->unkC.unk2) + abs(p->unkC.unk4)
+                 - ((p->unk0->unk12 & 7) << 6);
+            if (dist < bestDist) {
+                bestDist = dist;
+                best = p;
+            }
+        }
+        p++;
+    }
+    if (best != NULL) {
+        func_8006FA30(&best->unkC, &best->unk14, best->unk4->unk16);
+    }
+    return best;
+}
 
 void func_8006DB90(u32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 n;
@@ -6414,7 +6438,51 @@ void func_8006DE54(u32 *arg0, s16 arg1, s16 arg2, u32 *arg3) {
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8006DEF4);
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8006DFCC);
+void func_8006DFCC(Scr8006DFCC *arg0, u32 arg1, u32 arg2, u32 arg3) {
+    u32 *base;
+    u32 *y;
+    u32 *z;
+    u32 *tmp;
+    u32 *src;
+    u32 *dst;
+    s32 i;
+
+    if (arg1 >= 0x40 || arg2 >= 0x40 || arg3 >= 0x40) {
+        return;
+    }
+    base = D_801EA790[0];
+    y = &D_801EA790[1][arg2 * 16];
+    z = &D_801EA790[2][arg3 * 16];
+    src = &base[arg1 * 16];
+    tmp = arg0->unk80;
+
+    dst = tmp;
+    i = arg0->unk40;
+    do {
+        *dst++ = *src++;
+    } while (--i != 0);
+
+    src = y;
+    dst = tmp;
+    i = arg0->unk40;
+    do {
+        *dst++ &= *src++;
+    } while (--i != 0);
+
+    src = z;
+    dst = tmp;
+    i = arg0->unk40;
+    do {
+        *dst++ &= *src++;
+    } while (--i != 0);
+
+    src = tmp;
+    dst = arg0->unk0;
+    i = arg0->unk40;
+    do {
+        *dst++ |= *src++;
+    } while (--i != 0);
+}
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8006E0C0);
 
