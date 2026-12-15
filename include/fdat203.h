@@ -25,6 +25,13 @@ typedef struct Sub8004EC58 {
     s16 unk2;
 } Sub8004EC58;
 
+typedef struct Sub8004EFC8 {
+    u8 unk0;
+    u8 unk1;
+    u8 unk2;
+    s8 unk3;
+} Sub8004EFC8;
+
 typedef struct Elem8004F1D4 {
     s16 unk0;
     s16 unk2;
@@ -3049,7 +3056,7 @@ extern u8 D_80041BC0;
 void func_8004DB64(s16 arg0);
 void func_8004DB90(void);
 s32 func_8004F190(Elem8004F1D4 *arg0, s32 arg1, s32 arg2);
-void func_8004EFC8();
+void func_8004EFC8(Obj8004EE14 *arg0, Sub8004F1D4 *arg1);
 s32 func_8004EE68(Obj8004EE14 *arg0);
 s32 func_8004F1D4(Obj8004EE14 *arg0, Sub8004F1D4 *arg1);
 void func_80053DEC(Elem80054008 *arg0);
