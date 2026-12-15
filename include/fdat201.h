@@ -1405,7 +1405,10 @@ typedef struct Owner8007C240 {
 
 typedef struct Elem8007C240 {
     s16 unk0;
-    u8 _pad2[0xE];
+    s16 unk2;
+    s16 unk4;
+    u8 _pad6[0x6];
+    s32 unkC;
 } Elem8007C240;
 
 typedef struct Vec80072C80 {
@@ -2611,7 +2614,10 @@ void func_8007F758(Obj8004DEB0 *arg0);
 extern u8 D_800B846C[];
 void func_8007FF64(Obj8007FED0 *arg0);
 void func_80080080();
+void func_800800A4(s16 arg0, s16 arg1, s16 arg2);
+void func_800804DC(Obj8004DEB0 *arg0);
 void func_80081010(Sub80080080 *arg0);
+extern u8 D_800B84F0[];
 extern u8 D_800B84FC[];
 extern u8 D_800B8508[];
 extern u8 D_800B8514[];
@@ -2910,6 +2916,7 @@ extern u8 D_800B70A0[];
 extern u8 D_800B70AC[];
 void func_8005DAB0();
 extern u8 *D_800B827C[];
+extern u8 *D_800B82BC[][4];
 extern u8 *D_800B8A30[];
 s32 func_80084364(s32 arg0);
 extern u8 D_800B8B64[];
