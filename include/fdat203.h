@@ -127,7 +127,9 @@ typedef struct Obj800732FC {
     u16 unk32;
     u8 _pad34[0x2];
     u16 unk36;
-    u8 _pad38[0x4];
+    u8 _pad38[0x2];
+    u8 unk3A;
+    u8 _pad3B[0x1];
     u8 unk3C;
     u8 unk3D;
     u8 _pad3E[0x1];
@@ -156,7 +158,10 @@ typedef struct Obj800732FC {
     s16 unk10E;
     u8 _pad110[0x38];
     u16 unk148;
-    u8 _pad14A[0x12];
+    u8 unk14A;
+    u8 unk14B;
+    u8 unk14C;
+    u8 _pad14D[0xF];
     s32 unk15C;
     u16 unk160;
     u8 _pad162[0xE];
@@ -207,6 +212,14 @@ typedef struct Elem8007A590 {
     s32 unk28[2];
 } Elem8007A590;
 
+typedef struct Elem8007CB08 {
+    u8 _pad0[0x7];
+    u8 unk7;
+    u8 unk8;
+    u8 unk9;
+    u8 _padA[0x32];
+} Elem8007CB08;
+
 typedef struct Obj800781F0 {
     s32 unk0;
     s32 unk4;
@@ -214,9 +227,12 @@ typedef struct Obj800781F0 {
     s32 unkC;
     u16 unk10;
     u16 unk12;
-    u8 _pad14[0x6];
+    u8 _pad14[0x4];
+    u8 unk18;
+    u8 _pad19[0x1];
     u8 unk1A;
-    u8 _pad1B[0x5];
+    u8 _pad1B[0x3];
+    u16 unk1E;
     u16 unk20;
     u8 _pad22[0x2];
     s32 unk24;
@@ -234,7 +250,8 @@ typedef struct Obj800781F0 {
     u8 _pad212[0x2];
     u16 unk214;
     u16 unk216;
-    u8 _pad218[0x4];
+    u16 unk218;
+    u16 unk21A;
     u16 unk21C;
     u8 _pad21E[0x2];
     u16 unk220;
@@ -273,7 +290,9 @@ typedef struct Obj800781F0 {
     u8 _pad2AE[0x10];
     u16 unk2BE;
     s32 unk2C0;
-    u8 _pad2C4[0xCC];
+    u8 _pad2C4[0x16];
+    Elem8007CB08 unk2DA[3];
+    u8 _pad38E[0x2];
     u8 unk390;
     u8 _pad391[0x3];
     struct Obj800732FC *unk394;
@@ -434,7 +453,8 @@ typedef struct Obj8007A108 {
     u8 unkB;
     u8 _padC[0x4];
     u16 unk10;
-    u8 _pad12[0x4];
+    u16 unk12;
+    u8 _pad14[0x2];
     s16 unk16;
     u8 _pad18[0xB];
     u8 unk23;
@@ -2858,6 +2878,16 @@ typedef struct Elem80072BDC {
     u16 unk4[0x14];
 } Elem80072BDC;
 
+typedef struct Obj800818C0 {
+    u8 unk0;
+    u8 _pad1[0x7];
+    u16 unk8;
+    u8 _padA[0xE];
+    s32 unk18;
+    u8 _pad1C[0x10];
+    Sub8004DE88 unk2C;
+} Obj800818C0;
+
 /* @externs */
 extern u8 D_800895C8;
 s32 func_800309A8(s32 arg0, s32 arg1, void (*arg2)(void));
@@ -2867,7 +2897,7 @@ extern u8 D_80041BC0;
 void func_8004DB64(s16 arg0);
 void func_8004DB90(void);
 s32 func_8004F190(Elem8004F1D4 *arg0, s32 arg1, s32 arg2);
-void func_8004EFC8(void);
+void func_8004EFC8();
 s32 func_8004EE68(Obj8004EE14 *arg0);
 s32 func_8004F1D4(Obj8004EE14 *arg0, Sub8004F1D4 *arg1);
 void func_80053DEC(Elem80054008 *arg0);
@@ -2900,6 +2930,7 @@ void func_800787B0(Obj800732FC *arg0);
 void func_800788C0(Obj800732FC *arg0);
 void func_8004EF78(Obj8004EE14 *arg0);
 void func_8007CB90(void);
+extern Obj800818C0 D_80194738;
 extern u8 D_80194739;
 extern u8 D_8019473A;
 extern s32 *D_8019473C;
@@ -3198,7 +3229,7 @@ void func_8007843C();
 void func_80078B0C(Obj800732FC *arg0);
 s32 func_8004EE14(Obj8004EE14 *arg0);
 void func_80075368(Obj800732FC *arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_800783C0();
+void func_800783C0(Obj800732FC *arg0);
 void func_800771CC(Obj800771CC *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 void func_8007A590(void);
 void func_80075460(Obj800732FC *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
@@ -3328,7 +3359,7 @@ void func_80075EF0(Obj80073138 *arg0, s32 arg1, s32 arg2, s16 *arg3, void (*arg4
 void func_80078D08(Obj80073138 *arg0, s32 arg1, void (*arg2)());
 void func_8007A4F8(struct Obj800732FC *arg0, s32 arg1, s32 arg2);
 s32 func_8007DA1C(Obj80073138 *arg0);
-void func_80078344();
+void func_80078344(Obj800732FC *arg0);
 void func_800789D8();
 void SpuGetAllKeysStatus(u8 *status);
 void func_80014B74(Sub8004DE88 *arg0, Sub8004DE88 *arg1, Sub8004DE88 *arg2);
@@ -3368,5 +3399,9 @@ void func_80074888(Obj800732FC *arg0, u8 arg1, Sub8004DE88 *arg2);
 s32 func_80074C34(Obj800732FC *arg0);
 void func_80077B9C(Obj80077854 *arg0);
 extern s32 D_80048614[];
+void func_800138F0(Sub8004DE88 *arg0, Sub8004DE88 *arg1, s32 arg2);
+void func_80078B38(Obj800732FC *arg0);
+void func_8007CB08(void);
+s32 func_800812B0(Obj800732FC *arg0, Sub8004DE88 *arg1);
 
 #endif /* FDAT203_H */
