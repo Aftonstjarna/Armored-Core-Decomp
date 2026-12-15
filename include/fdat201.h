@@ -2062,7 +2062,7 @@ s16 SsVabTransCompleted(s32 arg0);
 void func_8005D500(Obj8004DEB0 *arg0);
 void func_8005D544(Obj8004DEB0 *arg0);
 extern Obj801A2550 D_801A2550;
-extern s8 D_801A2570;
+extern u8 D_801A2570;
 extern s32 D_801A2574;
 extern s8 D_801A2578;
 extern s8 D_801A2579;
@@ -3401,5 +3401,14 @@ extern Blk800AAC20 D_800B72C4;
 extern Rect8004FDF4 D_8017E518;
 extern u8 D_800B7374[];
 extern u8 D_800B737C[];
+typedef struct Blk8005B2CC {
+    u8 unk0[0x24];
+} Blk8005B2CC;
+extern Blk8005B2CC D_800B7384;
+extern Rgb800AAC20 D_800B73A8[4][4];
+extern u8 D_800B73D8[];
+extern u8 D_800B73E0[];
+s32 func_80016A84(s32 arg0);
+void func_8005E4D4(Obj8004DEB0 *arg0);
 
 #endif /* FDAT201_H */
