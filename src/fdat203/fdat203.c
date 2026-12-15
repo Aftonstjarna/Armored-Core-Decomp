@@ -18,7 +18,16 @@ void func_8004BE88(void) {
     func_800309A8(4, 0, NULL);
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8004BEB0);
+s32 func_8004BEB0(void) {
+    D_800895C4 = func_8001628C();
+    while (D_8004A288.unk4.b[0] != 0x52 && D_8004A288.unk4.b[7] != 0x43) {
+        if (func_80016278(D_800895C4) >= 300) {
+            D_800895C8 = 1;
+            return 0;
+        }
+    }
+    return 1;
+}
 
 void func_8004BF6C(s32 arg0) {
     D_8019B48C.unk0 = arg0;
@@ -264,7 +273,35 @@ void func_8004C9B0(s32 arg0, u32 *arg1, u8 *arg2) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8004CA5C);
+u8 *func_8004CA5C(u8 *arg0) {
+    s32 count;
+    s32 i;
+    u8 *vh;
+    u8 *vbStart;
+    u8 *vb;
+
+    count = *(s32 *)arg0;
+    vh = arg0 + 4;
+    if (count == 0) {
+        return arg0;
+    }
+    vbStart = vh;
+    for (i = count - 1; i != -1; i--) {
+        vbStart += *(s32 *)vbStart + 4;
+    }
+    vb = vbStart;
+    for (i = count - 1; i != -1; i--) {
+        u32 *vhData;
+        u32 *vbData;
+
+        vhData = (u32 *)(vh + 4);
+        vbData = (u32 *)(vb + 4);
+        vh += *(s32 *)vh + 4;
+        vb += *(s32 *)vb + 4;
+        func_8004C9B0(vbData[0], vhData, (u8 *)(vbData + 1));
+    }
+    return vbStart;
+}
 
 void func_8004CB24(s32 arg0) {
     s16 id;
@@ -474,7 +511,35 @@ void func_8004D6E4(void) {
     func_8004D090();
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8004D774);
+void func_8004D774(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    Elem8004D774 *p;
+    s32 sum;
+    s32 i;
+
+    sum = arg2 + arg3;
+    p = D_80042A86;
+    for (i = 4; i != 0; p++, i--) {
+        if (p->unk0 == arg0 && p->unk2 == arg1) {
+            if (p->unk4 + p->unk5 < sum) {
+                goto set;
+            }
+            return;
+        }
+    }
+    p = D_80042A86;
+    for (i = 4; i != 0; i--, p++) {
+        if (p->unk0 == -1) {
+            p->unk0 = arg0;
+            p->unk2 = arg1;
+            goto set;
+        }
+    }
+    return;
+set:
+    p->unk4 = arg2;
+    p->unk5 = arg3;
+    p->unk6 = arg4;
+}
 
 INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8004D82C);
 
@@ -676,7 +741,52 @@ s32 func_8004ECEC(Sub8007618C_fdat202 *arg0) {
     return arg0->unkA == 0;
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8004ECF8);
+s32 func_8004ECF8(Obj8004EE14 *arg0) {
+    s32 unused[1];
+    Sub8004EE14 *tbl;
+    s32 off;
+    Hdr8004ECF8 *hdr;
+    Sub8004ECF8 *sub;
+    Elem8004ECF8 *k;
+    s32 len;
+    s32 half;
+    s32 count;
+    s32 i;
+    s32 prev;
+    s32 cur;
+
+    tbl = arg0->unk1C;
+    off = tbl->unkC[arg0->unk0] + 0xC;
+    hdr = (Hdr8004ECF8 *)((s32)tbl + off);
+    len = hdr->unk4.unk0;
+    half = (len + 1) >> 1;
+    count = hdr->unk4.unk2;
+    sub = &hdr->unk4;
+    if (arg0->unkC > 0) {
+        k = hdr->unk4.unk4;
+        prev = 0;
+        for (i = 0; i < count; i++, k++) {
+            cur = k->unk0;
+            if (cur >= half) {
+                return arg0->unkA >= prev && arg0->unkA <= cur;
+            }
+            prev = cur;
+        }
+        return 0;
+    } else if (arg0->unkC < 0) {
+        k = &sub->unk4[count] - 1;
+        prev = len;
+        for (i = 0; i < count; i++, k--) {
+            cur = k->unk0;
+            if (cur <= len) {
+                return arg0->unkA <= prev && arg0->unkA >= cur;
+            }
+            prev = cur;
+        }
+        return 0;
+    }
+    return 0;
+}
 
 s32 func_8004EE14(Obj8004EE14 *arg0) {
     s32 tbl;
@@ -865,7 +975,17 @@ INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_80051B84);
 
 INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_80051E1C);
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_800520B8);
+void func_800520B8(s32 arg0, s32 arg1, s32 arg2, Elem800529A8 *arg3) {
+    Sub8005218C pt;
+    s32 i;
+
+    for (i = arg2 - 1; i != -1; i--) {
+        pt.unk0 = arg3->unk4 + arg0;
+        pt.unk2 = arg3->unk6 + arg1;
+        func_80060374(&pt, &D_8008AA58[arg3->unk0], arg3->unk2, &D_80089744[arg3->unk8], 0x10, 2);
+        arg3++;
+    }
+}
 
 void func_8005218C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, ...) {
     Sub8005218C pts[16];
