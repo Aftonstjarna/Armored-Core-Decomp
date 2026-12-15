@@ -2559,17 +2559,21 @@ typedef struct Obj80085328 {
 } Obj80085328;
 
 typedef struct Obj800853D4 {
-    u8 _pad0[0x12];
+    u8 _pad0[0x10];
+    s8 unk10;
+    u8 _pad11[0x1];
     s16 unk12;
-    u8 _pad14[0x4];
+    void (*unk14)(struct Obj800853D4 *);
     s16 unk18;
     s16 unk1A;
     s16 unk1C;
     s16 unk1E;
     s16 unk20;
-    u8 _pad22[0x98];
+    u8 _pad22[0x96];
+    s16 unkB8;
     s16 unkBA;
     s16 unkBC;
+    s16 unkBE;
 } Obj800853D4;
 
 typedef struct Obj800857EC {
@@ -2856,7 +2860,7 @@ extern Sub80079CDC *D_80040FEC[];
 extern u16 D_800411B6;
 void func_8007732C(Obj8007618C *arg0, s32 arg1, s32 arg2, s32 arg3, Sub8004DE88 *arg4, void (*arg5)());
 void func_8007B160();
-void func_80086C9C(s32 arg0, Sub8004DE88 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, u8 *arg11);
+Obj800853D4 *func_80086C9C(s32 arg0, Sub8004DE88 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, u8 *arg11);
 extern Elem80086854 D_80090128[];
 extern Sub80086854 D_80090164[];
 void func_8008523C(Obj80086854 *arg0);
@@ -3648,5 +3652,40 @@ typedef struct Obj800862E8 {
 extern s16 D_800411EE;
 extern Elem800862E8 D_8009019C[];
 Obj800862E8 *func_800862E8(s32 arg0, Sub8008399C *arg1, s32 arg2, Sub8004DE88 *arg3, Sub8004DE88 *arg4, s32 arg5, s32 arg6, s32 arg7, Obj8007618C *arg8);
+
+typedef struct Obj80086598 {
+    u8 _pad0[0x14];
+    void (*unk14)(struct Obj80086598 *);
+    Sub8008399C unk18;
+    Sub8004DE88 unk1E;
+    Sub8004DE88 unk26;
+    u8 _pad2E[0x2];
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
+    u8 _pad3C[0x82];
+    s16 unkBE;
+    u8 _padC0[0x6];
+    u16 unkC6;
+} Obj80086598;
+
+typedef struct Obj800866F0 {
+    u8 _pad0[0x10];
+    s8 unk10;
+    u8 _pad11[0x3];
+    void (*unk14)();
+    Elem8008523C unk18;
+    Sub8004DE88 unk1C;
+    Sub8004DE88 unk24;
+    u8 _pad2C[0x8C];
+    Sub8004DE88 unkB8;
+    Elem8008523C unkC0;
+    s16 unkC4;
+    s16 unkC6;
+} Obj800866F0;
+
+void func_80084EE0(Obj80086598 *arg0);
+s32 func_80085AFC(Obj80086598 *arg0, Sub8004DE88 *arg1, s32 arg2, s32 arg3, s32 arg4, Sub8004DE88 *arg5);
+Obj80086598 *func_80086598(s32 arg0, Sub8008399C *arg1, s32 *arg2, s32 *arg3, s32 arg4, Sub8004DE88 *arg5, Sub8004DE88 *arg6, s32 arg7, s32 arg8);
 
 #endif /* FDAT202_H */
