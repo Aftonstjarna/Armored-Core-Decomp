@@ -1783,7 +1783,7 @@ typedef struct Mdl80064CC8 {
 } Mdl80064CC8;
 
 typedef struct Elem8007712C {
-    u8 _pad0[0x4];
+    Elem8006E698 *unk0;
     Elem8007229C *unk4;
     u8 _pad8[0x6];
     u16 unkE;
@@ -2586,6 +2586,18 @@ typedef struct Obj800561A8 {
     Sub800561A8 unk4[2];
 } Obj800561A8;
 
+typedef struct Scr8006D130 {
+    u8 _pad0[0x40];
+    s32 unk40;
+    s32 unk44;
+} Scr8006D130;
+
+typedef struct Obj800712E0 {
+    s32 unk0;
+    s32 unk4;
+    Obj8004F0B8 unk8;
+} Obj800712E0;
+
 /* @externs */
 extern s8 D_800893C4;
 void func_800309A8(s32 arg0, s32 arg1, void (*arg2)(void));
@@ -3066,5 +3078,10 @@ void PutDispEnv(Sub80056434 *arg0);
 void PutDrawEnv(Elem80056434 *arg0);
 void DrawOTag(u32 *arg0);
 s32 GetRCnt(s32 arg0);
+void func_8006BAD8(u8 *arg0);
+s32 func_8006C738(Elem8007229C *arg0);
+void func_8006D130(u32 *arg0, s16 arg1, s16 arg2, u32 *arg3);
+extern u8 *D_801EC488[];
+Obj800712E0 *func_800712E0(s32 arg0);
 
 #endif /* FDAT204_H */
