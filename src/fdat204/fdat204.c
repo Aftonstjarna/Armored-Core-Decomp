@@ -9729,7 +9729,17 @@ void func_80088AAC(s32 arg0) {
 
 INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_80088ADC);
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_80088D34);
+void func_80088D34(void) {
+    u32 tmp;
+
+    D_801D4460[0] = func_800728D4();
+    D_801D4462[0] = 0x4B0;
+    D_801D4470 = 0xFF;
+    tmp = (u32)D_801EC488[0];
+    D_801EC488[0] = NULL;
+    D_80048614[0] = 0;
+    D_801D4478 = (tmp + 3) & ~3;
+}
 
 void func_80088DA0(Obj80088DA0 *arg0, s32 arg1) {
     if ((u32 *)arg0 >= D_801AB748 && (u32 *)arg0 <= &D_801AB748[0x5C]) {
@@ -9800,9 +9810,28 @@ void func_800891D0(void) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_80089264);
+void func_80089264(void) {
+    s16 val;
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_800892F0);
+    ((Obj800611D0 *)&D_801B4104)->unk0 = 0;
+    D_80040FA0[0].unk254 &= ~0x10000;
+    val = func_800132CC((s16)D_80039D18->unk220, 0, 8);
+    D_80039D18->unk220 = val;
+    if (val > 0x800) {
+        D_80039D18->unk220 = val - 0x1000;
+    }
+    D_80039D18->unk222 = 0;
+    func_800891D0();
+}
+
+void func_800892F0(void) {
+    ((Obj800611D0 *)&D_801B4104)->unk0 = 0;
+    D_801AB684.unk0 |= 0x2400;
+    D_80039D18 = &D_80040FA0[0];
+    func_80089264();
+    D_80039D18 = &D_80040FA0[1];
+    func_80089264();
+}
 
 void func_80089354(void) {
     if (D_801AB684.unk6 < 0x2D) {

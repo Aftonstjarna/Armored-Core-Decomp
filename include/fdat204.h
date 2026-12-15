@@ -12,6 +12,10 @@ typedef struct Vs8004BF3C {
     u16 unk8;
 } Vs8004BF3C;
 
+typedef struct Obj800611D0 {
+    s32 unk0;
+} Obj800611D0;
+
 typedef struct Elem8004EDA8 {
     u8 _pad0[0x10];
     s16 unk10;
@@ -293,7 +297,8 @@ typedef struct Obj80077EAC {
     u16 unk21C;
     u8 _pad21E[0x2];
     u16 unk220;
-    u8 _pad222[0x32];
+    s16 unk222;
+    u8 _pad224[0x30];
     s32 unk254;
     u8 _pad258[0x9];
     u8 unk261;
@@ -2813,13 +2818,18 @@ void func_8007C83C(void);
 void func_800861F4(s32 arg0, Obj80082384 *arg1, Sub80082384 *arg2, u8 arg3, s32 arg4);
 s16 func_8006D990(s16 arg0, Obj8008800C *arg1);
 void func_80087EE0(Obj8008800C *arg0, Sub8008800C *arg1, s16 arg2, s16 arg3, s32 arg4, s32 arg5);
+extern u16 D_801D4460[];
+extern s16 D_801D4462[];
 extern s8 D_801D4464;
 extern s16 D_801D4466;
+extern u8 D_801D4470;
+extern u32 D_801D4478;
 extern s8 D_801B4198;
 extern s8 D_801B4199;
 extern s8 D_801B419A;
 extern s8 D_801B419B;
 void func_80089154(void);
+void func_80089264(void);
 void func_800892F0(void);
 extern s32 D_80041BA0;
 extern u8 D_80041BB8;
