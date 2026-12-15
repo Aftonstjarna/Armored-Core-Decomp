@@ -11770,7 +11770,43 @@ void func_80085F98(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3) {
 
 INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_800860A4);
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_80086444);
+Obj80086444 *func_80086444(s32 arg0, Obj800825D4 *arg1, Sub8004F1D4 *arg2, s32 arg3, s32 arg4) {
+    Obj80086444 *obj;
+    Elem8008422C *e;
+
+    obj = (Obj80086444 *)func_80088B78(1);
+    if (obj == (Obj80086444 *)&D_8008A978) {
+        return obj;
+    }
+    func_80084410((Obj80085500 *)obj, arg0, (Sub8004F1D4 *)arg1, -1);
+    obj->unk10 = 4;
+    e = &D_8008C054[arg3];
+    obj->unkB8 = e->unk0;
+    if (e->unk0 == 0xFF) {
+        obj->unk6 = 1;
+    }
+    obj->unkBA = 0;
+    obj->unkBC = rand() & 0xFFF;
+    obj->unkBE = rand() & 0xFFF;
+    obj->unkC0 = rand() & 0xFFF;
+    obj->unkC4 = obj->unkC6 = obj->unkC8 = e->unk2;
+    obj->unkCC = e->unk22;
+    if (arg4 != 0) {
+        obj->unk18.unk0 = *arg2;
+        obj->unk26 = e->unk14;
+        obj->unk28 = e->unk16;
+    } else {
+        obj->unk18.b = 0;
+        obj->unk26 = obj->unk28 = 0;
+    }
+    obj->unk20 = 0;
+    obj->unk2D = arg3;
+    obj->unk24 = e->unk4;
+    obj->unk2A = 0;
+    obj->unk2C = obj->unk12 = e->unk1;
+    obj->unk14 = func_8008422C;
+    return obj;
+}
 
 void func_800865D8(void) {
     Elem8008223C *p;
@@ -11802,7 +11838,31 @@ void func_800866D0(Obj80087A24 *arg0) {
     arg0->unkBA -= arg0->unk2A;
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_80086714);
+Obj80086714 *func_80086714(Sub8004F1D4 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
+                           Sub800844D8 *arg5, Sub800844D8 *arg6, s32 arg7) {
+    Obj80086714 *obj;
+
+    obj = (Obj80086714 *)func_80088B78(0);
+    if (obj == (Obj80086714 *)&D_8008A978) {
+        return obj;
+    }
+    func_80084410((Obj80085500 *)obj, 0, arg0, -1);
+    obj->unk10 = 6;
+    obj->unkBC = arg1;
+    obj->unkBE = arg2;
+    obj->unkC0 = 100;
+    obj->unkB8 = *arg5;
+    if (arg7 != 0) {
+        obj->unk0 += (rand() & arg7) - (arg7 >> 1);
+        obj->unk2 += (rand() & arg7) - (arg7 >> 1);
+        obj->unk4 += (rand() & arg7) - (arg7 >> 1);
+    }
+    obj->unk28 = *arg6;
+    obj->unk1E = arg3;
+    obj->unk12 = arg4;
+    obj->unk14 = func_800866D0;
+    return obj;
+}
 
 void func_80086874(Obj80086874 *arg0) {
     Vec80086874 old;
