@@ -3146,5 +3146,13 @@ typedef struct Scr8006DFCC {
 
 Elem8006DA98 *func_8006DA98(s32 arg0);
 void func_8006DFCC(Scr8006DFCC *arg0, u32 arg1, u32 arg2, u32 arg3);
+extern s32 *D_800908D8;
+extern u32 D_800908DC;
+extern s32 D_800908E0;
+extern s32 D_800908E4;
+extern s32 D_800908E8;
+void func_8006E7D4(s32 *arg0, Elem800730DC *arg1);
+void func_8006FC88(Vec8004C98C *arg0, Vec8004C98C *arg1, s32 arg2);
+Elem8006DA98 *func_80070F30(Sub8006F4D8 *arg0, s32 arg1, Sub8004DE88 *arg2, s32 arg3, s32 arg4);
 
 #endif /* FDAT202_H */
