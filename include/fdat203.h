@@ -3823,4 +3823,36 @@ void ApplyMatrix(Obj80013A88 *arg0, Sub8004DE88 *arg1, s32 *arg2);
 void RotMatrixYXZ(Sub8004DE88 *arg0, Obj80013A88 *arg1);
 void func_8001462C(Obj80013A88 *arg0, Sub8004DE88 *arg1);
 
+typedef struct Obj8005DE24 {
+    Tag800573FC tag;
+    Col8005E758 unk4;
+    s16 unk8;
+    s16 unkA;
+    s32 unkC;
+    s16 unk10;
+    s16 unk12;
+    s32 unk14;
+    s16 unk18;
+    s16 unk1A;
+    s32 unk1C;
+    s16 unk20;
+    s16 unk22;
+} Obj8005DE24;
+
+typedef struct Obj8005DFF8 {
+    Tag800573FC tag;
+    Col8005E758 unk4;
+    s16 unk8;
+    s16 unkA;
+    s16 unkC;
+    s16 unkE;
+    s16 unk10;
+    s16 unk12;
+    s16 unk14;
+    s16 unk16;
+} Obj8005DFF8;
+
+void func_8005DE24(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s32 *arg5, s32 *arg6, s32 *arg7, s32 arg8, s32 arg9);
+void func_8005DFF8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s32 arg5, s32 arg6);
+
 #endif /* FDAT203_H */

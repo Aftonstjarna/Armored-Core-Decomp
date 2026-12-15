@@ -3789,9 +3789,78 @@ void func_8005DCF0(u16 arg0, Elem80072A30 *arg1, Light8005C2F4 *arg2) {
     func_80059F6C(0, 0x1E00);
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8005DE24);
+void func_8005DE24(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s32 *arg5, s32 *arg6, s32 *arg7, s32 arg8, s32 arg9) {
+    Obj8005DE24 *p;
+    Mode8005E758 *mode;
+    u32 *ot;
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8005DFF8);
+    ot = &D_8019D960.unk0[arg8];
+    p = (Obj8005DE24 *)D_8019D95C[0]->unk8;
+    D_8019D95C[0]->unk8 += sizeof(Obj8005DE24);
+    if (D_8019D95C[0]->unk8 > D_8019D95C[0]->unk4) {
+        return;
+    }
+    p->unk4.w = *arg4;
+    p->unkC = *arg5;
+    p->unk14 = *arg6;
+    p->unk1C = *arg7;
+    p->unk8 = p->unk18 = arg0;
+    p->unk10 = p->unk20 = arg2;
+    p->unkA = p->unk12 = arg1;
+    p->unk1A = p->unk22 = arg3;
+    p->tag.len = 8;
+    p->unk4.c.code = 0x38;
+    if (arg9 != -1) {
+        p->unk4.c.code = 0x3A;
+    }
+    p->tag.addr = *ot;
+    *ot = (*ot & 0xFF000000) | ((u32)p & 0xFFFFFF);
+    if (arg9 != -1) {
+        mode = (Mode8005E758 *)D_8019D95C[0]->unk8;
+        D_8019D95C[0]->unk8 += sizeof(Mode8005E758);
+        if (D_8019D95C[0]->unk8 > D_8019D95C[0]->unk4) {
+            return;
+        }
+        SetDrawMode(mode, 0, 0, (arg9 & 3) << 5, NULL);
+        mode->tag.addr = *ot;
+        *ot = (*ot & 0xFF000000) | ((u32)mode & 0xFFFFFF);
+    }
+}
+
+void func_8005DFF8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s32 arg5, s32 arg6) {
+    Obj8005DFF8 *p;
+    Mode8005E758 *mode;
+    u32 *ot;
+
+    ot = &D_8019D960.unk0[arg5];
+    p = (Obj8005DFF8 *)D_8019D95C[0]->unk8;
+    D_8019D95C[0]->unk8 += sizeof(Obj8005DFF8);
+    if (D_8019D95C[0]->unk8 > D_8019D95C[0]->unk4) {
+        return;
+    }
+    p->unk4.w = *arg4;
+    p->unk8 = p->unk10 = arg0;
+    p->unkC = p->unk14 = arg2;
+    p->unkA = p->unkE = arg1;
+    p->unk12 = p->unk16 = arg3;
+    p->tag.len = 5;
+    p->unk4.c.code = 0x28;
+    if (arg6 != -1) {
+        p->unk4.c.code = 0x2A;
+    }
+    p->tag.addr = *ot;
+    *ot = (*ot & 0xFF000000) | ((u32)p & 0xFFFFFF);
+    if (arg6 != -1) {
+        mode = (Mode8005E758 *)D_8019D95C[0]->unk8;
+        D_8019D95C[0]->unk8 += sizeof(Mode8005E758);
+        if (D_8019D95C[0]->unk8 > D_8019D95C[0]->unk4) {
+            return;
+        }
+        SetDrawMode(mode, 0, 0, (arg6 & 3) << 5, NULL);
+        mode->tag.addr = *ot;
+        *ot = (*ot & 0xFF000000) | ((u32)mode & 0xFFFFFF);
+    }
+}
 
 u8 *func_8005E19C(u8 *arg0, u8 *arg1) {
     arg1[0] = *arg0++;
