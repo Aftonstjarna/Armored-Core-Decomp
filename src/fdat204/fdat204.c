@@ -6158,7 +6158,21 @@ void func_8006C898(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8006C904);
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8006CBD4);
+void *func_8006CBD4(s32 arg0, Sub8004DE88 *arg1, s32 arg2, s32 arg3, void *arg4) {
+    D_8008CA44 = arg0;
+    D_8008CA3C = *arg1;
+    D_8008CA2C = arg2;
+    D_8008CA30 = arg3;
+    D_8008CA14 = D_801AB748;
+    D_8008CA20 = 2;
+    D_8008CA18 = D_801AB468;
+    D_8008CA1C = D_801D4488;
+    D_8008CA28 = 0x200;
+    D_8008CA24 = (s16)D_801AB668;
+    D_8008CA34 = (arg2 >> 1) * (arg2 >> 1);
+    D_8008CA38 = (arg3 >> 1) * (arg3 >> 1);
+    return func_8006C904(arg4);
+}
 
 void func_8006CCB8(void) {
     Elem8006CCB8 *p;
@@ -6184,7 +6198,28 @@ void func_8006CD54(void) {
     func_8006CCFC();
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8006CD74);
+Elem8006CD74 *func_8006CD74(s32 arg0) {
+    Elem8006CD74 *p;
+    Elem8006CD74 *best;
+    s32 min;
+    s32 dist;
+
+    min = 0x7FFFFFFF;
+    best = NULL;
+    for (p = (Elem8006CD74 *)D_801EC494; p->unk0 != NULL; p++) {
+        if (((p->unk0->unkE & 7) & arg0) == 0) {
+            dist = abs(p->unkC.unk0) + abs(p->unkC.unk2) + abs(p->unkC.unk4) - ((p->unk0->unk12 & 7) << 6);
+            if (dist < min) {
+                min = dist;
+                best = p;
+            }
+        }
+    }
+    if (best != NULL) {
+        func_8006EBF0(&best->unkC, &best->unk14, best->unk4->unk16);
+    }
+    return best;
+}
 
 void func_8006CE6C(u32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 n;
@@ -6263,7 +6298,31 @@ void func_8006D130(u32 *arg0, s16 arg1, s16 arg2, u32 *arg3) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8006D1D0);
+void func_8006D1D0(Sub8004DE88 *arg0, void *arg1) {
+    Obj8006D1D0 *sp;
+    Tbl8006D1D0 *tbl;
+    u32 *xBuf;
+    u32 *yBuf;
+    u32 *dst;
+    s32 tmp;
+    s32 n;
+
+    sp = (Obj8006D1D0 *)arg1;
+    tbl = (Tbl8006D1D0 *)&D_801EC490;
+    tmp = tbl->unk0;
+    sp->unk40 = tmp;
+    sp->unk44 = 0x10 - tmp;
+    func_8006D130(tbl->unk1C20[0], arg0[0].unk0, arg0[1].unk0, sp->unk80);
+    func_8006D130(tbl->unk1C20[1], arg0[0].unk2, arg0[1].unk2, sp->unkC0);
+    func_8006D130(tbl->unk1C20[2], arg0[0].unk4, arg0[1].unk4, sp->unk0);
+    xBuf = sp->unk80;
+    yBuf = sp->unkC0;
+    dst = sp->unk0;
+    n = tbl->unk0;
+    do {
+        *dst++ &= *xBuf++ & *yBuf++;
+    } while (--n != 0);
+}
 
 INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8006D2A8);
 
