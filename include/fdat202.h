@@ -27,6 +27,21 @@ typedef struct Sub8004ECA8 {
     u16 unkC[1];
 } Sub8004ECA8;
 
+typedef struct Sub8004E98C {
+    u16 unk0;
+    u16 unk2;
+} Sub8004E98C;
+
+typedef struct Sub8004EA3C {
+    s16 unk0;
+    s16 unk2;
+} Sub8004EA3C;
+
+typedef struct Sub8004CF7C {
+    Sub8004DE88 unk0;
+    Sub8004DE88 unk8;
+} Sub8004CF7C;
+
 typedef struct Sub8007618C {
     u8 unk0;
     u8 unk1;
@@ -48,6 +63,11 @@ typedef struct Sub8007618C {
     Sub8004EFB8 unk38;
     Sub8004EFB8 unk40;
     Sub8004EFB8 unk48;
+    u8 _pad50[0x4];
+    u8 unk54;
+    u8 unk55;
+    Sub8004EA3C unk56[4];
+    u8 _pad66[0x2];
 } Sub8007618C;
 
 typedef struct Sub80075350 {
@@ -96,7 +116,6 @@ typedef struct Obj8007618C {
     void (*unk5C)();
     s32 unk60;
     Sub8007618C unk64;
-    u8 _padB4[0x18];
     Sub8004DE88 unkCC;
     u8 _padD4[0x8];
     Sub80076548 unkDC;
@@ -2420,6 +2439,11 @@ void SsVabTransCompleted(s32 arg0);
 void SsVabClose(s16 arg0);
 extern Sub8004CF0C D_80042086[];
 void SsUtKeyOffV(s16 arg0);
+s16 SsUtKeyOnV(s16 voice, s16 vabId, s16 prog, s16 tone, s16 note, s16 fine, s16 voll, s16 volr);
+void SpuGetAllKeysStatus(u8 *arg0);
+void func_80014B74(Sub8004DE88 *arg0, Sub8004DE88 *arg1, Sub8004DE88 *arg2);
+void func_8004CF7C(Sub8004CF7C *arg0);
+void func_8004D424(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_8004D178(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 extern Elem8004CF0C D_80041DE0[];
 void func_8004CE88(void);

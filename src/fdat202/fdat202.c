@@ -186,7 +186,22 @@ void func_8004CE44(s32 arg0, Sub8004DE88 *arg1, s32 arg2, s32 arg3) {
     func_8004CC30(arg0, NULL, arg1, (s16)arg2, 0x1F40, 0x2710, arg3);
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8004CE88);
+void func_8004CE88(void) {
+    u8 *status;
+    Elem8004CF0C *p;
+    s32 i;
+    s8 voice;
+
+    status = (u8 *)0x1F800000;
+    SpuGetAllKeysStatus(status);
+    p = D_80041DE0;
+    for (i = 0x16; i != -1; p++, i--) {
+        voice = p->unk2;
+        if (voice != -1 && p->unk0 == 0 && status[voice] == 0) {
+            p->unk2 = -1;
+        }
+    }
+}
 
 void func_8004CF0C(Elem8004CF0C *arg0) {
     s32 unused[2];
@@ -199,7 +214,13 @@ void func_8004CF0C(Elem8004CF0C *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8004CF7C);
+void func_8004CF7C(Sub8004CF7C *arg0) {
+    Sub8004CF7C *dst;
+
+    dst = (Sub8004CF7C *)&D_80041B90;
+    dst->unk0 = arg0->unk0;
+    func_80014B74(&arg0->unk0, &arg0->unk8, &dst->unk8);
+}
 
 void func_8004CFC8(s32 arg0, s32 arg1) {
     func_8004D178(arg0, 0, arg1, arg1, 0);
@@ -217,7 +238,18 @@ INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8004D044);
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8004D178);
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8004D424);
+void func_8004D424(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    s32 note;
+
+    arg3 += 0x3C0;
+    note = arg3 >> 4;
+    if (note < 0) {
+        note = 0;
+    } else if (note >= 0x80) {
+        note = 0x7F;
+    }
+    SsUtKeyOnV(0x17, D_80041BD0[arg4].unk0, (arg0 >> 4) + 4, arg0 & 0xF, note, (arg3 & 0xF) * 8, arg1, arg2);
+}
 
 void func_8004D4C8(void) {
     Elem8004CF0C *p;
@@ -381,11 +413,64 @@ INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8004E06C);
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8004E22C);
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8004E98C);
+void func_8004E98C(Sub8007618C *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    if (arg0->unk0 != arg1) {
+        Sub8004ECA8 *tbl;
+        Sub8004E98C *entry;
+        s32 off;
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8004EA3C);
+        tbl = arg0->unk1C;
+        off = tbl->unkC[arg1] + 0xC;
+        entry = (Sub8004E98C *)((s32)tbl + off);
+        arg0->unk6 = entry->unk0 >> 2;
+        arg0->unk8 = entry->unk2 >> 2;
+        arg0->unkE = arg3;
+    set_anim:
+        arg0->unk0 = arg1;
+        arg0->unkC = arg2;
+        if (arg2 >= 0) {
+            arg0->unkA = 0;
+        } else {
+            Sub8004ECA8 *tbl2;
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8004EA98);
+            tbl2 = arg0->unk1C;
+            arg0->unkA = ((Elem8004ECA8 *)(tbl2->unkC[arg0->unk0] + (s32)tbl2))->unk10 - 1;
+        }
+        arg0->unk55 = 0;
+        arg0->unk54 = 0;
+    } else if (arg0->unkC != arg2) {
+        goto set_anim;
+    }
+}
+
+void func_8004EA3C(Sub8007618C *arg0, s32 arg1, s32 arg2) {
+    Sub8004EA3C *dst;
+    Sub8004EA3C *src;
+    s32 n;
+
+    n = arg1;
+    dst = arg0->unk56;
+    src = (Sub8004EA3C *)arg2;
+    arg0->unk54 = n;
+    arg0->unk55 = 0;
+    if (n == 0xFF) {
+        n = 1;
+    }
+    while (--n != -1) {
+        *dst++ = *src++;
+    }
+}
+
+void func_8004EA98(Sub8007618C *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    if (arg0->unk0 != arg1) {
+        arg0->unkE = arg3;
+    set_anim:
+        arg0->unk0 = arg1;
+        arg0->unkC = arg2;
+    } else if (arg0->unkC != arg2) {
+        goto set_anim;
+    }
+}
 
 s32 func_8004EAD0(Sub8007618C *arg0) {
     return arg0->unkA == 0;
@@ -393,9 +478,29 @@ s32 func_8004EAD0(Sub8007618C *arg0) {
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8004EADC);
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8004EBF8);
+s32 func_8004EBF8(Sub8007618C *arg0) {
+    Sub8004ECA8 *tbl;
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8004EC4C);
+    if (arg0->unkC > 0) {
+        tbl = arg0->unk1C;
+        return arg0->unkA >= ((Elem8004ECA8 *)(tbl->unkC[arg0->unk0] + (s32)tbl))->unk10 - 1;
+    }
+    return arg0->unkA < 1;
+}
+
+void func_8004EC4C(Sub8007618C *arg0) {
+    Sub8004ECA8 *tbl;
+    s32 max;
+
+    tbl = arg0->unk1C;
+    max = ((Elem8004ECA8 *)(tbl->unkC[arg0->unk0] + (s32)tbl))->unk10;
+    arg0->unkA += arg0->unkC;
+    if (arg0->unkA >= max) {
+        arg0->unkA -= max;
+    } else if (arg0->unkA < 0) {
+        arg0->unkA += max;
+    }
+}
 
 void func_8004ECA8(Sub8007618C *arg0) {
     s16 step;
