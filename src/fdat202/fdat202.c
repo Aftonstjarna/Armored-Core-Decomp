@@ -1022,7 +1022,25 @@ s32 func_800537FC(Obj80053908 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return ret;
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80053848);
+void func_80053848(u16 arg0, Obj80053908 *arg1) {
+    u16 count;
+    u32 size;
+    Obj80053908 *sub;
+
+    count = arg1->unk0;
+    arg1 = (Obj80053908 *)((u8 *)arg1 + 4);
+    while (count-- != 0) {
+        size = arg1->unk0;
+        if (size >= 5) {
+            D_801A5F28.unkC[arg0] = arg1;
+            sub = (Obj80053908 *)((u8 *)arg1 + arg1->unk8);
+            D_801A5F28.unk8 = (Blk80055A24 *)sub;
+            func_800574D8(sub);
+        }
+        arg1 = (Obj80053908 *)((u8 *)arg1 + size);
+        arg0++;
+    }
+}
 
 void func_80053908(u16 arg0, Obj80053908 *arg1) {
     D_801A5F34[arg0] = arg1;
@@ -1031,7 +1049,47 @@ void func_80053908(u16 arg0, Obj80053908 *arg1) {
     func_800574D8(arg1);
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80053950);
+void func_80053950(u16 *arg0, Elem8005460C *arg1) {
+    s32 count;
+    s32 cmd;
+    s32 idx;
+    s32 sub;
+    s32 val;
+    Elem8005460C *elem;
+
+    count = *arg0++;
+    for (count--; count != -1; count--) {
+        cmd = *arg0++;
+        idx = cmd >> 8;
+        sub = (cmd >> 4) & 0xF;
+        cmd &= 0xF;
+        elem = &arg1[idx];
+        switch (cmd) {
+        case 2:
+            elem->unk12 = *arg0++;
+            break;
+        case 3:
+            val = *arg0++;
+            if (val != 0xFFFF) {
+                elem->unk48 = &arg1[val];
+            }
+            break;
+        case 8:
+            switch (sub) {
+            case 0:
+                elem->unk12 = -2;
+                elem->unk48 = NULL;
+                elem->unk26 &= ~3;
+                break;
+            case 1:
+                elem->unk12 = -1;
+                elem->unk26 = 0;
+                break;
+            }
+            break;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80053A54);
 
@@ -1738,7 +1796,36 @@ void func_80055FD8(Obj80055EB8 *arg0, Sub80055EB8 *arg1, s32 arg2, s32 arg3, s32
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_800560F4);
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80056304);
+void func_80056304(Scr800564AC *arg0, s32 arg1) {
+    s32 count;
+    s32 step;
+    s32 acc;
+    s32 err;
+    Elem80056304 *p;
+
+    count = arg0->unk80;
+    p = (Elem80056304 *)arg0->unk88;
+    if (count < arg1) {
+        step = arg1 / count;
+        acc = 0;
+        for (count--; count != -1; count--, p++) {
+            p->unkC = acc + func_80014D78(step);
+            acc += step;
+        }
+    } else {
+        err = count >> 1;
+        acc = 0;
+        for (count--; count != -1; count--, p++) {
+            p->unkC = acc;
+            err -= arg1;
+            if (err <= 0) {
+                err += arg0->unk80;
+                acc++;
+            }
+        }
+    }
+    p->unkC = -1;
+}
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_800563DC);
 
@@ -1841,7 +1928,22 @@ s32 func_800564AC(Obj80055A24 *arg0, s32 arg1, Sub8004DE88 *arg2, Sub8004DE88 *a
     return 1;
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80056958);
+void func_80056958(void) {
+    Elem80056958 *src;
+    Elem80056A54 *dst;
+    s32 i;
+
+    src = D_800B1248;
+    dst = D_801AC964;
+    for (i = 0x1F; i != -1; i--) {
+        dst->unk50 = src->unk14;
+        dst->unk0 = src->unk0;
+        dst->unk62 = src->unk26;
+        dst->unk66 = src->unk2A;
+        src++;
+        dst++;
+    }
+}
 
 void func_80056A54(void) {
     Elem80056A54 *p;
@@ -1950,7 +2052,28 @@ void func_80057288(void) {
     D_801AE82C.unk304 = 0;
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_800572A8);
+void func_800572A8(void) {
+    s32 size1;
+    s32 size2;
+    u8 *p;
+
+    size1 = 0x1C000;
+    size2 = 0x1E000;
+    p = D_8014C7C8;
+    D_801A5F20 = p;
+    D_801A5E90 = p;
+    D_801A5E94 = p + size1;
+    p += size2;
+    D_801A5F10 = p;
+    D_801A5F14 = p + size1;
+    D_801A5E1C = D_801887C8;
+    D_801A5E9C = D_801907C8;
+    D_801A5EB6 = 1;
+    D_801A5E36 = 1;
+    D_801A5EB8 = 1;
+    D_801A5E38 = 1;
+    func_8001604C(&D_800A1228, 0x10000);
+}
 
 void func_80057360(void) {
     SetGeomOffset(0xA0, 0x78);
