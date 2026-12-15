@@ -669,7 +669,14 @@ typedef struct Sub80073104 {
 } Sub80073104;
 
 typedef struct Elem800730DC {
-    u8 _pad0[0x10];
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+    s16 unk8;
+    s16 unkA;
+    s16 unkC;
+    s16 unkE;
     s16 unk10;
     s16 unk12;
     s16 unk14;
@@ -690,7 +697,9 @@ typedef struct Elem800730DC {
     u32 unk30_12 : 1;
     u32 unk30_13 : 1;
     u32 unk30_14 : 1;
-    u32 unk30_15 : 13;
+    u32 unk30_15 : 1;
+    u32 unk30_16 : 1;
+    u32 unk30_17 : 11;
     u32 unk30_28 : 4;
     u32 unk34_0 : 12;
     u32 unk34_12 : 12;
@@ -1334,6 +1343,31 @@ typedef struct Obj80062090 {
     u8 _padE[0x2];
 } Obj80062090;
 
+typedef struct Elem800658B8 {
+    Elem800730DC *unk0;
+    s16 unk4;
+    s16 unk6;
+    s16 unk8;
+    s16 unkA;
+    s16 unkC;
+    s16 unkE;
+    s16 unk10;
+    u8 _pad12[0x2];
+    s16 unk14;
+    s16 unk16;
+    s16 unk18;
+    u8 _pad1A[0x2];
+    s16 unk1C;
+    s16 unk1E;
+    s16 unk20;
+    u8 _pad22[0x2];
+    s32 unk24;
+    u8 _pad28[0x2];
+    u16 unk2A;
+    s16 unk2C;
+    u8 _pad2E[0x2];
+} Elem800658B8;
+
 typedef struct Obj80057A00 {
     u32 *unk0;
     u8 _pad4[0x4];
@@ -1358,6 +1392,9 @@ typedef struct Obj80057A00 {
     Mat80058B04 unk78A4;
     u8 _pad78C4[0x40];
     Obj80062090 unk7904[0x100];
+    Elem800658B8 unk8904[16];
+    Elem800658B8 *unk8C04;
+    s32 unk8C08;
 } Obj80057A00;
 
 typedef struct Model80067EBC {
@@ -2100,31 +2137,6 @@ typedef union Prim80064684 {
     Gt480064684 g4;
 } Prim80064684;
 
-typedef struct Elem800658B8 {
-    Elem800730DC *unk0;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    u8 _pad12[0x2];
-    s16 unk14;
-    s16 unk16;
-    s16 unk18;
-    u8 _pad1A[0x2];
-    s16 unk1C;
-    s16 unk1E;
-    s16 unk20;
-    u8 _pad22[0x2];
-    s32 unk24;
-    u8 _pad28[0x2];
-    u16 unk2A;
-    s16 unk2C;
-    u8 _pad2E[0x2];
-} Elem800658B8;
-
 typedef struct Tbl800658B8 {
     Elem800658B8 unk0[16];
     s32 unk300;
@@ -2699,7 +2711,7 @@ extern u8 D_8019F518;
 extern Elem800835A0 D_801AEB3C[0x100];
 extern Elem80085580 D_80090364[];
 void LoadAverageCol(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, u8 *arg4);
-void func_80056B54(s32 arg0, Obj80085580 *arg1, s32 arg2, s32 arg3, s32 arg4, u8 *arg5, s32 arg6);
+void func_80056B54(s32 arg0, Obj80085580 *arg1, s32 arg2, s32 arg3, s32 arg4, u8 *arg5, ...);
 s32 func_80083738(Obj80085580 *arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, u8 *arg5, u8 *arg6, s32 arg7);
 Sub80085580 *func_8008589C(s32 arg0, Obj80085580 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 s32 func_8006D534(s32 arg0, s32 arg1, s32 arg2, Sub8004DE88 *arg3);
@@ -3106,7 +3118,13 @@ extern u8 *D_801A5F20;
 void func_8001604C(Obj80015E48 *arg0, s32 arg1);
 void func_80053848(u16 arg0, Obj80053908 *arg1);
 void func_80056958(void);
+void func_8005A57C(s32 arg0, s32 arg1);
+void MulMatrix2(Sub8006F234 *m0, Sub8006F234 *m1);
+void func_80062974(Elem800730DC *arg0, s32 arg1);
+void func_80062B04(void);
 void func_80062BD8(s32 arg0);
+void func_8006D39C(Elem800730DC *arg0);
+void func_8006DD00(Sub8004DE88 *arg0, s32 arg1);
 void func_80084314();
 
 #endif /* FDAT202_H */
