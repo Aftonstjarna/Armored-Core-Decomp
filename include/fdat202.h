@@ -732,7 +732,8 @@ typedef struct Elem800730DC {
     u32 unk30_14 : 1;
     u32 unk30_15 : 1;
     u32 unk30_16 : 1;
-    u32 unk30_17 : 11;
+    u32 unk30_17 : 7;
+    u32 unk30_24 : 4;
     u32 unk30_28 : 4;
     u32 unk34_0 : 12;
     u32 unk34_12 : 12;
@@ -1014,7 +1015,44 @@ typedef struct Obj80071610 {
     u32 unkAC_31 : 1;
     u8 _padB0[0x10];
     Sub8004DE88 *unkC0[4];
+    u8 _padD0[0x2C];
+    s16 unkFC;
+    s16 unkFE;
+    s16 unk100;
+    s16 unk102;
+    s16 unk104;
+    s16 unk106;
+    s16 unk108;
+    s16 unk10A;
+    s16 unk10C;
+    s16 unk10E;
+    s16 unk110;
+    s16 unk112;
+    s16 unk114;
 } Obj80071610;
+
+typedef struct Obj8006EE8C {
+    u8 _pad0[0x64];
+    Sub8004DE88 unk64;
+    Sub8004DE88 unk6C;
+    u8 _pad74[0x20];
+    Sub80071610 *unk94;
+    u8 _pad98[0x4];
+    u32 unk9C;
+    u8 _padA0[0x8];
+    u32 unkA8_0 : 3;
+    u32 unkA8_3 : 12;
+    u32 unkA8_15 : 4;
+    u32 unkA8_19 : 12;
+    u32 unkA8_31 : 1;
+    u32 unkAC_0 : 3;
+    u32 unkAC_3 : 12;
+    u32 unkAC_15 : 4;
+    u32 unkAC_19 : 12;
+    u32 unkAC_31 : 1;
+    u8 _padB0[0x10];
+    Sub8004DE88 *unkC0[4];
+} Obj8006EE8C;
 
 typedef struct Obj80073170 {
     Elem800736AC unk0[0x200];
@@ -1433,6 +1471,13 @@ typedef struct Obj80057A00 {
     s32 unk8C08;
 } Obj80057A00;
 
+typedef struct Elem80062974 {
+    Sub8004F1D4 unk0;
+    s16 unk6;
+    u16 unk8;
+    s16 unkA;
+} Elem80062974;
+
 typedef struct Model80067EBC {
     u8 _pad0[0x4];
     u16 unk4;
@@ -1441,7 +1486,8 @@ typedef struct Model80067EBC {
     u8 _padC[0x4];
     u32 *unk10;
     u16 unk14;
-    u8 _pad16[0x6];
+    u8 _pad16[0x2];
+    Elem80062974 *unk18;
 } Model80067EBC;
 
 typedef struct Bank80067EBC {
@@ -3427,5 +3473,10 @@ void func_8001462C(Sub8006F234 *arg0, Sub8004DE88 *arg1);
 void func_8005E604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, Word80057A00 *arg4, Word80057A00 *arg5, Word80057A00 *arg6, Word80057A00 *arg7, s32 arg8, s32 arg9);
 void func_8005E7D8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, Word80057A00 *arg4, s32 arg5, s32 arg6);
 void func_8005E9A8(Sub8007BA2C *arg0, Sub8005E9A8 *arg1, Word80057A00 *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+extern u8 *D_8008E4A0[][4];
+void func_8001380C(Sub8004F1D4 *arg0, Sub8004DE88 *arg1, s32 arg2);
+s32 func_8006EB10(Sub8004DE88 *arg0, Obj8006EE8C *arg1);
+s32 func_8006EE8C(Obj8006EE8C *arg0);
+void func_80071244(Obj80071610 *arg0, s16 arg1, s16 arg2);
 
 #endif /* FDAT202_H */
