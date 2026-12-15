@@ -122,7 +122,17 @@ typedef struct Elem80053658 {
 
 typedef struct Elem80056180 {
     u8 unk0;
-    u8 _pad1[0x17];
+    u8 unk1;
+    u8 unk2;
+    u8 unk3;
+    s16 unk4;
+    s16 unk6;
+    s16 unk8;
+    s16 unkA;
+    s16 unkC;
+    u8 _padE[0x2];
+    u32 *unk10;
+    u32 *unk14;
 } Elem80056180;
 
 typedef struct Elem8006E698 {
@@ -1451,7 +1461,9 @@ typedef struct Draw8005C910 {
     Rot8005BAA8 unk72CC;
     s32 unk72E0[3];
     s32 unk72EC[3];
-    u8 _pad72F8[0x24];
+    u8 _pad72F8[0x4];
+    Rot8005BAA8 unk72FC;
+    u8 _pad7310[0xC];
     Mat8005BAA8 unk731C[4];
     Mat8005BAA8 unk739C[4];
     Rot8005BAA8 unk741C;
@@ -1689,8 +1701,9 @@ typedef struct Sub80073508 {
 } Sub80073508;
 
 typedef struct Tmd8005C910 {
-    u8 _pad0[0x8];
-    s32 unk8;
+    u32 unk0;
+    u8 _pad4[0x4];
+    u32 unk8;
     Part8005C910 unkC[1];
 } Tmd8005C910;
 
@@ -3391,7 +3404,7 @@ s32 func_8005B7D4(Sub8004F1D4 *arg0);
 void func_8005EB3C(Sub8004F1D4 *arg0, Sub8004F1D4 *arg1, Elem800602C8 *arg2, Pair800602C8 *arg3, s32 arg4);
 void func_8005F1E8(Sub8004F1D4 *arg0, Elem800602C8 *arg1, Pair800602C8 *arg2, s32 arg3, s32 arg4);
 void func_8005F7AC(Sub8004F1D4 *arg0, Sub8004F1D4 *arg1, Sub8004F1D4 *arg2, s32 arg3);
-void func_8005CCB4(u16 arg0, u16 arg1, Sub8004F1D4 *arg2, Sub8004DE88 *arg3, Sub8004DE88 *arg4, Sub8004DE88 *arg5, s32 arg6, s32 arg7);
+void func_8005CCB4(s32 arg0, s32 arg1, Sub8004F1D4 *arg2, Sub8004DE88 *arg3, Sub8004DE88 *arg4, Sub8004DE88 *arg5, s32 arg6, s32 arg7);
 void func_8005F464(Sub8004F1D4 *arg0, Elem800602C8 *arg1, s32 arg2, s32 arg3, s32 arg4);
 extern Obj80015E48 D_8009D348;
 void *func_8001606C(Obj80015E48 *arg0, s32 arg1, void *arg2, s32 arg3);
@@ -3643,5 +3656,10 @@ typedef struct Obj80050490 {
 
 extern s32 D_800AD958;
 s32 func_8004FE38(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5, s32 *arg6, s32 *arg7, s32 *arg8);
+u32 *func_80016190(s32 arg0);
+void StoreImage(s16 *arg0, u32 *arg1);
+void ApplyMatrix(Rot8005BAA8 *arg0, Sub8004DE88 *arg1, s32 *arg2);
+void RotMatrixYXZ(Sub8004DE88 *arg0, Mat8005BAA8 *arg1);
+void func_8001462C(Mat8005BAA8 *arg0, Sub8004DE88 *arg1);
 
 #endif /* FDAT204_H */
