@@ -384,7 +384,16 @@ typedef struct Obj8008B320 {
 } Obj8008B320;
 
 typedef struct Elem80052338 {
-    u8 _pad0[0x10];
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+    s16 unk8;
+    s16 unkA;
+    u8 unkC;
+    u8 unkD;
+    u8 unkE;
+    u8 unkF;
     s32 unk10;
 } Elem80052338;
 
@@ -827,10 +836,12 @@ typedef union Prm8006131C {
 typedef struct Elem800835A0 {
     Sub8004F1D4 unk0;
     s16 unk6;
-    u8 _pad8[0x6];
+    s32 unk8;
+    u8 _padC[0x2];
     s16 unkE;
     u8 unk10;
-    u8 _pad11[0x3];
+    u8 _pad11[0x1];
+    s16 unk12;
     void (*unk14)();
     u8 _pad18[0xA0];
     Prm8006131C unkB8;
@@ -3047,5 +3058,13 @@ s32 func_8004C25C(void);
 void func_8004D558(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_8004EADC(Sub8007618C *arg0);
 void func_80060B54(Sub8007BA2C *arg0, Elem8006131C *arg1, s32 arg2, s32 *arg3, s32 arg4, s32 arg5);
+extern s32 D_8008D934;
+extern s32 D_8008DA20;
+extern Elem8006131C D_8008EFFC;
+s32 func_80016A84(s32 arg0);
+void func_800501DC(Elem800835A0 *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 arg4, s32 arg5);
+void func_80052440(Elem80052338 *arg0);
+void func_80062BD8(s32 arg0);
+void func_80084314();
 
 #endif /* FDAT202_H */
