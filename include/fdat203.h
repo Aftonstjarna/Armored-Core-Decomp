@@ -17,6 +17,11 @@ typedef struct Sub8004EE14 {
     u16 unkC[1];
 } Sub8004EE14;
 
+typedef struct Sub8004EC58 {
+    s16 unk0;
+    s16 unk2;
+} Sub8004EC58;
+
 typedef struct Elem8004F1D4 {
     s16 unk0;
     u8 _pad2[0x6];
@@ -45,6 +50,11 @@ typedef struct Obj8004EE14 {
     u8 _pad1A[0x2];
     Sub8004EE14 *unk1C;
     Elem8004F1D4 unk20[6];
+    u8 _pad50[0x4];
+    u8 unk54;
+    u8 unk55;
+    Sub8004EC58 unk56[4];
+    u8 _pad66[0x2];
 } Obj8004EE14;
 
 typedef struct Elem8004EE14 {
@@ -126,7 +136,6 @@ typedef struct Obj800732FC {
     void (*unk5C)();
     s32 unk60;
     Obj8004EE14 unk64;
-    u8 _padB4[0x18];
     Sub8004DE88 unkCC;
     u8 _padD4[0x34];
     s16 unk108;
@@ -3217,5 +3226,7 @@ void func_8007A4F8(struct Obj800732FC *arg0, s32 arg1, s32 arg2);
 s32 func_8007DA1C(Obj80073138 *arg0);
 void func_80078344();
 void func_800789D8();
+void SpuGetAllKeysStatus(u8 *status);
+void func_80014B74(Sub8004DE88 *arg0, Sub8004DE88 *arg1, Sub8004DE88 *arg2);
 
 #endif /* FDAT203_H */
