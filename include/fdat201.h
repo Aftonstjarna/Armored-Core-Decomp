@@ -3262,7 +3262,7 @@ extern u32 *D_801F36D8;
 extern s32 D_801BC480;
 void func_80078A38(Obj8004DEB0 *arg0);
 Obj8007BCE8 *func_8007BCE8(u8 arg0);
-void func_800788C8(s16 arg0, u8 arg1);
+void func_800788C8(s16 arg0, s16 arg1);
 extern u8 D_80031A5D;
 extern u16 D_800B8228[];
 extern Tbl80078D84 D_800BCAB0[];
@@ -3487,5 +3487,10 @@ typedef struct Sub80072134 {
 extern Sub80072134 D_801BCEEC;
 extern Sub80072134 D_801D6344;
 void SetDefDrawEnv(Sub80072134 *env, s32 x, s32 y, s32 w, s32 h);
+typedef struct Obj800788C8 {
+    u8 _pad0[0x8];
+    s32 unk8;
+    u32 unkC[1];
+} Obj800788C8;
 
 #endif /* FDAT201_H */
