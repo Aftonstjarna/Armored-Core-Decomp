@@ -282,7 +282,8 @@ typedef struct Obj80077EAC {
     s16 unk2A;
     s16 unk2C;
     s16 unk2E;
-    u8 _pad30[0x1C];
+    s16 unk30[4];
+    u8 _pad38[0x14];
     Sub80078460 *unk4C;
     u8 _pad50[0x30];
     Obj8008166C *unk80;
@@ -435,7 +436,8 @@ typedef struct Obj8004DE88 {
 } Obj8004DE88;
 
 typedef struct Obj80052658 {
-    u8 _pad0[0x5];
+    u32 unk0;
+    u8 _pad4[0x1];
     u8 unk5;
     u8 _pad6[0x2];
     s32 unk8;
@@ -913,10 +915,12 @@ typedef union Prm800602C8 {
 typedef struct Elem80081FD0 {
     Sub8004F1D4 unk0;
     s16 unk6;
-    u8 _pad8[0x6];
+    u32 unk8;
+    u8 _padC[0x2];
     s16 unkE;
     u8 unk10;
-    u8 _pad11[0x3];
+    u8 _pad11[0x1];
+    s16 unk12;
     void (*unk14)();
     u8 _pad18[0xA0];
     Prm800602C8 unkB8;
@@ -981,7 +985,14 @@ typedef struct Sub8007229C {
 } Sub8007229C;
 
 typedef struct Elem8007229C {
-    u8 _pad0[0x10];
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+    s16 unk8;
+    s16 unkA;
+    s16 unkC;
+    u8 _padE[0x2];
     s16 unk10;
     s16 unk12;
     s16 unk14;
@@ -1002,7 +1013,9 @@ typedef struct Elem8007229C {
     u32 unk30_12 : 1;
     u32 unk30_13 : 1;
     u32 unk30_14 : 1;
-    u32 unk30_15 : 13;
+    u32 unk30_15 : 1;
+    u32 unk30_16 : 1;
+    u32 unk30_17 : 11;
     u32 unk30_28 : 4;
     u32 unk34_0 : 12;
     u32 unk34_12 : 12;
@@ -1025,7 +1038,7 @@ typedef struct Elem80016D64 {
 } Elem80016D64;
 
 typedef struct Elem80051FF8 {
-    u8 _pad0[0x2];
+    s16 unk0;
     s16 unk2;
     u16 unk4;
     u16 unk6;
@@ -3299,5 +3312,12 @@ extern Elem80083D84 D_8008C1E6[];
 extern volatile u8 D_8004A28C[];
 extern Elem8004D658 D_80042A86[4];
 s32 func_8004CCC0(Obj8004F0B8 *arg0, Elem8004D004 *arg1, s32 arg2, s32 arg3, s32 arg4);
+extern s32 D_800893E0[];
+extern Elem800602C8 D_8008AB18[];
+extern s32 D_800894C4[];
+void func_80082D70(void);
+void func_800505E8(Elem80081FD0 *arg0, void *arg1, void *arg2, void *arg3, s32 arg4, s32 arg5);
+void RotTrans(s16 *arg0, VECTOR *arg1, s32 *arg2);
+void func_8006CFDC(Obj8006CF18 *arg0, s32 arg1);
 
 #endif /* FDAT204_H */
