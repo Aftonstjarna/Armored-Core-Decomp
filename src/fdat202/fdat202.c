@@ -18,7 +18,16 @@ void func_8004C234(void) {
     func_800309A8(4, 0, NULL);
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8004C25C);
+s32 func_8004C25C(void) {
+    D_8008D91C = func_8001628C();
+    while (D_8004A28C[0] != 'R' && D_8004A28C[7] != 'C') {
+        if (func_80016278(D_8008D91C) >= 300) {
+            D_8008D920 = 1;
+            return 0;
+        }
+    }
+    return 1;
+}
 
 void func_8004C318(s32 arg0) {
     D_8019F524 = arg0;
@@ -272,7 +281,36 @@ void func_8004D4C8(void) {
     func_8004CE88();
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8004D558);
+void func_8004D558(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    Elem8004D558 *p;
+    s32 i;
+    s32 sum;
+
+    sum = arg2 + arg3;
+    p = D_80042A86;
+    for (i = 4; i != 0; p++, i--) {
+        if (p->unk0 == arg0 && p->unk2 == arg1) {
+            if (p->unk4 + p->unk5 < sum) {
+                goto write_vol;
+            }
+            return;
+        }
+    }
+    p = D_80042A86;
+    for (i = 4; i != 0; i--, p++) {
+        if (p->unk0 == -1) {
+            goto found_empty;
+        }
+    }
+    return;
+found_empty:
+    p->unk0 = arg0;
+    p->unk2 = arg1;
+write_vol:
+    p->unk4 = arg2;
+    p->unk5 = arg3;
+    p->unk6 = arg4;
+}
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8004D610);
 
@@ -476,7 +514,54 @@ s32 func_8004EAD0(Sub8007618C *arg0) {
     return arg0->unkA == 0;
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8004EADC);
+s32 func_8004EADC(Sub8007618C *arg0) {
+    Sub8004ECA8 *tbl;
+    Entry8004EADC *entry;
+    Sub8004EADC *sub;
+    Key8004EADC *key;
+    s32 off;
+    s32 max;
+    s32 mid;
+    s32 count;
+    s32 prev;
+    s32 cur;
+    s32 i;
+
+    tbl = arg0->unk1C;
+    off = tbl->unkC[arg0->unk0] + 0xC;
+    entry = (Entry8004EADC *)((s32)tbl + off);
+    sub = &entry->unk4;
+    max = sub->unk0;
+    mid = (max + 1) >> 1;
+    count = sub->unk2;
+    if (arg0->unkC > 0) {
+        key = sub->unk4;
+        prev = 0;
+        for (i = 0; i < count; i++, key++) {
+            cur = key->unk0;
+            if (cur >= mid) {
+                return arg0->unkA >= prev && arg0->unkA <= cur;
+            }
+            prev = cur;
+        }
+        return 0;
+    } else if (arg0->unkC < 0) {
+        Key8004EADC *end;
+
+        end = &sub->unk4[count];
+        key = end - 1;
+        prev = max;
+        for (i = 0; i < count; i++, key--) {
+            cur = key->unk0;
+            if (cur <= max) {
+                return arg0->unkA <= prev && arg0->unkA >= cur;
+            }
+            prev = cur;
+        }
+        return 0;
+    }
+    return 0;
+}
 
 s32 func_8004EBF8(Sub8007618C *arg0) {
     Sub8004ECA8 *tbl;
@@ -633,7 +718,16 @@ void func_80051148(void) {
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80051150);
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_800513EC);
+void func_800513EC(s32 arg0, s32 arg1, s32 arg2, Elem80051CDC *arg3) {
+    Sub8007BA2C pt;
+    s32 i;
+
+    for (i = arg2 - 1; i != -1; i--, arg3++) {
+        pt.unk0 = arg3->unk4 + arg0;
+        pt.unk2 = arg3->unk6 + arg1;
+        func_80060B54(&pt, &D_8008ED68[arg3->unk0], arg3->unk2, &D_8008DA1C[arg3->unk8], 16, 2);
+    }
+}
 
 void func_800514C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, ...) {
     Sub8007BA2C pts[16];
