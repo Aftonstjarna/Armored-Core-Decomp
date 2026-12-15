@@ -187,7 +187,8 @@ typedef struct Obj800736CC {
 
 typedef struct Obj8008196C {
     s32 unk0;
-    u8 _pad4[0x12];
+    s32 unk4;
+    u8 _pad8[0xE];
     u16 unk16;
     s16 unk18;
     s16 unk1A;
