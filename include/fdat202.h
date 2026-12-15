@@ -100,7 +100,8 @@ typedef struct Obj8007618C {
     s16 unk18;
     s16 unk1A;
     s16 unk1C;
-    u8 _pad1E[0xA];
+    u8 _pad1E[0x2];
+    Sub8004DE88 unk20;
     u16 unk28;
     u16 unk2A;
     s16 unk2C;
@@ -3189,5 +3190,11 @@ extern Tbl800739AC D_8019F564;
 void func_800739AC(u8 *arg0);
 s32 func_800742DC(Obj8007618C *arg0, Sub8004DE88 *arg1);
 s32 func_800743A0(void *arg0, void *arg1, s32 arg2);
+typedef struct Ptr80078970 {
+    void *unk0;
+} Ptr80078970;
+
+extern s32 D_8008E528;
+extern Obj8007618C *D_801A5DBC;
 
 #endif /* FDAT202_H */
