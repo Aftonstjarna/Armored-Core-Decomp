@@ -1057,7 +1057,8 @@ typedef struct Elem8009795C {
 typedef struct Obj8009A658 {
     s8 unk0;
     s8 unk1;
-    u8 _pad2[0x9];
+    u8 _pad2[0x8];
+    u8 unkA;
     volatile s8 unkB;
     u8 _padC[0x18];
     s16 unk24;
@@ -1069,6 +1070,8 @@ typedef struct Obj8009A658 {
     Elem8009795C unk264[5];
     u8 _pad444[0x3];
     u8 unk447[1][0x22];
+    u8 _pad469[0xB7];
+    u8 unk520[1];
 } Obj8009A658;
 
 typedef struct Elem800963A0 {
@@ -1502,7 +1505,7 @@ typedef struct Obj800A4BE8 {
     u32 *unk0[2];
     s32 unk8;
     u32 *unkC[2];
-    s32 unk14;
+    volatile s32 unk14;
     Rect800ABB10 unk18[2];
     s32 unk28;
     Rect800ABB10 unk2C;
@@ -3563,5 +3566,11 @@ void func_8009A658(void);
 void func_8009A708(Obj8004DEB0 *arg0);
 void func_8009A714(void);
 void func_8009A7DC(Obj8004DEB0 *arg0);
+void func_80097A08(Elem8009795C *arg0, u8 *arg1, s32 arg2);
+void func_80097EE8(Obj8004DEB0 *arg0);
+extern s32 D_800417CC;
+void StCdInterrupt(void);
+extern Obj800A4BE8 D_8017F3FC;
+void func_800B506C();
 
 #endif /* FDAT201_H */

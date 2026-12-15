@@ -10606,7 +10606,40 @@ void func_80097CD4(Obj8004DEB0 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80097D24);
+void func_80097D24(Obj8004DEB0 *arg0) {
+    s32 i;
+    s32 flag;
+    s16 sum;
+    u8 *ptr;
+
+    sum = 0;
+    for (i = 1; i != -1; i--) {
+        sum += D_80180860[0]->unk84[i].unk54;
+    }
+    ptr = &D_80180860[0]->unk520[sum];
+    if (func_80050078(func_8005BA2C) == &D_801BC4F8) {
+        if (D_80180860[0]->unkA == 0) {
+            flag = 0;
+            if ((D_801A2550.unk18 & 0x40) || (D_801A2550.unk1C & 0x40) ||
+                (D_801A2550.unk18 & 0x1000) || (D_801A2550.unk1C & 0x1000) ||
+                (D_801A2550.unk18 & 0x4000) || (D_801A2550.unk1C & 0x4000)) {
+                flag = 1;
+            }
+            for (i = 0; i < 2; i++) {
+                if (D_80180860[0]->unk84[i].unk50 != 0xFFFF) {
+                    func_80097A08(&D_80180860[0]->unk84[i], ptr, flag);
+                    break;
+                }
+            }
+        }
+        if ((D_801A2550.unk18 & 0x20) && !(D_801A2550.unk1C & 0x20)) {
+            func_800506EC(0xC);
+            func_8005015C(0xB)->unk1 = 1;
+            func_8005C2D0(6, 0x4C, 0xE0, 0x30, 0xB);
+            arg0->unk74 = func_80097EE8;
+        }
+    }
+}
 
 void func_80097EE8(Obj8004DEB0 *arg0) {
     if (func_80050078(func_8005C2D0) == &D_801BC4F8) {
@@ -11472,7 +11505,28 @@ void func_800A4A04(u8 *arg0, s32 arg1) {
     func_800A4E38(arg0);
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800A4A74);
+void func_800A4A74(void) {
+    Rect800ABB10 rect;
+    s32 id;
+
+    if (D_800417CC != 0) {
+        StCdInterrupt();
+        D_800417CC = 0;
+    }
+    id = D_8017F3FC.unk14;
+    rect = D_8017F3FC.unk2C;
+    D_8017F3FC.unk14 = D_8017F3FC.unk14 == 0;
+    D_8017F3FC.unk2C.unk0 += D_8017F3FC.unk2C.unk4;
+    if (D_8017F3FC.unk2C.unk0 < D_8017F3FC.unk18[D_8017F3FC.unk28].unk0 + D_8017F3FC.unk18[D_8017F3FC.unk28].unk4) {
+        func_800B506C(D_8017F3FC.unkC[D_8017F3FC.unk14], (D_8017F3FC.unk2C.unk4 * D_8017F3FC.unk2C.unk6) / 2);
+    } else {
+        D_8017F3FC.unk34 = 1;
+        D_8017F3FC.unk28 = D_8017F3FC.unk28 == 0;
+        D_8017F3FC.unk2C.unk0 = D_8017F3FC.unk18[D_8017F3FC.unk28].unk0;
+        D_8017F3FC.unk2C.unk2 = D_8017F3FC.unk18[D_8017F3FC.unk28].unk2;
+    }
+    LoadImage((Rect8004FDF4 *)&rect, D_8017F3FC.unkC[id]);
+}
 
 s32 func_800A4BE8(Obj800A4BE8 *arg0) {
     u32 *addr;
