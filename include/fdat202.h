@@ -14,7 +14,9 @@ typedef struct Sub8004DE88 {
 
 typedef struct Sub8004EFB8 {
     s16 unk0;
-    u8 _pad2[0x6];
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
 } Sub8004EFB8;
 
 typedef struct Elem8004ECA8 {
@@ -23,7 +25,8 @@ typedef struct Elem8004ECA8 {
 } Elem8004ECA8;
 
 typedef struct Sub8004ECA8 {
-    u8 _pad0[0xC];
+    u8 _pad0[0x8];
+    s32 unk8;
     u16 unkC[1];
 } Sub8004ECA8;
 
@@ -2312,7 +2315,7 @@ extern u8 D_8004124B;
 extern Obj8007A19C *D_801A5DC0;
 void func_8004CE44(s32 arg0, Sub8004DE88 *arg1, s32 arg2, s32 arg3);
 s32 func_8004CC30(s32 arg0, s32 arg1, Sub8004C98C *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
-void func_8004ED5C(Sub8007618C *arg0);
+s32 func_8004ED5C(Sub8007618C *arg0);
 void func_8007DF98(void);
 extern s8 D_801987D1;
 extern s8 D_801987D2;
@@ -2371,7 +2374,7 @@ void SsSetSerialVol(s32 arg0, s16 arg1, s16 arg2);
 extern u8 D_80041BC0;
 void func_8004D948(s16 arg0);
 void func_8004D974(void);
-s16 func_8004EF74(Sub8004EFB8 *arg0, s16 arg1, u8 arg2);
+s32 func_8004EF74(Sub8004EFB8 *arg0, s32 arg1, s32 arg2);
 extern Elem80052338 *D_801ED844;
 extern s16 D_801ED848;
 extern s16 D_801ED84A;
@@ -2820,5 +2823,10 @@ void RotMatrix(s16 *arg0, s16 (*arg1)[3]);
 void func_8005460C(Elem8005460C *arg0, s32 arg1);
 extern Sub8004DE88 D_8008E520;
 extern u16 D_8008E522;
+void func_8005154C(SVECTOR *arg0, s32 *arg1);
+void func_800519B0(s32 arg0, s32 arg1, s32 arg2);
+void func_80051C94(s32 arg0, s32 arg1, s32 arg2);
+void func_80052010(s32 arg0, s32 arg1, s32 arg2);
+s32 func_80052350(u8 **arg0);
 
 #endif /* FDAT202_H */
