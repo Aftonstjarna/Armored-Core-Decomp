@@ -471,11 +471,27 @@ typedef struct Sub800507B8 {
     s16 unk2;
 } Sub800507B8;
 
+typedef struct Buf800573FC {
+    u8 *unk0;
+    u8 *unk4;
+    u8 *unk8;
+} Buf800573FC;
+
 typedef struct Obj80056BEC {
-    u8 _pad0[0x4];
+    u32 *unk0;
     u8 unk4[0x5C];
     u8 unk60[0x14];
+    Buf800573FC unk74;
 } Obj80056BEC;
+
+typedef struct Obj80056B58 {
+    s32 unk0;
+    Obj80056BEC unk4[2];
+} Obj80056B58;
+
+typedef struct Ptr80056B58 {
+    Obj80056BEC *unk0;
+} Ptr80056B58;
 
 typedef struct Obj8006C9D4 {
     u8 _pad0[0x6];
@@ -1393,12 +1409,6 @@ typedef struct Scr800573FC {
     Col800573FC unk2C;
     Sub8004F1D4 unk30;
 } Scr800573FC;
-
-typedef struct Buf800573FC {
-    u8 _pad0[0x4];
-    u8 *unk4;
-    u8 *unk8;
-} Buf800573FC;
 
 typedef struct Obj8006E85C {
     s32 unk0[16];
@@ -2763,6 +2773,20 @@ typedef struct Obj80073138 {
     s32 unk15C;
 } Obj80073138;
 
+typedef struct Sub800564CC {
+    u8 unk0[8];
+} Sub800564CC;
+
+typedef struct Elem800564CC {
+    Sub800564CC unk0;
+    u16 unk8;
+    u8 unkA;
+    u8 unkB;
+    u8 unkC;
+    u8 unkD;
+    u8 _padE[2];
+} Elem800564CC;
+
 /* @externs */
 extern u8 D_800895C8;
 s32 func_800309A8(s32 arg0, s32 arg1, void (*arg2)(void));
@@ -3232,5 +3256,11 @@ void SpuGetAllKeysStatus(u8 *status);
 void func_80014B74(Sub8004DE88 *arg0, Sub8004DE88 *arg1, Sub8004DE88 *arg2);
 s32 func_80015D80(s32 arg0, s32 arg1);
 void func_800165E4(s32 arg0, s32 arg1, Sub80053304 *arg2);
+void func_80053084(s32 arg0, s32 arg1);
+extern Elem800564CC D_801A4DB4[0x100];
+void ClearOTagR(u32 *arg0, s32 arg1);
+void func_8004DF14(void);
+extern s32 D_801A3DA0[];
+extern s32 D_801A3D9C[];
 
 #endif /* FDAT203_H */
