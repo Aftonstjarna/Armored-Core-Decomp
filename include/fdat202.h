@@ -1785,7 +1785,8 @@ typedef struct Sub8006F4D8 {
 
 typedef struct Obj8006F4D8 {
     s32 unk0[16];
-    u8 _pad40[0x8];
+    s32 unk40;
+    s32 unk44;
     Elem8006F4D8 **unk48;
     s32 unk4C;
     u8 _pad50[0x8];
@@ -2256,8 +2257,27 @@ typedef struct Elem8006131C {
 typedef struct Ent8006131C {
     Sub8004F1D4 unk0;
     s16 unk6;
-    u8 _pad8[0x10];
+    u16 unk8[8];
 } Ent8006131C;
+
+typedef struct Elem8006D4BC {
+    Elem8006F4D8 *unk0;
+    Elem800730DC *unk4;
+    u8 _pad8[0x6];
+    s16 unkE;
+    u8 _pad10[0xC];
+} Elem8006D4BC;
+
+typedef struct Sub80072120 {
+    s32 unk0;
+    s32 unk4;
+    Sub8004DE88 unk8;
+} Sub80072120;
+
+typedef struct Sub80073674 {
+    s32 unk0;
+    s32 unk4;
+} Sub80073674;
 
 typedef struct Obj80015E48 {
     u8 unk0;
@@ -2836,5 +2856,10 @@ void PutDispEnv(u8 *arg0);
 void PutDrawEnv(u8 *arg0);
 s32 GetRCnt(s32 arg0);
 s32 func_800162A0(s32 arg0);
+extern u8 *D_801E8B68;
+void func_8006DE54(u32 *arg0, s16 arg1, s16 arg2, u32 *arg3);
+Sub80072120 *func_80072120(s32 arg0);
+void func_8007334C(s32 *arg0);
+Sub80073674 *func_80073674(s32 arg0);
 
 #endif /* FDAT202_H */
