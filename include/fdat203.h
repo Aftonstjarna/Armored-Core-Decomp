@@ -779,12 +779,29 @@ typedef struct Sub80056450 {
     u8 _pad0[0x14];
 } Sub80056450;
 
+typedef struct Sub80056354A {
+    s16 unk0[9];
+} Sub80056354A;
+
+typedef struct Sub80056354B {
+    u8 unk0[4];
+} Sub80056354B;
+
+typedef struct Elem80056354 {
+    Sub80056450 unk0;
+    Sub80056354A unk14;
+    Sub80056354B unk26;
+    u16 unk2A;
+} Elem80056354;
+
 typedef struct Elem80056450 {
-    u8 _pad0[0x14];
+    Sub80056450 unk0;
     Sub80056450 unk14;
     Sub80056450 unk28;
     Sub80056450 unk3C;
-    u8 _pad50[0x18];
+    Sub80056354A unk50;
+    Sub80056354B unk62;
+    u16 unk66;
 } Elem80056450;
 
 typedef struct Elem80056D5C {
@@ -3203,7 +3220,7 @@ extern u8 D_8019B480;
 extern Elem8008223C D_801A60C4[];
 extern Elem8008422C D_8008C054[];
 void LoadAverageCol(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, u8 *arg4);
-void func_80056550(s32 arg0, Obj8008422C *arg1, s32 arg2, s32 arg3, s32 arg4, u8 *arg5, s32 arg6);
+void func_80056550(s32 arg0, Obj8008422C *arg1, s32 arg2, s32 arg3, s32 arg4, ...);
 s32 func_800823E4(Obj8008422C *arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, u8 *arg5, u8 *arg6, s32 arg7);
 Sub8008422C *func_80084548(s32 arg0, Obj8008422C *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 extern Obj80085500 D_8008A978;
@@ -3543,5 +3560,22 @@ void func_80050AF0(Sub8004F1D4 *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 arg4,
 void RotTrans(Sub8004DE88 *arg0, s32 *arg1, s32 *arg2);
 extern Elem8008AA58 D_8008ACEC[];
 extern s32 D_80089748[];
+
+typedef struct Elem80055D00 {
+    u8 _pad0[0xC];
+    s32 unkC;
+    u8 _pad10[0x10];
+} Elem80055D00;
+
+typedef struct Obj80056550 {
+    u32 unk0[0x10];
+    u8 _pad40[0x22CC];
+    Elem800658B8 *unk230C;
+    s32 unk2310;
+} Obj80056550;
+
+extern Elem80056354 D_800AD1B0[];
+extern Obj80056550 D_801A3DA8;
+void func_80056354(void);
 
 #endif /* FDAT203_H */
