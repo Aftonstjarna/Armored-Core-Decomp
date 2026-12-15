@@ -182,7 +182,8 @@ typedef struct Obj80078CFC {
     s16 unk2E;
     s16 unk30;
     u16 unk32;
-    u8 _pad34[0x4];
+    u8 _pad34[0x2];
+    u16 unk36;
     s16 unk38;
     u8 unk3A;
     u8 _pad3B[0x1];
@@ -228,7 +229,9 @@ typedef struct Obj80078CFC {
 
 typedef struct Sub80078CFC {
     void (*unk0)(void);
-    u8 _pad4[0x1C];
+    u8 _pad4[0xC];
+    void (*unk10)(Obj80078CFC *);
+    u8 _pad14[0xC];
     void (*unk20[1])(Obj80078CFC *);
 } Sub80078CFC;
 
@@ -254,7 +257,8 @@ typedef struct Obj8007A108 {
 typedef struct Obj8007A19C {
     u8 _pad0[0x1000];
     u8 unk1000[0x200];
-    u8 unk1200[1];
+    u8 unk1200[0xD00];
+    u8 unk1F00[1];
 } Obj8007A19C;
 
 typedef struct Obj80083928 {
@@ -2346,6 +2350,12 @@ typedef struct Obj800736CC {
     u16 unk1C;
 } Obj800736CC;
 
+typedef struct Sub8007816C {
+    Sub80087BC8 unk0;
+    s32 unk18;
+    s32 unk1C;
+} Sub8007816C;
+
 /* @externs */
 s32 func_80075FC0(Obj8007618C *arg0);
 s32 func_8004F080(Sub8007618C *arg0, Sub8004DE88 *arg1);
@@ -2355,7 +2365,7 @@ extern Sub80078CFC *D_8019F51C;
 extern u8 D_8019FB68[];
 Obj80078CFC *func_80078A2C(Sub80075350 *arg0);
 void func_80078B14(Obj80078CFC *arg0, u8 *arg1);
-s32 func_80078ADC(void);
+s32 func_80078ADC(s32 arg0);
 void func_80078D78(s32 arg0, s32 arg1);
 void func_8004EDAC(Sub8007618C *arg0, Sub8004DE88 *arg1);
 void func_8004ECA8(Sub8007618C *arg0);
@@ -2905,5 +2915,13 @@ void func_80075A90(Obj8007618C *arg0, s32 arg1, Sub8004DE88 *arg2);
 void func_80075ACC(Obj8007618C *arg0, s32 arg1, Sub8004DE88 *arg2);
 void func_80075B08(Obj8007618C *arg0, s32 arg1, Sub8004DE88 *arg2);
 s32 func_80075EB4(Obj8007618C *arg0);
+void func_80086DDC(s32 arg0, Sub8004DE88 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9);
+s32 func_80014D78(s32 arg0);
+void func_800783F8(Obj8007618C *arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4);
+void func_800784F8(Obj8007618C *arg0, s32 arg1, s32 arg2, s32 arg3);
+extern s32 D_80048614;
+void func_80078E1C(Obj80078CFC *arg0);
+void func_8007959C(void);
+void func_800796F4(void);
 
 #endif /* FDAT202_H */
