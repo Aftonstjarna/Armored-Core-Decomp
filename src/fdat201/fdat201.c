@@ -3219,7 +3219,59 @@ INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80065DBC);
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800660C4);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80066454);
+void func_80066454(Obj80066454 *arg0) {
+    u8 *ptr;
+    u8 mode;
+    u8 step;
+    s16 x;
+    s16 y;
+    s16 w;
+    s16 h;
+    s16 u;
+    s16 v;
+    u8 c;
+
+    ptr = arg0->unkC;
+    mode = arg0->unk10;
+    step = 8;
+    if (mode != 16) {
+        step = mode;
+    }
+    x = arg0->unk48;
+    y = arg0->unk4C;
+
+    while (*ptr != 0) {
+        c = *ptr;
+        u = ((c - 0x20) & 0x1F) * 8;
+        switch (mode) {
+            case 16:
+                v = ((c - 0x20) / 32) * 16;
+                h = 16;
+                w = 8;
+                break;
+            case 8:
+                v = ((c - 0x20) / 32) * 8 + 0x30;
+                w = 8;
+                h = 8;
+                break;
+            case 6:
+                v = ((c - 0x20) / 32) * 8 + 0x48;
+                w = 6;
+                h = 8;
+                break;
+            case 4:
+                v = ((c - 0x20) / 32) * 8 + 0x60;
+                w = 4;
+                h = 8;
+                break;
+        }
+        ptr++;
+        func_80066614(arg0, x, y, w, h, u, v);
+        x = step + x;
+    }
+
+    func_80066898(arg0);
+}
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80066614);
 
