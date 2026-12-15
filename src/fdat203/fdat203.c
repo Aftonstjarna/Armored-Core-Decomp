@@ -10429,7 +10429,31 @@ void func_8008569C(s32 arg0, Sub8004F1D4 *arg1, s32 arg2, s32 arg3, u32 *arg4) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_80085784);
+Obj80085500 *func_80085784(s32 arg0, Sub8004F1D4 *arg1, s32 arg2, s32 arg3, s32 arg4) {
+    Obj80085500 *obj;
+    Obj80083FD4 *p;
+    Elem80085784 *e;
+
+    obj = func_80088B78(0);
+    if (obj != &D_8008A978) {
+        func_80084410(obj, arg0, arg1, -1);
+        p = (Obj80083FD4 *)obj;
+        obj->unk10 = 2;
+        obj->unkB8 = arg2;
+        obj->unkBA = 0;
+        obj->unkBC = 0;
+        obj->unk18 = 0;
+        p->unk1E = arg4;
+        e = &D_8008C3B4[arg3];
+        p->unk19 = arg3;
+        p->unk1A = e->unk2;
+        p->unk1C = e->unk4;
+        obj->unk12 = e->unk0;
+        obj->unk14 = func_80083FD4;
+        func_80083FD4(p);
+    }
+    return obj;
+}
 
 Obj80085500 *func_80085870(s32 arg0, Sub8004F1D4 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     Obj80085500 *obj;
@@ -10464,15 +10488,105 @@ s32 func_80085E78(s32 arg0) {
     return ((rand() * arg0) >> 15) - (arg0 >> 1);
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_80085EB4);
+void func_80085EB4(u8 *arg0, u8 *arg1, u8 *arg2) {
+    s32 a;
+    s32 b;
+    s32 c;
+    s32 avg;
+    s32 max;
+    s32 min;
+    s32 diff;
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_80085F98);
+    a = *arg0;
+    b = *arg1;
+    c = *arg2;
+    avg = (a + b + c) / 3;
+    if (a > b) {
+        max = a;
+        min = b;
+    } else {
+        max = b;
+        min = a;
+    }
+    if (max < c) {
+        max = c;
+    }
+    if (min > c) {
+        min = c;
+    }
+    diff = max - min;
+    *arg0 = func_80085E78(diff) + avg;
+    *arg1 = func_80085E78(diff) + avg;
+    *arg2 = func_80085E78(diff) + avg;
+}
+
+void func_80085F98(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3) {
+    s32 a;
+    s32 b;
+    s32 c;
+    s32 d;
+    s32 avg;
+    s32 max;
+    s32 min;
+    s32 diff;
+
+    a = *arg0;
+    b = *arg1;
+    c = *arg2;
+    d = *arg3;
+    avg = (a + b + c + d) >> 2;
+    if (a > b) {
+        max = a;
+        min = b;
+    } else {
+        max = b;
+        min = a;
+    }
+    if (max < c) {
+        max = c;
+    }
+    if (max < d) {
+        max = d;
+    }
+    if (min > c) {
+        min = c;
+    }
+    if (min > d) {
+        min = d;
+    }
+    diff = max - min;
+    *arg0 = func_80085E78(diff) + avg;
+    *arg1 = func_80085E78(diff) + avg;
+    *arg2 = func_80085E78(diff) + avg;
+    *arg3 = func_80085E78(diff) + avg;
+}
 
 INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_800860A4);
 
 INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_80086444);
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_800865D8);
+void func_800865D8(void) {
+    Elem8008223C *p;
+    s32 i;
+
+    p = D_801A60C4;
+    for (i = 0x100; i != 0; i--) {
+        if (p->unk6 >= 0 && p->unkC >= 0 && p->unk14 != NULL) {
+            p->unk14(p);
+        }
+        p++;
+    }
+    p = D_801A60C4;
+    for (i = 0x100; i != 0; i--) {
+        if (p->unkC >= 0 && p->unk6 >= 0 && p->unk12 != -1) {
+            if (--p->unk12 == -1) {
+                p->unk6 = -1;
+            }
+        }
+        p->unkC = p->unk6;
+        p++;
+    }
+}
 
 void func_800866D0(Obj80087A24 *arg0) {
     arg0->unkBE += arg0->unk1E;

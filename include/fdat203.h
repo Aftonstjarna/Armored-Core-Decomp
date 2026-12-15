@@ -994,7 +994,7 @@ typedef struct Elem8008223C {
     Sub8004F1D4 unk0;
     s16 unk6;
     u32 unk8;
-    u8 _padC[0x2];
+    s16 unkC;
     s16 unkE;
     u8 unk10;
     u8 _pad11;
@@ -3709,6 +3709,14 @@ typedef struct Obj8008872C {
     s16 unkBC;
 } Obj8008872C;
 
+typedef struct Elem80085784 {
+    u16 unk0;
+    u16 unk2;
+    u16 unk4;
+    u16 unk6;
+} Elem80085784;
+
 extern Elem80083EE8 D_8008B838[];
+extern Elem80085784 D_8008C3B4[];
 
 #endif /* FDAT203_H */
