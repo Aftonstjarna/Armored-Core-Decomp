@@ -3869,7 +3869,40 @@ u8 *func_8005E19C(u8 *arg0, u8 *arg1) {
     return arg0;
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8005E1C8);
+void func_8005E1C8(Sub800507B8 *arg0, Sub8005E1C8 *arg1, s32 *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    Gt48005EDFC *p;
+    u32 *ot;
+
+    ot = &D_8019D960.unk0[arg3];
+    p = (Gt48005EDFC *)D_8019D95C[0]->unk8;
+    D_8019D95C[0]->unk8 += sizeof(Gt48005EDFC);
+    if (D_8019D95C[0]->unk8 > D_8019D95C[0]->unk4) {
+        return;
+    }
+    p->unk4.w = *arg2;
+    p->unkE = arg1->unk0;
+    p->unk16 = arg1->unk2;
+    p->unk8.h.x = arg0->unk0;
+    p->unk8.h.y = arg0->unk2;
+    p->unk10.h.x = arg0->unk0 + arg5;
+    p->unk10.h.y = arg0->unk2;
+    p->unk18.h.x = arg0->unk0;
+    p->unk18.h.y = arg0->unk2 + arg6;
+    p->unk20.h.x = arg0->unk0 + arg5;
+    p->unk20.h.y = arg0->unk2 + arg6;
+    p->unkC = arg1->unk4;
+    p->unkD = arg1->unk5;
+    p->unk14 = arg1->unk4 + arg1->unk6;
+    p->unk15 = arg1->unk5;
+    p->unk1C = arg1->unk4;
+    p->unk1D = arg1->unk5 + arg1->unk7;
+    p->unk24 = arg1->unk4 + arg1->unk6;
+    p->unk25 = arg1->unk5 + arg1->unk7;
+    p->tag.len = 9;
+    p->unk4.c.code = arg4 | 0x2C;
+    p->tag.addr = *ot;
+    *ot = (*ot & 0xFF000000) | ((u32)p & 0xFFFFFF);
+}
 
 INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8005E370);
 

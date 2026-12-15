@@ -3855,4 +3855,15 @@ typedef struct Obj8005DFF8 {
 void func_8005DE24(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s32 *arg5, s32 *arg6, s32 *arg7, s32 arg8, s32 arg9);
 void func_8005DFF8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s32 arg5, s32 arg6);
 
+typedef struct Sub8005E1C8 {
+    u16 unk0;
+    u16 unk2;
+    u8 unk4;
+    u8 unk5;
+    u8 unk6;
+    u8 unk7;
+} Sub8005E1C8;
+
+void func_8005E1C8(Sub800507B8 *arg0, Sub8005E1C8 *arg1, s32 *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+
 #endif /* FDAT203_H */
