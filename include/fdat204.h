@@ -1079,7 +1079,11 @@ typedef struct Elem80055AA0 {
 } Elem80055AA0;
 
 typedef struct Elem80056434 {
-    u8 _pad0[0x5C];
+    u8 _pad0[0x16];
+    u8 unk16;
+    u8 _pad17[0x1];
+    u8 unk18;
+    u8 _pad19[0x43];
 } Elem80056434;
 
 typedef struct Sub80056434 {
@@ -1404,7 +1408,7 @@ typedef struct Draw8005C910 {
     u32 *unk0;
     u8 _pad4[0x4];
     u8 *unk8;
-    u8 _padC[0x610];
+    Obj80052658 *unkC[0x184];
     s32 unk61C;
     u8 _pad620[0x50];
     Vtx8005C910 unk670[0x5DD];
@@ -3350,5 +3354,20 @@ void func_800505E8(Elem80081FD0 *arg0, void *arg1, void *arg2, void *arg3, s32 a
 void RotTrans(s16 *arg0, VECTOR *arg1, s32 *arg2);
 void func_8006CFDC(Obj8006CF18 *arg0, s32 arg1);
 extern Elem800559A4 D_800AD3D8[];
+extern u8 D_8013E960[];
+extern u32 D_80184960[];
+extern u32 D_8018C960[];
+extern u32 D_80194960[];
+extern u32 D_8019C960[];
+extern u8 *D_801ADCC8;
+void func_8001604C(Obj80015E48 *arg0, s32 arg1);
+void func_80013BE8(Sub8004F1D4 *arg0, Mat8005BAA8 *arg1);
+void MulMatrix2(Rot8005BAA8 *arg0, Mat8005BAA8 *arg1);
+void SetColorMatrix(s16 (*arg0)[3]);
+void SetLightMatrix(Rot8005BAA8 *arg0);
+void func_80059720(s32 arg0, s32 arg1);
+void func_80061508(Elem8007229C *arg0, s32 arg1);
+void func_80061698(void);
+s32 func_80072E44(void *arg0, Sub8004DE88 *arg1);
 
 #endif /* FDAT204_H */
