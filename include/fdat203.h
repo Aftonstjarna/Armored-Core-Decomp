@@ -842,7 +842,9 @@ typedef struct Elem8006DC20 {
     u32 unk30_14 : 1;
     u32 unk30_15 : 1;
     u32 unk30_16 : 1;
-    u32 unk30_17 : 11;
+    u32 unk30_17 : 1;
+    u32 unk30_18 : 6;
+    u32 unk30_24 : 4;
     u32 unk30_28 : 4;
     u32 unk34_0 : 12;
     u32 unk34_12 : 12;
@@ -3017,7 +3019,7 @@ typedef struct Elem8004D774 {
     u16 unk2;
     u8 unk4;
     u8 unk5;
-    u8 unk6;
+    s8 unk6;
     u8 unk7;
 } Elem8004D774;
 
@@ -3737,5 +3739,38 @@ typedef struct Obj80088A90 {
 extern Sub800844D8 D_8008C488;
 void func_80070398(Sub8004F1D4 *arg0, s32 arg1, s32 arg2, Sub8004DE88 *arg3, Sub8004DE88 *arg4, s32 arg5, s32 arg6);
 void func_800890A4(s32 arg0, Sub8004DE88 *arg1);
+
+typedef struct Elem8004DF14 {
+    u8 unk0;
+    u8 unk1;
+    u8 unk2;
+    u8 unk3;
+    u8 unk4;
+    u8 unk5;
+    u8 unk6;
+} Elem8004DF14;
+
+typedef struct Sub8004FD18Payload {
+    u8 unk0;
+    u8 unk1;
+    u16 unk2;
+    u8 unk4;
+    u8 unk5;
+    u16 unk6;
+    u8 unk8;
+    u8 unk9;
+    u16 unkA;
+    u8 unkC;
+    u8 unkD;
+    u16 unkE;
+} Sub8004FD18Payload;
+
+extern Elem8004DF14 D_80041EC6[];
+void SsUtSetReverbType(s32 arg0);
+void SsUtSetReverbDepth(s32 arg0, s32 arg1);
+void SsUtSetReverbFeedback(s32 arg0);
+void SsUtSetReverbDelay(s32 arg0);
+void SsSetRVol(s32 arg0, s32 arg1);
+void func_800228E4(void);
 
 #endif /* FDAT203_H */

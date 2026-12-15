@@ -638,7 +638,44 @@ void func_8004DED8(void) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8004DF14);
+void func_8004DF14(void) {
+    Elem8006DC20 *cur;
+    Elem8006DC20 *prev;
+    Elem8004DF14 *rev;
+    Elem8004D774 *p;
+    s32 i;
+
+    func_8004DED8();
+    cur = D_801A4BF0;
+    prev = (Elem8006DC20 *)D_80041BA0;
+    if (cur != prev) {
+        if (prev == NULL) {
+            s32 type;
+        apply:
+            rev = &D_80041EC6[cur->unk30_18];
+            type = rev->unk0;
+            if ((u8)D_80041BC8 != type) {
+                SsUtSetReverbType(type);
+                func_800228E4();
+            }
+            SsUtSetReverbDepth(rev->unk1, rev->unk2);
+            SsUtSetReverbFeedback(rev->unk5);
+            SsUtSetReverbDelay(rev->unk6);
+            SsSetRVol(rev->unk3, rev->unk4);
+            *(Elem8004DF14 *)&D_80041BC8 = *rev;
+        } else if (cur->unk30_18 != prev->unk30_18) {
+            goto apply;
+        }
+        D_80041BA0 = (s32)cur;
+    }
+    p = D_80042A86;
+    for (i = 4; i != 0; p++, i--) {
+        if (p->unk0 != -1) {
+            func_8004D394(p->unk0, p->unk2, p->unk4, p->unk5, p->unk6);
+        }
+        p->unk0 = -1;
+    }
+}
 
 void func_8004E0A4(Obj8004DE88 *arg0, Sub8004DE88 *arg1) {
     arg1->unk0 = arg0->unk20.unk0;
@@ -967,7 +1004,44 @@ void func_8004FC6C(u16 *arg0, u16 *arg1, u8 *arg2, u8 *arg3, u8 *arg4, u8 *arg5)
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8004FD18);
+void func_8004FD18(Blk80055A24 *arg0) {
+    Elem80055A24 *e;
+    Hdr800574D8 *hdr;
+    Sub8004FD18Payload *b;
+    s32 i;
+    s32 n;
+    u32 code;
+    s32 unused[2];
+
+    e = arg0->unkC;
+    i = arg0->unk8;
+    for (i--; i != -1; e++, i--) {
+        n = e->unk14 + (e->unkE & 0x1FF);
+        hdr = e->unk10;
+        while (--n != -1) {
+            s32 mode;
+
+            b = (Sub8004FD18Payload *)(hdr + 1);
+            code = hdr->w;
+            hdr = (Hdr800574D8 *)b + hdr->b[1];
+            mode = (code >> 24) & 0xBC;
+            switch (mode) {
+            case 0x24:
+            case 0x34:
+            case 0xA4:
+            case 0xB4:
+                func_8004FBDC(&b->unk2, &b->unk6, &b->unk0, &b->unk4, &b->unk8);
+                break;
+            case 0x2C:
+            case 0x3C:
+            case 0xAC:
+            case 0xBC:
+                func_8004FC6C(&b->unk2, &b->unk6, &b->unk0, &b->unk4, &b->unk8, &b->unkC);
+                break;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8004FE84);
 
