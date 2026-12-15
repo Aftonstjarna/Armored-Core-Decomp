@@ -2463,7 +2463,59 @@ Obj80056EF4 *func_8005CB94(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return obj;
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8005CC48);
+Obj8005CC48 *func_8005CC48(void) {
+    Obj8005CC48 *obj;
+
+    if (func_80050078(func_8005CC48) != &D_801BC4F8) {
+        return (Obj8005CC48 *)&D_801BC4F8;
+    }
+    obj = func_800501BC(0);
+    obj->unk70 = func_8005CC48;
+    obj->unk74 = func_8005CDEC;
+    obj->unk78 = func_800507F4;
+    obj->unk7C = 1;
+    obj->unk2 = 0;
+    obj->unk3 = 0;
+    obj->unk6C = 0;
+    obj->unk5 = 0;
+    D_800B8F24.m[0][2] = 0x80;
+    D_800B8F24.m[1][2] = 0x80;
+    D_800B8F24.m[2][2] = 0x80;
+    D_800B8F24.m[0][0] = 0;
+    D_800B8F24.m[0][1] = 0;
+    D_800B8F24.m[1][0] = 0;
+    D_800B8F24.m[1][1] = 0;
+    D_800B8F24.m[2][0] = 0;
+    D_800B8F24.m[2][1] = 0;
+    D_800B8F88[0] = 0;
+    D_800B8F8E[0] = 0x80;
+    D_800B8F94[0] = 0;
+    D_800B8F84[0] = 0;
+    D_800B8F86[0] = 0;
+    D_800B8F8A[0] = 0;
+    D_800B8F8C[0] = 0;
+    D_800B8F90[0] = 0;
+    D_800B8F92[0] = 0;
+    D_800B8FA4.m[0][2] = 0x80;
+    D_800B8FA4.m[1][2] = 0;
+    D_800B8FA4.m[2][2] = 0;
+    D_800B8FA4.m[0][0] = 0;
+    D_800B8FA4.m[0][1] = 0;
+    D_800B8FA4.m[1][0] = 0;
+    D_800B8FA4.m[1][1] = 0;
+    D_800B8FA4.m[2][0] = 0;
+    D_800B8FA4.m[2][1] = 0;
+    D_800B9028[0] = 0x80;
+    D_800B902E[0] = 0x40;
+    D_800B9034[0] = 0;
+    D_800B9024[0] = 0;
+    D_800B9026[0] = 0;
+    D_800B902A[0] = 0;
+    D_800B902C[0] = 0;
+    D_800B9030[0] = 0;
+    D_800B9032[0] = 0;
+    return obj;
+}
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8005CDEC);
 
@@ -2525,7 +2577,33 @@ void func_8005D500(Obj8004DEB0 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8005D544);
+void func_8005D544(Obj8004DEB0 *arg0) {
+    s8 slot;
+
+    slot = D_801BC44C.unk24 == 0;
+    if (D_801BC44C.unkC[D_801BC44C.unk24] != 0) {
+        SsSeqStop(D_801BC44C.unk8[D_801BC44C.unk24]);
+        SsSeqClose(D_801BC44C.unk8[D_801BC44C.unk24]);
+        SsVabClose(D_801BC44C.unk4[D_801BC44C.unk24]);
+        func_80051078(D_801BC44C.unkC[D_801BC44C.unk24]);
+        func_80051078(D_801BC44C.unk14[D_801BC44C.unk24]);
+        func_80051078(D_801BC44C.unk1C[D_801BC44C.unk24]);
+        D_801BC44C.unkC[D_801BC44C.unk24] = 0;
+        D_801BC44C.unk14[D_801BC44C.unk24] = 0;
+        D_801BC44C.unk1C[D_801BC44C.unk24] = 0;
+    }
+    D_801BC44C.unk8[slot] = SsSeqOpen(D_801BC44C.unk1C[slot], D_801BC44C.unk4[slot]);
+    SsSeqSetVol(
+        D_801BC44C.unk8[slot],
+        ((Sub8005D544 *)&D_80048662)->unk0 * 2,
+        ((Sub8005D544 *)&D_80048662)->unk0 * 2
+    );
+    SsSeqPlay(D_801BC44C.unk8[slot], 1, 0);
+    D_801BC44C.unk24 = slot;
+    D_801BC44C.unk0 = 1;
+    D_801BC44C.unk28 = 0;
+    arg0->unk1 = 1;
+}
 
 void func_8005D71C(void) {
     ClearImage(D_800B7418, 0, 0, 0);

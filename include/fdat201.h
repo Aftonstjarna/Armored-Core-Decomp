@@ -2287,7 +2287,7 @@ void func_800A3088(Obj800A3088 *arg0);
 void func_80050804(s16 arg0, s16 arg1);
 void func_80052134(Obj8004DEB0 *arg0, void (*arg1)());
 void func_800A3EBC(Obj800A3EBC *arg0);
-void func_8005CC48(void);
+struct Obj8005CC48 *func_8005CC48(void);
 void func_800810F0(Obj8004DEB0 *arg0, void (*arg1)(), s32 arg2);
 void func_800A3FFC(Obj8004DEB0 *arg0);
 extern s32 D_8017F434;
@@ -3410,5 +3410,28 @@ extern u8 D_800B73D8[];
 extern u8 D_800B73E0[];
 s32 func_80016A84(s32 arg0);
 void func_8005E4D4(Obj8004DEB0 *arg0);
+typedef struct Obj8005CC48 {
+    u8 _pad0[0x2];
+    u8 unk2;
+    u8 unk3;
+    u8 _pad4[0x1];
+    u8 unk5;
+    u8 _pad6[0x66];
+    s32 unk6C;
+    void (*unk70)();
+    void (*unk74)();
+    void (*unk78)();
+    s16 unk7C;
+} Obj8005CC48;
+void func_8005CDEC();
+extern MATRIX D_800B8FA4;
+typedef struct Sub8005D544 {
+    u8 unk0;
+} Sub8005D544;
+void SsSeqStop(s16 arg0);
+void SsSeqClose(s16 arg0);
+void SsVabClose(s16 arg0);
+s16 SsSeqOpen(u32 *arg0, s16 arg1);
+void SsSeqPlay(s16 arg0, s8 arg1, s16 arg2);
 
 #endif /* FDAT201_H */
