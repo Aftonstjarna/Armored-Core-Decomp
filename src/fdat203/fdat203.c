@@ -7276,7 +7276,31 @@ void func_8006F00C(Sub8006F00C *arg0, Sub8006F00C *arg1, s32 arg2) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8006F0F0);
+void func_8006F0F0(Obj8006F95C *arg0, Sub8006D560 *arg1) {
+    s32 rot;
+
+    rot = -arg0->unk8C->unk10.unk6 & 3;
+    arg0->unkBC.unk0 = (arg1->unk0 - arg0->unk8C->unk10.unk0) << 2;
+    arg0->unkBC.unk4 = (arg1->unk4 - arg0->unk8C->unk10.unk2) << 2;
+    arg0->unkBC.unk8 = (arg1->unk8 - arg0->unk8C->unk10.unk4) << 2;
+    func_8006F00C(&arg0->unkBC, (Sub8006F00C *)&arg0->unk54, rot);
+
+    arg0->unkBC.unk0 = (arg1->unkC - arg0->unk8C->unk10.unk0) << 2;
+    arg0->unkBC.unk4 = (arg1->unk10 - arg0->unk8C->unk10.unk2) << 2;
+    arg0->unkBC.unk8 = (arg1->unk14 - arg0->unk8C->unk10.unk4) << 2;
+    func_8006F00C(&arg0->unkBC, (Sub8006F00C *)&arg0->unk60, rot);
+
+    arg0->unkB4.unk0 = (arg0->unk8C->unk10.unk8 - arg0->unk8C->unk10.unk0) << 2;
+    arg0->unkB4.unk2 = (arg0->unk8C->unk10.unkA - arg0->unk8C->unk10.unk2) << 2;
+    arg0->unkB4.unk4 = (arg0->unk8C->unk10.unkC - arg0->unk8C->unk10.unk4) << 2;
+    func_8006EDB4(&arg0->unkB4, (Sub8004F1D4 *)arg0->unk44, rot);
+
+    arg0->unkB4.unk0 = (arg0->unk8C->unk20 - arg0->unk8C->unk10.unk0) << 2;
+    arg0->unkB4.unk2 = (arg0->unk8C->unk22 - arg0->unk8C->unk10.unk2) << 2;
+    arg0->unkB4.unk4 = (arg0->unk8C->unk24 - arg0->unk8C->unk10.unk4) << 2;
+    func_8006EDB4(&arg0->unkB4, (Sub8004F1D4 *)&arg0->unk44[2], rot);
+    func_8006EE98((Obj8006FB14 *)arg0->unk44);
+}
 
 INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8006F2B8);
 
@@ -7422,7 +7446,31 @@ Elem8006CF38 *func_800702B4(Obj8006D0DC *arg0, s32 arg1, Sub8004DE88 *arg2, s32 
     return NULL;
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_80070398);
+Elem8006CF38 *func_80070398(Sub8004F1D4 *arg0, s32 arg1, s32 arg2, Sub8004DE88 *arg3, Sub8004DE88 *arg4, s32 arg5, s32 arg6) {
+    Obj8006D0DC box;
+    Sub8004DE88 vec;
+    Sub8004DE88 out;
+    Elem8006CF38 *ret;
+
+    box.unk0 = arg0->unk0 - arg1;
+    box.unk8 = arg0->unk0 + arg1;
+    box.unk4 = arg0->unk4 - arg1;
+    box.unkC = arg0->unk4 + arg1;
+    box.unk2 = arg0->unk2 - arg2;
+    box.unkA = arg0->unk2;
+    if (arg3 != NULL) {
+        vec.unk0 = arg3->unk0 << 2;
+        vec.unk2 = arg3->unk2 << 2;
+        vec.unk4 = arg3->unk4 << 2;
+        ret = func_800702B4(&box, (s32)&vec, &out, arg5, arg6);
+        arg4->unk0 = (out.unk0 >= 0) ? (u32)(out.unk0 + 3) >> 2 : -((-out.unk0 + 3) >> 2);
+        arg4->unk2 = (out.unk2 >= 0) ? (u32)(out.unk2 + 3) >> 2 : -((-out.unk2 + 3) >> 2);
+        arg4->unk4 = (out.unk4 >= 0) ? (u32)(out.unk4 + 3) >> 2 : -((-out.unk4 + 3) >> 2);
+    } else {
+        ret = func_800702B4(&box, 0, NULL, arg5, arg6);
+    }
+    return ret;
+}
 
 void func_8007050C(Obj80071188 *arg0, s16 *arg1, s16 *arg2) {
     s32 base;
