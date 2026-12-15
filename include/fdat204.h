@@ -1112,7 +1112,8 @@ typedef struct Elem8007286C {
     u8 unk19;
     s16 unk1A;
     u16 unk1C;
-    u8 _pad1E[0x4];
+    u16 unk1E;
+    u16 unk20;
     s8 unk22;
     s8 unk23;
     s8 unk24;
@@ -2791,6 +2792,24 @@ typedef struct Obj80073DE8 {
     u16 unk2;
 } Obj80073DE8;
 
+typedef struct Obj80072F08 {
+    s32 unk0;
+    s32 unk4;
+    u8 _pad8[0xE];
+    u16 unk16;
+    s16 unk18;
+    s16 unk1A;
+} Obj80072F08;
+
+typedef struct Obj80073EC8 {
+    Sub80075350 *unk0;
+    u8 _pad4[0x58];
+    void (*unk5C)();
+    u8 _pad60[0x100];
+    u16 unk160;
+    u8 _pad162[0xE];
+} Obj80073EC8;
+
 typedef struct Obj80083D84 {
     u8 _pad0[0x12];
     s16 unk12;
@@ -2957,7 +2976,7 @@ void SsVabTransCompleted(s32 arg0);
 void func_80064B94(s32 arg0);
 void func_800640A4(u16 arg0, s32 arg1, s32 arg2);
 void func_800653F8(u16 arg0, s32 arg1, u16 arg2, s32 arg3);
-s32 func_80072758(void);
+s32 func_80072758();
 Elem80073290 *func_80073290(Elem80073290 *arg0, s32 arg1, s32 arg2, Sub8004DE88 *arg3);
 void func_8006CE6C(u32 *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_8006CEC0(u32 *arg0, s32 arg1, s32 arg2, s32 arg3);
