@@ -7609,7 +7609,29 @@ void func_800718B4(Obj800718B4 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80071904);
+void func_80071904(Scr80071ADC *arg0, Sub8006F4D8 *arg1) {
+    s32 rot;
+
+    rot = (-arg0->unk90->unk16) & 3;
+    arg0->unkEC.unk0 = (arg1->unk0 - arg0->unk90->unk10) << 2;
+    arg0->unkEC.unk4 = (arg1->unk2 - arg0->unk90->unk12) << 2;
+    arg0->unkEC.unk8 = (arg1->unk4 - arg0->unk90->unk14) << 2;
+    func_8006FC88(&arg0->unkEC, (Vec8004C98C *)arg0->unk5C, rot);
+    arg0->unkEC.unk0 = (arg1->unk8 - arg0->unk90->unk10) << 2;
+    arg0->unkEC.unk4 = (arg1->unkA - arg0->unk90->unk12) << 2;
+    arg0->unkEC.unk8 = (arg1->unkC - arg0->unk90->unk14) << 2;
+    func_8006FC88(&arg0->unkEC, (Vec8004C98C *)arg0->unk68, rot);
+    func_800718B4((Obj800718B4 *)arg0->unk5C);
+    arg0->unkE4.unk0 = (arg0->unk90->unk18 - arg0->unk90->unk10) << 2;
+    arg0->unkE4.unk2 = (arg0->unk90->unk1A - arg0->unk90->unk12) << 2;
+    arg0->unkE4.unk4 = (arg0->unk90->unk1C - arg0->unk90->unk14) << 2;
+    func_8006FA30(&arg0->unkE4, &arg0->unk74, rot);
+    arg0->unkE4.unk0 = (arg0->unk90->unk20 - arg0->unk90->unk10) << 2;
+    arg0->unkE4.unk2 = (arg0->unk90->unk22 - arg0->unk90->unk12) << 2;
+    arg0->unkE4.unk4 = (arg0->unk90->unk24 - arg0->unk90->unk14) << 2;
+    func_8006FA30(&arg0->unkE4, &arg0->unk7C, rot);
+    func_8006FB14((Obj8006FB14 *)&arg0->unk74);
+}
 
 s32 func_80071ADC(Sub8006F4D8 *arg0, s32 arg1) {
     Scr80071ADC *scr = (Scr80071ADC *)0x1F800000;
@@ -7868,7 +7890,37 @@ void func_8007334C(s32 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_800733D8);
+s32 func_800733D8(Elem80074728 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    Obj80073598 **list;
+    Obj80073598 *p;
+    Obj80073598 *found;
+    Sub8004DE88 saved1;
+    Sub8004DE88 saved4;
+    s32 i;
+
+    found = NULL;
+    list = D_8019F308;
+    saved1 = *(Sub8004DE88 *)arg1;
+    saved4 = *(Sub8004DE88 *)arg4;
+    i = (s16)D_8019F508;
+    while (--i != -1) {
+        p = *list++;
+        if ((Elem80074728 *)p != arg0 && func_80012794(arg1, arg2, arg3, arg4, &p->unk0, p->unk1E, p->unk20) != 0) {
+            if (arg4 == 0) {
+                return (s32)p;
+            }
+            if (p->unk1C & 0x2000) {
+                *(Sub8004DE88 *)arg1 = saved1;
+                *(Sub8004DE88 *)arg4 = saved4;
+            } else {
+                saved1 = *(Sub8004DE88 *)arg1;
+                saved4 = *(Sub8004DE88 *)arg4;
+            }
+            found = p;
+        }
+    }
+    return (s32)found;
+}
 
 s32 func_80073598(s32 arg0, s32 arg1, s32 arg2, Sub8004DE88 *arg3) {
     Obj80073598 **list;

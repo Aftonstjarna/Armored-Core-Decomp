@@ -1106,7 +1106,8 @@ typedef struct Sub80086854 {
 
 typedef struct Obj80073598 {
     Sub8004DE88 unk0;
-    u8 _pad8[0x16];
+    u8 _pad8[0x14];
+    u16 unk1C;
     u16 unk1E;
     u16 unk20;
 } Obj80073598;
@@ -2357,6 +2358,9 @@ typedef struct Scr80071ADC {
     Elem8006F4D8 *unkB4;
     Elem8006F4D8 *unkB8;
     u32 unkBC;
+    u8 _padC0[0x24];
+    Sub8004DE88 unkE4;
+    Vec8004C98C unkEC;
 } Scr80071ADC;
 
 typedef struct Sub800749A0 {
