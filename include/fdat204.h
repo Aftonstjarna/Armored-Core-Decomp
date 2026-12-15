@@ -3572,4 +3572,37 @@ extern Sub80084288 D_8008C2B4;
 void func_800701D4(Sub8004DE88 *arg0, s32 arg1, s32 arg2, Sub8004DE88 *arg3, Sub8004DE88 *arg4, s32 arg5, s32 arg6);
 void func_80088E54(s32 arg0, Sub8004DE88 *arg1);
 
+typedef struct Vec8004CB3C {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+} Vec8004CB3C;
+
+typedef struct Obj8004DDF8 {
+    u8 _pad0[0x30];
+    u32 unk30_0 : 18;
+    u32 unk30_18 : 6;
+    u32 unk30_24 : 8;
+} Obj8004DDF8;
+
+typedef struct Elem8004DDF8 {
+    u8 unk0;
+    u8 unk1;
+    u8 unk2;
+    u8 unk3;
+    u8 unk4;
+    u8 unk5;
+    u8 unk6;
+} Elem8004DDF8;
+
+extern Elem8004DDF8 D_80041EC6[];
+s32 func_8004CA24(Obj8004F0B8 *arg0, Elem8004D004 *arg1, s32 arg2, s32 arg3, s32 arg4, Vec8004CB3C *arg5);
+void SsUtSetReverbType(s32 arg0);
+void func_800228E4(void);
+void SsUtSetReverbDepth(s32 arg0, s32 arg1);
+void SsUtSetReverbFeedback(s32 arg0);
+void SsUtSetReverbDelay(s32 arg0);
+void SsSetRVol(s32 arg0, s32 arg1);
+
 #endif /* FDAT204_H */

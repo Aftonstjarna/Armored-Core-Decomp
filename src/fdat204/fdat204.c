@@ -271,7 +271,27 @@ void func_8004C9F0(void) {
 
 INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8004CA24);
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8004CB3C);
+s32 func_8004CB3C(s32 arg0, s32 arg1, Obj8004F0B8 *arg2, Obj8004F0B8 *arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
+    Vec8004CB3C *d0;
+    Vec8004CB3C *d1;
+    s32 vol0;
+    s32 vol1;
+
+    d0 = (Vec8004CB3C *)0x1F8003F0;
+    d1 = (Vec8004CB3C *)0x1F8003E0;
+    arg0 &= 0xFFF;
+    vol0 = func_8004CA24(arg2, &D_80041B90[0], arg4, arg5, arg6, d0);
+    vol1 = func_8004CA24(arg2, &D_80041B90[1], arg4, arg5, arg6, d1);
+    if (vol0 == 0 && vol1 == 0) {
+        return 0;
+    }
+    if (vol0 < vol1) {
+        d0 = d1;
+    }
+    arg7 -= (((d0->unk0 * arg3->unk0 + d0->unk4 * arg3->unk2 + d0->unk8 * arg3->unk4) / d0->unkC) * arg8) >> 12;
+    func_8004D278(arg0, arg1, vol0, vol1, arg7);
+    return 1;
+}
 
 INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8004CCC0);
 
@@ -516,7 +536,44 @@ void func_8004DDBC(void) {
     func_8004DA74();
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8004DDF8);
+void func_8004DDF8(void) {
+    Obj8004DDF8 *cur;
+    Obj8004DDF8 *prev;
+    Elem8004DDF8 *rev;
+    Elem8004D658 *p;
+    s32 i;
+    s32 type;
+
+    func_8004DDBC();
+    cur = (Obj8004DDF8 *)D_801B4F88;
+    prev = (Obj8004DDF8 *)D_80041BA0;
+    if (cur != prev) {
+        if (prev == NULL) {
+        set_reverb:
+            rev = &D_80041EC6[cur->unk30_18];
+            type = rev->unk0;
+            if ((u8)D_80041BC8 != type) {
+                SsUtSetReverbType(type);
+                func_800228E4();
+            }
+            SsUtSetReverbDepth(rev->unk1, rev->unk2);
+            SsUtSetReverbFeedback(rev->unk5);
+            SsUtSetReverbDelay(rev->unk6);
+            SsSetRVol(rev->unk3, rev->unk4);
+            *(Elem8004DDF8 *)&D_80041BC8 = *rev;
+        } else if (cur->unk30_18 != prev->unk30_18) {
+            goto set_reverb;
+        }
+        D_80041BA0 = (s32)cur;
+    }
+    p = D_80042A86;
+    for (i = 4; i != 0; p++, i--) {
+        if (p->unk0 != -1) {
+            func_8004D278(p->unk0, p->unk2, p->unk4, p->unk5, p->unk6);
+        }
+        p->unk0 = -1;
+    }
+}
 
 void func_8004DF88(Obj8004DE88 *arg0, Sub8004DE88 *arg1) {
     arg1->unk0 = arg0->unk20.unk0;
