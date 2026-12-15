@@ -164,7 +164,8 @@ typedef struct Obj800732FC {
     u8 _pad14D[0xF];
     s32 unk15C;
     u16 unk160;
-    u8 _pad162[0xE];
+    u16 unk162;
+    u8 _pad164[0xC];
 } Obj800732FC;
 
 typedef struct Hit800736CC {
@@ -3597,5 +3598,31 @@ Obj80013A88 *MulMatrix2(Obj80013A88 *arg0, Obj80013A88 *arg1);
 void func_80059F6C(s32 arg0, s32 arg1);
 void func_80061DBC(Elem8006DC20 *arg0, s32 arg1);
 void func_80061F4C(void);
+
+typedef struct Sub8006CF38A {
+    u8 _pad0[0xE];
+    u16 unkE;
+    u8 _pad10[0x2];
+    u16 unk12;
+} Sub8006CF38A;
+
+typedef struct Sub8006CF38B {
+    u8 _pad0[0x16];
+    s16 unk16;
+} Sub8006CF38B;
+
+typedef struct Elem8006CF38 {
+    Sub8006CF38A *unk0;
+    Sub8006CF38B *unk4;
+    u8 _pad8[0x4];
+    Sub8004F1D4 unkC;
+    u8 _pad12[0x2];
+    Sub8004F1D4 unk14;
+    u8 _pad1A[0x2];
+} Elem8006CF38;
+
+s32 abs(s32 arg0);
+Elem8006CF38 *func_8006CF38(s32 arg0);
+void func_80074198(Obj800732FC *arg0, Sub80073FAC *arg1, s32 arg2, s32 arg3, s32 arg4);
 
 #endif /* FDAT203_H */
