@@ -164,7 +164,12 @@ typedef struct Obj80073138 {
     s16 unkCE;
     s16 unkD0;
     s16 unkD2;
-    u8 _padD4[0x34];
+    u8 _padD4[0x18];
+    u8 unkEC;
+    u8 _padED[0x3];
+    struct Obj80073138 *unkF0;
+    Obj8004F0B8 unkF4;
+    u8 _padFC[0xC];
     s16 unk108;
     s16 unk10A;
     s16 unk10C;
