@@ -2787,6 +2787,18 @@ typedef struct Elem800564CC {
     u8 _padE[2];
 } Elem800564CC;
 
+typedef struct Scr8006D2F4 {
+    u8 _pad0[0x40];
+    s32 unk40;
+    s32 unk44;
+} Scr8006D2F4;
+
+typedef struct Obj800714A4 {
+    s32 unk0;
+    s32 unk4;
+    Sub8004DE88 unk8;
+} Obj800714A4;
+
 /* @externs */
 extern u8 D_800895C8;
 s32 func_800309A8(s32 arg0, s32 arg1, void (*arg2)(void));
@@ -2838,7 +2850,7 @@ extern u16 D_80194746;
 extern u16 D_80194748;
 extern s32 D_8019474C;
 void func_80086444(s32 arg0, Obj800825D4 *arg1, Sub8004F1D4 *arg2, u8 arg3, s32 arg4);
-s16 func_8006DB54(s16 arg0, Obj8008825C *arg1);
+s32 func_8006DB54(s32 arg0, Obj8008825C *arg1);
 void func_80088130(Obj8008825C *arg0, Sub8004F1D4 *arg1, s16 arg2, s16 arg3, s32 arg4, s32 arg5);
 extern s8 D_801C40CC;
 extern s16 D_801C40CE;
@@ -3269,5 +3281,11 @@ void ClearOTagR(u32 *arg0, s32 arg1);
 void func_8004DF14(void);
 extern s32 D_801A3DA0[];
 extern s32 D_801A3D9C[];
+void func_8006BC9C(u8 *arg0);
+s32 func_8006C8FC(Elem8006DC20 *arg0);
+void func_8006D2F4(s32 *arg0, s16 arg1, s16 arg2, s32 *arg3);
+Elem8006DC20 *func_8006D820(Elem8006DC20 *arg0, Obj8008825C *arg1);
+extern u8 *D_801DC0F0[];
+Obj800714A4 *func_800714A4(s32 arg0);
 
 #endif /* FDAT203_H */
