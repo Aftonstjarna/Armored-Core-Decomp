@@ -8488,7 +8488,47 @@ void func_800843A8(void) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80084474);
+void func_80084474(Obj800845F8 *arg0) {
+    Sub800845F8 *sub;
+    s16 y;
+    s16 slot;
+    s16 i;
+    u32 mask1;
+    u16 mask2;
+    u8 idx;
+    s16 color;
+    Obj8004DEB0 *task;
+
+    y = 0;
+    slot = 0;
+    sub = &arg0->unk7C;
+    idx = sub->unk4A;
+    mask1 = D_800485F0;
+    mask2 = D_80039CA0;
+    mask1 >>= idx;
+    mask2 >>= idx;
+    for (i = idx; i < 11; i++) {
+        if (slot >= 5) {
+            break;
+        }
+        if (mask1 & 1) {
+            if (mask2 & 1) {
+                color = 0x15;
+                sub->unk14[slot] = (Obj8004DEB0 *)func_8005D754(2, D_800B8568, 0, y, 4);
+            } else {
+                color = 0x10;
+            }
+            task = func_8005D80C(2, D_800BB11C[idx], 0x10, 0x24, (s16)(y + 4), 4);
+            y += 0x18;
+            sub->unk2C[slot] = task;
+            slot++;
+            task->unk16 = color;
+        }
+        idx++;
+        mask2 >>= 1;
+        mask1 >>= 1;
+    }
+}
 
 void func_800845F8(Obj800845F8 *arg0) {
     Sub800845F8 *sub;
@@ -8594,7 +8634,54 @@ void func_8008530C(Obj8004DEB0 *arg0) {
     arg0->unk42 -= 0x20;
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80085320);
+void func_80085320(u8 arg0, u8 *arg1, s32 arg2) {
+    s32 power;
+    s32 digit;
+    s16 i;
+    u8 started;
+    u8 isNeg;
+
+    started = 0;
+    isNeg = 0;
+    power = 1;
+    if (arg2 < 0) {
+        isNeg = 1;
+        arg2 = -arg2;
+    }
+    for (i = 0; i < arg0; i++) {
+        power *= 10;
+    }
+    power--;
+    if (arg2 > power) {
+        arg2 = power;
+    }
+    for (i = 0, power = 1; i < arg0 - 1; i++) {
+        power *= 10;
+    }
+    for (i = 0; i < arg0; i++) {
+        digit = arg2 / power;
+        if (digit > 0) {
+            *arg1++ = digit + '0';
+            started = 1;
+            arg2 -= digit * power;
+        } else {
+            if (started != 0 || i == arg0 - 1) {
+                *arg1 = '0';
+            } else {
+                *arg1 = ' ';
+            }
+            arg1++;
+        }
+        power /= 10;
+    }
+    *arg1 = '\0';
+    if (isNeg != 0) {
+        arg1--;
+        while (*arg1-- != ' ') {
+        }
+        arg1[1] = '-';
+    }
+}
 
 void func_800854A8(Obj8004DEB0 *arg0) {
     if (func_80050078(func_8005C2D0) == &D_801BC4F8) {

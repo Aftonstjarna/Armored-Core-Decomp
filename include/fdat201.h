@@ -1819,6 +1819,8 @@ typedef struct Sub800845F8 {
     Obj8004DEB0 *unk14[5];
     u8 _pad28[0x4];
     Obj8004DEB0 *unk2C[5];
+    u8 _pad40[0xA];
+    u8 unk4A;
 } Sub800845F8;
 
 typedef struct Obj800845F8 {
@@ -3549,5 +3551,8 @@ typedef struct Obj800788C8 {
 extern Sub80083A58 *D_800B89E8[];
 extern s16 D_800B8A10[];
 extern Sub80083A58 D_800485B8[];
+extern u8 D_800B8568[];
+extern u8 D_800BB11C[][0x2C];
+void func_80085320(u8 arg0, u8 *arg1, s32 arg2);
 
 #endif /* FDAT201_H */
