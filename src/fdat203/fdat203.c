@@ -2380,7 +2380,53 @@ Elem80056B30 *func_8005662C(void) {
     return NULL;
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_80056668);
+void func_80056668(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, ...) {
+    Elem80056B30 *p;
+    s32 *va;
+    s32 type;
+    s32 w;
+    s32 h;
+
+    p = func_8005662C();
+    if (p == NULL) {
+        return;
+    }
+    va = &arg4 + 1;
+    type = arg4;
+    p->unkC = 0;
+    p->unk1 = arg2;
+    p->unk3 = arg3;
+    p->unk2 = 0;
+    p->unk4 = arg0;
+    p->unk6 = arg1;
+    p->unk0 = type;
+    switch (arg4) {
+    case 1:
+        w = va[0];
+        h = va[1];
+        p->unk8 = w >> 2;
+        p->unkA = h;
+        p->unk10 = func_80016190((p->unk8 * p->unkA) << 2);
+        break;
+    case 2:
+        w = va[0];
+        h = va[1];
+        p->unk8 = w;
+        p->unkA = h;
+        p->unk10 = func_80016190((p->unk8 * p->unkA) << 2);
+        break;
+    case 3:
+        w = va[0];
+        h = va[1];
+        p->unk8 = w >> 1;
+        p->unkA = h;
+        p->unk10 = func_80016190((p->unk8 * p->unkA) << 2);
+        p->unk14 = func_80016190((p->unk8 * p->unkA) << 2);
+        break;
+    }
+    StoreImage(&p->unk4, p->unk10);
+    DrawSync(0);
+}
 
 INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_800567D0);
 
@@ -3655,7 +3701,35 @@ void func_8005D15C(s32 arg0, Cv8005C910 *arg1, s32 arg2) {
     D_8019D95C[0]->unk8 = sp->unk4;
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8005D500);
+void func_8005D500(s32 arg0, s32 arg1, Sub8004F1D4 *arg2, Sub8004DE88 *arg3, Sub8004DE88 *arg4, Sub8004DE88 *arg5, s32 arg6, s32 arg7) {
+    Sub8004DE88 pos;
+    Sub8004DE88 rot;
+    u8 unused[0x30];
+    s32 ot;
+    Sub80053304 *mdl;
+
+    ot = arg6;
+    pos.unk0 = arg2->unk0 - D_8019D960.unk72A4.unk14;
+    pos.unk2 = arg2->unk2 - D_8019D960.unk72A4.unk18;
+    pos.unk4 = arg2->unk4 - D_8019D960.unk72A4.unk1C;
+    if (pos.unk2 <= 0) {
+        ot = arg7;
+    }
+    mdl = D_8019D960.unkC[arg0];
+    D_8019D960.unk8 = (Lod800584F4 *)((u8 *)mdl + mdl->unk8);
+    ApplyMatrix(&D_8019D960.unk72A4, &pos, D_800AD190.t);
+    rot.unk0 = arg3->unk0;
+    rot.unk4 = arg3->unk4;
+    rot.unk2 = 0x800 - arg3->unk2;
+    RotMatrixYXZ(&rot, (Obj80013A88 *)&D_800AD190);
+    func_8001462C((Obj80013A88 *)&D_800AD190, arg4);
+    MulMatrix2(&D_8019D960.unk72D4, (Obj80013A88 *)&D_800AD190);
+    D_80194734 = 0;
+    SetRotMatrix((Obj80013A88 *)&D_800AD190);
+    SetTransMatrix((Obj80013A88 *)&D_800AD190);
+    D_8019D960.unk61C = ((Mdl800573FC *)(((u8 *)D_8019D960.unk8 + 0xC + arg1 * 0x20) - arg1 * 4))->unk0;
+    func_8005D15C(arg1, (Cv8005C910 *)arg5, ot);
+}
 
 INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8005D66C);
 
@@ -3683,7 +3757,37 @@ void func_8005DC1C(u16 arg0, Sub8004F1D4 *arg1, Light8005C2F4 *arg2) {
     func_80059F6C(0, 0x1F00);
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8005DCF0);
+void func_8005DCF0(u16 arg0, Elem80072A30 *arg1, Light8005C2F4 *arg2) {
+    Obj80013A88 mat;
+    s32 vec[4];
+    s32 flag[4];
+    s16 *src;
+    s16 *dst;
+    s32 i;
+    Sub80053304 *mdl;
+
+    SetRotMatrix(&D_8019D960.unk72A4);
+    SetTransMatrix((Obj80013A88 *)((u8 *)D_8019D960.unk72C4 - (u32)&((Obj80013A88 *)0)->unk14));
+    RotTrans((Sub8004DE88 *)arg1, vec, flag);
+    vec[0] >>= 2;
+    vec[1] >>= 2;
+    vec[2] >>= 2;
+    SetTransMatrix((Obj80013A88 *)((u8 *)vec - (u32)&((Obj80013A88 *)0)->unk14));
+    src = &D_8019D960.unk72A4.unk0;
+    dst = &mat.unk0;
+    i = 9;
+    do {
+        *dst++ = *src++ << 1;
+    } while (--i != 0);
+    SetRotMatrix(&mat);
+    SetColorMatrix((Obj80013A88 *)arg2->unk50);
+    SetBackColor(arg2->unk62, arg2->unk63, arg2->unk64);
+    SetLightMatrix(arg2->unk0);
+    mdl = D_8019D960.unkC[arg0];
+    *(Lod800584F4 *volatile *)&D_8019D960.unk8 = (Lod800584F4 *)((u8 *)mdl + mdl->unk8);
+    D_8019D960.unk61C = (*(Lod800584F4 *volatile *)&D_8019D960.unk8)->unkC[0].unk0;
+    func_80059F6C(0, 0x1E00);
+}
 
 INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8005DE24);
 

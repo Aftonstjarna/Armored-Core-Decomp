@@ -100,7 +100,17 @@ typedef struct Elem80054008 {
 
 typedef struct Elem80056B30 {
     u8 unk0;
-    u8 _pad1[0x17];
+    u8 unk1;
+    u8 unk2;
+    u8 unk3;
+    s16 unk4;
+    s16 unk6;
+    s16 unk8;
+    s16 unkA;
+    s16 unkC;
+    u8 _padE[0x2];
+    u32 *unk10;
+    u32 *unk14;
 } Elem80056B30;
 
 typedef struct Elem8006E85C {
@@ -1450,7 +1460,8 @@ typedef struct Obj800573FC {
     u8 _pad7294[0x10];
     Obj80013A88 unk72A4;
     s32 unk72C4[3];
-    u8 _pad72D0[0x24];
+    u8 _pad72D0[0x4];
+    Obj80013A88 unk72D4;
     Obj80013A88 unk72F4[4];
     Obj80013A88 unk7374[4];
     Mat800584F4 unk73F4;
@@ -3348,7 +3359,7 @@ s32 func_8005C020(Sub8004F1D4 *arg0);
 void func_8005F3B0(Sub8004F1D4 *arg0, Sub8004F1D4 *arg1, Elem8008AA58 *arg2, Pair80060B3C *arg3, s32 arg4);
 void func_8005FA5C(Sub8004F1D4 *arg0, Elem8008AA58 *arg1, Pair80060B3C *arg2, s32 arg3, s32 arg4);
 void func_80060020(Sub8004F1D4 *arg0, Sub8004F1D4 *arg1, Sub8004F1D4 *arg2, s32 arg3);
-void func_8005D500(u16 arg0, u16 arg1, Sub8004F1D4 *arg2, Sub8004DE88 *arg3, Sub8004DE88 *arg4, Sub8004DE88 *arg5, s32 arg6, s32 arg7);
+void func_8005D500(s32 arg0, s32 arg1, Sub8004F1D4 *arg2, Sub8004DE88 *arg3, Sub8004DE88 *arg4, Sub8004DE88 *arg5, s32 arg6, s32 arg7);
 void func_8005FCD8(Sub8004F1D4 *arg0, Elem8008AA58 *arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_80057A18(Scr800573FC *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_8005E758(Node8005E758 *arg0);
@@ -3486,7 +3497,7 @@ void func_8004FE84(void);
 void func_8008223C(void);
 void func_80088F84(void);
 void func_800818C0(void);
-void func_80056668(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+void func_80056668(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, ...);
 void func_8002A4B0(s32 arg0);
 void func_8004C938(void);
 void func_80029B70(s32 arg0, volatile Sub8004BF94 *arg1, s32 arg2);
@@ -3806,5 +3817,10 @@ typedef struct Sub80050998 {
 s32 func_8005034C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5, s32 *arg6, s32 *arg7, s32 *arg8);
 void func_80050858(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4);
 void func_80050998(Sub80050998 *arg0, s32 *arg1, s32 arg2, s32 arg3);
+u32 *func_80016190(s32 arg0);
+void StoreImage(s16 *arg0, u32 *arg1);
+void ApplyMatrix(Obj80013A88 *arg0, Sub8004DE88 *arg1, s32 *arg2);
+void RotMatrixYXZ(Sub8004DE88 *arg0, Obj80013A88 *arg1);
+void func_8001462C(Obj80013A88 *arg0, Sub8004DE88 *arg1);
 
 #endif /* FDAT203_H */
