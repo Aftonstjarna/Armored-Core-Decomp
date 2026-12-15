@@ -458,7 +458,17 @@ typedef struct Obj80055E20 {
 
 typedef struct Elem80057134 {
     u8 unk0;
-    u8 _pad1[0x17];
+    u8 unk1;
+    u8 unk2;
+    u8 unk3;
+    s16 unk4;
+    s16 unk6;
+    s16 unk8;
+    s16 unkA;
+    s16 unkC;
+    u8 _padE[0x2];
+    u32 *unk10;
+    u32 *unk14;
 } Elem80057134;
 
 typedef struct Obj80070A00 {
@@ -3344,5 +3354,7 @@ void SsUtSetReverbDelay(s32 arg0);
 void SsSetRVol(s32 arg0, s32 arg1);
 s32 func_8004FA44(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5, s32 *arg6, s32 *arg7, s32 *arg8);
 void func_8004FF48(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u32 *arg4);
+u32 *func_80016190(s32 arg0);
+void StoreImage(u8 *arg0, u32 *arg1);
 
 #endif /* FDAT202_H */
