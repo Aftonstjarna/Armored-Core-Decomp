@@ -11805,11 +11805,62 @@ Obj800853D4 *func_80086C9C(s32 arg0, Sub8004DE88 *arg1, s32 arg2, s32 arg3, s32 
     return obj;
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80086DDC);
+void func_80086DDC(s32 arg0, Sub8004DE88 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
+    Sub8004DE88 pos;
+    s32 range;
+    s32 v1;
+    s32 v2;
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80086F20);
+    pos.unk2 = arg1->unk2;
+    range = arg2 * 2;
+    for (arg3--; arg3 != -1; arg3--) {
+        pos.unk0 = arg1->unk0 + func_80014D78(range) - arg2;
+        pos.unk4 = arg1->unk4 + func_80014D78(range) - arg2;
+        v1 = arg5 + func_80014D78(arg7);
+        v2 = arg6 + func_80014D78(arg8);
+        func_80086C9C(arg0, &pos, arg4, v1, v2, v1 >> 3, v2 >> 2, (-v1) >> 6, -(v2 / ((rand() & 7) + 27)), v2 >> 2, arg9, NULL);
+        arg9 = -1;
+    }
+}
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80087070);
+Obj80086F20 *func_80086F20(s32 arg0, Sub8004DE88 *arg1, s32 arg2, s32 arg3, s32 arg4, Sub8004DE88 *arg5, Sub8004DE88 *arg6, Elem8008523C *arg7, Elem8008523C *arg8) {
+    Obj80086F20 *obj;
+
+    obj = (Obj80086F20 *)func_80089ECC(0);
+    if (obj == (Obj80086F20 *)&D_8008EC88) {
+        return obj;
+    }
+    func_80085764((Obj80085394 *)obj, arg0, (s32)arg1, -1);
+    obj->unk10 = 6;
+    obj->unkBC = arg2;
+    obj->unkBE = arg3;
+    obj->unkC0 = 100;
+    obj->unkB8 = *arg7;
+    obj->unk18 = *arg5;
+    obj->unk18.unk6 = arg4;
+    obj->unk20 = *arg6;
+    obj->unk28 = *arg8;
+    obj->unk14 = func_80085454;
+    return obj;
+}
+
+Obj80087070 *func_80087070(s32 arg0, Sub8004DE88 *arg1, Sub8004DE88 *arg2, Sub80087070 *arg3, Sub8004DE88 *arg4, Sub8004DE88 *arg5, s32 arg6, s32 arg7) {
+    Obj80087070 *obj;
+
+    obj = (Obj80087070 *)func_80089ECC(0);
+    if (obj == (Obj80087070 *)&D_8008EC88) {
+        return obj;
+    }
+    func_80085764((Obj80085394 *)obj, arg0, (s32)arg1, arg7);
+    obj->unk10 = 3;
+    obj->unkB8 = *arg3;
+    obj->unkC6 = *arg2;
+    obj->unkCE = arg6;
+    obj->unk18 = *arg4;
+    obj->unk20 = *arg5;
+    obj->unk14 = func_80085510;
+    return obj;
+}
 
 s32 func_800871CC(s32 arg0) {
     return ((rand() * arg0) >> 15) - (arg0 >> 1);

@@ -3688,4 +3688,39 @@ void func_80084EE0(Obj80086598 *arg0);
 s32 func_80085AFC(Obj80086598 *arg0, Sub8004DE88 *arg1, s32 arg2, s32 arg3, s32 arg4, Sub8004DE88 *arg5);
 Obj80086598 *func_80086598(s32 arg0, Sub8008399C *arg1, s32 *arg2, s32 *arg3, s32 arg4, Sub8004DE88 *arg5, Sub8004DE88 *arg6, s32 arg7, s32 arg8);
 
+typedef struct Obj80086F20 {
+    u8 _pad0[0x10];
+    s8 unk10;
+    u8 _pad11[0x3];
+    void (*unk14)();
+    Sub8004DE88 unk18;
+    Sub8004DE88 unk20;
+    Elem8008523C unk28;
+    u8 _pad2C[0x8C];
+    Elem8008523C unkB8;
+    s16 unkBC;
+    s16 unkBE;
+    s16 unkC0;
+} Obj80086F20;
+
+typedef struct Sub80087070 {
+    s16 unk0[7];
+} Sub80087070;
+
+typedef struct Obj80087070 {
+    u8 _pad0[0x10];
+    s8 unk10;
+    u8 _pad11[0x3];
+    void (*unk14)();
+    Sub8004DE88 unk18;
+    Sub8004DE88 unk20;
+    u8 _pad28[0x90];
+    Sub80087070 unkB8;
+    Sub8004DE88 unkC6;
+    s16 unkCE;
+} Obj80087070;
+
+Obj80086F20 *func_80086F20(s32 arg0, Sub8004DE88 *arg1, s32 arg2, s32 arg3, s32 arg4, Sub8004DE88 *arg5, Sub8004DE88 *arg6, Elem8008523C *arg7, Elem8008523C *arg8);
+Obj80087070 *func_80087070(s32 arg0, Sub8004DE88 *arg1, Sub8004DE88 *arg2, Sub80087070 *arg3, Sub8004DE88 *arg4, Sub8004DE88 *arg5, s32 arg6, s32 arg7);
+
 #endif /* FDAT202_H */
