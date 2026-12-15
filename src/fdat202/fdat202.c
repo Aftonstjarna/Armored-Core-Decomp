@@ -5404,7 +5404,10 @@ void func_8006AA90(u8 *arg0, u8 *arg1) {
     gte_nccs();
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8006AAB0);
+void func_8006AAB0(u8 *arg0) {
+    gte_ldrgb(arg0);
+    gte_nccs();
+}
 
 void func_8006AAC8(Obj80069A5C *arg0, s32 arg1) {
     Prim8006AAC8 *prim;
@@ -5490,9 +5493,16 @@ void func_8006AAC8(Obj80069A5C *arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8006B0BC);
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8006B34C);
+void func_8006B34C(u8 *arg0, u8 *arg1) {
+    gte_ldv0(arg0);
+    gte_ldrgb(arg1);
+    gte_nccs();
+}
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8006B36C);
+void func_8006B36C(u8 *arg0) {
+    gte_ldrgb(arg0);
+    gte_nccs();
+}
 
 void func_8006B384(Obj8006A13C *arg0, s32 arg1) {
     Prim8006B384 *prim;
@@ -5610,9 +5620,16 @@ void func_8006B384(Obj8006A13C *arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8006BC30);
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8006BF54);
+void func_8006BF54(u8 *arg0, u8 *arg1) {
+    gte_ldv0(arg0);
+    gte_ldrgb(arg1);
+    gte_nccs();
+}
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8006BF74);
+void func_8006BF74(u8 *arg0) {
+    gte_ldrgb(arg0);
+    gte_nccs();
+}
 
 void func_8006BF8C(Obj80069A5C *arg0, s32 arg1) {
     Prim8006AAC8 *prim;
@@ -5698,9 +5715,16 @@ void func_8006BF8C(Obj80069A5C *arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8006C580);
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8006C7DC);
+void func_8006C7DC(u8 *arg0, u8 *arg1) {
+    gte_ldv0(arg0);
+    gte_ldrgb(arg1);
+    gte_nccs();
+}
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8006C7FC);
+void func_8006C7FC(u8 *arg0) {
+    gte_ldrgb(arg0);
+    gte_nccs();
+}
 
 void func_8006C814(Obj8006A13C *arg0, s32 arg1) {
     Prim8006B384 *prim;
@@ -5820,7 +5844,20 @@ INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8006D0C0);
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8006D39C);
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8006D45C);
+s32 func_8006D45C(Elem800730DC *arg0) {
+    s32 count;
+    u16 *ptr;
+
+    count = arg0->unk26;
+    ptr = arg0->unk28;
+    for (count--; count != -1; count--) {
+        arg0 = &D_801D0B68[*ptr++];
+        if (arg0->unk2C != NULL) {
+            return 0;
+        }
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8006D4BC);
 
