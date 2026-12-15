@@ -240,7 +240,8 @@ typedef struct Obj800781F0 {
     s16 unk2A;
     s16 unk2C;
     s16 unk2E;
-    u8 _pad30[0x1C];
+    Sub8004DE88 unk30;
+    u8 _pad38[0x14];
     struct Sub800787B0 *unk4C;
     u8 _pad50[0x30];
     Obj8008196C *unk80;
@@ -378,7 +379,8 @@ typedef struct Obj8004DE88 {
 } Obj8004DE88;
 
 typedef struct Sub80053304 {
-    u8 _pad0[0x5];
+    u32 unk0;
+    u8 _pad4;
     u8 unk5;
     u8 _pad6[0x2];
     s32 unk8;
@@ -965,10 +967,12 @@ typedef union Prm80060B3C {
 typedef struct Elem8008223C {
     Sub8004F1D4 unk0;
     s16 unk6;
-    u8 _pad8[0x6];
+    u32 unk8;
+    u8 _padC[0x2];
     s16 unkE;
     u8 unk10;
-    u8 _pad11[0x3];
+    u8 _pad11;
+    s16 unk12;
     void (*unk14)();
     u8 _pad18[0xA0];
     Prm80060B3C unkB8;
@@ -2586,8 +2590,18 @@ typedef struct Res8004BF94 {
 
 typedef union Sub8004BF94 {
     u8 b[8];
+    u16 h[4];
     s32 w[2];
 } Sub8004BF94;
+
+typedef struct Obj80049F90 {
+    u8 _pad0[0x2F4];
+    s32 unk2F4;
+    s32 unk2F8;
+    volatile Sub8004BF94 unk2FC;
+    u8 _pad304[0x4];
+    volatile Sub8004BF94 unk308;
+} Obj80049F90;
 
 typedef struct Obj8004BF94 {
     s32 unk0;
@@ -3522,5 +3536,12 @@ extern Elem8004D774 D_80042A86[];
 void func_8004D774(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_8004ECF8(Obj8004EE14 *arg0);
 void func_80060374(Sub8005218C *arg0, Elem8008AA58 *arg1, s32 arg2, s32 *arg3, s32 arg4, s32 arg5);
+extern Obj80049F90 D_80049F90;
+extern s32 D_800895DC;
+void func_80082FC0();
+void func_80050AF0(Sub8004F1D4 *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 arg4, s32 arg5);
+void RotTrans(Sub8004DE88 *arg0, s32 *arg1, s32 *arg2);
+extern Elem8008AA58 D_8008ACEC[];
+extern s32 D_80089748[];
 
 #endif /* FDAT203_H */
