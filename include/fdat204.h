@@ -1046,15 +1046,36 @@ typedef struct Elem80051FF8 {
 } Elem80051FF8;
 
 typedef struct Sub80055AA0 {
-    u8 _pad0[0x14];
+    s16 m[3][3];
+    s16 pad;
 } Sub80055AA0;
 
+typedef struct Mat33_800559A4 {
+    s16 m[3][3];
+} Mat33_800559A4;
+
+typedef struct Col800559A4 {
+    u8 r;
+    u8 g;
+    u8 b;
+    u8 cd;
+} Col800559A4;
+
+typedef struct Elem800559A4 {
+    Sub80055AA0 unk0;
+    Mat33_800559A4 unk14;
+    Col800559A4 unk26;
+    u16 unk2A;
+} Elem800559A4;
+
 typedef struct Elem80055AA0 {
-    u8 _pad0[0x14];
+    Sub80055AA0 unk0;
     Sub80055AA0 unk14;
     Sub80055AA0 unk28;
     Sub80055AA0 unk3C;
-    u8 _pad50[0x18];
+    Mat33_800559A4 unk50;
+    Col800559A4 unk62;
+    u16 unk66;
 } Elem80055AA0;
 
 typedef struct Elem80056434 {
@@ -1405,6 +1426,9 @@ typedef struct Draw8005C910 {
     Rot8005BAA8 unk741C;
     u8 _pad7430[0x4C];
     Elem80060C54 unk747C[256];
+    u8 _pad847C[0x300];
+    struct Elem80064B94 *unk877C;
+    s32 unk8780;
 } Draw8005C910;
 
 typedef struct Tag8005C910 {
@@ -2811,6 +2835,12 @@ typedef struct Obj8004EBDC {
     Sub8004EBDC unk4;
 } Obj8004EBDC;
 
+typedef struct Elem80055350 {
+    u8 _pad0[0xC];
+    s32 unkC;
+    u8 _pad10[0x10];
+} Elem80055350;
+
 /* @externs */
 extern volatile s8 D_800893C4;
 void func_800309A8(s32 arg0, s32 arg1, void (*arg2)(void));
@@ -2950,7 +2980,7 @@ extern u16 D_8008C1E8[];
 extern u8 D_801AB678;
 extern Elem80081FD0 D_801B645C[];
 void LoadAverageCol(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, u8 *arg4);
-void func_80055BA0(s32 arg0, Obj80083FDC *arg1, s32 arg2, s16 arg3, s32 arg4, u8 *arg5, s32 arg6);
+void func_80055BA0(s32 arg0, Obj80083FDC *arg1, s32 arg2, s32 arg3, s32 arg4, u8 *arg5, ...);
 s32 func_80082194(Obj80083FDC *arg0, s32 arg1, s32 arg2, s32 arg3, Sub80083FDC *arg4, s32 *arg5, s32 *arg6, s32 arg7);
 Obj800842F8 *func_800842F8(s32 arg0, Obj80083FDC *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 extern Elem80083FDC D_8008BE80[];
@@ -3319,5 +3349,6 @@ void func_80082D70(void);
 void func_800505E8(Elem80081FD0 *arg0, void *arg1, void *arg2, void *arg3, s32 arg4, s32 arg5);
 void RotTrans(s16 *arg0, VECTOR *arg1, s32 *arg2);
 void func_8006CFDC(Obj8006CF18 *arg0, s32 arg1);
+extern Elem800559A4 D_800AD3D8[];
 
 #endif /* FDAT204_H */
