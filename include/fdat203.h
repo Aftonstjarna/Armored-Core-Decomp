@@ -3780,4 +3780,31 @@ void SsUtSetReverbDelay(s32 arg0);
 void SsSetRVol(s32 arg0, s32 arg1);
 void func_800228E4(void);
 
+typedef struct Line80050858 {
+    Tag800573FC tag;
+    u8 r0;
+    u8 g0;
+    u8 b0;
+    u8 code;
+    s16 unk8;
+    s16 unkA;
+    s16 unkC;
+    s16 unkE;
+} Line80050858;
+
+typedef struct Sub80050998 {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+    s16 unk8;
+    s16 unkA;
+    s16 unkC;
+    s16 unkE;
+} Sub80050998;
+
+s32 func_8005034C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5, s32 *arg6, s32 *arg7, s32 *arg8);
+void func_80050858(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4);
+void func_80050998(Sub80050998 *arg0, s32 *arg1, s32 arg2, s32 arg3);
+
 #endif /* FDAT203_H */
