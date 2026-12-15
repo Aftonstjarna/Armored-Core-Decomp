@@ -268,9 +268,25 @@ INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8004CCC0);
 
 INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8004CDE8);
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8004CECC);
+void func_8004CECC(s32 arg0, Obj8004F0B8 *arg1, s32 arg2, s32 arg3) {
+    func_8004CDE8(arg0, 0, arg1, (s16)arg2, 0x1F40, 0x2710, arg3);
+}
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8004CF10);
+void func_8004CF10(void) {
+    u8 *spad;
+    Elem80016D64 *p;
+    s32 i;
+
+    spad = (u8 *)0x1F800000;
+    SpuGetAllKeysStatus(spad);
+    p = D_80041DE0;
+    for (i = 22; i != -1; i--) {
+        if (p->unk2 != -1 && (u16)p->unk0 == 0 && spad[p->unk2] == 0) {
+            p->unk2 = -1;
+        }
+        p++;
+    }
+}
 
 void func_8004CF94(Elem8004CF0C *arg0) {
     s32 unused[2];
@@ -283,13 +299,29 @@ void func_8004CF94(Elem8004CF0C *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8004D004);
+void func_8004D004(Res8004BF3C *arg0, Res8004BF3C *arg1) {
+    Sub8004D004 *p0;
+    Sub8004D004 *p1;
+
+    p0 = (Sub8004D004 *)arg0;
+    p1 = (Sub8004D004 *)arg1;
+    D_80041B90[0].unk0 = p0->unk0;
+    func_80014B74(&p0->unk0, &p0->unk8, &D_80041B90[0].unk8);
+    D_80041B90[1].unk0 = p1->unk0;
+    func_80014B74(&p1->unk0, &p1->unk8, &D_80041B90[1].unk8);
+}
 
 void func_8004D09C(s32 arg0, s32 arg1) {
     func_8004D278(arg0, 0, arg1, arg1, 0);
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8004D0C8);
+void func_8004D0C8(s32 arg0, s32 arg1) {
+    if (D_80039D18 == D_80040FA0) {
+        func_8004D278(arg0, 0, arg1, 0, 0);
+    } else {
+        func_8004D278(arg0, 0, 0, arg1, 0);
+    }
+}
 
 void func_8004D120(s32 arg0, s32 arg1, s32 arg2) {
     func_8004D278(arg0, arg1, arg2, arg2, 0);
@@ -475,11 +507,61 @@ INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8004E16C);
 
 INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8004E32C);
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8004EA8C);
+void func_8004EA8C(Obj8004EDA8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    Sub8004EA8C *hdr;
+    s32 off;
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8004EB3C);
+    if (arg0->unk0 != arg1) {
+        off = arg0->unk1C->unkC[arg1] + 0xC;
+        hdr = (Sub8004EA8C *)((s32)arg0->unk1C + off);
+        arg0->unk6 = hdr->unk0 >> 2;
+        arg0->unk8 = hdr->unk2 >> 2;
+        arg0->unkE = arg3;
+    set:
+        arg0->unk0 = arg1;
+        arg0->unkC = arg2;
+        if (arg2 >= 0) {
+            arg0->unkA = 0;
+        } else {
+            arg0->unkA = ((Elem8004EDA8 *)(arg0->unk1C->unkC[arg0->unk0] + (s32)arg0->unk1C))->unk10 - 1;
+        }
+        arg0->unk55 = 0;
+        arg0->unk54 = 0;
+        return;
+    }
+    if (arg0->unkC != arg2) {
+        goto set;
+    }
+}
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8004EB98);
+void func_8004EB3C(Obj8004EDA8 *arg0, s32 arg1, s32 arg2) {
+    Sub8004EB3C *dst;
+    Sub8004EB3C *src;
+
+    dst = arg0->unk56;
+    src = (Sub8004EB3C *)arg2;
+    arg0->unk54 = arg1;
+    arg0->unk55 = 0;
+    if (arg1 == 0xFF) {
+        arg1 = 1;
+    }
+    while (--arg1 != -1) {
+        *dst++ = *src++;
+    }
+}
+
+void func_8004EB98(Obj8004EDA8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    if (arg0->unk0 != arg1) {
+        arg0->unkE = arg3;
+    set:
+        arg0->unk0 = arg1;
+        arg0->unkC = arg2;
+        return;
+    }
+    if (arg0->unkC != arg2) {
+        goto set;
+    }
+}
 
 s32 func_8004EBD0(Sub8007618C_fdat202 *arg0) {
     return arg0->unkA == 0;
@@ -497,7 +579,21 @@ s32 func_8004ECF8(Obj8004EDA8 *arg0) {
     return arg0->unkA < 1;
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8004ED4C);
+void func_8004ED4C(Obj8004EDA8 *arg0) {
+    Sub8004EDA8 *data;
+    s32 len;
+    s16 cur;
+
+    data = arg0->unk1C;
+    len = ((Elem8004EDA8 *)(data->unkC[arg0->unk0] + (s32)data))->unk10;
+    cur = arg0->unkA + arg0->unkC;
+    arg0->unkA = cur;
+    if (cur >= len) {
+        arg0->unkA = cur - len;
+    } else if (cur < 0) {
+        arg0->unkA = cur + len;
+    }
+}
 
 void func_8004EDA8(Obj8004EDA8 *arg0) {
     s16 step;

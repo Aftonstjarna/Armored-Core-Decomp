@@ -34,6 +34,16 @@ typedef struct Obj8004F0B8 {
     s16 unk6;
 } Obj8004F0B8;
 
+typedef struct Sub8004EA8C {
+    u16 unk0;
+    u16 unk2;
+} Sub8004EA8C;
+
+typedef struct Sub8004EB3C {
+    s16 unk0;
+    s16 unk2;
+} Sub8004EB3C;
+
 typedef struct Obj8004EDA8 {
     u8 unk0;
     u8 unk1;
@@ -55,7 +65,23 @@ typedef struct Obj8004EDA8 {
     Sub8004F0B8 unk38;
     Sub8004F0B8 unk40;
     Sub8004F0B8 unk48;
+    u8 _pad50[0x4];
+    u8 unk54;
+    u8 unk55;
+    Sub8004EB3C unk56[4];
+    u8 _pad66[0x2];
 } Obj8004EDA8;
+
+typedef struct Sub8004D004 {
+    Obj8004F0B8 unk0;
+    Obj8004F0B8 unk8;
+} Sub8004D004;
+
+typedef struct Elem8004D004 {
+    Obj8004F0B8 unk0;
+    Obj8004F0B8 unk8;
+    s32 unk10;
+} Elem8004D004;
 
 typedef struct Elem80053658 {
     s16 unk0[3];
@@ -127,7 +153,6 @@ typedef struct Obj80073138 {
     void (*unk5C)();
     s32 unk60;
     Obj8004EDA8 unk64;
-    u8 _padB4[0x18];
     s16 unkCC;
     s16 unkCE;
     s16 unkD0;
@@ -2977,5 +3002,9 @@ u16 *func_80052AA0(u16 *arg0, Elem80053658 *arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_80052FF8(u16 *arg0, Elem80053658 *arg1, s32 arg2, s32 arg3);
 void RotMatrix(s16 *arg0, s16 (*arg1)[3]);
 void func_80053658(Elem80053658 *arg0, s32 arg1);
+void SpuGetAllKeysStatus(u8 *arg0);
+extern Elem8004D004 D_80041B90[2];
+void func_80014B74(Obj8004F0B8 *arg0, Obj8004F0B8 *arg1, Obj8004F0B8 *arg2);
+void func_8004D0C8(s32 arg0, s32 arg1);
 
 #endif /* FDAT204_H */
