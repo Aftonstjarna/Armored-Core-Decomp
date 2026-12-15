@@ -423,7 +423,7 @@ typedef struct Obj80055E20 {
 } Obj80055E20;
 
 typedef struct Elem80057134 {
-    s8 unk0;
+    u8 unk0;
     u8 _pad1[0x17];
 } Elem80057134;
 
@@ -847,7 +847,8 @@ typedef struct Sub8005715C {
 
 typedef struct Elem8005715C {
     u32 *unk0;
-    u8 _pad4[0x70];
+    u8 unk4[0x5C];
+    u8 unk60[0x14];
     Sub8005715C unk74;
 } Elem8005715C;
 
@@ -2631,7 +2632,7 @@ extern u16 D_801A26E2[];
 extern u8 D_80041218;
 extern char D_8004C1AC[];
 void func_8005715C(void);
-void func_800571F0();
+void func_800571F0(void);
 void SetColorMatrix(Mat8008D3B0 *arg0);
 void SetBackColor(s32 arg0, s32 arg1, s32 arg2);
 void func_80013BE8(s16 *arg0, Mat8008D3B0 *arg1);
@@ -2828,5 +2829,12 @@ void func_800519B0(s32 arg0, s32 arg1, s32 arg2);
 void func_80051C94(s32 arg0, s32 arg1, s32 arg2);
 void func_80052010(s32 arg0, s32 arg1, s32 arg2);
 s32 func_80052350(u8 **arg0);
+extern Obj80062090 D_801AD82C[];
+void DrawSync(s32 arg0);
+void DrawOTag(u32 *arg0);
+void PutDispEnv(u8 *arg0);
+void PutDrawEnv(u8 *arg0);
+s32 GetRCnt(s32 arg0);
+s32 func_800162A0(s32 arg0);
 
 #endif /* FDAT202_H */
