@@ -3445,5 +3445,11 @@ void SsSeqClose(s16 arg0);
 void SsVabClose(s16 arg0);
 s16 SsSeqOpen(u32 *arg0, s16 arg1);
 void SsSeqPlay(s16 arg0, s8 arg1, s16 arg2);
+void func_8005EAA0(Obj8004DEB0 *arg0);
+extern u8 D_800B7450[];
+extern u8 D_800B7458[];
+extern u8 D_800B7460[];
+extern u8 D_800B7468[];
+void func_8005EE90(u8 arg0);
 
 #endif /* FDAT201_H */
