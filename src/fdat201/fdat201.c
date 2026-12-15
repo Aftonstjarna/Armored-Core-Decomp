@@ -3063,7 +3063,60 @@ void func_8005EE90(u8 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8005F054);
+void func_8005F054(u8 arg0) {
+    u8 cur;
+    u8 sel;
+    s32 ret;
+
+    cur = D_80031A5A;
+    if (cur == 0xFF) {
+        ret = func_8007AA04(2);
+        sel = ret;
+        if (sel != cur) {
+            func_80051450(0xA, (ret & 0xFF) + D_80039CA2 * 10);
+        }
+    }
+
+    cur = D_80031A58[0];
+    if (cur == 0xFF) {
+        ret = func_8007AA04(0);
+        sel = ret;
+        if (sel != cur) {
+            func_80051450(7, (ret & 0xFF) + D_80039CA2 * 3);
+        }
+    }
+
+    cur = D_80031A5B;
+    if (cur == 0xFF) {
+        ret = func_8007AA04(3);
+        sel = ret;
+        if (sel != cur) {
+            func_80051450(9, (ret & 0xFF) + D_80039CA2 * 0x10);
+        }
+    }
+
+    cur = D_80031A63;
+    if (cur == 0xFF) {
+        ret = func_8007AA04(0xB);
+        sel = ret;
+        if (sel != cur) {
+            func_80051450(8, (ret & 0xFF) + D_80039CA2 * 0x20);
+        }
+    }
+
+    cur = D_80031A59;
+    if (cur == 0xFF) {
+        ret = func_8007AA04(1);
+        sel = ret;
+        if (sel != cur) {
+            func_80051450(0xB, sel);
+        }
+    }
+
+    if (arg0) {
+        func_80074A18();
+    }
+}
 
 void func_8005F1DC(u8 arg0) {
     u8 cur;
@@ -3086,7 +3139,41 @@ void func_8005F1DC(u8 arg0) {
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8005F260);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8005F49C);
+void func_8005F49C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5) {
+    Rect8004FDF4 rect;
+    u32 mask;
+    s16 i;
+
+    rect.w = 4;
+    rect.h = 0x10;
+    rect.x = arg0 + arg4;
+    rect.y = arg5 + 0x100;
+    StoreImage((u8 *)&rect, D_8017E520);
+    DrawSync(0);
+
+    switch (arg1) {
+        case 0xF0:
+            mask = 0x11111111;
+            break;
+        case 0xF1:
+            mask = 0x22222222;
+            break;
+        case 0xF2:
+            mask = 0x44444444;
+            break;
+        case 0xF3:
+            mask = 0x88888888;
+            break;
+    }
+
+    for (i = 0; i < 0x20; i++) {
+        D_8017E520[i] &= mask;
+    }
+
+    rect.x = arg2;
+    rect.y = arg3;
+    LoadImage(&rect, D_8017E520);
+}
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8005F5E8);
 
@@ -3453,7 +3540,43 @@ void func_80069CD4(Obj8004DEB0 *arg0) {
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80069D40);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8006A14C);
+void func_8006A14C(Obj8006AB34 *arg0) {
+    func_8006BA08();
+    if (func_80050078(func_8005BA2C) == &D_801BC4F8) {
+        arg0->unkC5 = 0;
+        arg0->unkC6 = 0;
+        arg0->unkC7 = 0;
+        arg0->unkC8 = 0;
+        arg0->unkA8 = (Obj8004DEB0 *)func_8006AE88(&arg0->unkC6, &arg0->unkC7);
+        func_8006A2C4(arg0);
+
+        arg0->unkB4 = func_8005CAE0(D_800B91C4, 0x18, 0xC0, 0x14);
+        arg0->unkB4->unk16 = 0xB;
+        arg0->unkB4->unk2 = 0;
+
+        arg0->unkB0 = func_8005CAE0(D_800B91E8, 0x28, 0xC4, 0x14);
+        arg0->unkB0->unk16 = 0xB;
+        arg0->unkB0->unk2 = 0;
+
+        arg0->unkB8 = func_8005CAE0(D_800B91D0, 0x11C, 0xC0, 0x14);
+        arg0->unkB8->unk16 = 0xB;
+        arg0->unkB8->unk2 = 0;
+
+        arg0->unkAC = func_8005CAE0(D_800B91DC, 0x10C, 0xC4, 0x14);
+        arg0->unkAC->unk16 = 0xB;
+        arg0->unkAC->unk2 = 0;
+
+        arg0->unkBC = func_8005CAE0(D_800B91AC, 0x96, 0x20, 0x14);
+        arg0->unkBC->unk16 = 0xB;
+        arg0->unkBC->unk2 = 0;
+
+        arg0->unkC0 = func_8005CAE0(D_800B91B8, 0x96, 0xC0, 0x14);
+        arg0->unkC0->unk16 = 0xB;
+        arg0->unkC0->unk2 = 0;
+
+        arg0->unk74 = func_8006A3EC;
+    }
+}
 
 void func_8006A2C4(Obj8006AB34 *arg0) {
     s16 i;
@@ -3516,7 +3639,7 @@ void func_8006AE34(Obj8004DEB0 *arg0) {
     }
 }
 
-void func_8006AE88(s8 *arg0, s8 *arg1) {
+Obj80051C20 *func_8006AE88(s8 *arg0, s8 *arg1) {
     Obj80051C20 *obj;
     s32 y;
 
@@ -3538,6 +3661,7 @@ void func_8006AE88(s8 *arg0, s8 *arg1) {
     obj->unk7C = arg0;
     obj->unk80 = arg1;
     obj->unk4C = y;
+    return obj;
 }
 
 void func_8006AF58(Obj80051C20 *arg0) {
