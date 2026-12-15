@@ -146,7 +146,12 @@ typedef struct Obj800732FC {
     s32 unk60;
     Obj8004EE14 unk64;
     Sub8004DE88 unkCC;
-    u8 _padD4[0x18];
+    u8 _padD4[0x8];
+    u8 unkDC;
+    u8 _padDD[0x3];
+    struct Obj800732FC *unkE0;
+    Sub8004F1D4 unkE4;
+    u8 _padEA[0x2];
     u8 unkEC;
     u8 _padED[0x3];
     s32 unkF0;
@@ -3647,5 +3652,6 @@ extern s32 D_8008C858;
 extern Obj8007291C *D_8019B270[];
 extern s16 D_8019B470;
 s32 func_80012E5C(s32 arg0, s32 arg1, Sub8004DE88 *arg2, Sub8004DE88 *arg3, s32 arg4, s32 arg5);
+extern u32 D_8008A218[];
 
 #endif /* FDAT203_H */
