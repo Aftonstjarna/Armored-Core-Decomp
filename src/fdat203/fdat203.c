@@ -10657,7 +10657,22 @@ INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8008792C);
 
 INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_80087E08);
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_80088038);
+void func_80088038(Obj8008825C *arg0) {
+    if (--arg0->unk2A == 0) {
+        arg0->unk12 = 0;
+    }
+    arg0->unk0.unk0 += arg0->unk24.unk0;
+    arg0->unk0.unk2 += arg0->unk24.unk2 - ((rand() * 48) >> 15);
+    arg0->unk0.unk4 += arg0->unk24.unk4;
+    arg0->unkE = func_8006DB54(arg0->unkE, arg0);
+    arg0->unkBC += arg0->unk1A;
+    arg0->unkBE += arg0->unk1C;
+    if (arg0->unk1E != 0) {
+        arg0->unkB8.b[0] -= arg0->unk1E;
+        arg0->unkB8.b[1] -= arg0->unk1E;
+        arg0->unkB8.b[2] -= arg0->unk1E;
+    }
+}
 
 INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_80088130);
 
@@ -10763,7 +10778,25 @@ void func_800889E0(Obj8008825C *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_80088A90);
+Obj80088A90 *func_80088A90(Sub8004F1D4 *arg0, Sub8004DE88 *arg1) {
+    Obj80088A90 *obj;
+
+    obj = (Obj80088A90 *)func_80088B78(0);
+    if (obj == (Obj80088A90 *)&D_8008A978) {
+        return obj;
+    }
+    func_80084410((Obj80085500 *)obj, 0, arg0, -1);
+    obj->unk10 = 6;
+    obj->unkBC = 0x11B;
+    obj->unkBE = 0x50;
+    obj->unkC0 = 0x64;
+    obj->unkB8 = D_8008C488;
+    obj->unk11 = 1;
+    obj->unk14 = func_800889E0;
+    obj->unk24 = *arg1;
+    obj->unk24.unk6 = 0x14;
+    return obj;
+}
 
 Obj80085500 *func_80088B78(s32 arg0) {
     Elem8008223C *p;
@@ -10853,7 +10886,22 @@ void func_80088FF0(Elem8006DC20 *arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_800890A4);
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8008920C);
+void func_8008920C(Sub8004F1D4 *arg0, Sub8004F1D4 *arg1) {
+    Sub8004F1D4 pos;
+    Sub8004DE88 dir;
+    Sub8004DE88 out;
+    Sub8004DE88 saved;
+
+    func_80014728(arg1->unk2, &dir);
+    pos.unk0 = arg0->unk0 + ((dir.unk0 * 250) >> 12);
+    pos.unk4 = arg0->unk4 + ((dir.unk4 * 250) >> 12);
+    pos.unk2 = arg0->unk2;
+    saved = dir;
+    dir.unk0 >>= 5;
+    dir.unk4 >>= 5;
+    func_80070398(&pos, 0xC8, 0x23F, &dir, &out, -1, 7);
+    func_800890A4(0x8100, &saved);
+}
 
 void func_80089310(s16 arg0, s16 arg1, s8 arg2) {
     D_8019B48C.unk8 = arg0;
