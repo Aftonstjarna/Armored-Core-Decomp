@@ -11452,11 +11452,71 @@ Obj80084F94 *func_80084F94(s32 arg0, Sub8004F1D4 *arg1, Sub8004F1D4 *arg2, Sub80
     return obj;
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_800850F4);
+Obj80083A58 *func_800850F4(Obj800732FC *arg0, Sub8004DE88 *arg1, Sub8004DE88 *arg2, Sub8004DE88 *arg3,
+                           Sub8004DE88 *arg4, s32 arg5, s32 arg6, s32 arg7) {
+    Obj80083A58 *obj;
+    Elem80083A58 *e;
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_80085244);
+    obj = (Obj80083A58 *)func_80088B78(1);
+    if (obj == (Obj80083A58 *)&D_8008A978) {
+        return obj;
+    }
+    func_80084410((Obj80085500 *)obj, (s32)arg0, (Sub8004F1D4 *)arg2, -1);
+    func_80084498((Obj80084498 *)obj, arg5, 0, arg3);
+    obj->unk1E = *arg4;
+    obj->unk18 = *(Sub8004F1D4 *)arg1;
+    obj->unk2E = arg6;
+    obj->unk12 = arg7;
+    obj->unkC6 = rand() & 1;
+    e = &D_8008C044[arg6];
+    func_80083744((Sub8004F1D4 *)arg4, e->unk0, e->unk2, &obj->unk26);
+    obj->unk14 = func_80083A58;
+    func_8004D04C(0, (Sub8004F1D4 *)arg2, 0x78, 0);
+    return obj;
+}
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8008539C);
+Obj80085244 *func_80085244(s32 arg0, Sub8004F1D4 *arg1, u32 *arg2, u32 *arg3, Sub8004F1D4 *arg4,
+                           Sub8004DE88 *arg5, Sub8004DE88 *arg6, s32 arg7, s32 arg8) {
+    Obj80085244 *obj;
+
+    obj = (Obj80085244 *)func_80088B78(1);
+    if (obj == (Obj80085244 *)&D_8008A978) {
+        return obj;
+    }
+    func_80084410((Obj80085500 *)obj, arg0, arg4, -1);
+    func_80084498((Obj80084498 *)obj, arg7, 0, arg5);
+    obj->unkC6 = rand() & 1;
+    obj->unkBE = (arg7 != 0x37);
+    obj->unk18 = *arg1;
+    obj->unk30 = *arg2;
+    obj->unk34 = *arg3;
+    obj->unk1E.unk6 = 0;
+    obj->unk1E = *arg6;
+    obj->unk38 = func_800847A8(obj, &obj->unk1E, 0, 0, arg8, &obj->unk26);
+    obj->unk14 = func_80083B8C;
+    return obj;
+}
+
+Obj8008539C *func_8008539C(s32 arg0, Sub8004F1D4 *arg1, Sub8004DE88 *arg2, s32 arg3, s32 arg4,
+                           Sub800844D8 *arg5, Sub800844D8 *arg6, Sub8004DE88 *arg7, Sub8004DE88 *arg8, s32 arg9) {
+    Obj8008539C *obj;
+
+    obj = (Obj8008539C *)func_80088B78(0);
+    if (obj == (Obj8008539C *)&D_8008A978) {
+        return obj;
+    }
+    func_80084410((Obj80085500 *)obj, arg0, arg1, arg9);
+    obj->unk10 = 1;
+    obj->unkB8 = *arg2;
+    obj->unkC4 = arg3;
+    obj->unkC6 = arg4;
+    obj->unkC0 = *arg5;
+    obj->unk18 = *arg6;
+    obj->unk1C = *arg7;
+    obj->unk24 = *arg8;
+    obj->unk14 = func_80083E54;
+    return obj;
+}
 
 Obj80085500 *func_80085500(s32 arg0, Sub8004F1D4 *arg1, u32 *arg2) {
     Obj80085500 *obj;
