@@ -10752,7 +10752,22 @@ INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80088C80);
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8008915C);
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8008938C);
+void func_8008938C(Obj800895B0 *arg0) {
+    if (--arg0->unk2A == 0) {
+        arg0->unk12 = 0;
+    }
+    arg0->unk0[0] += arg0->unk24[0];
+    arg0->unk0[1] += arg0->unk24[1] - ((rand() * 0x30) >> 15);
+    arg0->unk0[2] += arg0->unk24[2];
+    arg0->unkE = func_8006E6B4(arg0->unkE, arg0);
+    arg0->unkBC += arg0->unk1A;
+    arg0->unkBE += arg0->unk1C;
+    if (arg0->unk1E != 0) {
+        arg0->unkB8.unk0_u8[0] -= arg0->unk1E;
+        arg0->unkB8.unk0_u8[1] -= arg0->unk1E;
+        arg0->unkB8.unk0_u8[2] -= arg0->unk1E;
+    }
+}
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80089484);
 
@@ -10862,7 +10877,25 @@ void func_80089D34(Obj800895B0 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80089DE4);
+Obj80089DE4 *func_80089DE4(s32 arg0, Sub8004DE88 *arg1) {
+    Obj80089DE4 *obj;
+
+    obj = (Obj80089DE4 *)func_80089ECC(0);
+    if (obj == (Obj80089DE4 *)&D_8008EC88) {
+        return obj;
+    }
+    func_80085764((Obj80085394 *)obj, 0, arg0, -1);
+    obj->unk10 = 6;
+    obj->unkBC = 0x11B;
+    obj->unkBE = 0x50;
+    obj->unkC0 = 0x64;
+    obj->unkB8 = D_80090798;
+    obj->unk11 = 1;
+    obj->unk14 = (void (*)())func_80089D34;
+    obj->unk24 = *arg1;
+    obj->unk24.unk6 = 0x14;
+    return obj;
+}
 
 Obj80085394 *func_80089ECC(s32 arg0) {
     Elem800835A0 *p;
@@ -10983,7 +11016,29 @@ void func_8008A798(s32 arg0) {
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8008A80C);
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8008A8F8);
+void func_8008A8F8(void) {
+    u16 *p;
+    u16 *q;
+
+    p = &D_8019F52A;
+    if (*p == 0x3C) {
+        D_8019F524 &= ~0x1000;
+        if (D_80039C5D != 0xFF && func_80052338() != 0) {
+            func_8004DB18(D_80039C5D);
+        } else {
+            q = &D_8019F52A;
+            (*q)--;
+        }
+    } else {
+        D_8019F524 |= 0x1000;
+        if (*p == 0x14) {
+            func_8004D178(0x26, 0, 0x50, 0x50, 0);
+        }
+        if (*p == 5) {
+            func_8004D178(0x27, 0, 0x64, 0x64, 0);
+        }
+    }
+}
 
 void func_8008A9FC(void) {
     u8 full;
