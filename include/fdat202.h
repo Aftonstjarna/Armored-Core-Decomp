@@ -3358,6 +3358,22 @@ void func_8004FF48(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u32 *arg4);
 u32 *func_80016190(s32 arg0);
 void StoreImage(u8 *arg0, u32 *arg1);
 
+typedef struct Poly8005E604 {
+    Sub8008C95C tag;
+    Word80057A00 unk4;
+    s16 unk8;
+    s16 unkA;
+    Word80057A00 unkC;
+    s16 unk10;
+    s16 unk12;
+    Word80057A00 unk14;
+    s16 unk18;
+    s16 unk1A;
+    Word80057A00 unk1C;
+    s16 unk20;
+    s16 unk22;
+} Poly8005E604;
+
 typedef struct Poly8005E7D8 {
     Sub8008C95C tag;
     Word80057A00 unk4;
@@ -3371,9 +3387,45 @@ typedef struct Poly8005E7D8 {
     s16 unk16;
 } Poly8005E7D8;
 
+typedef struct Sub8005E9A8 {
+    u16 unk0;
+    u16 unk2;
+    u8 unk4;
+    u8 unk5;
+    u8 unk6;
+    u8 unk7;
+} Sub8005E9A8;
+
+typedef struct Poly8005E9A8 {
+    Sub8008C95C tag;
+    Word80057A00 unk4;
+    s16 unk8;
+    s16 unkA;
+    u8 unkC;
+    u8 unkD;
+    u16 unkE;
+    s16 unk10;
+    s16 unk12;
+    u8 unk14;
+    u8 unk15;
+    u16 unk16;
+    s16 unk18;
+    s16 unk1A;
+    u8 unk1C;
+    u8 unk1D;
+    u16 unk1E;
+    s16 unk20;
+    s16 unk22;
+    u8 unk24;
+    u8 unk25;
+    u16 unk26;
+} Poly8005E9A8;
+
 void ApplyMatrix(Sub8006F234 *m, Sub8004DE88 *v0, s32 *v1);
 void RotMatrixYXZ(Sub8004DE88 *r, Sub8006F234 *m);
 void func_8001462C(Sub8006F234 *arg0, Sub8004DE88 *arg1);
+void func_8005E604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, Word80057A00 *arg4, Word80057A00 *arg5, Word80057A00 *arg6, Word80057A00 *arg7, s32 arg8, s32 arg9);
 void func_8005E7D8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, Word80057A00 *arg4, s32 arg5, s32 arg6);
+void func_8005E9A8(Sub8007BA2C *arg0, Sub8005E9A8 *arg1, Word80057A00 *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 
 #endif /* FDAT202_H */

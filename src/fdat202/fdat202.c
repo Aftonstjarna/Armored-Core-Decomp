@@ -3680,7 +3680,43 @@ void func_8005E300(u16 arg0, Elem800736AC *arg1, Light8005C904 *arg2) {
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8005E434);
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8005E604);
+void func_8005E604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, Word80057A00 *arg4, Word80057A00 *arg5, Word80057A00 *arg6, Word80057A00 *arg7, s32 arg8, s32 arg9) {
+    Poly8005E604 *p;
+    Mode8005EF38 *mode;
+    Sub8008C95C *ot;
+
+    p = (Poly8005E604 *)D_801A5F24[0]->unk8;
+    ot = (Sub8008C95C *)(D_801A5F28.unk0 + arg8);
+    D_801A5F24[0]->unk8 += sizeof(Poly8005E604);
+    if ((u32)D_801A5F24[0]->unk8 > (u32)D_801A5F24[0]->unk4) {
+        return;
+    }
+    p->unk4.w = arg4->w;
+    p->unkC.w = arg5->w;
+    p->unk14.w = arg6->w;
+    p->unk1C.w = arg7->w;
+    p->unk8 = p->unk18 = arg0;
+    p->unk10 = p->unk20 = arg2;
+    p->unkA = p->unk12 = arg1;
+    p->unk1A = p->unk22 = arg3;
+    p->tag.unk0_24 = 8;
+    p->unk4.b[3] = 0x38;
+    if (arg9 != -1) {
+        p->unk4.b[3] = 0x3A;
+    }
+    p->tag.unk0_0 = ot->unk0_0;
+    ot->unk0_0 = (u32)p;
+    if (arg9 != -1) {
+        mode = (Mode8005EF38 *)D_801A5F24[0]->unk8;
+        D_801A5F24[0]->unk8 += sizeof(Mode8005EF38);
+        if ((u32)D_801A5F24[0]->unk8 > (u32)D_801A5F24[0]->unk4) {
+            return;
+        }
+        SetDrawMode(mode, 0, 0, (arg9 & 3) << 5, NULL);
+        mode->tag.unk0_0 = ot->unk0_0;
+        ot->unk0_0 = (u32)mode;
+    }
+}
 
 void func_8005E7D8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, Word80057A00 *arg4, s32 arg5, s32 arg6) {
     Poly8005E7D8 *p;
@@ -3724,7 +3760,40 @@ u8 *func_8005E97C(u8 *arg0, u8 *arg1) {
     return arg0;
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8005E9A8);
+void func_8005E9A8(Sub8007BA2C *arg0, Sub8005E9A8 *arg1, Word80057A00 *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    Poly8005E9A8 *p;
+    Sub8008C95C *ot;
+
+    p = (Poly8005E9A8 *)D_801A5F24[0]->unk8;
+    ot = (Sub8008C95C *)(D_801A5F28.unk0 + arg3);
+    D_801A5F24[0]->unk8 += sizeof(Poly8005E9A8);
+    if ((u32)D_801A5F24[0]->unk8 > (u32)D_801A5F24[0]->unk4) {
+        return;
+    }
+    p->unk4.w = arg2->w;
+    p->unkE = arg1->unk0;
+    p->unk16 = arg1->unk2;
+    p->unk8 = arg0->unk0;
+    p->unkA = arg0->unk2;
+    p->unk10 = arg0->unk0 + arg5;
+    p->unk12 = arg0->unk2;
+    p->unk18 = arg0->unk0;
+    p->unk1A = arg0->unk2 + arg6;
+    p->unk20 = arg0->unk0 + arg5;
+    p->unk22 = arg0->unk2 + arg6;
+    p->unkC = arg1->unk4;
+    p->unkD = arg1->unk5;
+    p->unk14 = arg1->unk4 + arg1->unk6;
+    p->unk15 = arg1->unk5;
+    p->unk1C = arg1->unk4;
+    p->unk1D = arg1->unk5 + arg1->unk7;
+    p->unk24 = arg1->unk4 + arg1->unk6;
+    p->unk25 = arg1->unk5 + arg1->unk7;
+    p->tag.unk0_24 = 9;
+    p->unk4.b[3] = arg4 | 0x2C;
+    p->tag.unk0_0 = ot->unk0_0;
+    ot->unk0_0 = (u32)p;
+}
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8005EB50);
 
