@@ -2086,6 +2086,8 @@ typedef struct Obj800AD868 {
     void (*unk74)();
     u8 _pad78[0x6];
     u8 unk7E;
+    u8 _pad7F[0x2];
+    u8 unk81;
 } Obj800AD868;
 
 /* @externs */
@@ -3611,5 +3613,6 @@ typedef struct Blk800AE184 {
     u8 _pad0[0x38];
     u16 unk38[12];
 } Blk800AE184;
+extern u8 D_80039D10;
 
 #endif /* FDAT201_H */

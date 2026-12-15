@@ -13135,7 +13135,36 @@ void func_800AD868(Obj800AD868 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800AD96C);
+void func_800AD96C(Obj800AD868 *arg0) {
+    s16 i;
+    s16 j;
+    s16 k;
+
+    if (arg0->unk81 == 1) {
+        func_800AAF20();
+    }
+    for (k = 3; k < 15; k++) {
+        D_801F36D0[k] = 0;
+        D_801BC478[k] = 0;
+        for (i = 0; i < 4; i++) {
+            for (j = 0; j < 4; j++) {
+                D_80031A64[i][j] = D_8004AC60[0][i][j];
+            }
+        }
+        D_80039CA2 = D_80039D28[0];
+        D_80039CA3 = D_80039D12[0];
+        if (D_80041A10[0][k] != 0) {
+            func_80051078((u32 *)D_80041A10[0][k]);
+            D_80041A10[0][k] = 0;
+            D_80041858[0][k] = 0;
+        }
+        if (D_80041A10[1][k] != 0) {
+            func_80051078((u32 *)D_80041A10[1][k]);
+            D_80041A10[1][k] = 0;
+            D_80041858[1][k] = 0;
+        }
+    }
+}
 
 void func_800ADB40(u8 *arg0, s16 arg1, s16 arg2, s16 arg3) {
     Obj800702A8 *obj;
@@ -13308,7 +13337,32 @@ void func_800AE7A4(void) {
     D_80041BBA = 0x3E;
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800AE838);
+void func_800AE838(void) {
+    s32 svol;
+    u8 *seq;
+
+    ((Blk800AE184 *)D_800411F8)->unk38[0] = D_80048630.unk0[0];
+    ((Blk800AE184 *)D_800411F8)->unk38[3] = D_80048630.unk0[3];
+    ((Blk800AE184 *)D_800411F8)->unk38[2] = D_80048630.unk0[2];
+    ((Blk800AE184 *)D_800411F8)->unk38[1] = D_80048630.unk0[1];
+    ((Blk800AE184 *)D_800411F8)->unk38[4] = D_80048630.unk0[10];
+    ((Blk800AE184 *)D_800411F8)->unk38[7] = D_80048630.unk0[8];
+    ((Blk800AE184 *)D_800411F8)->unk38[5] = D_80048630.unk0[9];
+    ((Blk800AE184 *)D_800411F8)->unk38[6] = D_80048630.unk0[11];
+    ((Blk800AE184 *)D_800411F8)->unk38[8] = D_80048630.unk0[4];
+    ((Blk800AE184 *)D_800411F8)->unk38[9] = D_80048630.unk0[6];
+    ((Blk800AE184 *)D_800411F8)->unk38[10] = D_80048630.unk0[5];
+    ((Blk800AE184 *)D_800411F8)->unk38[11] = D_80048630.unk0[7];
+    D_80041BB8 = D_80048661 * 2;
+    D_80041BBA = D_80048662 * 2;
+    D_80039D10 = D_80048660;
+    SsSetMVol((s16)(D_80048661 * 2), (s16)(D_80048661 * 2));
+    if (D_801BC44C.unk0 != 0) {
+        seq = (u8 *)&D_801BC470;
+        svol = D_80048662 * 2;
+        SsSeqSetVol(((s16 *)&D_801BC470)[*seq - 14], svol, svol);
+    }
+}
 
 void func_800AE99C(u8 *arg0) {
     Obj80056FC4 *task;
