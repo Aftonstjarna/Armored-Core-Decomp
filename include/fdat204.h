@@ -55,6 +55,13 @@ typedef struct Sub8004EB3C {
     s16 unk2;
 } Sub8004EB3C;
 
+typedef struct Sub8004EEAC {
+    u8 unk0;
+    u8 unk1;
+    u8 unk2;
+    s8 unk3;
+} Sub8004EEAC;
+
 typedef struct Obj8004EDA8 {
     u8 unk0;
     u8 unk1;
