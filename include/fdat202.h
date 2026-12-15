@@ -3288,7 +3288,24 @@ typedef struct Obj80089DE4 {
     s16 unkC0;
 } Obj80089DE4;
 
+typedef struct Elem8008CB5C {
+    u8 _pad0[0x30];
+    u32 unk30;
+    u32 unk34;
+    u8 _pad38[0x8];
+} Elem8008CB5C;
+
 extern Elem8008523C D_80090798;
 extern u8 D_80039C5D;
+extern s16 D_800411C2;
+extern Elem8006131C D_800907A0[];
+u16 *func_80015508(u16 *arg0, u16 *arg1, s32 arg2);
+extern u32 D_80090850;
+extern Elem8006131C D_80090854;
+extern Elem8006131C D_80090860;
+extern Sub8007BA2C D_8009086C;
+extern Sub8007BA2C D_80090870;
+extern u8 D_80090874[];
+extern u8 D_80090878[];
 
 #endif /* FDAT202_H */
