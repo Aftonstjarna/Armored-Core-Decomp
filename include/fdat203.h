@@ -24,7 +24,9 @@ typedef struct Sub8004EC58 {
 
 typedef struct Elem8004F1D4 {
     s16 unk0;
-    u8 _pad2[0x6];
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
 } Elem8004F1D4;
 
 typedef struct Sub8004DE88 {
@@ -2769,7 +2771,7 @@ extern Vs8004BF94 D_8019B48C;
 extern u8 D_80041BC0;
 void func_8004DB64(s16 arg0);
 void func_8004DB90(void);
-s16 func_8004F190(Elem8004F1D4 *arg0, s16 arg1, u8 arg2);
+s32 func_8004F190(Elem8004F1D4 *arg0, s32 arg1, s32 arg2);
 void func_8004EFC8(void);
 s32 func_8004EE68(Obj8004EE14 *arg0);
 s32 func_8004F1D4(Obj8004EE14 *arg0, Sub8004F1D4 *arg1);
@@ -3228,5 +3230,7 @@ void func_80078344();
 void func_800789D8();
 void SpuGetAllKeysStatus(u8 *status);
 void func_80014B74(Sub8004DE88 *arg0, Sub8004DE88 *arg1, Sub8004DE88 *arg2);
+s32 func_80015D80(s32 arg0, s32 arg1);
+void func_800165E4(s32 arg0, s32 arg1, Sub80053304 *arg2);
 
 #endif /* FDAT203_H */
