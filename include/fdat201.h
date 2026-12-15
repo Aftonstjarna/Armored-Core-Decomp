@@ -2404,10 +2404,10 @@ Obj80056EF4 *func_8005D754(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4);
 extern u8 D_800BDCFC[];
 void func_800A7808(Obj8004DEB0 *arg0);
 extern u8 D_8004D388[];
-void func_800A7880(void);
-void func_800A6EA0(void);
-void func_800A7908(void);
-void func_800A7990(void);
+void func_800A7880(Obj8004DEB0 *arg0);
+void func_800A6EA0(Obj8004DEB0 *arg0);
+void func_800A7908(Obj8004DEB0 *arg0);
+void func_800A7990(Obj8004DEB0 *arg0);
 u8 func_800A86D0(s32 arg0, s32 arg1, s32 arg2);
 extern s32 D_801BC448;
 extern s32 D_801F07E8;
@@ -3572,5 +3572,23 @@ extern s32 D_800417CC;
 void StCdInterrupt(void);
 extern Obj800A4BE8 D_8017F3FC;
 void func_800B506C();
+typedef struct Sub800A4C70 {
+    u8 _pad0[0x8];
+    u32 unk8;
+    u8 _padC[0x4];
+    u16 unk10;
+    u16 unk12;
+} Sub800A4C70;
+s32 StGetNext(u32 **addr, Sub800A4C70 **header);
+extern s16 D_8017F44C;
+extern s32 D_8017F448;
+extern s32 D_800BDCBC;
+extern s32 D_800BDCC0;
+extern u8 D_800BDD08[];
+typedef struct Sub800A51B8 {
+    u16 unk0;
+    u16 unk2;
+} Sub800A51B8;
+void func_800A5318(Obj800A5318 *arg0);
 
 #endif /* FDAT201_H */
