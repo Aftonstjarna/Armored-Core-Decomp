@@ -3292,10 +3292,17 @@ typedef struct Obj800743A0 {
     u8 _pad1C[0x14];
 } Obj800743A0;
 
+typedef struct Obj8007449C {
+    s32 unk0;
+    s32 unk4;
+} Obj8007449C;
+
 extern Tbl800739AC D_8019F564;
 void func_800739AC(u8 *arg0);
 s32 func_800742DC(Obj8007618C *arg0, Sub8004DE88 *arg1);
 s32 func_800743A0(void *arg0, void *arg1, s32 arg2);
+s32 func_8007449C(void *arg0, void *arg1, Obj8007449C *arg2);
+void func_80076E20(Obj8007618C *arg0, s32 arg1, s32 arg2, s32 arg3);
 typedef struct Ptr80078970 {
     void *unk0;
 } Ptr80078970;
