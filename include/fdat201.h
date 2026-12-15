@@ -390,6 +390,10 @@ typedef struct Obj800709D4 {
     u8 _pad8A[0x2];
 } Obj800709D4;
 
+typedef struct Sub8007250C {
+    u32 unk0;
+} Sub8007250C;
+
 typedef struct Obj8007281C {
     u8 _pad0[0x5];
     u8 unk5;
