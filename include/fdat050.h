@@ -148,7 +148,8 @@ typedef struct Obj801C5B54 {
 
 typedef struct Obj8007A19C {
     u8 _pad0[0x1000];
-    u8 unk1000[1];
+    u8 unk1000[0x300];
+    u8 unk1300[1];
 } Obj8007A19C;
 
 typedef struct Sub801C5634 {
@@ -235,8 +236,33 @@ typedef struct Obj801C7360 {
 } Obj801C7360;
 
 typedef struct Elem801C93F8 {
-    u8 _pad0[0x34];
+    u8 _pad0[0x28];
+    union {
+        struct {
+            u8 unk0;
+            u8 unk1;
+        } b;
+        u16 h;
+    } unk28;
+    u8 _pad2A[0xA];
 } Elem801C93F8;
+
+typedef struct Obj801C7604 {
+    Sub8004DE88 unk0;
+    u8 _pad8[0x1A];
+    s8 unk22;
+    s8 unk23;
+    s8 unk24;
+    s8 unk25;
+    s8 unk26;
+    s8 unk27;
+    u16 unk28;
+    u8 unk2A;
+    u8 unk2B;
+    u8 unk2C;
+    s8 unk2D;
+    u8 unk2E;
+} Obj801C7604;
 
 typedef struct Obj801CB74C {
     u8 _pad0[0x8];
@@ -498,7 +524,8 @@ void func_801C6AF0();
 s32 func_80014D78(s32 arg0);
 void func_801C6DB8();
 void func_801C70C0(Obj801C6A40 *arg0);
-void func_801C7604();
+void func_801C7604(Obj801C7604 *arg0);
+void func_8004D610(Sub8004DE88 *arg0, Sub8004DE88 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 extern Obj8007A19C *D_801A5DC0;
 void func_8004CE44(s32 arg0, Sub8004DE88 *arg1, s32 arg2, s32 arg3);
 void func_8004CC30(s32 arg0, u8 *arg1, Sub8004DE88 *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
@@ -520,8 +547,9 @@ extern Elem801C93F8 D_80198B08[];
 void func_800759A4(Obj801C5454 *arg0, s32 arg1, Sub8004DE88 *arg2);
 void func_80075A90(Obj801C5454 *arg0, s32 arg1, Sub8004DE88 *arg2);
 void func_80075B08(Obj801C5454 *arg0, s32 arg1, Elem801C93F8 *arg2);
-void func_80075FC0(Obj801CB74C *arg0);
+s32 func_80075FC0(Obj801CB74C *arg0);
 s32 func_8004F024(Sub801C6124 *arg0, Sub8004DE88 *arg1);
+s32 func_8004F080(Sub801C6124 *arg0, Sub8004DE88 *arg1);
 void func_80078250(Obj801CB74C *arg0, u8 arg1, u8 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 void func_8007847C(Obj801CB74C *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 extern u8 D_801CD290[][0x20];
@@ -575,7 +603,9 @@ void D_800764C4();
 void func_801C8138();
 void func_801C872C();
 void func_801C88E0();
-void func_801C8BBC();
+void func_801C8BBC(Obj801CB74C *arg0);
+s32 func_801C8CC4(Elem801C93F8 *arg0, s32 arg1);
+s32 func_801C8D94(Elem801C93F8 *arg0, s32 arg1, s32 arg2);
 void func_801CB74C(Obj801CB74C *arg0);
 s32 ratan2(s32 arg0, s32 arg1);
 s32 abs(s32 arg0);
