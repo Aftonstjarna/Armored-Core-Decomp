@@ -2434,7 +2434,8 @@ extern u8 D_80039CAE;
 void func_800A9070(Obj8004DEB0 *arg0);
 void func_800A9068(void);
 void func_800A90D0(Obj8004DEB0 *arg0);
-void func_800A9118();
+void func_800A9118(Obj8004DEB0 *arg0);
+void func_800A94F4(Obj8004DEB0 *arg0);
 void func_800A953C(Obj8008E70C *arg0);
 void func_800A9740(Obj800ACCC0 *arg0);
 void func_800A9AFC();
@@ -3800,5 +3801,14 @@ void PutDrawEnv(DrawEnv800A46AC *arg0);
 void SetDispMask(s32 arg0);
 void SsSetSerialVol(s32 arg0, s16 arg1, s16 arg2);
 void StUnSetRing(void);
+
+typedef struct Sub800A9118 {
+    u16 unk0;
+    u16 unk2;
+    u16 unk4;
+    u16 unk6;
+} Sub800A9118;
+
+extern Rect8004FDF4 D_8017F4C0;
 
 #endif /* FDAT201_H */
