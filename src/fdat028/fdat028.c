@@ -143,7 +143,42 @@ INCLUDE_RODATA("asm/USA/fdat028/nonmatchings/fdat028", D_801C4B40);
 
 INCLUDE_ASM("asm/USA/fdat028/nonmatchings/fdat028", func_801C57C4);
 
-INCLUDE_ASM("asm/USA/fdat028/nonmatchings/fdat028", func_801C59BC);
+void func_801C59BC(Obj801C52C0_fdat000 *arg0, Sub801C59BC *arg1, s32 arg2, s32 arg3, s32 arg4) {
+    s32 angle;
+    s32 dir;
+
+    if (arg1->unk4 != 0) {
+        arg0->unk36 |= 0x10;
+        arg0->unk3C = 0x81;
+        angle = (func_80075798(arg0, arg1, arg2, arg3, 0xF33, &arg0->unkCC) - 0x200) & 0xFFF;
+        arg0->unkCC.unk0 <<= 6;
+        arg0->unkCC.unk2 <<= 6;
+        arg0->unkCC.unk4 <<= 6;
+        switch (angle >> 10) {
+            case 0:
+                dir = 2;
+                break;
+            case 1:
+                dir = 4;
+                break;
+            case 2:
+                dir = 1;
+                break;
+            case 3:
+                dir = 3;
+                break;
+        }
+        arg0->unk36 |= 0x10;
+        arg0->unk3C = 0x81;
+        func_801C4CC0(arg0, dir, 0, 0x200, &arg0->unkCC, func_801C4EFC);
+    }
+    if (arg0->unk160 == 0) {
+        func_80075418((Obj801C53A0 *)arg0, (s32)arg1, arg4, 0xFA, -1);
+        arg0->unkCC.unk6 = -1;
+    } else {
+        arg0->unkCC.unk6 = func_80075750(arg0, arg4);
+    }
+}
 
 void func_801C5B34(Obj801C52C0_fdat000 *arg0) {
     arg0->unk36 = 2;
@@ -180,7 +215,27 @@ void func_801C5C4C(Obj801C5C4C *arg0) {
     arg0->unk58 = func_801C5C08;
 }
 
-INCLUDE_ASM("asm/USA/fdat028/nonmatchings/fdat028", func_801C5C7C);
+s32 func_801C5C7C(Obj801C53A0 *arg0) {
+    Buf801C5334 buf;
+    Sub801C6C1C vel;
+    Sub801C6C1C out1;
+    Sub801C6C1C rot;
+
+    if (func_80073C2C(arg0->unk48, &arg0->unk8, arg0->unk10.unk2, 0, 0, arg0->unk36, 15000, -800, 200, -0x800, 0x800, &buf) != 0 &&
+        (buf.unk10.unk6 & 2)) {
+        vel.unk0 = buf.unk10.unk0 - arg0->unk108.unk0;
+        vel.unk2 = buf.unk10.unk2 - arg0->unk108.unk2;
+        vel.unk4 = buf.unk10.unk4 - arg0->unk108.unk4;
+        arg0->unk108 = buf.unk10;
+        func_80015258(&arg0->unk8, &arg0->unk10, 0x2BC, &buf.unk10, &vel, &out1, &rot, 3);
+        arg0->unk64.unk12 = rot.unk0;
+        arg0->unk64.unk14 = rot.unk2 + arg0->unk10.unk2;
+        arg0->unk64.unk16 = 0;
+        return 1;
+    }
+    arg0->unk64.unk12 = arg0->unk64.unk14 = arg0->unk64.unk16 = 0;
+    return 0;
+}
 
 void func_801C5DCC(Obj801C53A0 *arg0) {
     s16 angle;
