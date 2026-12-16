@@ -350,7 +350,32 @@ void func_801C5BC0(Elem801C5EA8 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat038/nonmatchings/fdat038", func_801C5C94);
+void func_801C5C94(Obj801C5C94 *arg0) {
+    s32 unused[36];
+    Sub801C5EA8 *sub;
+    s32 dx;
+    s32 dy;
+    s32 dz;
+
+    sub = (Sub801C5EA8 *)func_80072120(0x1A);
+    arg0->unk2C = sub;
+    sub->unk0 = func_801C5BC0;
+    sub->unk4 = func_801C5794;
+    sub->unk11 = 0;
+    sub->unk10 = 0;
+    sub->unk22 = arg0->unk10;
+    sub->unk12 = (u32)arg0->unk38->unk2 / arg0->unk38->unk0;
+    sub->unk13 = (u32)arg0->unk38->unk4 / arg0->unk38->unk0;
+    dx = arg0->unk20 - arg0->unk18;
+    dy = arg0->unk22 - arg0->unk1A;
+    dz = arg0->unk24 - arg0->unk1C;
+    if (dx < dz) {
+        dx = dz;
+    }
+    sub->unk16 = dx;
+    sub->unk18 = dy;
+    func_800131D0(&sub->unk1A, sub->unk12, arg0->unk38->unk2);
+}
 
 void func_801C5DA0(Obj801C52C0_fdat000 *arg0) {
     s32 idx;
