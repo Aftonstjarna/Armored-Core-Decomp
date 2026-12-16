@@ -3874,4 +3874,30 @@ typedef struct Mode8006CC78 {
 
 void SetDrawMode(Mode8006CC78 *p, s32 dfe, s32 dtd, s32 tpage, void *tw);
 
+typedef struct Obj8008F3B4 {
+    u8 _pad0[0x2C21];
+    s8 unk1;
+    s8 unk2;
+    s8 unk3;
+    s8 unk4;
+    u8 _pad5[0x53];
+    s16 unk58;
+    s16 unk5A;
+    s16 unk5C;
+    u8 _pad5E[0x16];
+    s16 unk74;
+    u8 _pad76[0x16];
+    u8 unk8C[10];
+    u16 unk96[10];
+    u8 _padAA[0x2A];
+    Obj80056EF4 *unkD4[3];
+    u8 _padE0[0x18];
+    Obj80056EF4 *unkF8[3];
+    Obj80056EF4 *unk104[3];
+} Obj8008F3B4;
+
+extern u8 D_800B8BB4[];
+extern u8 D_800B8C2C[][0xC];
+extern u8 D_800B8C50[][0xC];
+
 #endif /* FDAT201_H */
