@@ -712,5 +712,6 @@ s32 func_8006D45C(void);
 void func_8004D610(Sub801C7910 *arg0, Sub801C7910 *arg1, u16 arg2, u8 arg3, u8 arg4, u8 arg5, s8 arg6, u8 arg7);
 s32 func_8004F080(Sub801C6E3C *arg0, Sub801C7910 *arg1);
 s32 func_801C8E8C(Elem801C95C0 *arg0, s32 arg1);
+s32 func_801C8F5C(Elem801C95C0 *arg0, s32 arg1, s32 arg2);
 
 #endif /* FDAT042_H */
