@@ -156,7 +156,41 @@ void func_801C5788(Obj8007618C *arg0, s32 arg1) {
     arg0->unk41 = 0x41;
 }
 
-INCLUDE_ASM("asm/USA/fdat026/nonmatchings/fdat026", func_801C5824);
+void func_801C5824(Obj8007618C *arg0, s32 arg1, s32 arg2, s32 arg3, Sub8004DE88 *arg4) {
+    Sub8004DE88 sp18;
+    Sub8004DE88 sp20;
+    Sub8004DE88 sp28;
+    Sub8004DE88 sp30;
+    Sub8004DE88 sp38;
+    s32 x;
+    s32 z;
+    s32 temp;
+
+    func_80076548(arg0, 0x10, func_801C59DC);
+    if (arg1 != -1) {
+        func_8004E98C(&arg0->unk64, arg1, arg2, arg3);
+    } else {
+        arg0->unk64.unkC = arg2;
+    }
+    x = arg4->unk0 >> 6;
+    sp18.unk0 = x;
+    z = arg4->unk4 >> 6;
+    sp18.unk4 = z;
+    sp18.unk2 = SquareRoot0(x * x + z * z) >> 1;
+    temp = func_8004E06C(&sp18, &sp28, arg0->unk64.unk6, arg0->unk64.unk8, arg0->unk64.unk4);
+    sp18 = sp28;
+    sp38.unk0 = arg0->unk8.unk0 + sp28.unk0;
+    sp38.unk2 = arg0->unk8.unk2 + sp28.unk2;
+    sp38.unk4 = arg0->unk8.unk4 + sp28.unk4;
+    if (func_80074800(arg0, &sp38, &sp18, 0) != 0) {
+        if (sp18.unk2 <= 0) {
+            sp28.unk2 = 0;
+        }
+        sp18 = sp28;
+    }
+    func_800749A0(arg0, &arg0->unk8, &sp30, &sp28);
+    func_8004DFF8(&arg0->unk64, temp, &sp28);
+}
 
 INCLUDE_RODATA("asm/USA/fdat026/nonmatchings/fdat026", D_801C4B40);
 
@@ -168,7 +202,42 @@ INCLUDE_ASM("asm/USA/fdat026/nonmatchings/fdat026", func_801C5F94);
 
 INCLUDE_ASM("asm/USA/fdat026/nonmatchings/fdat026", func_801C6298);
 
-INCLUDE_ASM("asm/USA/fdat026/nonmatchings/fdat026", func_801C6588);
+void func_801C6588(Obj8007618C *arg0) {
+    Sub801C5634 *sub;
+
+    sub = (Sub801C5634 *)arg0->unk108;
+    func_80075FC0((Obj801C95A8 *)arg0);
+    if (arg0->unk64.unkA >= 3 && arg0->unk64.unkA < 0xC) {
+        func_801C55A4(arg0);
+        func_801C564C(arg0, sub);
+    } else {
+        func_801C5624(arg0, sub);
+    }
+    if (arg0->unk64.unkA >= 0 && arg0->unk64.unkA < 0x15) {
+        if (arg0->unk64.unkA == 8) {
+            func_8004CE44(sub->unk4A, &arg0->unk8, 0x78, 0);
+        }
+        func_801C56B8(arg0, sub);
+    } else {
+        func_801C56D4(arg0, sub);
+    }
+    if (arg0->unk64.unkA > sub->unk46 && arg0->unk64.unkA < sub->unk47) {
+        func_801C6298(arg0, sub, sub->unk3C);
+    } else if (arg0->unk64.unkA == sub->unk46) {
+        func_800745D0(arg0, &arg0->unk10C, sub->unk2C, sub->unk2D, 2, 0, 1);
+    } else if (arg0->unk64.unkA >= sub->unk47) {
+        if (arg0->unk41 != 0) {
+            arg0->unk64.unk2 = 1;
+            arg0->unk36 &= ~0x10;
+            func_8007A0E4(arg0);
+        }
+    }
+    if (func_8004F080(&arg0->unk64, &arg0->unk8) == 0) {
+        if (arg0->unk50 != NULL) {
+            arg0->unk50(arg0, arg0->unk41);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/USA/fdat026/nonmatchings/fdat026", func_801C673C);
 
