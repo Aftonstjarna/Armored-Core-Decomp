@@ -180,9 +180,11 @@ typedef struct Obj8007A19C {
 typedef struct Sub801C5798 {
     u8 unk0;
     u8 unk1;
-    u8 _pad2[0x4];
-    s16 unk6;
-    s16 unk8;
+    u8 _pad2[0x2];
+    u8 unk4;
+    u8 _pad5;
+    u16 unk6;
+    u16 unk8;
     s16 unkA;
     s16 unkC;
     s16 unkE;
@@ -434,7 +436,8 @@ typedef struct Obj801C60F0 {
 } Obj801C60F0;
 
 typedef struct Elem801C60F0 {
-    u8 _pad0[0x40];
+    void *unk0;
+    u8 _pad4[0x3C];
     u8 unk40;
     u8 _pad41[0x11F];
     u16 unk160;
@@ -593,5 +596,16 @@ extern s32 D_801CCA7C[];
 void func_80086854(s32 arg0, Sub8004DE88 *arg1, s32 *arg2);
 void func_800873F8(Obj801C61D0 *arg0, Sub8004DE88 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_80073170(void);
+extern Elem801C60F0 D_801A2828[];
+extern Elem801C6C5C D_8019FC44[];
+extern Obj801C60B4 D_801D23A8;
+extern Sub801C60B4 *D_801D23D4;
+void func_80076548(Obj801C52C0_fdat000 *arg0, s32 arg1, void (*arg2)());
+void func_801C7340();
+void func_8004E98C(Sub801C5798 *arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 func_8004E06C(Sub8004DE88 *arg0, Sub8004DE88 *arg1, u16 arg2, u16 arg3, s32 arg4);
+s32 func_80074800(Obj801C52C0_fdat000 *arg0, Sub8004DE88 *arg1, Sub8004DE88 *arg2, s32 arg3);
+s32 func_800749A0(Obj801C52C0_fdat000 *arg0, Sub8004DE88 *arg1, Sub8004DE88 *arg2, Sub8004DE88 *arg3);
+void func_8004DFF8(Sub801C5798 *arg0, s32 arg1, Sub8004DE88 *arg2);
 
 #endif /* FDAT034_H */
