@@ -9439,7 +9439,51 @@ void func_80087F58(u8 arg0, u8 arg1) {
     dst[1] = 0;
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80088040);
+void func_80088040(Obj8004DEB0 *arg0) {
+    s32 i;
+
+    while (func_800517C8() != 0) {
+    }
+    func_8008BC58();
+    func_8008BDA8();
+    func_80087950();
+    func_8008AFA8();
+    i = D_801F5094[0]->unk1;
+    while (--i != -1) {
+        func_80087EB8(D_801F37D4[(u8)((i + D_801F37CA[0]) % D_801F5094[0]->unk0)], i);
+        func_8005CAE0(D_800B8B04[i], 0xC8, (s16)(i * 0x18 + 5), 4)->unk16 = 0x14;
+    }
+    DrawSync(0);
+    D_800B9044[0] = 0x60;
+    D_800B9044[1] = 0x60;
+    D_800B9044[2] = 0x60;
+    D_800B9044[3] = 0x60;
+    D_800B9044[4] = 0x60;
+    D_800B9044[5] = 0x60;
+    D_800B9044[6] = 0x60;
+    D_800B9044[7] = 0x60;
+    D_800B9044[8] = 0x60;
+    i = D_801F5094[0]->unk1;
+    while (--i != -1) {
+        func_80087F58(D_801F37D4[(u8)((i + D_801F37CA[0]) % D_801F5094[0]->unk0)], i);
+        D_801F5094[0]->unk28[i] = func_8005CB94((*(Obj80088334 **)(D_801F37CA + 0x18CA))->unk23F[i], 8, (s16)(i * 0x18 + 5), 4);
+        D_801F5094[0]->unk28[i]->unk16 = 0xC;
+    }
+    D_800B8F44[0] = 0x40;
+    D_800B8F44[1] = 0x40;
+    D_800B8F44[2] = 0x40;
+    D_800B8F44[3] = 0x40;
+    D_800B8F44[4] = 0x40;
+    D_800B8F44[5] = 0x40;
+    D_800B8F44[6] = 0x40;
+    D_800B8F44[7] = 0x40;
+    D_800B8F44[8] = 0x40;
+    i = D_801F5094[0]->unk1;
+    while (--i != -1) {
+        func_8005CAE0(D_800B8A74, 0, (s16)(i * 0x18), 4);
+    }
+    arg0->unk74 = func_80088334;
+}
 
 void func_80088334(Obj8004DEB0 *arg0) {
     Obj8004DEB0 *s1;
@@ -10245,7 +10289,35 @@ INCLUDE_RODATA("asm/USA/fdat201/nonmatchings/fdat201", D_8004CC2C);
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8008DE30);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8008DF6C);
+void func_8008DF6C(Obj8005D9E8 *arg0) {
+    s32 i;
+
+    if (func_80050078(func_8005BA2C) == &D_801BC4F8) {
+        func_800953AC();
+        D_8019C092[0] %= 10;
+        for (i = 3; i != -1; i--) {
+            func_8008DE30((i + D_8019C093[0]) % 10, i);
+        }
+        for (i = 3; i != -1; i--) {
+            (D_8019C178[i] = (Obj8004DEB0 *)func_8005CAE0(D_800B8BE4[i + 2], 8, (s16)(i * 0x18 + 5), 6))->unk16 = 0x14;
+        }
+        DrawSync(0);
+        for (i = 3; i != -1; i--) {
+            D_8019C154[i] = (Obj8004DEB0 *)func_8005CAE0(D_800B8B90, 0, (s16)(i * 0x18), 6);
+        }
+        arg0->unk74 = func_8008E260;
+        SetDefDrawEnv(&D_801BCE88[8], 0, 0, 0x140, 0xF0);
+        SetDefDrawEnv(&D_801D62E0[8], 0, 0xF0, 0x140, 0xF0);
+        D_801BCE88[8].ofs[0] = D_801BCE88[8].clip.x + (D_801BCE88[8].clip.w - 0x140) / 2;
+        D_801BCE88[8].ofs[1] = D_801BCE88[8].clip.y + (D_801BCE88[8].clip.h - 0xF0) / 2;
+        D_801D62E0[8].ofs[0] = D_801D62E0[8].clip.x + (D_801D62E0[8].clip.w - 0x140) / 2;
+        D_801D62E0[8].ofs[1] = D_801D62E0[8].clip.y + (D_801D62E0[8].clip.h - 0xF0) / 2;
+        (arg0->unk7C = func_8005CAE0(D_800B91AC, 0x98, 0x60, 0x12))->unk16 = 0xB;
+        arg0->unk7C->unk2 = 0;
+        (arg0->unk80 = func_8005CAE0(D_800B91B8, 0x98, 0xA8, 0x12))->unk16 = 0xB;
+        arg0->unk80->unk2 = 0;
+    }
+}
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8008E260);
 

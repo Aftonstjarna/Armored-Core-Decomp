@@ -892,7 +892,9 @@ typedef struct Obj80088334 {
     volatile s8 unkA;
     u8 _padB[0x19];
     s16 unk24;
-    u8 _pad26[0x36];
+    u8 _pad26[0x2];
+    Obj80056EF4 *unk28[5];
+    u8 _pad3C[0x20];
     Sub80088334 unk5C[5];
     u8 _pad23C[0x3];
     u8 unk23F[5][0x22];
@@ -3756,5 +3758,14 @@ extern PrimBuf8006C554 D_801EF6C8;
 extern SVECTOR D_800B8D78;
 void SetColorMatrix(MATRIX *m);
 void func_8006C554(Obj80068A20 *arg0);
+
+extern u8 D_800B8A74[];
+extern u8 D_800B8B04[][0xC];
+extern u8 D_800B8B90[];
+extern u8 D_800B8BE4[][0xC];
+extern s16 D_800B8F44[];
+extern s16 D_800B9044[];
+void func_80088334(Obj8004DEB0 *arg0);
+void func_8008DE30(u8 arg0, u8 arg1);
 
 #endif /* FDAT201_H */
