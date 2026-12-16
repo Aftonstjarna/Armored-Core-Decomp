@@ -6794,7 +6794,51 @@ void func_8006B42C(Obj80069A5C *arg0, s32 arg1) {
     func_8006B42C(child, arg1);
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8006BA20);
+void func_8006BA20(Ent80067EBC *arg0) {
+    Scr8006A55C *scr = (Scr8006A55C *)0x1F800000;
+    u8 *vtx;
+    Poly800693A4 *poly;
+    Vtx80067EBC *v0;
+    Vtx80067EBC *v1;
+    Vtx80067EBC *v2;
+
+    scr->unk7C.unk48 = (Vtx80069A5C *)&scr->unk34[0];
+    scr->unk7C.unk4C = (Vtx80069A5C *)&scr->unk34[1];
+    scr->unk7C.unk50 = (Vtx80069A5C *)&scr->unk34[2];
+    scr->unk364 = 0;
+    scr->unk360 = 0;
+    vtx = (u8 *)D_8019DFD0;
+    while (arg0->unk0 != NULL) {
+        poly = (Poly800693A4 *)arg0->unk0;
+        v0 = (Vtx80067EBC *)(vtx + poly->unkE);
+        func_8006B3F4(scr->unk358 + poly->unkC, (u8 *)&v0->unk8);
+        v1 = (Vtx80067EBC *)(vtx + poly->unk10);
+        v2 = (Vtx80067EBC *)(vtx + poly->unk12);
+        scr->unk34[0].unk10 = v0->unk0;
+        scr->unk34[1].unk10 = v1->unk0;
+        scr->unk34[2].unk10 = v2->unk0;
+        gte_strgb(&scr->unk34[0].unkC);
+        func_8006B414((u8 *)&v1->unk8);
+        scr->unk34[0].unk14 = v0->unk4;
+        scr->unk34[1].unk14 = v1->unk4;
+        scr->unk34[2].unk14 = v2->unk4;
+        scr->unk34[0].unk0 = *(Sv800584F4 *)(scr->unk35C + (poly->unkE >> 1));
+        scr->unk34[1].unk0 = *(Sv800584F4 *)(scr->unk35C + (poly->unk10 >> 1));
+        scr->unk34[2].unk0 = *(Sv800584F4 *)(scr->unk35C + (poly->unk12 >> 1));
+        gte_strgb(&scr->unk34[1].unkC);
+        func_8006B414((u8 *)&v2->unk8);
+        scr->unk34[0].unk8 = poly->unk0.w;
+        scr->unk34[1].unk8 = poly->unk4.w;
+        scr->unk34[2].unk8 = poly->unk8;
+        scr->unk362 = poly->unk0.h.hi;
+        scr->unk366 = poly->unk4.h.hi;
+        gte_strgb(&scr->unk34[2].unkC);
+        scr->unk2C.unk3 = (((Ent800693A4 *)arg0)->unk7 & 2) | 0x34;
+        scr->unk370 = scr->unk36C + ((Ent800693A4 *)arg0)->unk4 * 4;
+        func_8006B42C(&scr->unk7C, ((Ent800693A4 *)arg0)->unk6);
+        arg0++;
+    }
+}
 
 void func_8006BC7C(u8 *arg0, u8 *arg1) {
     gte_ldv0(arg0);
