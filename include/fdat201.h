@@ -1297,8 +1297,15 @@ typedef struct Obj800ADC4C {
     u8 unk97;
 } Obj800ADC4C;
 
+typedef struct Sub800A46AC {
+    u8 unk0;
+    u8 unk1;
+    u8 unk2;
+    u8 unk3;
+} Sub800A46AC;
+
 typedef struct Obj80051138 {
-    u8 unk0[4];
+    Sub800A46AC unk0;
     s32 unk4;
     u8 unk8[0x10];
 } Obj80051138;
@@ -3387,7 +3394,7 @@ extern u32 *D_8017F43C;
 extern u32 *D_8017F440;
 extern u32 *D_8017F444;
 void func_800A499C(Obj800A4BE8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-void func_800A4DA0(Obj800A4BE8 *arg0);
+void func_800A4DA0(Obj800A4BE8 *arg0, s32 arg1);
 extern u8 D_800BDCF0[];
 void func_800A50C4(Obj8004DEB0 *arg0);
 extern s32 D_8004A288;
@@ -3767,5 +3774,31 @@ extern s16 D_800B8F44[];
 extern s16 D_800B9044[];
 void func_80088334(Obj8004DEB0 *arg0);
 void func_8008DE30(u8 arg0, u8 arg1);
+
+typedef struct DispEnv800A46AC {
+    Rect8004FDF4 disp;
+    Rect8004FDF4 screen;
+    u8 isinter;
+    u8 isrgb24;
+    u8 pad0;
+    u8 pad1;
+} DispEnv800A46AC;
+
+typedef struct DrawEnv800A46AC {
+    u8 _pad0[0x5C];
+} DrawEnv800A46AC;
+
+s32 func_800A46AC(s32 arg0, u8 arg1);
+void func_800A4A04(u8 *arg0, s32 arg1);
+void func_800A4A74(void);
+s32 func_800A4BE8(Obj800A4BE8 *arg0);
+void func_800B4FF0(u32 *arg0, s32 arg1);
+s32 StGetBackloc(Sub800A46AC *arg0);
+void SetDefDispEnv(DispEnv800A46AC *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void PutDispEnv(DispEnv800A46AC *arg0);
+void PutDrawEnv(DrawEnv800A46AC *arg0);
+void SetDispMask(s32 arg0);
+void SsSetSerialVol(s32 arg0, s16 arg1, s16 arg2);
+void StUnSetRing(void);
 
 #endif /* FDAT201_H */

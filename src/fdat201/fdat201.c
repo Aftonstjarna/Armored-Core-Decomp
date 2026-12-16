@@ -12001,7 +12001,63 @@ Obj8004DEB0 *func_800A4408(void) {
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800A448C);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800A46AC);
+s32 func_800A46AC(s32 arg0, u8 arg1) {
+    DispEnv800A46AC disp;
+    DrawEnv800A46AC draw;
+    Obj80051138 file;
+    Sub800A46AC loc;
+    s32 ret;
+    s32 id;
+
+    ret = 0;
+    if (CdSearchFile(&file, arg0) == 0) {
+        return 0;
+    }
+    func_800A499C(&D_8017F3FC, 0, 0, 0, 0xF0);
+    func_800A4A04((u8 *)&file, (s32)func_800A4A74);
+    while (func_800A4BE8(&D_8017F3FC) == -1) {
+        loc = file.unk0;
+        func_800A4E38((u8 *)&loc);
+    }
+    D_8017F448 = 0;
+    while (1) {
+        func_800B4FF0(D_8017F3FC.unk0[D_8017F3FC.unk8], 3);
+        func_800B506C(D_8017F3FC.unkC[D_8017F3FC.unk14], (D_8017F3FC.unk2C.unk4 * D_8017F3FC.unk2C.unk6) / 2);
+        while (func_800A4BE8(&D_8017F3FC) == -1) {
+            id = StGetBackloc(&loc);
+            if (id > D_8017F44C || id <= 0) {
+                loc = file.unk0;
+            }
+            func_800A4E38((u8 *)&loc);
+        }
+        func_800A4DA0(&D_8017F3FC, 0);
+        VSync(0);
+        id = D_8017F3FC.unk28 == 0;
+        SetDefDispEnv(&disp, 0, id * 0xF0, 0x1E0, 0xF0);
+        SetDefDrawEnv((Sub80072134 *)&draw, 0, id * 0xF0, 0x1E0, 0xF0);
+        disp.isrgb24 = 1;
+        disp.disp.w = (disp.disp.w * 2) / 3;
+        PutDispEnv(&disp);
+        PutDrawEnv(&draw);
+        SetDispMask(1);
+        if (D_8017F448 == 1) {
+            break;
+        }
+        if (arg1 != 0 && (func_80016A84(1) & 0x840)) {
+            ret = 1;
+            break;
+        }
+    }
+    SsSetSerialVol(0, 0, 0);
+    SsSetMVol(0, 0);
+    func_800B5128(0);
+    while (CdControl(9, 0, 0) == 0) {
+    }
+    StUnSetRing();
+    func_800AE838();
+    SsSetSerialVol(0, 0x7F, 0x7F);
+    return ret;
+}
 
 void func_800A499C(Obj800A4BE8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     arg0->unk8 = 0;
@@ -12100,7 +12156,7 @@ u32 *func_800A4C70(Obj800A4BE8 *arg0) {
     return addr;
 }
 
-void func_800A4DA0(Obj800A4BE8 *arg0) {
+void func_800A4DA0(Obj800A4BE8 *arg0, s32 arg1) {
     volatile s32 cnt = 0x800000;
 
     while (arg0->unk34 == 0) {
