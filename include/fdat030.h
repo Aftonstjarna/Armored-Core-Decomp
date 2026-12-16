@@ -273,7 +273,8 @@ typedef struct Elem801C5EA8 {
     s16 unk26;
     u16 *unk28;
     Sub801C5EA8 *unk2C;
-    u8 _pad30[0x8];
+    s32 unk30;
+    u8 _pad34[0x4];
     Sub801C6050 *unk38;
     u8 _pad3C[0x4];
 } Elem801C5EA8;
@@ -361,6 +362,11 @@ typedef struct Sub801C565C {
     u8 unk4;
 } Sub801C565C;
 
+typedef struct Sub801C6B34 {
+    u8 _pad0[0xC];
+    u32 unkC;
+} Sub801C6B34;
+
 /* @externs */
 s32 rand(void);
 s32 func_801C4C94(Obj8007618C *arg0);
@@ -437,9 +443,10 @@ s32 func_80075750(Obj801C504C *arg0, u8 arg1);
 u16 func_80073904(void);
 void func_801C5504();
 s32 func_801C5FEC(Obj8007618C *arg0, s32 arg1, ...);
-void func_801C60F0();
+void func_801C60F0(Obj801C504C *arg0, Sub801C565C *arg1, s32 arg2, s32 arg3, s32 arg4);
 extern Obj8007618C D_8007618C;
 void func_80076E20(Obj801C504C *arg0, s32 arg1, s32 arg2, Obj8007618C *arg3);
 s32 func_80073714(Obj8007618C *arg0, s32 arg1);
+void func_800529F0(s32 arg0, s32 arg1, s32 arg2);
 
 #endif /* FDAT030_H */
