@@ -103,7 +103,7 @@ typedef struct Elem80056B30 {
     u8 unk0;
     u8 unk1;
     u8 unk2;
-    u8 unk3;
+    s8 unk3;
     s16 unk4;
     s16 unk6;
     s16 unk8;
@@ -113,6 +113,13 @@ typedef struct Elem80056B30 {
     u32 *unk10;
     u32 *unk14;
 } Elem80056B30;
+
+typedef struct Rect800567D0 {
+    s16 x;
+    s16 y;
+    s16 w;
+    s16 h;
+} Rect800567D0;
 
 typedef struct Elem8006E85C {
     u32 unk0;
@@ -2462,6 +2469,24 @@ typedef struct Scr8006A55C {
     u8 *unk374;
 } Scr8006A55C;
 
+typedef struct Scr8006C560 {
+    u8 _pad0[0x2C];
+    Cv80067EBC unk2C;
+    u8 _pad30[0x4];
+    Vtx8006A55C unk34[4];
+    Obj8006A13C unk94;
+    u8 _pad120[0x238];
+    u8 *unk358;
+    u8 *unk35C;
+    u16 unk360;
+    u16 unk362;
+    u16 unk364;
+    u16 unk366;
+    u8 _pad368[0x4];
+    Tag80069A5C *unk36C;
+    Tag80069A5C *unk370;
+} Scr8006C560;
+
 typedef struct PkFt380058B88 {
     s32 unk0;
     s32 unk4;
@@ -4113,6 +4138,7 @@ void func_80050858(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4);
 void func_80050998(Sub80050998 *arg0, s32 *arg1, s32 arg2, s32 arg3);
 u32 *func_80016190(s32 arg0);
 void StoreImage(s16 *arg0, u32 *arg1);
+void LoadImage(void *arg0, u32 *arg1);
 void ApplyMatrix(Obj80013A88 *arg0, Sub8004DE88 *arg1, s32 *arg2);
 void RotMatrixYXZ(Sub8004DE88 *arg0, Obj80013A88 *arg1);
 void func_8001462C(Obj80013A88 *arg0, Sub8004DE88 *arg1);
