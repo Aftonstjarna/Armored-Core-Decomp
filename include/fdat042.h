@@ -191,9 +191,13 @@ typedef struct Obj801C52C0_fdat000 {
     u8 unk136;
     u8 _pad137[0x11];
     u16 unk148;
-    u8 _pad14A[0x12];
+    u8 unk14A;
+    u8 unk14B;
+    u8 unk14C;
+    u8 _pad14D[0xF];
     s32 unk15C;
-    u8 _pad160[0x4];
+    u16 unk160;
+    u8 _pad162[0x2];
     u16 unk164;
 } Obj801C52C0_fdat000;
 
@@ -599,5 +603,9 @@ extern View801C65CC D_801A26B8[];
 extern s32 D_8019F524[];
 extern u16 D_801987D8[];
 extern u16 D_8019F52A;
+void func_80075418(Obj801C52C0_fdat000 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+extern s32 D_801CD664;
+void func_8008A798(s32 arg0);
+void func_80075A90(Obj801C52C0_fdat000 *arg0, s32 arg1, Sub801C7910 *arg2);
 
 #endif /* FDAT042_H */
