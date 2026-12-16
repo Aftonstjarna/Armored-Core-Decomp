@@ -344,7 +344,9 @@ typedef struct Obj80077EAC {
     s16 unk220;
     s16 unk222;
     s16 unk224;
-    u8 _pad226[0x2E];
+    u8 _pad226[0x28];
+    s16 unk24E;
+    u8 _pad250[0x4];
     s32 unk254;
     u8 _pad258[0x9];
     u8 unk261;
@@ -1153,6 +1155,7 @@ typedef struct Obj80056434 {
 
 typedef struct Sub8007286C {
     void (*unk0)();
+    void (*unk4)();
 } Sub8007286C;
 
 typedef struct Elem8007286C {
@@ -3828,5 +3831,19 @@ typedef struct Sub80078AD4 {
 } Sub80078AD4;
 
 void func_8008544C(s32 arg0, Obj8008800C *arg1, s32 arg2, s32 arg3, u32 *arg4);
+
+typedef struct Obj80088084 {
+    u8 _pad0[0x6];
+    s16 unk6;
+    u8 _pad8[0xC];
+    void (*unk14)(Obj8008800C *);
+    u8 _pad18[0x2];
+    s16 unk1A;
+    s16 unk1C;
+    s16 unk1E;
+    s16 unk20;
+    u8 _pad22[0x2];
+    Obj8004F0B8 unk24;
+} Obj80088084;
 
 #endif /* FDAT204_H */
