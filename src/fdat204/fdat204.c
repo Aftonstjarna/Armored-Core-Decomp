@@ -6685,7 +6685,59 @@ void func_8006A660(Obj8006A13C *arg0, s32 arg1) {
     func_8006A660(child, arg1);
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8006AF0C);
+void func_8006AF0C(Ent80067EBC *arg0) {
+    Scr80069AC8 *scr = (Scr80069AC8 *)0x1F800000;
+    u8 *vtx;
+    Poly80069AC8 *poly;
+    Elem8006678C *v0;
+    Elem8006678C *v1;
+    Elem8006678C *v2;
+    Elem8006678C *v3;
+
+    scr->unk94.unk78 = (Vtx80069A5C *)&scr->unk34[0];
+    scr->unk94.unk7C = (Vtx80069A5C *)&scr->unk34[1];
+    scr->unk94.unk80 = (Vtx80069A5C *)&scr->unk34[2];
+    scr->unk94.unk84 = (Vtx80069A5C *)&scr->unk34[3];
+    scr->unk360 = scr->unk364 = 0;
+    vtx = (u8 *)D_801AE340;
+    while (arg0->unk0 != NULL) {
+        poly = (Poly80069AC8 *)arg0->unk0;
+        v0 = (Elem8006678C *)(vtx + poly->unk12);
+        scr->unk34[0].unk0 = *(SVECTOR *)(scr->unk35C + (poly->unk12 >> 1));
+        func_8006A628(scr->unk358 + poly->unk10, scr->unk374 + scr->unk34[0].unk0.pad);
+        v1 = (Elem8006678C *)(vtx + poly->unk14);
+        v2 = (Elem8006678C *)(vtx + poly->unk16);
+        v3 = (Elem8006678C *)(vtx + poly->unk18);
+        scr->unk34[1].unk0 = *(SVECTOR *)(scr->unk35C + (poly->unk14 >> 1));
+        scr->unk34[2].unk0 = *(SVECTOR *)(scr->unk35C + (poly->unk16 >> 1));
+        scr->unk34[3].unk0 = *(SVECTOR *)(scr->unk35C + (poly->unk18 >> 1));
+        gte_strgb(&scr->unk34[0].unkC);
+        func_8006A648(scr->unk374 + scr->unk34[1].unk0.pad);
+        scr->unk34[0].unk10 = v0->unk0;
+        scr->unk34[1].unk10 = v1->unk0;
+        scr->unk34[2].unk10 = v2->unk0;
+        scr->unk34[3].unk10 = v3->unk0;
+        gte_strgb(&scr->unk34[1].unkC);
+        func_8006A648(scr->unk374 + scr->unk34[2].unk0.pad);
+        scr->unk34[0].unk14 = v0->unk4;
+        scr->unk34[1].unk14 = v1->unk4;
+        scr->unk34[2].unk14 = v2->unk4;
+        scr->unk34[3].unk14 = v3->unk4;
+        scr->unk34[0].unk8 = poly->unk0.w;
+        scr->unk34[1].unk8 = poly->unk4.w;
+        gte_strgb(&scr->unk34[2].unkC);
+        func_8006A648(scr->unk374 + scr->unk34[3].unk0.pad);
+        scr->unk34[2].unk8 = poly->unk8;
+        scr->unk34[3].unk8 = poly->unkC;
+        scr->unk362 = poly->unk0.h.hi;
+        scr->unk366 = poly->unk4.h.hi;
+        gte_strgb(&scr->unk34[3].unkC);
+        scr->unk2C.unk0_24 = (((Ent800691E0 *)arg0)->unk7 & 2) | 0x3C;
+        scr->unk370 = &scr->unk36C[((Ent800691E0 *)arg0)->unk4 * 4];
+        func_8006A660(&scr->unk94, ((Ent800691E0 *)arg0)->unk6);
+        arg0++;
+    }
+}
 
 void func_8006B230(u8 *arg0, u8 *arg1) {
     gte_ldv0(arg0);
