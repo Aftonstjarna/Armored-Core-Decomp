@@ -2485,6 +2485,7 @@ typedef struct Scr8006C560 {
     u8 _pad368[0x4];
     Tag80069A5C *unk36C;
     Tag80069A5C *unk370;
+    u8 *unk374;
 } Scr8006C560;
 
 typedef struct PkFt380058B88 {
