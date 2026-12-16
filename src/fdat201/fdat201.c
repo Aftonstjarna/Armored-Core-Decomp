@@ -4165,7 +4165,77 @@ s32 func_8006C4C0(Sub80068A20 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8006C554);
+void func_8006C554(Obj80068A20 *arg0) {
+    Tile8006C554 *p;
+    Sub8006DCEC *cursor;
+    Obj8006FC84 *grid;
+    Sub80068A20 *sub;
+    u8 *rowPtr;
+    u8 *pixelPtr;
+    s16 count;
+    s16 x;
+    s16 y;
+    s16 px;
+    s16 py;
+    u8 color;
+
+    count = 0x80 / arg0->unk7C.unk8;
+    p = (Tile8006C554 *)D_801EF6C8.next;
+    cursor = arg0->unk98;
+    D_801EF6C8.next += (count * (s32)sizeof(Tile8006C554)) * count;
+    SetColorMatrix(&D_800B8E44);
+    grid = arg0->unk9C;
+    rowPtr = (u8 *)arg0->unk7C.unkC + (s16)grid->unk7C / 2 + (s16)grid->unk7E * 32;
+    sub = &arg0->unk7C;
+    pixelPtr = rowPtr;
+    py = (s16)(D_801BCE18[D_801EF6C8.cur].draw.clip.y + 0x24) -
+         D_801BCE18[D_801EF6C8.cur].draw.ofs[1];
+    for (y = 0; y < count; y++, py += sub->unk8) {
+        px = (s16)(D_801BCE18[D_801EF6C8.cur].draw.clip.x + 0xAC) -
+             D_801BCE18[D_801EF6C8.cur].draw.ofs[0];
+        for (x = 0; x < count / 2; x++) {
+            p->tag.len = 3;
+            p->rgb.unk3 = 0x60;
+            p->x0 = px;
+            p->y0 = py;
+            p->w = p->h = sub->unk8;
+            color = *pixelPtr & 0xF;
+            if (color != 0) {
+                gte_ldv0(&D_800B8D78);
+                gte_ldrgb(&D_8017E5D8[color]);
+                gte_nccs();
+                gte_strgb(&p->rgb);
+            } else {
+                p->rgb = *(Elem8006F708 *)&D_800B7E48;
+            }
+            ((PTag8006C554 *)p)->addr = ((PTag8006C554 *)&cursor->unk18[D_801EF6C8.cur][9])->addr;
+            ((PTag8006C554 *)&cursor->unk18[D_801EF6C8.cur][9])->addr = (u32)p;
+            p++;
+            px += sub->unk8;
+            p->tag.len = 3;
+            p->rgb.unk3 = 0x60;
+            p->y0 = py;
+            p->x0 = px;
+            p->w = p->h = sub->unk8;
+            color = *pixelPtr >> 4;
+            if (color != 0) {
+                gte_ldv0(&D_800B8D78);
+                gte_ldrgb(&D_8017E5D8[color]);
+                gte_nccs();
+                gte_strgb(&p->rgb);
+            } else {
+                p->rgb = *(Elem8006F708 *)&D_800B7E48;
+            }
+            ((PTag8006C554 *)p)->addr = ((PTag8006C554 *)&cursor->unk18[D_801EF6C8.cur][9])->addr;
+            ((PTag8006C554 *)&cursor->unk18[D_801EF6C8.cur][9])->addr = (u32)p;
+            p++;
+            pixelPtr++;
+            px += sub->unk8;
+        }
+        pixelPtr = rowPtr + 0x20;
+        rowPtr = pixelPtr;
+    }
+}
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8006C934);
 

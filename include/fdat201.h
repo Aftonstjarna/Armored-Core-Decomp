@@ -276,7 +276,8 @@ typedef struct Sub8006DCEC {
     u8 _pad10[0x4];
     s16 unk14;
     s16 unk16;
-    u8 _pad18[0x28];
+    u32 *unk18[2];
+    u8 _pad20[0x20];
     u16 unk40;
     u16 unk42;
     u16 unk44;
@@ -3723,5 +3724,37 @@ typedef struct Obj8005BF0C {
 
 void func_8005BF0C(Obj8005BF0C *arg0);
 void func_8005C6CC(Obj8005BF0C *arg0);
+
+typedef struct PTag8006C554 {
+    u32 addr : 24;
+    u32 len : 8;
+} PTag8006C554;
+
+typedef struct Tile8006C554 {
+    PTag8006C554 tag;
+    Elem8006F708 rgb;
+    s16 x0;
+    s16 y0;
+    s16 w;
+    s16 h;
+} Tile8006C554;
+
+typedef struct Db8006C554 {
+    u8 _pad0[0xD4];
+    Sub80072134 draw;
+    u8 _pad138[0x19320];
+} Db8006C554;
+
+typedef struct PrimBuf8006C554 {
+    u8 cur;
+    u8 _pad1[3];
+    u8 *next;
+} PrimBuf8006C554;
+
+extern Db8006C554 D_801BCE18[];
+extern PrimBuf8006C554 D_801EF6C8;
+extern SVECTOR D_800B8D78;
+void SetColorMatrix(MATRIX *m);
+void func_8006C554(Obj80068A20 *arg0);
 
 #endif /* FDAT201_H */
