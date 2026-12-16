@@ -4349,5 +4349,7 @@ typedef struct Elem800890A4 {
 } Elem800890A4;
 
 void func_8001380C(Sub8004DE88 *arg0, Sub8004DE88 *arg1, s32 arg2);
+extern u16 D_80194740;
+void DrawPrim(void *arg0);
 
 #endif /* FDAT203_H */
