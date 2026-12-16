@@ -4162,6 +4162,10 @@ typedef struct Elem80088E54 {
     u8 _pad8[0x14];
 } Elem80088E54;
 
+void func_8005A2C8(s32 arg0, u16 arg1);
+void func_8005AF60(Spad80063960 *arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_8005AF84(u8 *arg0, void *arg1, s32 arg2);
+void func_8005AFA8(void *arg0, s32 arg1);
 void func_8001380C(Sub8004DE88 *arg0, Sub8004DE88 *arg1, s32 arg2);
 
 #endif /* FDAT204_H */

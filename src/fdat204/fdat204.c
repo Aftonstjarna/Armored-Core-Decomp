@@ -3686,7 +3686,200 @@ INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8005AF84);
 
 INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8005AFA8);
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8005AFC4);
+void func_8005AFC4(u16 arg0, s32 arg1) {
+    Spad80063960 *sp;
+    Elem8006678C *vtx;
+    Elem8006678C *v0;
+    Elem8006678C *v1;
+    Elem8006678C *v2;
+    Elem8006678C *v3;
+    u32 *pk;
+    Prim800640A4 p;
+    s32 z;
+    u8 *nrm;
+
+    sp = (Spad80063960 *)0x1F800000;
+    sp->unk10 = (Part8005C910 *)((D_801ADCD0.unk8 + 0xC + arg0 * 0x20) - arg0 * 4);
+    if (sp->unk10->unk14 == 0) {
+        return;
+    }
+    sp->unk1C = sp->unk10->unk14;
+    sp->unk2C = sp->unk2D = sp->unk2E = 0x40;
+    sp->unk24 = D_801A4964 + 0xF;
+    sp->unk28 = D_801A4964 + 3;
+    sp->unk20 = D_801ADCD0.unk0 + arg1;
+    vtx = (Elem8006678C *)D_801ADCD0.unk670;
+    func_8005A2C8(sp->unk10->unk0, sp->unk10->unk4);
+    nrm = sp->unk10->unk8;
+    sp->unk18 = D_801AE2EC;
+    sp->unk14 = nrm;
+    pk = sp->unk10->unk10;
+    sp->unk4 = D_801ADCCC[0]->unk8;
+    sp->unk8 = D_801ADCCC[0]->unk4;
+    do {
+        sp->unkC.w = *pk;
+        pk++;
+        switch (sp->unkC.b.mode & 0xFC) {
+        case 0x2C:
+            v0 = (Elem8006678C *)((u8 *)vtx + ((Pk8005C910 *)pk)->unk12);
+            if (v0->unk4 == 0) {
+                break;
+            }
+            v1 = (Elem8006678C *)((u8 *)vtx + ((Pk8005C910 *)pk)->unk14);
+            if (v1->unk4 == 0) {
+                break;
+            }
+            v2 = (Elem8006678C *)((u8 *)vtx + ((Pk8005C910 *)pk)->unk16);
+            if (v2->unk4 == 0) {
+                break;
+            }
+            v3 = (Elem8006678C *)((u8 *)vtx + ((Pk8005C910 *)pk)->unk18);
+            if (v3->unk4 == 0) {
+                break;
+            }
+            func_8005AF60(sp, v0->unk0, v1->unk0, v2->unk0);
+            if (sp->unk0 < 0) {
+                break;
+            }
+            if ((v0->unk8.c[3] | v1->unk8.c[3] | v2->unk8.c[3] | v3->unk8.c[3]) == 0) {
+                func_8005AF84(sp->unk14 + ((Pk8005C910 *)pk)->unk10, &sp->unk2C, v0->unkC);
+                p.f4 = (Ft48005C910 *)sp->unk4;
+                sp->unk4 += sizeof(Ft48005C910);
+                p.f4->unk8 = v0->unk0;
+                p.f4->unk10 = v1->unk0;
+                p.f4->unk18 = v2->unk0;
+                p.f4->unk20 = v3->unk0;
+                p.f4->unkC = ((Pk8005C910 *)pk)->unk0;
+                p.f4->unk14 = ((Pk8005C910 *)pk)->unk4;
+                p.f4->unk1C = ((Pk8005C910 *)pk)->unk8;
+                p.f4->unk24 = ((Pk8005C910 *)pk)->unkC;
+                p.f4->tag.len = 9;
+                gte_strgb(&p.f4->unk4);
+                p.f4->unk4.c.code = sp->unkC.b.mode & 0xFE;
+            } else {
+            quad_gt4:
+                func_8005AF84(sp->unk14 + ((Pk8005C910 *)pk)->unk10, v0->unk8.c, v0->unkC);
+                p.g4 = (Gt480063960 *)sp->unk4;
+                sp->unk4 += sizeof(Gt480063960);
+                gte_strgb(&p.g4->unk4);
+                func_8005AFA8(v1->unk8.c, v1->unkC);
+                p.g4->unk8 = v0->unk0;
+                p.g4->unk14 = v1->unk0;
+                p.g4->unk20 = v2->unk0;
+                p.g4->unk2C = v3->unk0;
+                gte_strgb(&p.g4->unk10);
+                func_8005AFA8(v2->unk8.c, v2->unkC);
+                p.g4->unkC = ((Pk8005C910 *)pk)->unk0;
+                p.g4->unk18 = ((Pk8005C910 *)pk)->unk4;
+                p.g4->unk24 = ((Pk8005C910 *)pk)->unk8;
+                p.g4->unk30 = ((Pk8005C910 *)pk)->unkC;
+                gte_strgb(&p.g4->unk1C);
+                func_8005AFA8(v3->unk8.c, v3->unkC);
+                p.g4->tag.len = 0xC;
+                p.g4->unk4.c.code = (sp->unkC.b.mode & 2) | 0x3C;
+                gte_strgb(&p.g4->unk28);
+            }
+        quad_z:
+            z = ((v0->unk4 + v1->unk4 + v2->unk4 + v3->unk4) >> sp->unk28) + (s8)sp->unkC.b.unk0 * 4;
+            if (z >= 0) {
+                p.f4->tag.addr = sp->unk20[z];
+                sp->unk20[z] = (sp->unk20[z] & 0xFF000000) | ((u32)p.f4 & 0xFFFFFF);
+            }
+            break;
+        case 0x24:
+            v0 = (Elem8006678C *)((u8 *)vtx + ((Pk8005C910 *)pk)->unkE);
+            if (v0->unk4 == 0) {
+                break;
+            }
+            v1 = (Elem8006678C *)((u8 *)vtx + ((Pk8005C910 *)pk)->unk10);
+            if (v1->unk4 == 0) {
+                break;
+            }
+            v2 = (Elem8006678C *)((u8 *)vtx + ((Pk8005C910 *)pk)->unk12);
+            if (v2->unk4 == 0) {
+                break;
+            }
+            func_8005AF60(sp, v0->unk0, v1->unk0, v2->unk0);
+            if (sp->unk0 < 0) {
+                break;
+            }
+            if ((v0->unk8.c[3] | v1->unk8.c[3] | v2->unk8.c[3]) == 0) {
+                func_8005AF84(sp->unk14 + ((Pk8005C910 *)pk)->unkC, &sp->unk2C, v0->unkC);
+                p.f3 = (Ft38005C910 *)sp->unk4;
+                sp->unk4 += sizeof(Ft38005C910);
+                p.f3->unk8 = v0->unk0;
+                p.f3->unk10 = v1->unk0;
+                p.f3->unk18 = v2->unk0;
+                p.f3->unkC = ((Pk8005C910 *)pk)->unk0;
+                p.f3->unk14 = ((Pk8005C910 *)pk)->unk4;
+                p.f3->unk1C = ((Pk8005C910 *)pk)->unk8;
+                p.f3->tag.len = 7;
+                gte_strgb(&p.f3->unk4);
+                p.f3->unk4.c.code = sp->unkC.b.mode & 0xFE;
+            } else {
+                func_8005AF84(sp->unk14 + ((Pk8005C910 *)pk)->unkC, v0->unk8.c, v0->unkC);
+                p.g3 = (Gt380063960 *)sp->unk4;
+                sp->unk4 += sizeof(Gt380063960);
+                gte_strgb(&p.g3->unk4);
+                func_8005AFA8(v1->unk8.c, v1->unkC);
+                p.g3->unk8 = v0->unk0;
+                p.g3->unk14 = v1->unk0;
+                p.g3->unk20 = v2->unk0;
+                gte_strgb(&p.g3->unk10);
+                func_8005AFA8(v2->unk8.c, v2->unkC);
+                p.g3->unkC = ((Pk8005C910 *)pk)->unk0;
+                p.g3->unk18 = ((Pk8005C910 *)pk)->unk4;
+                p.g3->unk24 = ((Pk8005C910 *)pk)->unk8;
+                p.g3->tag.len = 9;
+                p.g3->unk4.c.code = (sp->unkC.b.mode & 2) | 0x34;
+                gte_strgb(&p.g3->unk1C);
+            }
+            z = (((v0->unk4 + v1->unk4 + v2->unk4) * 0x1555) >> sp->unk24) + (s8)sp->unkC.b.unk0 * 4;
+            if (z >= 0) {
+                p.f3->tag.addr = sp->unk20[z];
+                sp->unk20[z] = (sp->unk20[z] & 0xFF000000) | ((u32)p.f3 & 0xFFFFFF);
+            }
+            break;
+        case 0x6C:
+            v0 = (Elem8006678C *)((u8 *)vtx + ((Pk8005C910 *)pk)->unk12);
+            if (v0->unk4 == 0) {
+                break;
+            }
+            v1 = (Elem8006678C *)((u8 *)vtx + ((Pk8005C910 *)pk)->unk14);
+            if (v1->unk4 == 0) {
+                break;
+            }
+            v2 = (Elem8006678C *)((u8 *)vtx + ((Pk8005C910 *)pk)->unk16);
+            if (v2->unk4 == 0) {
+                break;
+            }
+            v3 = (Elem8006678C *)((u8 *)vtx + ((Pk8005C910 *)pk)->unk18);
+            if (v3->unk4 == 0) {
+                break;
+            }
+            if ((v0->unk8.c[3] | v1->unk8.c[3] | v2->unk8.c[3] | v3->unk8.c[3]) != 0) {
+                goto quad_gt4;
+            }
+            func_8005AF84(sp->unk14 + ((Pk8005C910 *)pk)->unk10, &sp->unk2C, v0->unkC);
+            p.f4 = (Ft48005C910 *)sp->unk4;
+            sp->unk4 += sizeof(Ft48005C910);
+            p.f4->unk8 = v0->unk0;
+            p.f4->unk10 = v1->unk0;
+            p.f4->unk18 = v2->unk0;
+            p.f4->unk20 = v3->unk0;
+            p.f4->unkC = ((Pk8005C910 *)pk)->unk0;
+            p.f4->unk14 = ((Pk8005C910 *)pk)->unk4;
+            p.f4->unk1C = ((Pk8005C910 *)pk)->unk8;
+            p.f4->unk24 = ((Pk8005C910 *)pk)->unkC;
+            p.f4->tag.len = 9;
+            gte_strgb(&p.f4->unk4);
+            p.f4->unk4.c.code = sp->unkC.b.mode & 0xBE;
+            goto quad_z;
+        }
+        pk += sp->unkC.b.len;
+    } while (--sp->unk1C != 0);
+    D_801ADCCC[0]->unk8 = sp->unk4;
+}
 
 INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8005B7D4);
 
