@@ -480,7 +480,7 @@ typedef struct Elem80057134 {
     u8 unk0;
     u8 unk1;
     u8 unk2;
-    u8 unk3;
+    s8 unk3;
     s16 unk4;
     s16 unk6;
     s16 unk8;
@@ -2112,6 +2112,24 @@ typedef struct Scr8006B0BC {
     u8 *unk374;
 } Scr8006B0BC;
 
+typedef struct Scr8006D0C0 {
+    u8 _pad0[0x2C];
+    Cv80067EBC unk2C;
+    u8 _pad30[0x4];
+    Vtx8006B0BC unk34[4];
+    Obj8006A13C unk94;
+    u8 _pad120[0x238];
+    u8 *unk358;
+    u8 *unk35C;
+    u16 unk360;
+    u16 unk362;
+    u16 unk364;
+    u16 unk366;
+    u8 _pad368[0x4];
+    Tag80069A5C *unk36C;
+    Tag80069A5C *unk370;
+} Scr8006D0C0;
+
 typedef struct Obj80068D18 {
     u32 *unk0;
     u8 _pad4[0xB1C];
@@ -3679,6 +3697,7 @@ s32 func_8004FA44(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5, s
 void func_8004FF48(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u32 *arg4);
 u32 *func_80016190(s32 arg0);
 void StoreImage(u8 *arg0, u32 *arg1);
+void LoadImage(void *arg0, u32 *arg1);
 
 typedef struct Poly8005E604 {
     Sub8008C95C tag;
