@@ -557,7 +557,7 @@ typedef struct Sub80068A20 {
     u8 unk10;
     u8 _pad11[0x1];
     u8 unk12;
-    u8 unk13;
+    s8 unk13;
 } Sub80068A20;
 
 typedef struct Obj80068A20 {
@@ -2585,9 +2585,7 @@ void func_8006FC04(void);
 void func_8006FDA0(struct Obj80068A20 *arg0);
 void func_800703D0(Obj80068A20 *arg0);
 void func_8006FF90(struct Obj80068A20 *arg0);
-extern s8 D_800B7E4A;
-extern s8 D_800B7E49;
-extern s8 D_800B7E48;
+extern Elem8006F708 D_800B7E48;
 void func_8005DD38(s16 arg0, s16 arg1, s16 arg2);
 void func_8005DE08(s16 arg0, s16 arg1, s16 arg2);
 extern u8 D_800B7FCC[];
@@ -3836,5 +3834,22 @@ typedef struct Obj80064EB0 {
 extern Elem8006F708 D_800B75B0;
 extern Elem8006F708 D_800B75B4;
 void func_80064EB0(Obj80064EB0 *arg0);
+
+typedef struct Sub8006BA08Cursor {
+    u8 _pad0[0x2];
+    u16 unk2;
+    u16 unk4;
+} Sub8006BA08Cursor;
+
+typedef struct Sub8006BA08Grid {
+    u16 unk0;
+    u16 unk2;
+} Sub8006BA08Grid;
+
+extern Rect8004FDF4 D_800B80FC;
+extern Rect8004FDF4 D_800B7E4C;
+extern Elem8006F708 D_800B7E58;
+extern MATRIX D_800B8DC4[];
+void func_8006C934(Obj80068A20 *arg0);
 
 #endif /* FDAT201_H */

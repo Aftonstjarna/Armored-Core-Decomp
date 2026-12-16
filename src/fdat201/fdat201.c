@@ -3804,9 +3804,9 @@ Obj80068A20 *func_80068A20(s32 arg0, s32 arg1) {
     obj->unk7C.unk0 = arg0;
     obj->unk7C.unk4 = arg1;
     D_801A2574 = 2;
-    D_800B7E4A = 0;
-    D_800B7E49 = 0;
-    D_800B7E48 = 0;
+    D_800B7E48.unk2 = 0;
+    D_800B7E48.unk1 = 0;
+    D_800B7E48.unk0 = 0;
     obj->unk7C.unk13 = 1;
     func_8005DD38(0x380, 0x80, 0xB);
     func_8005DE08(0x380, 0x98, 0xB);
@@ -4160,7 +4160,153 @@ void func_8006B1E8(Obj8006B1E8 *arg0) {
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8006B250);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8006BA08);
+void func_8006BA08(arg0)
+    Obj80068A20 *arg0;
+{
+    u16 clut[16];
+    Sub80068A20 *sub;
+    Sub8006BA08Cursor *cursor;
+    Sub8006BA08Grid *grid;
+    s16 i;
+    s32 dx;
+    s32 dy;
+    s16 x;
+    s16 y;
+    u8 color;
+    u8 count;
+
+    sub = &arg0->unk7C;
+    cursor = (Sub8006BA08Cursor *)arg0->unk98->_pad7C;
+    grid = (Sub8006BA08Grid *)&arg0->unk9C->unk7C;
+    LoadImage(&D_800B80FC, (void *)arg0->unk7C.unkC);
+    for (i = 0; i < 0x10; i++) {
+        if (i == 0) {
+            clut[0] = 0;
+        } else {
+            clut[i] = 0;
+            clut[i] |= ((D_8017E5D8[i].unk2 >> 3) << 10) | ((D_8017E5D8[i].unk1 >> 3) << 5) |
+                       (D_8017E5D8[i].unk0 >> 3);
+            if (D_8017E5D8[i].unk0 == 0 && D_8017E5D8[i].unk1 == 0 && D_8017E5D8[i].unk2 == 0) {
+                clut[i] |= 0x8000;
+            }
+        }
+    }
+    LoadImage(&D_800B7E4C, clut);
+    func_8006C554(arg0);
+    func_8006C934(arg0);
+    D_800B7E58.unk0 += 0x10;
+    D_800B7E58.unk1 += 0x10;
+    ((Elem8006F708 *)&D_800B7E54)->unk0 += 8;
+    ((Elem8006F708 *)&D_800B7E54)->unk1 += 0x10;
+    ((Elem8006F708 *)&D_800B7E54)->unk2 += 0x18;
+    if (sub->unk13 == 1) {
+        u8 dr;
+        u8 dg;
+        u8 db;
+
+        if ((D_8017E5D8[0].unk0 >> 4) != 0) {
+            dr = D_8017E5D8[0].unk0 >> 4;
+        } else {
+            dr = 1;
+        }
+        if ((D_8017E5D8[0].unk1 >> 4) != 0) {
+            dg = D_8017E5D8[0].unk1 >> 4;
+        } else {
+            dg = 1;
+        }
+        if ((D_8017E5D8[0].unk2 >> 4) != 0) {
+            db = D_8017E5D8[0].unk2 >> 4;
+        } else {
+            db = 1;
+        }
+        if (D_8017E5D8[0].unk0 - D_800B7E48.unk0 >= dr) {
+            D_800B7E48.unk0 += dr;
+        } else {
+            D_800B7E48.unk0 = D_8017E5D8[0].unk0;
+        }
+        if (D_8017E5D8[0].unk1 - D_800B7E48.unk1 >= dg) {
+            D_800B7E48.unk1 += dg;
+        } else {
+            D_800B7E48.unk1 = D_8017E5D8[0].unk1;
+        }
+        if (D_8017E5D8[0].unk2 - D_800B7E48.unk2 >= db) {
+            D_800B7E48.unk2 += db;
+        } else {
+            D_800B7E48.unk2 = D_8017E5D8[0].unk2;
+        }
+        if (D_800B7E48.unk0 == D_8017E5D8[0].unk0 && D_800B7E48.unk1 == D_8017E5D8[0].unk1 &&
+            D_800B7E48.unk2 == D_8017E5D8[0].unk2) {
+            sub->unk13 = -1;
+        }
+    } else {
+        u8 dr;
+        u8 dg;
+        u8 db;
+
+        if ((D_8017E5D8[0].unk0 >> 4) != 0) {
+            dr = D_8017E5D8[0].unk0 >> 4;
+        } else {
+            dr = 1;
+        }
+        if ((D_8017E5D8[0].unk1 >> 4) != 0) {
+            dg = D_8017E5D8[0].unk1 >> 4;
+        } else {
+            dg = 1;
+        }
+        if ((D_8017E5D8[0].unk2 >> 4) != 0) {
+            db = D_8017E5D8[0].unk2 >> 4;
+        } else {
+            db = 1;
+        }
+        if (D_800B7E48.unk0 >= dr) {
+            D_800B7E48.unk0 -= dr;
+        } else {
+            D_800B7E48.unk0 = 0;
+        }
+        if (D_800B7E48.unk1 >= dg) {
+            D_800B7E48.unk1 -= dg;
+        } else {
+            D_800B7E48.unk1 = 0;
+        }
+        if (D_800B7E48.unk2 >= db) {
+            D_800B7E48.unk2 -= db;
+        } else {
+            D_800B7E48.unk2 = 0;
+        }
+        if (D_800B7E48.unk0 == 0 && D_800B7E48.unk1 == 0 && D_800B7E48.unk2 == 0) {
+            sub->unk13 = 1;
+        }
+    }
+    dx = ((s16)cursor->unk2 - 0xAC) / sub->unk8;
+    dy = ((s16)cursor->unk4 - 0x24) / sub->unk8;
+    x = grid->unk0 + dx;
+    y = grid->unk2 + dy;
+    D_800B8DC4[10] = D_800B8DC4[0];
+    if (cursor->unk2 >= 0xAC && cursor->unk2 < 0x12C && cursor->unk4 >= 0x24 &&
+        cursor->unk4 < 0xA4) {
+        color = func_8006C4C0(sub, x, y);
+        count = 0;
+        if (D_8017E5D8[color].unk0 > 0x78) {
+            count++;
+        }
+        if (D_8017E5D8[color].unk1 > 0x78) {
+            count++;
+        }
+        if (D_8017E5D8[color].unk2 > 0x78) {
+            count++;
+        }
+        if (count >= 2) {
+            D_800B8DC4[10].m[0][2] = 0;
+            D_800B8DC4[10].m[1][2] = 0;
+            D_800B8DC4[10].m[2][2] = 0;
+        } else {
+            D_800B8DC4[10].m[0][2] = 0x1000;
+            D_800B8DC4[10].m[1][2] = 0x1000;
+            D_800B8DC4[10].m[2][2] = 0x1000;
+        }
+    }
+    DrawSync(0);
+}
 
 void func_8006BF84(s32 arg0) {
     s16 i;
@@ -4174,9 +4320,9 @@ void func_8006BF84(s32 arg0) {
     D_8017E5D8[0].unk1 = 0;
     D_8017E5D8[0].unk0 = 0;
     D_8017E5D8[0].unk3 = 0x60;
-    D_800B7E4A = 0;
-    D_800B7E49 = 0;
-    D_800B7E48 = 0;
+    D_800B7E48.unk2 = 0;
+    D_800B7E48.unk1 = 0;
+    D_800B7E48.unk0 = 0;
     for (i = 1; i < 0x10; i++) {
         D_8017E5D8[i].unk0 = (clut1[i] & 0x1F) << 3;
         D_8017E5D8[i].unk1 = ((clut1[i] & 0x3E0) >> 5) << 3;
@@ -4320,7 +4466,7 @@ void func_8006C554(Obj80068A20 *arg0) {
                 gte_nccs();
                 gte_strgb(&p->rgb);
             } else {
-                p->rgb = *(Elem8006F708 *)&D_800B7E48;
+                p->rgb = D_800B7E48;
             }
             ((PTag8006C554 *)p)->addr = ((PTag8006C554 *)&cursor->unk18[D_801EF6C8.cur][9])->addr;
             ((PTag8006C554 *)&cursor->unk18[D_801EF6C8.cur][9])->addr = (u32)p;
@@ -4338,7 +4484,7 @@ void func_8006C554(Obj80068A20 *arg0) {
                 gte_nccs();
                 gte_strgb(&p->rgb);
             } else {
-                p->rgb = *(Elem8006F708 *)&D_800B7E48;
+                p->rgb = D_800B7E48;
             }
             ((PTag8006C554 *)p)->addr = ((PTag8006C554 *)&cursor->unk18[D_801EF6C8.cur][9])->addr;
             ((PTag8006C554 *)&cursor->unk18[D_801EF6C8.cur][9])->addr = (u32)p;
