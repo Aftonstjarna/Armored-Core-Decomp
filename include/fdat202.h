@@ -2017,6 +2017,84 @@ typedef struct Scr80069F04 {
     Cv80067EBC unk390;
 } Scr80069F04;
 
+typedef struct Poly8006A7EC {
+    union {
+        u32 w;
+        struct {
+            u16 lo;
+            u16 hi;
+        } h;
+    } unk0;
+    union {
+        u32 w;
+        struct {
+            u16 lo;
+            u16 hi;
+        } h;
+    } unk4;
+    u32 unk8;
+    u32 unkC;
+    u16 unk10;
+    u16 unk12;
+    u16 unk14;
+    u16 unk16;
+    u16 unk18;
+} Poly8006A7EC;
+
+typedef struct Scr8006A7EC {
+    u8 _pad0[0x2C];
+    Col80069A5C unk2C;
+    u8 _pad30[0x4];
+    Vtx80069F04 unk34[4];
+    Obj8006A13C unk94;
+    u8 _pad120[0x238];
+    u8 *unk358;
+    u8 *unk35C;
+    u16 unk360;
+    u16 unk362;
+    u16 unk364;
+    u16 unk366;
+    u8 _pad368[0x4];
+    Tag80069A5C *unk36C;
+    Tag80069A5C *unk370;
+    u8 _pad374[0x1C];
+    Cv80067EBC unk390;
+} Scr8006A7EC;
+
+typedef struct Sub8006B0BC {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    u16 unk6;
+} Sub8006B0BC;
+
+typedef struct Vtx8006B0BC {
+    Sub8006B0BC unk0;
+    u32 unk8;
+    u32 unkC;
+    s32 unk10;
+    s32 unk14;
+} Vtx8006B0BC;
+
+typedef struct Scr8006B0BC {
+    u8 _pad0[0x2C];
+    Cv80067EBC unk2C;
+    u8 _pad30[0x4];
+    Vtx8006B0BC unk34[3];
+    Obj80069A5C unk7C;
+    u8 _padD4[0x284];
+    u8 *unk358;
+    u8 *unk35C;
+    u16 unk360;
+    u16 unk362;
+    u16 unk364;
+    u16 unk366;
+    u8 _pad368[0x4];
+    Tag80069A5C *unk36C;
+    Tag80069A5C *unk370;
+    u8 *unk374;
+} Scr8006B0BC;
+
 typedef struct Obj80068D18 {
     u32 *unk0;
     u8 _pad4[0xB1C];

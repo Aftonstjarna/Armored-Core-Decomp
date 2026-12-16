@@ -6361,7 +6361,55 @@ void func_8006A13C(Obj8006A13C *arg0, s32 arg1) {
     func_8006A13C(child, arg1);
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8006A7EC);
+void func_8006A7EC(Ent80067EBC *arg0) {
+    Scr8006A7EC *scr = (Scr8006A7EC *)0x1F800000;
+    u8 *vtx;
+    Poly8006A7EC *p;
+    Elem8005A364 *v0;
+    Elem8005A364 *v1;
+    Elem8005A364 *v2;
+    Elem8005A364 *v3;
+
+    scr->unk94.unk78 = (Vtx80069A5C *)&scr->unk34[0];
+    scr->unk94.unk7C = (Vtx80069A5C *)&scr->unk34[1];
+    scr->unk94.unk80 = (Vtx80069A5C *)&scr->unk34[2];
+    scr->unk94.unk84 = (Vtx80069A5C *)&scr->unk34[3];
+    scr->unk360 = scr->unk364 = 0;
+    vtx = (u8 *)D_801A6A48;
+    while (arg0->unk0 != NULL) {
+        p = (Poly8006A7EC *)arg0->unk0;
+        v0 = (Elem8005A364 *)(vtx + p->unk12);
+        v1 = (Elem8005A364 *)(vtx + p->unk14);
+        v2 = (Elem8005A364 *)(vtx + p->unk16);
+        v3 = (Elem8005A364 *)(vtx + p->unk18);
+        gte_ldv0(scr->unk358 + p->unk10);
+        gte_ldrgb(&scr->unk390);
+        gte_nccs();
+        scr->unk34[0].unk10 = v0->unk0;
+        scr->unk34[1].unk10 = v1->unk0;
+        scr->unk34[2].unk10 = v2->unk0;
+        scr->unk34[3].unk10 = v3->unk0;
+        scr->unk34[0].unk14 = v0->unk4;
+        scr->unk34[1].unk14 = v1->unk4;
+        scr->unk34[2].unk14 = v2->unk4;
+        scr->unk34[3].unk14 = v3->unk4;
+        scr->unk34[0].unk0 = *(Sub8004DE88 *)(scr->unk35C + (p->unk12 >> 1));
+        scr->unk34[1].unk0 = *(Sub8004DE88 *)(scr->unk35C + (p->unk14 >> 1));
+        scr->unk34[2].unk0 = *(Sub8004DE88 *)(scr->unk35C + (p->unk16 >> 1));
+        scr->unk34[3].unk0 = *(Sub8004DE88 *)(scr->unk35C + (p->unk18 >> 1));
+        scr->unk34[0].unk8 = p->unk0.w;
+        scr->unk34[1].unk8 = p->unk4.w;
+        scr->unk34[2].unk8 = p->unk8;
+        scr->unk34[3].unk8 = p->unkC;
+        scr->unk362 = p->unk0.h.hi;
+        scr->unk366 = p->unk4.h.hi;
+        gte_strgb(&scr->unk2C);
+        scr->unk390.unk3 = (((Ent80069F04 *)arg0)->unk7 & 2) | 0x2C;
+        scr->unk370 = &scr->unk36C[((Ent80069F04 *)arg0)->unk4 * 4];
+        func_8006A13C(&scr->unk94, ((Ent80069F04 *)arg0)->unk6);
+        arg0++;
+    }
+}
 
 void func_8006AA90(u8 *arg0, u8 *arg1) {
     gte_ldv0(arg0);
@@ -6456,7 +6504,50 @@ void func_8006AAC8(Obj80069A5C *arg0, s32 arg1) {
     func_8006AAC8(child, arg1);
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8006B0BC);
+void func_8006B0BC(Ent80067EBC *arg0) {
+    Scr8006B0BC *scr = (Scr8006B0BC *)0x1F800000;
+    u8 *vtx;
+    Poly80069F04 *p;
+    Elem8005A364 *v0;
+    Elem8005A364 *v1;
+    Elem8005A364 *v2;
+
+    scr->unk7C.unk48 = (Vtx80069A5C *)&scr->unk34[0];
+    scr->unk7C.unk4C = (Vtx80069A5C *)&scr->unk34[1];
+    scr->unk7C.unk50 = (Vtx80069A5C *)&scr->unk34[2];
+    scr->unk360 = scr->unk364 = 0;
+    vtx = (u8 *)D_801A6A48;
+    while (arg0->unk0 != NULL) {
+        p = (Poly80069F04 *)arg0->unk0;
+        v0 = (Elem8005A364 *)(vtx + p->unkE);
+        scr->unk34[0].unk0 = *(Sub8006B0BC *)(scr->unk35C + (p->unkE >> 1));
+        func_8006AA90(scr->unk358 + p->unkC, scr->unk374 + (s16)scr->unk34[0].unk0.unk6);
+        v1 = (Elem8005A364 *)(vtx + p->unk10);
+        v2 = (Elem8005A364 *)(vtx + p->unk12);
+        scr->unk34[1].unk0 = *(Sub8006B0BC *)(scr->unk35C + (p->unk10 >> 1));
+        scr->unk34[2].unk0 = *(Sub8006B0BC *)(scr->unk35C + (p->unk12 >> 1));
+        gte_strgb(&scr->unk34[0].unkC);
+        func_8006AAB0(scr->unk374 + (s16)scr->unk34[1].unk0.unk6);
+        scr->unk34[0].unk10 = v0->unk0;
+        scr->unk34[1].unk10 = v1->unk0;
+        scr->unk34[2].unk10 = v2->unk0;
+        scr->unk34[0].unk14 = v0->unk4;
+        scr->unk34[1].unk14 = v1->unk4;
+        scr->unk34[2].unk14 = v2->unk4;
+        gte_strgb(&scr->unk34[1].unkC);
+        func_8006AAB0(scr->unk374 + (s16)scr->unk34[2].unk0.unk6);
+        scr->unk34[0].unk8 = p->unk0.w;
+        scr->unk34[1].unk8 = p->unk4.w;
+        scr->unk34[2].unk8 = p->unk8;
+        scr->unk362 = p->unk0.h.hi;
+        scr->unk366 = p->unk4.h.hi;
+        gte_strgb(&scr->unk34[2].unkC);
+        scr->unk2C.unk3 = (((Ent80069F04 *)arg0)->unk7 & 2) | 0x34;
+        scr->unk370 = &scr->unk36C[((Ent80069F04 *)arg0)->unk4 * 4];
+        func_8006AAC8(&scr->unk7C, ((Ent80069F04 *)arg0)->unk6);
+        arg0++;
+    }
+}
 
 void func_8006B34C(u8 *arg0, u8 *arg1) {
     gte_ldv0(arg0);
