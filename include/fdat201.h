@@ -3670,6 +3670,8 @@ extern u32 D_8004DBEC[];
 extern u32 D_8004DC00[];
 extern Rect8004FDF4 D_800BE104;
 extern Rect8004FDF4 D_800BE10C;
+extern Rect8004FDF4 D_800BE204;
+extern Rect8004FDF4 D_800BE20C;
 s32 open(char *path, s32 flags);
 s32 func_80029B90(s32 fd);
 char *strcat(char *dst, char *src);

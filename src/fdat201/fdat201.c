@@ -14425,7 +14425,83 @@ fail2:
     return 0;
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800B4BD4);
+s32 func_800B4BD4(u8 arg0) {
+    char path[0x20];
+    char suffix[0x10];
+    Obj800B498C *buf;
+    Elem800B498C *elem;
+    s32 fd;
+    u8 retry;
+    u8 outer;
+    s16 i;
+    s16 clutX;
+    s16 clutY;
+    s16 texX;
+    s16 texY;
+
+    buf = (Obj800B498C *)func_80050FC4(0x3B00);
+    if (func_800684A0(arg0) != 0) {
+        goto fail;
+    }
+    suffix[0] = 'Z';
+    suffix[1] = '\0';
+    if (arg0 == 0) {
+        __builtin_memcpy(path, D_8004DBEC, 18);
+    } else {
+        __builtin_memcpy(path, D_8004DC00, 18);
+    }
+    strcat(path, suffix);
+    retry = 0;
+    outer = 0;
+    do {
+        while ((fd = open(path, 0x20001)) == -1) {
+            if (++retry >= 3) {
+                goto fail;
+            }
+            func_80029B90(-1);
+        }
+        retry = 0;
+        do {
+            if (func_80029B70(fd, (u8 *)buf, 0x3B00) == 0x3B00) {
+                break;
+            }
+        } while (++retry < 3);
+        func_80029B90(fd);
+        if (func_800B4370((u8 *)buf->unk204) == buf->unk200) {
+            goto ok;
+        }
+    } while (++outer < 3);
+fail:
+    func_80051078((u32 *)buf);
+    return 0;
+ok:
+    texX = 0x380;
+    texY = 0;
+    clutX = 0x380;
+    clutY = 0x80;
+    D_800BE204.x = clutX;
+    D_800BE204.y = clutY;
+    D_800BE20C.x = texX;
+    D_800BE20C.y = texY;
+    for (i = 0; i < 7; i++) {
+        elem = &buf->unk204[i];
+        LoadImage(&D_800BE204, elem->unk0);
+        LoadImage(&D_800BE20C, elem->unk20);
+        DrawSync(0);
+        texX += 0x10;
+        if (texX == 0x3C0) {
+            texX = 0x380;
+            texY += 0x40;
+        }
+        clutY++;
+        D_800BE204.x = clutX;
+        D_800BE204.y = clutY;
+        D_800BE20C.x = texX;
+        D_800BE20C.y = texY;
+    }
+    func_80051078((u32 *)buf);
+    return 1;
+}
 
 void func_800B4E84(s32 arg0) {
     if (arg0 == 0) {
