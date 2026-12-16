@@ -15419,7 +15419,193 @@ s32 func_800B4370(u8 *arg0) {
     return sum;
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800B4398);
+u8 func_800B4398(u8 arg0, s16 arg1) {
+    char path[0x20];
+    char suffix[0x10];
+    Obj800B498C *buf;
+    Obj800B498C *buf2;
+    u8 *p1;
+    u8 *p2;
+    u32 *dst;
+    u32 *src;
+    s32 fd;
+    s32 nwritten;
+    s32 nread;
+    u32 u;
+    u16 j;
+    s16 k;
+    s16 i;
+    s16 texX;
+    s16 texY;
+    s16 clutX;
+    s16 clutY;
+    u8 retry;
+    u8 retry2;
+    u8 outer;
+
+    func_800B4054(0);
+    buf = (Obj800B498C *)func_80050FC4(0x3B00);
+    p1 = (u8 *)buf->unk204;
+    for (u = 0; u < 0x38E2; u++) {
+        *p1++ = 0;
+    }
+    p2 = (u8 *)buf->unk4;
+    for (k = 0; k < 0x40; k++) {
+        *p2++ = 0;
+    }
+    p2 = buf->unk44;
+    for (k = 0; k < 0x1C; k++) {
+        *p2++ = 0;
+    }
+    buf->unk0 = 'S';
+    buf->unk1 = 'C';
+    buf->unk2 = 0x11;
+    buf->unk3 = 2;
+    func_8002A470(buf->unk4, D_800BE114);
+    dst = buf->unk60;
+    src = D_800BE154;
+    for (j = 0; j < 8; j++) {
+        *dst++ = *src++;
+    }
+    dst = buf->unk80;
+    src = D_800BE174;
+    for (j = 0; j < 0x20; j++) {
+        *dst++ = *src++;
+    }
+    dst = buf->unk100;
+    src = D_800BE174;
+    for (j = 0; j < 0x20; j++) {
+        *dst++ = *src++;
+    }
+    dst = buf->unk180;
+    src = D_800BE174;
+    for (j = 0; j < 0x20; j++) {
+        *dst++ = *src++;
+    }
+    texX = 0x380;
+    texY = 0;
+    clutX = 0x380;
+    clutY = 0x80;
+    D_800BE1F4.x = clutX;
+    D_800BE1F4.y = clutY;
+    D_800BE1FC.x = texX;
+    D_800BE1FC.y = texY;
+    for (i = 0; i < 7; i++) {
+        StoreImage((u8 *)&D_800BE1F4, (u32 *)buf->unk204[i].unk0);
+        StoreImage((u8 *)&D_800BE1FC, (u32 *)buf->unk204[i].unk20);
+        DrawSync(0);
+        texX += 0x10;
+        if (texX == 0x3C0) {
+            texX = 0x380;
+            texY += 0x40;
+        }
+        clutY++;
+        D_800BE1F4.x = clutX;
+        D_800BE1F4.y = clutY;
+        D_800BE1FC.x = texX;
+        D_800BE1FC.y = texY;
+    }
+    StoreImage((u8 *)&D_800BE10C, (u32 *)buf->unk204[arg1].unk0);
+    StoreImage((u8 *)&D_800BE104, (u32 *)buf->unk204[arg1].unk20);
+    DrawSync(0);
+    buf->unk200 = func_800B4370((u8 *)buf->unk204);
+    suffix[0] = 'Z';
+    suffix[1] = '\0';
+    if (arg0 == 0) {
+        __builtin_memcpy(path, D_8004DBEC, 18);
+    } else {
+        __builtin_memcpy(path, D_8004DC00, 18);
+    }
+    strcat(path, suffix);
+    if (func_800684A0(arg0) != 0) {
+        func_80051078((u32 *)buf);
+        return 0;
+    }
+    if (D_801EF6D8[arg0].unk0 == 0) {
+        retry = 0;
+        do {
+            fd = open(path, 0x20200);
+            func_80029B90(fd);
+            if (fd != -1) {
+                break;
+            }
+        } while (++retry < 3);
+        if (fd == -1) {
+            func_80051078((u32 *)buf);
+            return 0;
+        }
+    }
+    retry = 0;
+    while ((fd = open(path, 0x20002)) == -1) {
+        if (++retry >= 3) {
+            func_80051078((u32 *)buf);
+            return 0;
+        }
+        func_80029B90(-1);
+    }
+    retry = 0;
+    do {
+        if (func_800684A0(arg0) != 0) {
+            goto fail_close1;
+        }
+        nwritten = func_80029B80(fd, (u8 *)buf, 0x3B00);
+        if (nwritten == 0x3B00) {
+            break;
+        }
+    } while (++retry < 3);
+    if (nwritten != 0x3B00) {
+        func_80029B90(fd);
+        func_80051078((u32 *)buf);
+        return 0;
+    }
+    func_80029B90(fd);
+    retry2 = 0;
+    outer = 0;
+    buf2 = (Obj800B498C *)func_80050FC4(0x3B00);
+    if (func_800684A0(arg0) != 0) {
+        goto fail_buf2;
+    }
+    do {
+        while ((fd = open(path, 0x20001)) == -1) {
+            if (++retry2 >= 3) {
+                goto fail_buf2;
+            }
+            func_80029B90(-1);
+        }
+        retry2 = 0;
+        do {
+            if (func_800684A0(arg0) != 0) {
+                goto fail_close2;
+            }
+            nread = func_80029B70(fd, (u8 *)buf2, 0x3B00);
+            if (nread == 0x3B00) {
+                break;
+            }
+        } while (++retry2 < 3);
+        func_80029B90(fd);
+        if (nread != 0x3B00) {
+            goto fail_buf2;
+        }
+        if (func_800B4370((u8 *)buf2->unk204) == buf->unk200) {
+            goto ok;
+        }
+    } while (++outer < 3);
+    goto fail_buf2;
+ok:
+    func_80051078((u32 *)buf2);
+    func_80051078((u32 *)buf);
+    return 1;
+fail_close1:
+    func_80029B90(fd);
+    func_80051078((u32 *)buf);
+    return 0;
+fail_close2:
+    func_80029B90(fd);
+fail_buf2:
+    func_80051078((u32 *)buf2);
+    func_80051078((u32 *)buf);
+    return 0;
+}
 
 s32 func_800B498C(u8 arg0, s16 arg1) {
     char path[0x20];
