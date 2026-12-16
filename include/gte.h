@@ -17,6 +17,7 @@
 #define gte_sqr0() __asm__ volatile ("nop;" "nop;" "sqr 0")
 #define gte_ldrgb(r0) __asm__ volatile ("lwc2 $6, 0(%0)" : : "r"(r0))
 #define gte_nccs() __asm__ volatile ("nop;" "nop;" "nccs")
+#define gte_ncct() __asm__ volatile ("nop;" "nop;" "ncct")
 #define gte_rtv0() __asm__ volatile ("nop;" "nop;" "mvmva 1, 0, 0, 3, 0")
 #define gte_ldv3(r0, r1, r2) __asm__ volatile ("lwc2 $0, 0(%0);" "lwc2 $1, 4(%0);" "lwc2 $2, 0(%1);" "lwc2 $3, 4(%1);" "lwc2 $4, 0(%2);" "lwc2 $5, 4(%2)" : : "r"(r0), "r"(r1), "r"(r2))
 #define gte_rtpt() __asm__ volatile ("nop;" "nop;" "rtpt")

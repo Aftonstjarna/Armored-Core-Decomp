@@ -2726,6 +2726,21 @@ typedef struct Spad80059508 {
     s32 unk14;
 } Spad80059508;
 
+typedef struct Scr80059720 {
+    s32 unk0;
+    u8 *unk4;
+    u8 *unk8;
+    u8 _padC[0xC];
+    Col800573FC unk18;
+    Mdl800573FC *unk1C;
+    u8 *unk20;
+    s32 unk24;
+    Tag800573FC *unk28;
+    s32 unk2C;
+    s32 unk30;
+    Col800573FC unk34;
+} Scr80059720;
+
 typedef struct Res8004BF3C {
     s32 unk0[4];
 } Res8004BF3C;
@@ -3673,7 +3688,7 @@ void func_80013BE8(Sub8004F1D4 *arg0, Mat8005BAA8 *arg1);
 void MulMatrix2(Rot8005BAA8 *arg0, Mat8005BAA8 *arg1);
 void SetColorMatrix(s16 (*arg0)[3]);
 void SetLightMatrix(Rot8005BAA8 *arg0);
-void func_80059720(s32 arg0, s32 arg1);
+void func_80059720(u16 arg0, s32 arg1);
 void func_80061508(Elem8007229C *arg0, s32 arg1);
 void func_80061698(void);
 s32 func_80072E44(void *arg0, Sub8004DE88 *arg1);
