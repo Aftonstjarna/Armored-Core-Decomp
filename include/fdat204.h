@@ -116,11 +116,18 @@ typedef struct Elem80053658 {
     u8 _pad6A[0x12];
 } Elem80053658;
 
+typedef struct Rect80055E20 {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+} Rect80055E20;
+
 typedef struct Elem80056180 {
     u8 unk0;
     u8 unk1;
     u8 unk2;
-    u8 unk3;
+    s8 unk3;
     s16 unk4;
     s16 unk6;
     s16 unk8;
@@ -3876,6 +3883,7 @@ extern s32 D_800AD958;
 s32 func_8004FE38(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5, s32 *arg6, s32 *arg7, s32 *arg8);
 u32 *func_80016190(s32 arg0);
 void StoreImage(s16 *arg0, u32 *arg1);
+void LoadImage(void *arg0, u32 *arg1);
 void ApplyMatrix(Rot8005BAA8 *arg0, Sub8004DE88 *arg1, s32 *arg2);
 void RotMatrixYXZ(Sub8004DE88 *arg0, Mat8005BAA8 *arg1);
 void func_8001462C(Mat8005BAA8 *arg0, Sub8004DE88 *arg1);
