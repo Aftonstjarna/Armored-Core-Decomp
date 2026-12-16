@@ -515,8 +515,27 @@ typedef struct Obj801C7B2C {
     u8 unk2E;
 } Obj801C7B2C;
 
+typedef struct Buf801C59F8 {
+    u8 _pad0[0x10];
+    Sub801C52D0 unk10;
+    u8 _pad18[0x18];
+} Buf801C59F8;
+
+typedef struct Obj801C59F8 {
+    u8 _pad0[0x10];
+    Sub801C52D0 unk10;
+    u8 _pad18[0x1E];
+    u16 unk36;
+    u8 _pad38[0x10];
+    struct Obj801C52C0 *unk48;
+    u8 _pad4C[0x2A];
+    Sub801C52D0 unk76;
+    u8 _pad7E[0x8A];
+    Sub801C52D0 unk108;
+} Obj801C59F8;
+
 /* @externs */
-void func_801C5844();
+void func_801C5844(Obj801C52C0 *arg0, s32 arg1);
 void func_801C5E88();
 void func_801C6080();
 void func_801C62CC();
@@ -594,7 +613,7 @@ extern s32 D_801CE338;
 s32 SquareRoot0(s32 arg0);
 s32 func_801CABA4(Obj801C52C0 *arg0, Sub801C7DA8 *arg1, s32 arg2, s32 arg3);
 s32 func_8004EBF8(Sub801C563C *arg0);
-s32 func_800745D0(Obj801C52C0 *arg0, Seg801C7DA8 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+s32 func_800745D0(Obj801C52C0 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, ...);
 void VectorNormalSS(Sub801C52D0 *arg0, Sub801C52D0 *arg1);
 void func_801C88BC(Obj801C52C0 *arg0, s32 arg1, s32 arg2, s32 arg3, Sub801C52D0 *arg4);
 void func_80085E98(Obj801C52C0 *arg0, Sub801C52D0 *arg1, Sub801C52D0 *arg2, Sub801C52D0 *arg3, s32 arg4, s32 arg5, s32 arg6, s32 *arg7, s32 arg8, s32 arg9, s32 arg10, s32 *arg11, s32 *arg12, s32 arg13, s32 arg14);
@@ -661,5 +680,10 @@ extern Obj8019F51C *D_8019F51C;
 void func_80078B14(Sub801A2828 *arg0, u8 *arg1);
 void func_80075A90(Obj801C52C0_fdat000 *arg0, s32 arg1, Sub801C52D0 *arg2);
 void func_8004D610(Sub801C52D0 *arg0, Sub801C52D0 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
+void func_801C5384(Obj801C52C0 *arg0, s32 arg1, s32 arg2, s32 arg3, Sub801C52D0 *arg4, void (*arg5)());
+void func_801C55C0();
+void func_80075BC0(Obj801C52C0 *arg0, Sub801C52D0 *arg1);
+s32 func_80073C2C(Obj801C52C0 *arg0, Sub801C52D0 *arg1, s16 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, Buf801C59F8 *arg11);
+s32 func_80015258(Sub801C52D0 *arg0, Sub801C52D0 *arg1, s32 arg2, Sub801C52D0 *arg3, Sub801C52D0 *arg4, Sub801C52D0 *arg5, Sub801C52D0 *arg6, s32 arg7);
 
 #endif /* FDAT016_H */

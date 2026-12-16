@@ -5,9 +5,78 @@ INCLUDE_ASM("asm/USA/fdat016/nonmatchings/fdat016", func_801C5384);
 
 INCLUDE_ASM("asm/USA/fdat016/nonmatchings/fdat016", func_801C55C0);
 
-INCLUDE_ASM("asm/USA/fdat016/nonmatchings/fdat016", func_801C5844);
+void func_801C5844(Obj801C52C0 *arg0, s32 arg1) {
+    Sub801C52D0 vec;
+    Sub801C52D0 rot;
+    s16 absX;
+    s16 absY;
+    s32 dir;
 
-INCLUDE_ASM("asm/USA/fdat016/nonmatchings/fdat016", func_801C59F8);
+    if (arg0->unk36 & 0x10) {
+        arg1 = arg0->unk3C;
+    }
+    func_80078598(arg0);
+    switch (arg1) {
+    case 0:
+        func_80075BC0(arg0, &vec);
+        func_80014AE4(vec.unk0, vec.unk2, vec.unk4, &rot);
+        if (rot.unk0 > 0x800) {
+            rot.unk0 -= 0x1000;
+        }
+        rot.unk2 -= arg0->unk10.unk2;
+        if (rot.unk2 > 0x800) {
+            rot.unk2 -= 0x1000;
+        }
+        absX = abs(rot.unk0);
+        absY = abs(rot.unk2);
+        if (absX < 0x20 && absY < 0x40) {
+            dir = 0;
+        } else if (absX > absY) {
+            if (rot.unk0 > 0) {
+                dir = 2;
+            } else {
+                dir = 1;
+            }
+        } else if (rot.unk2 > 0) {
+            dir = 3;
+        } else {
+            dir = 4;
+        }
+        func_801C5384(arg0, dir, 1, 0x200, &arg0->unkCC, func_801C55C0);
+        break;
+    case 0x81:
+        func_801C5384(arg0, arg0->unk64.unk0, 0, 0x200, &arg0->unkCC, func_801C55C0);
+        break;
+    }
+    if (!(arg0->unk36 & 0x10)) {
+        arg0->unk3C = arg1;
+    }
+}
+
+s32 func_801C59F8(Obj801C52C0 *arg0) {
+    Buf801C59F8 buf;
+    Sub801C52D0 sp60;
+    Sub801C52D0 sp68;
+    Sub801C52D0 sp70;
+    Sub801C52D0 sp78;
+    Obj801C59F8 *obj;
+
+    obj = (Obj801C59F8 *)arg0;
+    if (func_800745D0(arg0, &sp60, 0, 0, 1, 1) != 0 &&
+        func_80073C2C(obj->unk48, &sp60, obj->unk10.unk2, 0, 0, obj->unk36, 10000, -0x80, 0x400, -0x400, 0x400, &buf) != 0 &&
+        (buf.unk10.unk6 & 2)) {
+        sp68.unk0 = buf.unk10.unk0 - obj->unk108.unk0;
+        sp68.unk2 = buf.unk10.unk2 - obj->unk108.unk2;
+        sp68.unk4 = buf.unk10.unk4 - obj->unk108.unk4;
+        obj->unk108 = buf.unk10;
+        func_80015258(&sp60, &obj->unk10, 0x384, &buf.unk10, &sp68, &sp70, &sp78, 3);
+        obj->unk76.unk0 = sp78.unk0;
+        obj->unk76.unk2 = -sp78.unk2;
+        return 1;
+    }
+    obj->unk76 = D_80039C78;
+    return 0;
+}
 
 void func_801C5B7C(Obj801C52C0 *arg0) {
     Sub801C5B7C *sub;
