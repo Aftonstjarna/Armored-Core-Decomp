@@ -3852,4 +3852,26 @@ extern Elem8006F708 D_800B7E58;
 extern MATRIX D_800B8DC4[];
 void func_8006C934(Obj80068A20 *arg0);
 
+typedef struct Sprt8006CC78 {
+    PTag8006C554 tag;
+    u8 r0;
+    u8 g0;
+    u8 b0;
+    u8 code;
+    s16 x0;
+    s16 y0;
+    u8 u0;
+    u8 v0;
+    u16 clut;
+    s16 w;
+    s16 h;
+} Sprt8006CC78;
+
+typedef struct Mode8006CC78 {
+    PTag8006C554 tag;
+    u32 code[2];
+} Mode8006CC78;
+
+void SetDrawMode(Mode8006CC78 *p, s32 dfe, s32 dtd, s32 tpage, void *tw);
+
 #endif /* FDAT201_H */

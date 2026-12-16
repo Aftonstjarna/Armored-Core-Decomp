@@ -4499,7 +4499,80 @@ void func_8006C554(Obj80068A20 *arg0) {
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8006C934);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8006CC78);
+void func_8006CC78(Obj80068A20 *arg0) {
+    Tile8006C554 *tile;
+    Sprt8006CC78 *sprt;
+    Mode8006CC78 *mode;
+    Sub8006DCEC *cursor;
+    u8 *colorPtr;
+    s16 i;
+    s16 x;
+    s16 y;
+    u8 digit;
+    u8 val;
+
+    tile = (Tile8006C554 *)D_801EF6C8.next;
+    cursor = arg0->unk98;
+    D_801EF6C8.next += sizeof(Tile8006C554);
+    tile->tag.len = 3;
+    tile->rgb.unk3 = 0x60;
+    tile->x0 = (s16)(D_801BCE18[D_801EF6C8.cur].draw.clip.x + 0x2A) -
+               D_801BCE18[D_801EF6C8.cur].draw.ofs[0];
+    tile->y0 = (s16)(D_801BCE18[D_801EF6C8.cur].draw.clip.y + 0xBC) -
+               D_801BCE18[D_801EF6C8.cur].draw.ofs[1];
+    tile->w = 0xF;
+    tile->h = 0xF;
+    tile->rgb = D_8017E5D8[arg0->unk7C.unkA];
+    ((PTag8006C554 *)tile)->addr = ((PTag8006C554 *)&cursor->unk18[D_801EF6C8.cur][2])->addr;
+    ((PTag8006C554 *)&cursor->unk18[D_801EF6C8.cur][2])->addr = (u32)tile;
+
+    colorPtr = (u8 *)&D_8017E5D8[arg0->unk7C.unkA];
+    x = 0x88;
+    for (i = 0, y = 0xB8; i < 3; i++, y += 8) {
+        if ((digit = (u32)(*colorPtr >> 3) / 10) != 0) {
+            sprt = (Sprt8006CC78 *)D_801EF6C8.next;
+            D_801EF6C8.next += sizeof(Sprt8006CC78);
+            sprt->tag.len = 4;
+            sprt->code = 0x64;
+            sprt->x0 = (x - D_801BCE18[D_801EF6C8.cur].draw.ofs[0]) +
+                       D_801BCE18[D_801EF6C8.cur].draw.clip.x;
+            sprt->y0 = (y - D_801BCE18[D_801EF6C8.cur].draw.ofs[1]) +
+                       D_801BCE18[D_801EF6C8.cur].draw.clip.y;
+            sprt->w = 4;
+            sprt->h = 8;
+            sprt->v0 = 0xF8;
+            sprt->u0 = digit * 4;
+            sprt->clut = 0x3957;
+            sprt->r0 = sprt->g0 = sprt->b0 = 0x80;
+            ((PTag8006C554 *)sprt)->addr = ((PTag8006C554 *)&cursor->unk18[D_801EF6C8.cur][2])->addr;
+            ((PTag8006C554 *)&cursor->unk18[D_801EF6C8.cur][2])->addr = (u32)sprt;
+        }
+        sprt = (Sprt8006CC78 *)D_801EF6C8.next;
+        val = *colorPtr++ >> 3;
+        D_801EF6C8.next += sizeof(Sprt8006CC78);
+        sprt->tag.len = 4;
+        sprt->code = 0x64;
+        sprt->x0 = (x + 4 - D_801BCE18[D_801EF6C8.cur].draw.ofs[0]) +
+                   D_801BCE18[D_801EF6C8.cur].draw.clip.x;
+        digit = val - digit * 10;
+        sprt->y0 = (y - D_801BCE18[D_801EF6C8.cur].draw.ofs[1]) +
+                   D_801BCE18[D_801EF6C8.cur].draw.clip.y;
+        sprt->w = 4;
+        sprt->h = 8;
+        sprt->v0 = 0xF8;
+        sprt->u0 = digit * 4;
+        sprt->clut = 0x3957;
+        sprt->r0 = sprt->g0 = sprt->b0 = 0x80;
+        ((PTag8006C554 *)sprt)->addr = ((PTag8006C554 *)&cursor->unk18[D_801EF6C8.cur][2])->addr;
+        ((PTag8006C554 *)&cursor->unk18[D_801EF6C8.cur][2])->addr = (u32)sprt;
+    }
+
+    mode = (Mode8006CC78 *)D_801EF6C8.next;
+    D_801EF6C8.next += sizeof(Mode8006CC78);
+    SetDrawMode(mode, 0, 0, 0x49, 0);
+    ((PTag8006C554 *)mode)->addr = ((PTag8006C554 *)&cursor->unk18[D_801EF6C8.cur][2])->addr;
+    ((PTag8006C554 *)&cursor->unk18[D_801EF6C8.cur][2])->addr = (u32)mode;
+}
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8006D1D8);
 
