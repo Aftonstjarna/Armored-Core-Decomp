@@ -1737,7 +1737,61 @@ void func_800551A0(Obj8004DEB0 *arg0) {
     arg0->unk74 = func_800551B0;
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800551B0);
+void func_800551B0(Obj80054D44 *arg0) {
+    Sub80054D44 *sub;
+    u8 savedCAD;
+    u8 savedCAB;
+
+    sub = &arg0->unk7C;
+    sub->unk1C[arg0->unk7C.unk28] = func_800684A0(arg0->unk7C.unk28);
+    if (sub->unk1C[arg0->unk7C.unk28] != 0) {
+        func_800506EC(0xA);
+        func_8005015C(9)->unk1 = 1;
+        func_8005C2D0(0xC, 0x68, 0x128, 0x20, 9);
+        func_8005DED8((Obj8004DEB0 *)arg0, func_80054258, D_8004B1E8, 0xC);
+        SsUtKeyOn(D_801A2318, 0, 0, 0x3C, 0, 0x7F, 0x7F);
+        arg0->unk74 = func_800507FC;
+        return;
+    }
+    if (func_80067CF0(arg0->unk7C.unk28, arg0->unk7C.unk2A + arg0->unk7C.unk26) != 0) {
+        savedCAD = D_80039CAD;
+        savedCAB = D_80039CAB;
+        *(Blk800AAC20 *)D_80042AA8 = D_80031A94;
+        func_80083A58();
+        func_80074A18();
+        if (sub->unk0->unk70 != (void (*)())func_800A2D0C) {
+            D_80039CAB = 0;
+            D_80039CAD = 0;
+            func_8005EB80(1);
+            func_80073718();
+            func_80073B7C();
+            D_80039CAD = savedCAD;
+            D_80039CAB = savedCAB;
+        } else {
+            func_8005EB80(1);
+            func_80073B7C();
+        }
+        while (func_800517C8() != 0) {
+        }
+        if ((D_80031A5E != 0xFF && D_80031A5E >= 0x1F) || (D_80031A5F != 0xFF && D_80031A5F >= 0x1F)) {
+            MoveImage(D_800B6FCC, 0x300, 0x1C0);
+            MoveImage(D_800B6FD4, 0, 0x1ED);
+            MoveImage(D_800B6FD4, 0, 0x1EE);
+            DrawSync(0);
+        }
+        if (sub->unk4 == NULL) {
+            func_8005DED8((Obj8004DEB0 *)arg0, func_800537E0, D_8004B258, 0xC);
+        } else {
+            func_8005DED8((Obj8004DEB0 *)arg0, func_8005552C, D_8004B258, 0xC);
+        }
+    } else {
+        func_8005E23C((Obj8004DEB0 *)arg0, func_80054258, D_8004B26C, 0xC);
+    }
+    func_800506EC(0xA);
+    func_8005015C(9)->unk1 = 1;
+    func_8005C2D0(0xC, 0x68, 0x128, 0x20, 9);
+    arg0->unk74 = func_800507FC;
+}
 
 void func_8005552C(Obj8005552C *arg0) {
     Sub8005552C *sub;
