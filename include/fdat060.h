@@ -38,7 +38,10 @@ typedef struct Sub801C69F8 {
     s16 unkA;
     s16 unkC;
     s16 unkE;
-    u8 _pad10[0x8];
+    u8 _pad10[0x2];
+    s16 unk12;
+    s16 unk14;
+    s16 unk16;
     s16 unk18;
     u8 _pad1A[0x4E];
 } Sub801C69F8;
@@ -309,7 +312,9 @@ typedef struct Obj801C95B8 {
 typedef struct Buf801C5D08 {
     u8 _pad0[0x16];
     u16 unk16;
-    u8 _pad18[0x18];
+    s16 unk18;
+    s16 unk1A;
+    u8 _pad1C[0x14];
 } Buf801C5D08;
 
 /* @externs */
@@ -409,5 +414,9 @@ extern u8 D_801CC378[];
 extern u8 D_801CC39C[];
 s32 func_80073C2C(Obj801C4F4C *arg0, Sub8004DE88 *arg1, s16 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, Buf801C5D08 *arg11);
 s32 func_801C5C00(Obj801C4F4C *arg0, u8 *arg1);
+s16 func_800132CC(s16 arg0, s16 arg1, s16 arg2);
+void func_801C591C();
+void func_801C605C();
+void func_801C627C();
 
 #endif /* FDAT060_H */
