@@ -3811,4 +3811,30 @@ typedef struct Sub800A9118 {
 
 extern Rect8004FDF4 D_8017F4C0;
 
+typedef struct PolyG480064EB0 {
+    PTag8006C554 tag;
+    Elem8006F708 rgb0;
+    s32 xy0;
+    Elem8006F708 rgb1;
+    s32 xy1;
+    Elem8006F708 rgb2;
+    s32 xy2;
+    Elem8006F708 rgb3;
+    s32 xy3;
+} PolyG480064EB0;
+
+typedef struct Obj80064EB0 {
+    u8 _pad0[0x14];
+    s16 unk14;
+    u8 _pad16[0x2];
+    u32 *unk18[2];
+    MATRIX unk20;
+    u8 _pad40[0x3C];
+    s16 unk7C;
+} Obj80064EB0;
+
+extern Elem8006F708 D_800B75B0;
+extern Elem8006F708 D_800B75B4;
+void func_80064EB0(Obj80064EB0 *arg0);
+
 #endif /* FDAT201_H */

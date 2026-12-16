@@ -3411,7 +3411,121 @@ INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80064874);
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80064C18);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80064EB0);
+void func_80064EB0(Obj80064EB0 *arg0) {
+    PolyG480064EB0 *p[2];
+    SVECTOR v[4];
+    s32 sxy[4];
+    s16 len;
+    s16 otz;
+
+    len = arg0->unk7C;
+    otz = arg0->unk14;
+
+    v[0].vx = 10;
+    v[0].vy = 50;
+    v[2].vx = 0;
+    v[2].vy = 55;
+    v[1].vy = 50;
+    v[3].vy = 55;
+    v[0].vz = v[1].vz = v[2].vz = v[3].vz = 0x100;
+
+    p[0] = (PolyG480064EB0 *)D_801EF6C8.next;
+    D_801EF6C8.next += sizeof(PolyG480064EB0);
+    p[1] = (PolyG480064EB0 *)D_801EF6C8.next;
+    D_801EF6C8.next += sizeof(PolyG480064EB0);
+
+    len >>= 2;
+    v[1].vx = len + 10;
+    v[3].vx = len;
+
+    arg0->unk20.t[2] = 0;
+    SetRotMatrix(&arg0->unk20);
+    SetTransMatrix(&arg0->unk20);
+
+    gte_ldv3(&v[0], &v[1], &v[2]);
+    gte_rtpt();
+    gte_stsxy3(&sxy[0], &sxy[1], &sxy[2]);
+    gte_ldv0(&v[3]);
+    gte_rtps();
+    gte_stsxy(&sxy[3]);
+
+    p[0]->tag.len = 8;
+    p[0]->rgb0.unk3 = 0x38;
+    p[0]->xy0 = sxy[0];
+    p[0]->xy1 = sxy[1];
+    p[0]->xy2 = sxy[2];
+    p[0]->xy3 = sxy[3];
+
+    gte_ldv0(&D_800B8D78);
+    gte_ldrgb(&D_800B75B0);
+    gte_nccs();
+    gte_strgb(&p[0]->rgb0);
+
+    gte_ldv0(&D_800B8D78);
+    gte_ldrgb(&D_800B75B4);
+    gte_nccs();
+    gte_strgb(&p[0]->rgb1);
+
+    gte_ldv0(&D_800B8D78);
+    gte_ldrgb(&D_800B75B0);
+    gte_nccs();
+    gte_strgb(&p[0]->rgb2);
+
+    gte_ldv0(&D_800B8D78);
+    gte_ldrgb(&D_800B75B4);
+    gte_nccs();
+    gte_strgb(&p[0]->rgb3);
+
+    ((PTag8006C554 *)p[0])->addr = ((PTag8006C554 *)&arg0->unk18[D_801EF6C8.cur][otz])->addr;
+    ((PTag8006C554 *)&arg0->unk18[D_801EF6C8.cur][otz])->addr = (u32)p[0];
+
+    v[0].vx = -10;
+    v[0].vy = 50;
+    v[2].vx = 0;
+    v[2].vy = 55;
+    v[1].vx = -10 - len;
+    v[1].vy = 50;
+    v[3].vx = -len;
+    v[3].vy = 55;
+    v[0].vz = v[1].vz = v[2].vz = v[3].vz = 0x100;
+
+    gte_ldv3(&v[0], &v[1], &v[2]);
+    gte_rtpt();
+    gte_stsxy3(&sxy[0], &sxy[1], &sxy[2]);
+    gte_ldv0(&v[3]);
+    gte_rtps();
+    gte_stsxy(&sxy[3]);
+
+    p[1]->tag.len = 8;
+    p[1]->rgb0.unk3 = 0x38;
+    p[1]->xy0 = sxy[0];
+    p[1]->xy1 = sxy[1];
+    p[1]->xy2 = sxy[2];
+    p[1]->xy3 = sxy[3];
+
+    gte_ldv0(&D_800B8D78);
+    gte_ldrgb(&D_800B75B0);
+    gte_nccs();
+    gte_strgb(&p[1]->rgb0);
+
+    gte_ldv0(&D_800B8D78);
+    gte_ldrgb(&D_800B75B4);
+    gte_nccs();
+    gte_strgb(&p[1]->rgb1);
+
+    gte_ldv0(&D_800B8D78);
+    gte_ldrgb(&D_800B75B0);
+    gte_nccs();
+    gte_strgb(&p[1]->rgb2);
+
+    gte_ldv0(&D_800B8D78);
+    gte_ldrgb(&D_800B75B4);
+    gte_nccs();
+    gte_strgb(&p[1]->rgb3);
+
+    ((PTag8006C554 *)p[1])->addr = ((PTag8006C554 *)&arg0->unk18[D_801EF6C8.cur][otz])->addr;
+    ((PTag8006C554 *)&arg0->unk18[D_801EF6C8.cur][otz])->addr = (u32)p[1];
+}
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800653D4);
 
