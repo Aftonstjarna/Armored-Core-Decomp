@@ -236,7 +236,9 @@ typedef struct Obj8006AB34 {
     u8 _pad0[0x74];
     void (*unk74)();
     u8 _pad78[0x4];
-    u8 unk7C[0x2C];
+    u8 unk7C[0xC];
+    u32 *unk88;
+    u8 _pad8C[0x1C];
     Obj8004DEB0 *unkA8;
     struct Obj80056EF4 *unkAC;
     struct Obj80056EF4 *unkB0;
@@ -2944,7 +2946,7 @@ extern u8 D_8004DB78[];
 extern u8 D_800BDEC0[];
 extern u8 D_800BDECC[];
 extern u8 D_800BDBF0[];
-void func_8006F55C(Sub8006DCEC *arg0, Obj8006FC84 *arg1);
+void func_8006F55C();
 void func_8006F220(Obj80068A20 *arg0);
 extern u8 D_800B8D3C[];
 void func_8009A6F0(Obj8004DEB0 *arg0);
@@ -3655,5 +3657,11 @@ void func_8006F670(struct Obj80068A20 *arg0);
 Obj8005EAF8 *func_8006F79C(Obj80068A20 *arg0, s16 arg1);
 void func_8006CC78(Obj80068A20 *arg0);
 void func_8006B250();
+void func_8006ADE0(Obj8004DEB0 *arg0);
+extern Rect8004FDF4 D_800B7FEC[];
+extern Rect8004FDF4 D_800B806C[];
+extern Rect8004FDF4 D_800B8104;
+extern Rect8004FDF4 D_800B810C;
+extern Rect8004FDF4 D_800B8114;
 
 #endif /* FDAT201_H */
