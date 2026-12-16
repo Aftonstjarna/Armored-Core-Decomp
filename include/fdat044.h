@@ -401,6 +401,7 @@ void func_801C5C54();
 extern Sub801C5C04 D_80039C78;
 extern Elem801C8B7C D_80198B08[];
 void func_800759A4(Obj801C52C0 *arg0, s32 arg1, Sub801C5C04 *arg2);
+void func_80075A90(Obj801C52C0 *arg0, s32 arg1, Sub801C5C04 *arg2);
 void func_80075B08(Obj801C52C0 *arg0, s32 arg1, Elem801C8B7C *arg2);
 s16 func_80014DAC(s32 arg0);
 s32 func_80014D30(s32 arg0);
