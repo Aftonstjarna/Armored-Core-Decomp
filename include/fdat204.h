@@ -1839,6 +1839,15 @@ typedef struct Spad80063960 {
     u8 unk2E;
 } Spad80063960;
 
+typedef struct Sub8006EF2C {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+} Sub8006EF2C;
+
 typedef struct Obj8006F798 {
     s32 unk0[0x11];
     s32 unk44[4];
@@ -1860,6 +1869,8 @@ typedef struct Obj8006F798 {
     Elem8006E698 *unkA8;
     Elem8006E698 *unkAC;
     u32 unkB0;
+    Sub8004DE88 unkB4;
+    s32 unkBC[3];
 } Obj8006F798;
 
 typedef struct Fr80060C54 {
@@ -3647,7 +3658,7 @@ typedef struct Obj80088840 {
 } Obj80088840;
 
 extern Sub80084288 D_8008C2B4;
-void func_800701D4(Sub8004DE88 *arg0, s32 arg1, s32 arg2, Sub8004DE88 *arg3, Sub8004DE88 *arg4, s32 arg5, s32 arg6);
+Elem8006CD74 *func_800701D4(Sub8004DE88 *arg0, s32 arg1, s32 arg2, Sub8004DE88 *arg3, Sub8004DE88 *arg4, s32 arg5, s32 arg6);
 void func_80088E54(s32 arg0, Sub8004DE88 *arg1);
 
 typedef struct Vec8004CB3C {

@@ -7219,7 +7219,30 @@ void func_8006EE48(VECTOR *arg0, VECTOR *arg1, s32 arg2) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8006EF2C);
+void func_8006EF2C(Obj8006F798 *arg0, Sub8004DE88 *arg1) {
+    Sub8006EF2C *p;
+    s32 rot;
+
+    p = (Sub8006EF2C *)arg1;
+    rot = (-arg0->unk8C->unk16) & 3;
+    arg0->unkBC[0] = (p->unk0 - arg0->unk8C->unk10) << 2;
+    arg0->unkBC[1] = (p->unk4 - arg0->unk8C->unk12) << 2;
+    arg0->unkBC[2] = (p->unk8 - arg0->unk8C->unk14) << 2;
+    func_8006EE48((VECTOR *)arg0->unkBC, (VECTOR *)arg0->unk54, rot);
+    arg0->unkBC[0] = (p->unkC - arg0->unk8C->unk10) << 2;
+    arg0->unkBC[1] = (p->unk10 - arg0->unk8C->unk12) << 2;
+    arg0->unkBC[2] = (p->unk14 - arg0->unk8C->unk14) << 2;
+    func_8006EE48((VECTOR *)arg0->unkBC, (VECTOR *)arg0->unk60, rot);
+    arg0->unkB4.unk0 = (arg0->unk8C->unk18 - arg0->unk8C->unk10) << 2;
+    arg0->unkB4.unk2 = (arg0->unk8C->unk1A - arg0->unk8C->unk12) << 2;
+    arg0->unkB4.unk4 = (arg0->unk8C->unk1C - arg0->unk8C->unk14) << 2;
+    func_8006EBF0(&arg0->unkB4, (Sub8004DE88 *)&arg0->unk44[0], rot);
+    arg0->unkB4.unk0 = (arg0->unk8C->unk20 - arg0->unk8C->unk10) << 2;
+    arg0->unkB4.unk2 = (arg0->unk8C->unk22 - arg0->unk8C->unk12) << 2;
+    arg0->unkB4.unk4 = (arg0->unk8C->unk24 - arg0->unk8C->unk14) << 2;
+    func_8006EBF0(&arg0->unkB4, (Sub8004DE88 *)&arg0->unk44[2], rot);
+    func_8006ECD4((Obj8006FB14 *)&arg0->unk44[0]);
+}
 
 INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8006F0F4);
 
@@ -7364,7 +7387,31 @@ Elem8006CD74 *func_800700F0(Sub8004DE88 *arg0, s32 arg1, Sub8004DE88 *arg2, s32 
     return NULL;
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_800701D4);
+Elem8006CD74 *func_800701D4(Sub8004DE88 *arg0, s32 arg1, s32 arg2, Sub8004DE88 *arg3, Sub8004DE88 *arg4, s32 arg5, s32 arg6) {
+    Sub8004DE88 sp18[2];
+    Sub8004DE88 sp28;
+    Sub8004DE88 sp30;
+    Elem8006CD74 *ret;
+
+    sp18[0].unk0 = arg0->unk0 - arg1;
+    sp18[1].unk0 = arg0->unk0 + arg1;
+    sp18[0].unk4 = arg0->unk4 - arg1;
+    sp18[1].unk4 = arg0->unk4 + arg1;
+    sp18[0].unk2 = arg0->unk2 - arg2;
+    sp18[1].unk2 = arg0->unk2;
+    if (arg3 != NULL) {
+        sp28.unk0 = arg3->unk0 << 2;
+        sp28.unk2 = arg3->unk2 << 2;
+        sp28.unk4 = arg3->unk4 << 2;
+        ret = func_800700F0(sp18, (s32)&sp28, &sp30, arg5, arg6);
+        arg4->unk0 = (sp30.unk0 >= 0) ? ((sp30.unk0 + 3) >> 2) : -((-sp30.unk0 + 3) >> 2);
+        arg4->unk2 = (sp30.unk2 >= 0) ? ((sp30.unk2 + 3) >> 2) : -((-sp30.unk2 + 3) >> 2);
+        arg4->unk4 = (sp30.unk4 >= 0) ? ((sp30.unk4 + 3) >> 2) : -((-sp30.unk4 + 3) >> 2);
+    } else {
+        ret = func_800700F0(sp18, 0, NULL, arg5, arg6);
+    }
+    return ret;
+}
 
 void func_80070348(Obj80071188 *arg0, s16 *arg1, s16 *arg2) {
     s32 base;
