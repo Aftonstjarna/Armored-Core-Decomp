@@ -755,7 +755,8 @@ typedef struct Sub8007789C {
     u8 _pad4[0xC];
     void (*unk10)(Obj8007789C *);
     u8 _pad14[0xC];
-    void (*unk20[1])(Obj8007789C *);
+    void (*unk20[0x20])(Obj8007789C *);
+    void (*unkA0[1])(struct Elem8007286C *);
 } Sub8007789C;
 
 typedef struct Sub8007618C_fdat202 {
@@ -3774,5 +3775,35 @@ s32 func_8006DCD0(s32 arg0, Obj8006E698 *arg1);
 s32 func_8006E04C(Obj8006E698 *arg0);
 void func_8006E4C0(s32 arg0, Obj8006E698 *arg1);
 void func_8006E5A0(Obj8006E698 *arg0);
+
+typedef struct Obj80083808 {
+    Obj8004F0B8 unk0;
+    u32 unk8;
+    u8 _padC[0x2];
+    s16 unkE;
+    u8 _pad10[0x2];
+    s16 unk12;
+    u8 _pad14[0x4];
+    Sub80082384 unk18;
+    Obj8004F0B8 unk1E;
+    Obj8004F0B8 unk26;
+    u16 unk2E;
+    u8 _pad30[0x96];
+    u16 unkC6;
+} Obj80083808;
+
+typedef struct Elem80083808 {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    u8 unk6;
+    u8 unk7;
+    u8 unk8;
+    u8 unk9[3];
+    u8 _padC[2];
+} Elem80083808;
+
+extern Elem80083808 D_8008BE70[];
+s32 func_800835B4(Obj80083808 *arg0, Obj8004F0B8 *arg1, Obj8004F0B8 *arg2, s32 arg3, s32 arg4);
 
 #endif /* FDAT204_H */
