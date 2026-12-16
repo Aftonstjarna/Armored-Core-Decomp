@@ -233,19 +233,37 @@ typedef struct Obj801C787C {
     s16 unk0;
     s16 unk2;
     s16 unk4;
-    u8 _pad6[0x8];
+    s16 unk6;
+    u8 _pad8[0x6];
     u16 unkE;
     u8 _pad10[0x4];
     Sub801C787C *unk14;
-    u8 _pad18[0xB];
+    u8 _pad18[0x4];
+    u16 unk1C;
+    u8 _pad1E[0x2];
+    u16 unk20;
+    u8 unk22;
     u8 unk23;
-    u8 _pad24[0x4];
+    u8 unk24;
+    u8 unk25;
+    u16 unk26;
     u16 unk28;
 } Obj801C787C;
 
 typedef struct Elem801C787C {
-    u8 _pad0[0x34];
+    u8 _pad0[0x6];
+    u16 unk6;
+    u8 _pad8[0x2C];
 } Elem801C787C;
+
+typedef struct Buf801C76C4 {
+    u8 unk0;
+    u8 _pad1[0x1];
+    u16 unk2;
+    u8 unk4;
+    u8 _pad5[0x3];
+    Sub8004DE88 unk8;
+} Buf801C76C4;
 
 typedef struct Sub801C5EA8 {
     void (*unk0)();
@@ -451,7 +469,7 @@ extern Elem801C787C D_80198B08[];
 void func_801C7378();
 void func_801C738C();
 void func_801C75B8();
-void func_801C76C4();
+s32 func_801C76C4(Obj801C787C *arg0, Sub8004DE88 *arg1, Sub8004DE88 *arg2, Sub8004DE88 *arg3, s32 arg4);
 extern Elem801C5EA8 D_801D0B68[];
 s32 func_80014D78(s32 arg0);
 void func_800759A4(s32 arg0, s32 arg1, Sub8004DE88 *arg2);
@@ -490,7 +508,9 @@ void func_80075418(Obj801C504C *arg0, Sub801C565C *arg1, s32 arg2, s32 arg3, s32
 void func_80075798(Obj801C504C *arg0, Sub801C565C *arg1, s32 arg2, s32 arg3, s32 arg4, s16 *arg5);
 s32 func_80075750(Obj801C504C *arg0, u8 arg1);
 u16 func_80073904(void);
-void func_801C5504();
+s32 func_80073924(u16 arg0);
+extern Sub8004DE88 D_80039C78;
+s32 func_801C5504(Obj8007618C *arg0, s32 arg1, ...);
 s32 func_801C5FEC(Obj8007618C *arg0, s32 arg1, ...);
 void func_801C60F0(Obj801C504C *arg0, Sub801C565C *arg1, s32 arg2, s32 arg3, s32 arg4);
 extern Obj8007618C D_8007618C;
@@ -508,5 +528,9 @@ extern u16 D_8019F528;
 extern Elem801C7998 D_8019FAB8[];
 extern s32 D_801C7B90;
 void func_8004C318(s32 arg0);
+void func_80073170(void);
+extern s32 D_801C7B8C;
+void func_800873F8(Obj801C787C *arg0, Sub8004DE88 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+void func_80087798(s32 arg0, Obj801C787C *arg1, Buf801C76C4 *arg2, u8 arg3, s32 arg4);
 
 #endif /* FDAT030_H */
