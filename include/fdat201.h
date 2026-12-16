@@ -3946,10 +3946,27 @@ typedef struct Blk80067CF0_40 {
     u32 unk0[0x10];
 } Blk80067CF0_40;
 
+typedef struct Obj800B7668 {
+    u32 unk0[8];
+    u32 unk20[15][0x20];
+} Obj800B7668;
+
 typedef struct Obj80067CF0 {
-    u8 _pad0[0x200];
+    u8 unk0;
+    u8 unk1;
+    u8 unk2;
+    u8 unk3;
+    char unk4[0x40];
+    u8 unk44[0x1C];
+    u32 unk60[8];
+    u32 unk80[0x20];
+    u32 unk100[0x20];
+    u32 unk180[0x20];
     s32 unk200;
-    u8 _pad204[0x2C];
+    Blk8005B2CC unk204;
+    s16 unk228;
+    u8 _pad22A[2];
+    s32 unk22C;
     Blk80067CF0_C unk230;
     u8 unk23C;
     u8 unk23D;
@@ -3974,5 +3991,8 @@ extern u32 D_8004B700[];
 extern u32 D_8004B714[];
 extern Rect8004FDF4 D_800B7618;
 extern Rect8004FDF4 D_800B7620;
+extern char D_800B7628[];
+extern Obj800B7668 D_800B7668;
+extern u8 D_8017E5A0[];
 
 #endif /* FDAT201_H */

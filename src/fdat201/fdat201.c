@@ -3617,7 +3617,256 @@ s32 func_80066F68(u8 *arg0) {
     return sum;
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80066F90);
+u8 func_80066F90(u8 arg0, s16 arg1) {
+    char path[0x20];
+    u8 suffix[0x10];
+    Obj80067CF0 *buf;
+    Obj80067CF0 *buf2;
+    u8 *p1;
+    u8 *p2;
+    u32 *dst;
+    u32 *src;
+    u32 *dst1;
+    u32 *src1;
+    s32 fd;
+    s32 nwritten;
+    s32 nread;
+    u32 u;
+    u16 j1;
+    u16 j;
+    u16 val;
+    u16 d;
+    s16 k;
+    u8 c;
+    u8 idx;
+    u8 ch;
+    u8 retry;
+    u8 retry2;
+    u8 outer;
+
+    func_80066994(0);
+    buf = (Obj80067CF0 *)func_80050FC4(0xE80);
+    p1 = (u8 *)&buf->unk230;
+    for (u = 0; u < 0xBE4; u++) {
+        *p1++ = 0;
+    }
+    p2 = (u8 *)buf->unk4;
+    for (k = 0; k < 0x40; k++) {
+        *p2++ = 0;
+    }
+    p2 = buf->unk44;
+    for (k = 0; k < 0x1C; k++) {
+        *p2++ = 0;
+    }
+    buf->unk0 = 'S';
+    buf->unk1 = 'C';
+    buf->unk2 = 0x11;
+    buf->unk3 = 1;
+    func_8002A470(buf->unk4, D_800B7628);
+    dst1 = buf->unk60;
+    src1 = D_800B7668.unk0;
+    for (j1 = 0; j1 < 8; j1++) {
+        *dst1++ = *src1++;
+    }
+    func_80086654();
+    func_800960C0();
+    buf->unk230 = *(Blk80067CF0_C *)D_80031A58;
+    buf->unk268 = *(Blk80067CF0_60 *)D_800485A0;
+    buf->unk2C8 = *(Blk80067CF0_30 *)D_80031A64;
+    buf->unk23C = D_80039CA2;
+    buf->unk23D = D_80039CA3;
+    buf->unk2F8 = D_80031A94;
+    buf->unk398 = D_80031B34;
+    buf->unk240 = D_80039CA4;
+    buf->unk244 = *(Blk8005B2CC *)D_80031BD4;
+    buf->unk23E = D_80039CA0;
+    buf->unkC58 = D_80041B10;
+    buf->unkCD0 = *(Blk80067CF0_38 *)&D_80048630;
+    buf->unkD08 = *(Blk80067CF0_40 *)&D_80049E70;
+    buf->unkD48 = *(Elem800AD198 *)&D_80039D20;
+    buf->unkD4F = D_80049EC8;
+    StoreImage((u8 *)&D_800B7618, (u32 *)buf->unk438);
+    StoreImage((u8 *)&D_800B7620, (u32 *)buf->unkC38);
+    DrawSync(0);
+    buf->unk200 = func_80066F68((u8 *)&buf->unk230);
+    buf->unk204 = *(Blk8005B2CC *)D_80031BD4;
+    buf->unk22C = D_80039CA4;
+    buf->unk228 = D_80041B10.unk2C;
+    if (arg1 != -1) {
+        suffix[0] = D_801EFB2C[arg0].unk0[arg1].unk0;
+        suffix[1] = '\0';
+    } else {
+        for (c = 'A'; c < 'P'; c++) {
+            for (idx = 0; idx < D_801A257C; idx++) {
+                if (D_801EFB2C[arg0].unk0[idx].unk0 == c) {
+                    break;
+                }
+            }
+            if (idx == D_801A257C) {
+                break;
+            }
+        }
+        suffix[0] = c;
+        suffix[1] = '\0';
+    }
+    dst = buf->unk80;
+    src = D_800B7668.unk20[suffix[0] - 'A'];
+    for (j = 0; j < 0x20; j++) {
+        *dst++ = *src++;
+    }
+    dst = buf->unk100;
+    src = D_800B7668.unk20[suffix[0] - 'A'];
+    for (j = 0; j < 0x20; j++) {
+        *dst++ = *src++;
+    }
+    dst = buf->unk180;
+    src = D_800B7668.unk20[suffix[0] - 'A'];
+    for (j = 0; j < 0x20; j++) {
+        *dst++ = *src++;
+    }
+    ch = suffix[0];
+    if (ch >= 0x4A) {
+        buf->unk4[0x16] = 0x82;
+        buf->unk4[0x17] = 0x50;
+        ch -= 10;
+    }
+    ch += 0xF;
+    buf->unk4[0x18] = 0x82;
+    buf->unk4[0x19] = ch;
+    val = D_80041B10.unk2C;
+    d = val / 100;
+    val -= d * 100;
+    buf->unk4[0x26] = 0x82;
+    buf->unk4[0x27] = d + 0x4F;
+    d = val / 10;
+    val -= d * 10;
+    buf->unk4[0x28] = 0x82;
+    buf->unk4[0x29] = d + 0x4F;
+    buf->unk4[0x2A] = 0x82;
+    buf->unk4[0x2B] = val + 0x4F;
+    func_8002A470((char *)D_8017E5A0, (char *)D_80031BD4);
+    k = 0;
+    while (1) {
+        if (k >= 0x10) {
+            break;
+        }
+        if (D_8017E5A0[k] == 0x3E) {
+            break;
+        }
+        if (D_8017E5A0[k] == 0x84 && D_8017E5A0[k + 1] >= 0x9F && D_8017E5A0[k + 1] <= 0xA8) {
+            D_8017E5A0[k] = 0x81;
+            D_8017E5A0[k + 1] = 0xA6;
+        }
+        k += 2;
+    }
+    for (k = 0; k < 0x10; k++) {
+        if (D_8017E5A0[k] == 0x3E) {
+            break;
+        }
+        buf->unk4[0x2E + k] = D_8017E5A0[k];
+    }
+    if (arg0 == 0) {
+        __builtin_memcpy(path, D_8004B700, 18);
+    } else {
+        __builtin_memcpy(path, D_8004B714, 18);
+    }
+    strcat(path, (char *)suffix);
+    if (func_800684A0(arg0) != 0) {
+        func_80051078((u32 *)buf);
+        return 0;
+    }
+    if (arg1 == -1) {
+        retry = 0;
+        do {
+            fd = open(path, 0x10200);
+            func_80029B90(fd);
+            if (fd != -1) {
+                break;
+            }
+        } while (++retry < 3);
+        if (fd == -1) {
+            func_80051078((u32 *)buf);
+            return 0;
+        }
+    }
+    retry = 0;
+    while ((fd = open(path, 0x10002)) == -1) {
+        if (++retry >= 3) {
+            func_80051078((u32 *)buf);
+            return 0;
+        }
+        func_80029B90(-1);
+    }
+    retry = 0;
+    do {
+        if (func_800684A0(arg0) != 0) {
+            goto fail_close1;
+        }
+        nwritten = func_80029B80(fd, (u8 *)buf, 0xE80);
+        if (nwritten == 0xE80) {
+            break;
+        }
+    } while (++retry < 3);
+    if (nwritten != 0xE80) {
+        func_80029B90(fd);
+        func_80051078((u32 *)buf);
+        return 0;
+    }
+    func_80029B90(fd);
+    retry2 = 0;
+    outer = 0;
+    buf2 = (Obj80067CF0 *)func_80050FC4(0xE80);
+    if (func_800684A0(arg0) != 0) {
+        func_80051078((u32 *)buf2);
+        func_80051078((u32 *)buf);
+        return 0;
+    }
+    do {
+        while ((fd = open(path, 0x10001)) == -1) {
+            if (++retry2 >= 3) {
+                func_80051078((u32 *)buf2);
+                func_80051078((u32 *)buf);
+                return 0;
+            }
+            func_80029B90(-1);
+        }
+        retry2 = 0;
+        do {
+            if (func_800684A0(arg0) != 0) {
+                goto fail_close2;
+            }
+            nread = func_80029B70(fd, (u8 *)buf2, 0xE80);
+            if (nread == 0xE80) {
+                break;
+            }
+        } while (++retry2 < 3);
+        func_80029B90(fd);
+        if (nread != 0xE80) {
+            func_80051078((u32 *)buf2);
+            func_80051078((u32 *)buf);
+            return 0;
+        }
+        if (func_80066F68((u8 *)&buf2->unk230) == buf->unk200) {
+            goto ok;
+        }
+    } while (++outer < 3);
+    func_80051078((u32 *)buf2);
+    func_80051078((u32 *)buf);
+    return 0;
+ok:
+    func_80051078((u32 *)buf2);
+    func_80051078((u32 *)buf);
+    return 1;
+fail_close1:
+    func_80029B90(fd);
+    func_80051078((u32 *)buf);
+    return 0;
+fail_close2:
+    func_80029B90(fd);
+    func_80051078((u32 *)buf2);
+    func_80051078((u32 *)buf);
+    return 0;
+}
 
 u8 func_80067CF0(u8 arg0, s16 arg1) {
     char path[0x20];
