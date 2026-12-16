@@ -95,7 +95,9 @@ typedef struct Obj801C4C94 {
     Sub801C4C94 unkCC;
     u8 _padD4[0x28];
     u8 unkFC;
-    u8 _padFD[0x3];
+    u8 _padFD;
+    u8 unkFE;
+    u8 _padFF;
     u8 unk100;
     u8 _pad101[0x7];
     Un801C52C0_108 unk108;
@@ -289,13 +291,18 @@ typedef union Un801C8530 {
 } Un801C8530;
 
 typedef struct Elem801C6D74 {
-    u8 _pad0[0x6];
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
     s16 unk6;
-    u8 _pad8[0x14];
+    u8 _pad8[0x6];
+    s16 unkE;
+    u8 _pad10[0xC];
     u16 unk1C;
     u8 _pad1E[0xA];
     Un801C8530 unk28;
-    u8 _pad2A[0xA];
+    u8 unk2A;
+    u8 _pad2B[0x9];
 } Elem801C6D74;
 
 typedef struct Elem8019880E {
