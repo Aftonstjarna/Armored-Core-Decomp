@@ -436,7 +436,10 @@ void func_80075798(Obj801C504C *arg0, Sub801C565C *arg1, s32 arg2, s32 arg3, s32
 s32 func_80075750(Obj801C504C *arg0, u8 arg1);
 u16 func_80073904(void);
 void func_801C5504();
-void func_801C5FEC();
+s32 func_801C5FEC(Obj8007618C *arg0, s32 arg1, ...);
 void func_801C60F0();
+extern Obj8007618C D_8007618C;
+void func_80076E20(Obj801C504C *arg0, s32 arg1, s32 arg2, Obj8007618C *arg3);
+s32 func_80073714(Obj8007618C *arg0, s32 arg1);
 
 #endif /* FDAT030_H */
