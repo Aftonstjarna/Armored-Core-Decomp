@@ -2877,12 +2877,17 @@ extern s8 D_80090921;
 extern s8 D_80090922;
 void func_8004DEAC(Sub8007618C *arg0, s32 arg1, Sub8004DE88 *arg2, Sub8004DE88 *arg3);
 s32 func_8004E22C(Sub8007618C *arg0, Sub8004DE88 *arg1, Sub8004DE88 *arg2, Sub8004DE88 *arg3, Sub8004DE88 *arg4);
-extern s16 D_801ED790;
-extern s16 D_801ED792;
-extern s16 D_801ED794;
-extern s16 D_801ED798;
-extern s16 D_801ED79A;
-extern s16 D_801ED79C;
+typedef struct Obj8008D69C {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+    s16 unk8;
+    s16 unkA;
+    s16 unkC;
+} Obj8008D69C;
+
+extern Obj8008D69C D_801ED790;
 extern volatile s8 D_8008D920;
 void func_800309A8(s32 arg0, s32 arg1, void (*arg2)(void));
 s32 func_8004C1BC(void);
