@@ -3046,6 +3046,69 @@ typedef struct Sub80082C54 {
     u8 unk1C[4];
 } Sub80082C54;
 
+typedef struct Line380060050 {
+    Tag8005C910 tag;
+    Col8005C910 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+} Line380060050;
+
+typedef struct Vtx800691E0 {
+    SVECTOR unk0;
+    u32 unk8;
+    Rgb80069A5C unkC;
+    s32 unk10;
+    s32 unk14;
+} Vtx800691E0;
+
+typedef struct Scr800691E0 {
+    u8 _pad0[0x2C];
+    Col80069A5C unk2C;
+    u8 _pad30[0x4];
+    Vtx800691E0 unk34[3];
+    Obj80069A5C unk7C;
+    u8 _padD4[0x284];
+    u8 *unk358;
+    u8 *unk35C;
+    u16 unk360;
+    u16 unk362;
+    u16 unk364;
+    u16 unk366;
+    s32 unk368;
+    Tag80069A5C *unk36C;
+    Tag80069A5C *unk370;
+    u8 _pad374[0x1C];
+    Cv80067EBC unk390;
+} Scr800691E0;
+
+typedef union UvWord800691E0 {
+    u32 w;
+    struct {
+        u16 lo;
+        u16 hi;
+    } h;
+} UvWord800691E0;
+
+typedef struct Poly800691E0 {
+    UvWord800691E0 unk0;
+    UvWord800691E0 unk4;
+    u32 unk8;
+    u16 unkC;
+    u16 unkE;
+    u16 unk10;
+    u16 unk12;
+} Poly800691E0;
+
+typedef struct Ent800691E0 {
+    Poly800691E0 *unk0;
+    s8 unk4;
+    u8 unk5;
+    u8 unk6;
+    u8 unk7;
+} Ent800691E0;
+
 /* @externs */
 extern volatile s8 D_800893C4;
 void func_800309A8(s32 arg0, s32 arg1, void (*arg2)(void));
