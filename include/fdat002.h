@@ -80,7 +80,11 @@ typedef struct Sub801C5EA8 {
 } Sub801C5EA8;
 
 typedef struct Sub801C6050 {
-    u8 _pad0[0x6];
+    u16 unk0;
+    u8 unk2;
+    u8 unk3;
+    u8 unk4;
+    s8 unk5;
     u8 unk6;
     u8 unk7;
     u8 unk8;
@@ -91,7 +95,8 @@ typedef struct Sub801C6050 {
 typedef struct Elem801C5EA8 {
     u8 _pad0[0x16];
     s16 unk16;
-    u8 _pad18[0xE];
+    s16 unk18[4];
+    s16 unk20[3];
     s16 unk26;
     u16 *unk28;
     Sub801C5EA8 *unk2C;
@@ -233,7 +238,9 @@ extern u16 D_801A26E2;
 s32 func_80012794(s16 *arg0, u16 arg1, u16 arg2, s32 arg3, u8 *arg4, s32 arg5, s32 arg6);
 Sub801C5550 *func_80072120(s32 arg0);
 void func_801C6504();
-void func_801C68AC();
+void func_801C68AC(Elem801C5EA8 *arg0);
+extern s32 D_801AC860[];
+void func_8004D610(s16 *arg0, s16 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 extern u8 D_8019FE28[];
 void func_800529F0(s32 arg0, s32 arg1, s32 arg2);
 void func_80078CFC(u8 *arg0);
