@@ -228,8 +228,15 @@ typedef struct Sub801C6AE0 {
 } Sub801C6AE0;
 
 typedef struct Elem801C5F64 {
-    u8 _pad0[0x34];
+    u8 _pad0[0x6];
+    s16 unk6;
+    u8 _pad8[0x2C];
 } Elem801C5F64;
+
+typedef struct Elem801C739C {
+    s16 unk0;
+    u8 _pad2[0x16];
+} Elem801C739C;
 
 typedef struct Elem801C5F00 {
     u8 _pad0[0x6];
@@ -439,6 +446,7 @@ extern s16 D_801A26C2;
 extern s16 D_801A26C4;
 s32 rand(void);
 extern Elem801C5F64 D_80198B08[];
+extern Elem801C739C D_8019880E[];
 void func_801C6A24();
 void func_801C6A38();
 void func_801C6C64();
@@ -448,6 +456,7 @@ extern s32 D_801CD764;
 extern Elem801C5F00 D_801D0B68[];
 extern Sub8004DE88 D_80039C78;
 void func_800759A4(Obj801C4F4C *arg0, s32 arg1, Sub8004DE88 *arg2);
+void func_80075A90(Obj801C4F4C *arg0, s32 arg1, Sub8004DE88 *arg2);
 void func_80075B08(Obj801C4F4C *arg0, s32 arg1, Elem801C5F64 *arg2);
 s32 func_80014D78(s32 arg0);
 void func_80075FC0(Obj801CBB48 *arg0);
