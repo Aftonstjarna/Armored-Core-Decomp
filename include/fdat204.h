@@ -12,10 +12,6 @@ typedef struct Vs8004BF3C {
     u16 unk8;
 } Vs8004BF3C;
 
-typedef struct Obj800611D0 {
-    s32 unk0;
-} Obj800611D0;
-
 typedef struct Elem8004EDA8 {
     u8 _pad0[0x10];
     s16 unk10;
@@ -231,7 +227,10 @@ typedef struct Obj80077CD8 {
     s16 unk16;
     u8 _pad18[0x8];
     Obj8004F0B8 unk20;
-    u8 _pad28[0x18];
+    u8 _pad28[0x14];
+    u8 unk3C;
+    u8 unk3D;
+    u8 _pad3E[0x2];
     u8 unk40;
     u8 _pad41[0xB];
     void (*unk4C)(struct Obj80077CD8 *);
@@ -289,11 +288,14 @@ typedef struct Sub8008166C {
 } Sub8008166C;
 
 typedef struct Elem8007C7B4 {
-    u8 _pad0[0x7];
+    u8 unk0;
+    u8 _pad1[0x6];
     u8 unk7;
     u8 unk8;
     u8 unk9;
-    u8 _padA[0x32];
+    u8 _padA[0x2];
+    u8 unkC;
+    u8 _padD[0x2F];
 } Elem8007C7B4;
 
 typedef struct Obj80077EAC {
@@ -368,7 +370,9 @@ typedef struct Obj80077EAC {
     u8 _pad2AE[0x10];
     u16 unk2BE;
     Sub80077EAC unk2C0;
-    u8 _pad2C4[0x16];
+    u8 _pad2C4[0x14];
+    u8 unk2D8;
+    u8 _pad2D9[0x1];
     Elem8007C7B4 unk2DA[3];
     u8 _pad38E[0x2];
     u8 unk390;
@@ -1447,6 +1451,13 @@ typedef struct Mat8005BAA8 {
     s16 pad;
     s32 t[3];
 } Mat8005BAA8;
+
+typedef struct Obj800611D0 {
+    s32 unk0;
+    u8 _pad4[0xE94];
+    Mat8005BAA8 unkE98;
+    s32 unkEB8[3];
+} Obj800611D0;
 
 typedef struct Vtx8005C910 {
     s32 unk0;
@@ -3719,5 +3730,11 @@ void StoreImage(s16 *arg0, u32 *arg1);
 void ApplyMatrix(Rot8005BAA8 *arg0, Sub8004DE88 *arg1, s32 *arg2);
 void RotMatrixYXZ(Sub8004DE88 *arg0, Mat8005BAA8 *arg1);
 void func_8001462C(Mat8005BAA8 *arg0, Sub8004DE88 *arg1);
+
+void func_80050888(void);
+void func_80051878(Elem8007C7B4 *arg0, Elem8007A240 *arg1);
+void func_80051D14(Elem8007A240 *arg0);
+void func_80052020(Elem8007A240 *arg0);
+void func_80052368(Elem8007A240 *arg0);
 
 #endif /* FDAT204_H */

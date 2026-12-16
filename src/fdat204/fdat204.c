@@ -4307,7 +4307,56 @@ void func_80060C54(s32 arg0) {
     D_801ADCCC[0]->unk8 = sp->unk0;
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_800611D0);
+void func_800611D0(void) {
+    Obj800611D0 *s0;
+    Elem8007C7B4 *e;
+    Elem8007A240 *p;
+    s32 i;
+
+    func_800513B4();
+    func_80050888();
+    s0 = (Obj800611D0 *)&D_801B4104;
+    if (s0->unk0 == 0) {
+        return;
+    }
+    if (D_80039D18->unk2D8 == 0) {
+        return;
+    }
+    if (D_80039D18->unk394->unk3C == 0x20) {
+        return;
+    }
+    SetRotMatrix(&s0->unkE98);
+    SetTransMatrix((Mat8005BAA8 *)((u8 *)s0->unkEB8 - (u32)((Mat8005BAA8 *)0)->t));
+    e = &D_80039D18->unk2DA[D_80039D18->unk18];
+    switch (e->unk0) {
+        case 0:
+            if (!(e->unkC & 4)) {
+                func_80051D14(D_80039D18->unk84);
+            }
+            func_80051878(e, D_80039D18->unk84);
+            break;
+        case 1:
+            i = 8;
+            p = D_80039D18->unk84;
+            do {
+                func_80052020(p);
+                p++;
+                i--;
+            } while (i != 0);
+            func_80052244((s32 *)D_80039D18->unk80);
+            func_80051878(e, NULL);
+            break;
+        case 2:
+            if (D_80039D18->unk394->unk3C == 0x22 ||
+                D_80039D18->unk27A == 1 ||
+                D_80039D18->unk27A == 3 ||
+                (D_80039D18->unk27A == 2 && D_80039D18->unk394->unk3D != 0xC0)) {
+                func_80052368(D_80039D18->unk84);
+                func_80051878(e, D_80039D18->unk84);
+            }
+            break;
+    }
+}
 
 void func_800613A0(s32 arg0, s32 arg1, s32 arg2) {
     Cv80067EBC *dst;
