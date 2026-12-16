@@ -74,7 +74,38 @@ void func_801C5770(Obj801C50C8 *arg0) {
     arg0->unk76 = D_80039C78;
 }
 
-INCLUDE_ASM("asm/USA/fdat022/nonmatchings/fdat022", func_801C5848);
+void func_801C5848(Obj801C5848 *arg0) {
+    Sub801C6C1C vec;
+    s16 angle;
+
+    if (arg0->unk2E <= arg0->unk8.unk2 && arg0->unk2E >= arg0->unk8.unk2 - arg0->unk2A) {
+        func_80078250(arg0, 0, 2, 0, 0x8C, (rand() & 0x7F) + 0xFA, 0x42, D_801A5DC0->unk1F00);
+    }
+    angle = func_80075EB4(arg0);
+    switch (arg0->unk3C) {
+    case 1:
+    turn:
+        arg0->unk10.unk2 = func_800132CC(arg0->unk10.unk2, angle, arg0->unk4->unk8);
+        func_80014728(arg0->unk10.unk2, &vec);
+        func_80014338(&vec, 0xFA0, &arg0->unkCC);
+        break;
+    case 2:
+        angle += 0x200;
+        goto turn;
+    case 3:
+        angle -= 0x200;
+        goto turn;
+    default:
+        func_800143B8(&arg0->unkCC, 0x7D0, 0xFA0, &arg0->unkCC);
+        break;
+    }
+    func_8004C98C(0x5C, D_801A5DC0->unk1300, &arg0->unk8, &arg0->unkCC, 0x64, 0x1B58, 0x1F40, 0, 0x50);
+    if (func_8004F080(&arg0->unk64, &arg0->unk8) == 0) {
+        if (arg0->unk50 != NULL) {
+            arg0->unk50(arg0, arg0->unk41);
+        }
+    }
+}
 
 void func_801C5A0C(Obj801C53A0 *arg0, u8 arg1) {
     Obj801C50C8 *obj;
