@@ -1883,6 +1883,21 @@ typedef struct Spad80059D54 {
     s32 unk14;
 } Spad80059D54;
 
+typedef struct Scr80059F6C {
+    s32 unk0;
+    u8 *unk4;
+    u8 *unk8;
+    u8 _padC[0xC];
+    Col800573FC unk18;
+    Mdl800573FC *unk1C;
+    u8 *unk20;
+    s32 unk24;
+    Tag800573FC *unk28;
+    s32 unk2C;
+    s32 unk30;
+    Col800573FC unk34;
+} Scr80059F6C;
+
 typedef struct Vtx80059D54 {
     s32 unk0;
     s16 unk4;
@@ -3950,7 +3965,7 @@ extern u8 *D_8019D958;
 void func_8001604C(Obj80015E48 *arg0, s32 arg1);
 void func_80013BE8(Sub8004F1D4 *arg0, Obj80013A88 *arg1);
 Obj80013A88 *MulMatrix2(Obj80013A88 *arg0, Obj80013A88 *arg1);
-void func_80059F6C(s32 arg0, s32 arg1);
+void func_80059F6C(u16 arg0, s32 arg1);
 void func_80061DBC(Elem8006DC20 *arg0, s32 arg1);
 void func_80061F4C(void);
 
