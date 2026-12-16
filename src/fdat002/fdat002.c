@@ -137,7 +137,39 @@ void func_801C5978(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/USA/fdat002/nonmatchings/fdat002", func_801C59DC);
 
-INCLUDE_ASM("asm/USA/fdat002/nonmatchings/fdat002", func_801C5BFC);
+void func_801C5BFC(Obj801C5BFC *arg0, Sub801C5BFC *arg1, s32 arg2, s32 arg3, s32 arg4) {
+    Sub801C4C94 vec;
+    s32 anim;
+
+    if (arg0->unk160 == 0) {
+        func_80075418(arg0, arg1, arg4, 0x28, 0x100);
+        arg0->unk3C = 0;
+        arg0->unk36 |= 0x10;
+    }
+    if (arg1->unk4 != 0) {
+        switch (((func_80075798(arg0, arg1, arg2, arg3, 0xCCC, &vec) - 0x200) & 0xFFF) >> 10) {
+        case 0:
+            anim = 0x16;
+            break;
+        case 1:
+            anim = 0x18;
+            break;
+        case 2:
+            anim = 0x17;
+            break;
+        case 3:
+            anim = 0x19;
+            break;
+        }
+        arg0->unk3C = 0xB;
+        arg0->unk64 = 0xFF;
+        arg0->unk36 |= 0x10;
+        vec.unk0 <<= 6;
+        vec.unk2 <<= 6;
+        vec.unk4 <<= 6;
+        func_8007790C(arg0, anim, 1, 0x400, &vec, func_80075750(arg0, arg1->unk4), D_800764C4);
+    }
+}
 
 void func_801C5D8C(Obj801C4EB8 *arg0) {
     arg0->unk50 = func_801C529C;
