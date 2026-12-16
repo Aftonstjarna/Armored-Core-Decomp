@@ -531,7 +531,36 @@ void func_801C6734(Obj801C6734 *arg0) {
     task->unk0 = func_801C6720;
 }
 
-INCLUDE_ASM("asm/USA/fdat004/nonmatchings/fdat004", func_801C6770);
+void func_801C6770(Obj801C6734 *arg0) {
+    Sub801C5FDC *sub;
+    s32 hit;
+    Sub801C6770 *task;
+    s32 dx;
+    s32 dy;
+    s32 dz;
+
+    if (arg0->unk1C & 0x8000) {
+        return;
+    }
+    sub = arg0->unk14;
+    if (!(sub->unk8 & 7)) {
+        hit = D_801AC860[(s16)arg0->unkE >> 5] & (1 << (arg0->unkE & 0x1F));
+        if (hit != 0) {
+            dx = D_801A26B8[0].unk8.unk0 - arg0->unk0;
+            dy = D_801A26B8[0].unk8.unk2 - arg0->unk2;
+            dz = D_801A26B8[0].unk8.unk4 - arg0->unk4;
+            if (SquareRoot0(dx * dx + dy * dy + dz * dz) < 0x2EE0) {
+                func_80086F20(0, arg0, 0x29, 0x50, (rand() & 3) + 6, D_801C7204, D_8019F52E, D_801C720C, D_801C7210)->unk12 = 0x50;
+                task = func_80086854(0, arg0, D_801C7214);
+                task->unk10 = 5;
+                task->unkBC = 0x190;
+                task->unkBA = 0x190;
+                task->unkBE = 0x64;
+            }
+        }
+    }
+    sub->unk8++;
+}
 
 void func_801C690C(Obj801C6734 *arg0) {
     Sub801C5FDC *task;
