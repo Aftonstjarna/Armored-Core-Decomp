@@ -12353,7 +12353,123 @@ void func_8009A7E8(void) {
     SetBackColor(0, 0, 0);
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8009A83C);
+void func_8009A83C(Db8006C554 *arg0) {
+    extern u32 D_80199470[2][0x580];
+
+    SetDefDrawEnv((Sub80072134 *)&arg0[0].main_draw, 0, 0, 0x140, 0xF0);
+    SetDefDispEnv(&arg0[0].disp, 0, 0xF0, 0x140, 0xF0);
+    SetDefDrawEnv((Sub80072134 *)&arg0[1].main_draw, 0, 0xF0, 0x140, 0xF0);
+    SetDefDispEnv(&arg0[1].disp, 0, 0, 0x140, 0xF0);
+    arg0[0].main_draw.isbg = arg0[1].main_draw.isbg = 1;
+    arg0[0].main_draw.r0 = 0;
+    arg0[0].main_draw.g0 = 0;
+    arg0[0].main_draw.b0 = 0;
+    arg0[1].main_draw.r0 = 0;
+    arg0[1].main_draw.g0 = 0;
+    arg0[1].main_draw.b0 = 0;
+
+    SetDefDrawEnv(&D_801BCE18[0].sub0, 0, 0, 0x140, 0xF0);
+    SetDefDrawEnv(&D_801BCE18[1].sub0, 0, 0xF0, 0x140, 0xF0);
+    SetDefDrawEnv(&D_801BCE18[0].draw, 0, 0, 0x140, 0xF0);
+    SetDefDrawEnv(&D_801BCE18[1].draw, 0, 0xF0, 0x140, 0xF0);
+    SetDefDrawEnv(&D_801BCE18[0].sub2[0], 0, 0, 0x140, 0xF0);
+    SetDefDrawEnv(&D_801BCE18[1].sub2[0], 0, 0xF0, 0x140, 0xF0);
+    SetDefDrawEnv(&D_801BCE18[0].sub2[1], 0, 0, 0x140, 0xF0);
+    SetDefDrawEnv(&D_801BCE18[1].sub2[1], 0, 0xF0, 0x140, 0xF0);
+    SetDefDrawEnv(&D_801BCE18[0].sub2[2], 0, 0, 0x140, 0xF0);
+    SetDefDrawEnv(&D_801BCE18[1].sub2[2], 0, 0xF0, 0x140, 0xF0);
+    SetDefDrawEnv(&D_801BCE18[0].sub2[3], 0, 0, 0x140, 0xF0);
+    SetDefDrawEnv(&D_801BCE18[1].sub2[3], 0, 0xF0, 0x140, 0xF0);
+    SetDefDrawEnv(&D_801BCE18[0].sub2[4], 0, 0, 0x140, 0xF0);
+    SetDefDrawEnv(&D_801BCE18[1].sub2[4], 0, 0xF0, 0x140, 0xF0);
+    SetDefDrawEnv(&D_801BCE18[0].sub2[5], 0, 0, 0x140, 0xF0);
+    SetDefDrawEnv(&D_801BCE18[1].sub2[5], 0, 0xF0, 0x140, 0xF0);
+    SetDefDrawEnv(&D_801BCE18[0].sub2[6], 0, 0, 0x140, 0xF0);
+    SetDefDrawEnv(&D_801BCE18[1].sub2[6], 0, 0xF0, 0x140, 0xF0);
+    SetDefDrawEnv(&D_801BCE18[0].sub2[7], 0, 0, 0x140, 0xF0);
+    SetDefDrawEnv(&D_801BCE18[1].sub2[7], 0, 0xF0, 0x140, 0xF0);
+
+    D_801BCE18[0].sub0.ofs[0] = D_801BCE18[0].sub0.clip.x + (D_801BCE18[0].sub0.clip.w - 0x140) / 2;
+    D_801BCE18[0].sub0.ofs[1] = D_801BCE18[0].sub0.clip.y + (D_801BCE18[0].sub0.clip.h - 0xF0) / 2;
+    D_801BCE18[1].sub0.ofs[0] = D_801BCE18[1].sub0.clip.x + (D_801BCE18[1].sub0.clip.w - 0x140) / 2;
+    D_801BCE18[1].sub0.ofs[1] = D_801BCE18[1].sub0.clip.y + (D_801BCE18[1].sub0.clip.h - 0xF0) / 2;
+    D_801BCE18[0].draw.ofs[0] = D_801BCE18[0].draw.clip.x + (D_801BCE18[0].draw.clip.w - 0x140) / 2;
+    D_801BCE18[0].draw.ofs[1] = D_801BCE18[0].draw.clip.y + (D_801BCE18[0].draw.clip.h - 0xF0) / 2;
+    D_801BCE18[1].draw.ofs[0] = D_801BCE18[1].draw.clip.x + (D_801BCE18[1].draw.clip.w - 0x140) / 2;
+    D_801BCE18[1].draw.ofs[1] = D_801BCE18[1].draw.clip.y + (D_801BCE18[1].draw.clip.h - 0xF0) / 2;
+    D_801BCE18[0].sub2[0].ofs[0] = D_801BCE18[0].sub2[0].clip.x + (D_801BCE18[0].sub2[0].clip.w - 0x140) / 2;
+    D_801BCE18[0].sub2[0].ofs[1] = D_801BCE18[0].sub2[0].clip.y + (D_801BCE18[0].sub2[0].clip.h - 0xF0) / 2;
+    D_801BCE18[1].sub2[0].ofs[0] = D_801BCE18[1].sub2[0].clip.x + (D_801BCE18[1].sub2[0].clip.w - 0x140) / 2;
+    D_801BCE18[1].sub2[0].ofs[1] = D_801BCE18[1].sub2[0].clip.y + (D_801BCE18[1].sub2[0].clip.h - 0xF0) / 2;
+    D_801BCE18[0].sub2[1].ofs[0] = D_801BCE18[0].sub2[1].clip.x + (D_801BCE18[0].sub2[1].clip.w - 0x140) / 2;
+    D_801BCE18[0].sub2[1].ofs[1] = D_801BCE18[0].sub2[1].clip.y + (D_801BCE18[0].sub2[1].clip.h - 0xF0) / 2;
+    D_801BCE18[1].sub2[1].ofs[0] = D_801BCE18[1].sub2[1].clip.x + (D_801BCE18[1].sub2[1].clip.w - 0x140) / 2;
+    D_801BCE18[1].sub2[1].ofs[1] = D_801BCE18[1].sub2[1].clip.y + (D_801BCE18[1].sub2[1].clip.h - 0xF0) / 2;
+    D_801BCE18[0].sub2[2].ofs[0] = D_801BCE18[0].sub2[2].clip.x + (D_801BCE18[0].sub2[2].clip.w - 0x140) / 2;
+    D_801BCE18[0].sub2[2].ofs[1] = D_801BCE18[0].sub2[2].clip.y + (D_801BCE18[0].sub2[2].clip.h - 0xF0) / 2;
+    D_801BCE18[1].sub2[2].ofs[0] = D_801BCE18[1].sub2[2].clip.x + (D_801BCE18[1].sub2[2].clip.w - 0x140) / 2;
+    D_801BCE18[1].sub2[2].ofs[1] = D_801BCE18[1].sub2[2].clip.y + (D_801BCE18[1].sub2[2].clip.h - 0xF0) / 2;
+    D_801BCE18[0].sub2[3].ofs[0] = D_801BCE18[0].sub2[3].clip.x + (D_801BCE18[0].sub2[3].clip.w - 0x140) / 2;
+    D_801BCE18[0].sub2[3].ofs[1] = D_801BCE18[0].sub2[3].clip.y + (D_801BCE18[0].sub2[3].clip.h - 0xF0) / 2;
+    D_801BCE18[1].sub2[3].ofs[0] = D_801BCE18[1].sub2[3].clip.x + (D_801BCE18[1].sub2[3].clip.w - 0x140) / 2;
+    D_801BCE18[1].sub2[3].ofs[1] = D_801BCE18[1].sub2[3].clip.y + (D_801BCE18[1].sub2[3].clip.h - 0xF0) / 2;
+    D_801BCE18[0].sub2[4].ofs[0] = D_801BCE18[0].sub2[4].clip.x + (D_801BCE18[0].sub2[4].clip.w - 0x140) / 2;
+    D_801BCE18[0].sub2[4].ofs[1] = D_801BCE18[0].sub2[4].clip.y + (D_801BCE18[0].sub2[4].clip.h - 0xF0) / 2;
+    D_801BCE18[1].sub2[4].ofs[0] = D_801BCE18[1].sub2[4].clip.x + (D_801BCE18[1].sub2[4].clip.w - 0x140) / 2;
+    D_801BCE18[1].sub2[4].ofs[1] = D_801BCE18[1].sub2[4].clip.y + (D_801BCE18[1].sub2[4].clip.h - 0xF0) / 2;
+    D_801BCE18[0].sub2[5].ofs[0] = D_801BCE18[0].sub2[5].clip.x + (D_801BCE18[0].sub2[5].clip.w - 0x140) / 2;
+    D_801BCE18[0].sub2[5].ofs[1] = D_801BCE18[0].sub2[5].clip.y + (D_801BCE18[0].sub2[5].clip.h - 0xF0) / 2;
+    D_801BCE18[1].sub2[5].ofs[0] = D_801BCE18[1].sub2[5].clip.x + (D_801BCE18[1].sub2[5].clip.w - 0x140) / 2;
+    D_801BCE18[1].sub2[5].ofs[1] = D_801BCE18[1].sub2[5].clip.y + (D_801BCE18[1].sub2[5].clip.h - 0xF0) / 2;
+    D_801BCE18[0].sub2[6].ofs[0] = D_801BCE18[0].sub2[6].clip.x + (D_801BCE18[0].sub2[6].clip.w - 0x140) / 2;
+    D_801BCE18[0].sub2[6].ofs[1] = D_801BCE18[0].sub2[6].clip.y + (D_801BCE18[0].sub2[6].clip.h - 0xF0) / 2;
+    D_801BCE18[1].sub2[6].ofs[0] = D_801BCE18[1].sub2[6].clip.x + (D_801BCE18[1].sub2[6].clip.w - 0x140) / 2;
+    D_801BCE18[1].sub2[6].ofs[1] = D_801BCE18[1].sub2[6].clip.y + (D_801BCE18[1].sub2[6].clip.h - 0xF0) / 2;
+    D_801BCE18[0].sub2[7].ofs[0] = D_801BCE18[0].sub2[7].clip.x + (D_801BCE18[0].sub2[7].clip.w - 0x140) / 2;
+    D_801BCE18[0].sub2[7].ofs[1] = D_801BCE18[0].sub2[7].clip.y + (D_801BCE18[0].sub2[7].clip.h - 0xF0) / 2;
+    D_801BCE18[1].sub2[7].ofs[0] = D_801BCE18[1].sub2[7].clip.x + (D_801BCE18[1].sub2[7].clip.w - 0x140) / 2;
+    D_801BCE18[1].sub2[7].ofs[1] = D_801BCE18[1].sub2[7].clip.y + (D_801BCE18[1].sub2[7].clip.h - 0xF0) / 2;
+
+    arg0[0].sub0.ot = D_80180868[0];
+    arg0[1].sub0.ot = D_80180868[1];
+    arg0[0].sub0.ot_len = arg0[1].sub0.ot_len = 0x580;
+
+    arg0[0].draw.ot = D_80183468[0];
+    arg0[1].draw.ot = D_80183468[1];
+    arg0[0].draw.ot_len = arg0[1].draw.ot_len = 0x580;
+
+    arg0[0].sub2[0].ot = D_80186068[0];
+    arg0[1].sub2[0].ot = D_80186068[1];
+    arg0[0].sub2[0].ot_len = arg0[1].sub2[0].ot_len = 0x580;
+
+    arg0[0].sub2[1].ot = D_80188C68[0];
+    arg0[1].sub2[1].ot = D_80188C68[1];
+    arg0[0].sub2[1].ot_len = arg0[1].sub2[1].ot_len = 0x580;
+
+    arg0[0].sub2[2].ot = D_8018B868[0];
+    arg0[1].sub2[2].ot = D_8018B868[1];
+    arg0[0].sub2[2].ot_len = arg0[1].sub2[2].ot_len = 0x580;
+
+    arg0[0].sub2[3].ot = D_8018E470[0];
+    arg0[1].sub2[3].ot = D_8018E470[1];
+    arg0[0].sub2[3].ot_len = arg0[1].sub2[3].ot_len = 0x580;
+
+    arg0[0].sub2[4].ot = D_80191070[0];
+    arg0[1].sub2[4].ot = D_80191070[1];
+    arg0[0].sub2[4].ot_len = arg0[1].sub2[4].ot_len = 0x580;
+
+    arg0[0].sub2[5].ot = D_80193C70[0];
+    arg0[1].sub2[5].ot = D_80193C70[1];
+    arg0[0].sub2[5].ot_len = arg0[1].sub2[5].ot_len = 0x580;
+
+    arg0[0].sub2[6].ot = D_80196870[0];
+    arg0[1].sub2[6].ot = D_80196870[1];
+    arg0[0].sub2[6].ot_len = arg0[1].sub2[6].ot_len = 0x580;
+
+    arg0[0].sub2[7].ot = D_80199470[0];
+    arg0[1].sub2[7].ot = D_80199470[1];
+    arg0[0].sub2[7].ot_len = arg0[1].sub2[7].ot_len = 0x580;
+}
 
 void func_8009B3D8(Obj8004DEB0 *arg0) {
     s16 i;

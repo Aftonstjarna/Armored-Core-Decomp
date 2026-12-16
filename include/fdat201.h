@@ -3559,7 +3559,14 @@ void func_80072298(Obj8004DEB0 *arg0);
 typedef struct Sub80072134 {
     Rect8004FDF4 clip;
     s16 ofs[2];
-    u8 _padC[0x58];
+    u8 _padC[0xC];
+    u8 isbg;
+    u8 r0;
+    u8 g0;
+    u8 b0;
+    u8 _pad1C[0x40];
+    u32 *ot;
+    s32 ot_len;
 } Sub80072134;
 extern Sub80072134 D_801BCE88[];
 extern Sub80072134 D_801BCEEC;
@@ -3763,10 +3770,33 @@ typedef struct Tile8006C554 {
     s16 h;
 } Tile8006C554;
 
+typedef struct DrawEnv8009A83C {
+    Rect8004FDF4 clip;
+    s16 ofs[2];
+    u8 _padC[0xC];
+    u8 isbg;
+    u8 r0;
+    u8 g0;
+    u8 b0;
+    u8 _pad1C[0x40];
+} DrawEnv8009A83C;
+
+typedef struct DispEnv800A46AC {
+    Rect8004FDF4 disp;
+    Rect8004FDF4 screen;
+    u8 isinter;
+    u8 isrgb24;
+    u8 pad0;
+    u8 pad1;
+} DispEnv800A46AC;
+
 typedef struct Db8006C554 {
-    u8 _pad0[0xD4];
+    DrawEnv8009A83C main_draw;
+    DispEnv800A46AC disp;
+    Sub80072134 sub0;
     Sub80072134 draw;
-    u8 _pad138[0x19320];
+    Sub80072134 sub2[8];
+    u8 _pad458[0x19000];
 } Db8006C554;
 
 typedef struct PrimBuf8006C554 {
@@ -3789,15 +3819,6 @@ extern s16 D_800B8F44[];
 extern s16 D_800B9044[];
 void func_80088334(Obj8004DEB0 *arg0);
 void func_8008DE30(u8 arg0, u8 arg1);
-
-typedef struct DispEnv800A46AC {
-    Rect8004FDF4 disp;
-    Rect8004FDF4 screen;
-    u8 isinter;
-    u8 isrgb24;
-    u8 pad0;
-    u8 pad1;
-} DispEnv800A46AC;
 
 typedef struct DrawEnv800A46AC {
     u8 _pad0[0x5C];
@@ -3994,5 +4015,16 @@ extern Rect8004FDF4 D_800B7620;
 extern char D_800B7628[];
 extern Obj800B7668 D_800B7668;
 extern u8 D_8017E5A0[];
+
+extern u32 D_80180868[2][0x580];
+extern u32 D_80183468[2][0x580];
+extern u32 D_80186068[2][0x580];
+extern u32 D_80188C68[2][0x580];
+extern u32 D_8018B868[2][0x580];
+extern u32 D_8018E470[2][0x580];
+extern u32 D_80191070[2][0x580];
+extern u32 D_80193C70[2][0x580];
+extern u32 D_80196870[2][0x580];
+void func_8009A83C(Db8006C554 *arg0);
 
 #endif /* FDAT201_H */
