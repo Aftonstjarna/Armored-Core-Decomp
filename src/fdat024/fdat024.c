@@ -124,7 +124,13 @@ pick:
     return 0;
 }
 
-INCLUDE_ASM("asm/USA/fdat024/nonmatchings/fdat024", func_801C534C);
+void func_801C534C(Obj801C53A0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    if (arg0->unk160 == 0) {
+        func_80075418(arg0, arg1, arg4, 0x28, 0x100);
+        arg0->unk36 |= 0x10;
+        arg0->unk3C = 0;
+    }
+}
 
 void func_801C53A0(Obj801C53A0 *arg0) {
     arg0->unk36 = 2;
@@ -147,9 +153,21 @@ INCLUDE_ASM("asm/USA/fdat024/nonmatchings/fdat024", func_801C5448);
 
 INCLUDE_ASM("asm/USA/fdat024/nonmatchings/fdat024", func_801C5524);
 
-INCLUDE_ASM("asm/USA/fdat024/nonmatchings/fdat024", func_801C5688);
+s32 func_801C5688(Obj801C53A0 *arg0, s32 arg1, ...) {
+    arg0->unk64.unk18 = -1;
+    if (func_80073714(arg0, arg0->unkFC) != -1) {
+        arg0->unk64.unk18 = 0;
+    }
+    return 0;
+}
 
-INCLUDE_ASM("asm/USA/fdat024/nonmatchings/fdat024", func_801C56D8);
+void func_801C56D8(Obj801C53A0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    if (arg0->unk160 == 0) {
+        func_80075418(arg0, arg1, arg4, 0x14, 0x100);
+        arg0->unk36 |= 0x10;
+        arg0->unk3C = 0;
+    }
+}
 
 void func_801C572C(Obj801C572C *arg0) {
     arg0->unk36 = 2;
@@ -331,7 +349,21 @@ void func_801C615C(Obj801C52C0 *arg0) {
     arg0->unk2C->unk0 = func_801C609C;
 }
 
-INCLUDE_ASM("asm/USA/fdat024/nonmatchings/fdat024", func_801C61B0);
+s32 func_801C61B0(Obj801C61B0 *arg0, s32 arg1, Elem801C61B0 **arg2, ...) {
+    Sub801C61B0 *data;
+
+    if (arg1 == 0x8100) {
+        if (((*arg2)->unkC & 7) == 2) {
+            data = arg0->unk38;
+            func_8008A0B0(data->unk0, data->unk1, data->unk2, data->unk4, data->unk5);
+            if (arg0->unk38->unk6 == 1) {
+                arg0->unk2C = NULL;
+            }
+            return 1;
+        }
+    }
+    return 0;
+}
 
 void func_801C6248(Obj801C53A0 *arg0) {
     u8 unused[0x90];
@@ -454,7 +486,15 @@ void func_801C6C1C(Obj801C53A0 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat024/nonmatchings/fdat024", func_801C6C5C);
+void func_801C6C5C(Obj801C63CC *arg0) {
+    arg0->unk0 += arg0->unk18;
+    arg0->unk2 += arg0->unk1A;
+    arg0->unk4 += arg0->unk1C;
+    arg0->unk18 += arg0->unk20;
+    arg0->unk1A += arg0->unk22;
+    arg0->unk1C += arg0->unk24;
+    arg0->unkBC++;
+}
 
 void func_801C6CCC(s32 arg0) {
     Elem801C5F64 *elem;
