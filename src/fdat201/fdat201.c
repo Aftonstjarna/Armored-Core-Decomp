@@ -2519,7 +2519,56 @@ void func_8005BF0C(Obj8005BF0C *arg0) {
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8005C2D0);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8005C6CC);
+void func_8005C6CC(Obj8005BF0C *arg0) {
+    Sub8005BF0C *sub;
+    s16 dx;
+    s16 dy;
+    s16 w;
+    s16 h;
+
+    sub = &arg0->unk7C;
+    if (D_801A2574 == 0) {
+        dx = 6;
+        dy = 6;
+    } else {
+        dx = D_801A2574 * 6;
+        dy = D_801A2574 * 6;
+    }
+    sub->unk0 += dx;
+    sub->unk2 += dy;
+    sub->unk4 -= dx * 2;
+    sub->unk6 -= dy * 2;
+    if (sub->unkE < sub->unk0) {
+        sub->unk0 = sub->unkE;
+    }
+    if (sub->unk10 < sub->unk2) {
+        sub->unk2 = sub->unk10;
+    }
+    if (sub->unk12 > sub->unk4) {
+        sub->unk4 = sub->unk12;
+    }
+    if (sub->unk14 > sub->unk6) {
+        sub->unk6 = sub->unk14;
+    }
+    w = arg0->unk7C.unk4;
+    h = arg0->unk7C.unk6;
+    if (arg0->unk7C.unk0 + w > 0x140) {
+        w = 0x140 - arg0->unk7C.unk0;
+    }
+    if (arg0->unk7C.unk2 + h > 0xF0) {
+        h = 0xF0 - arg0->unk7C.unk2;
+    }
+    SetDefDrawEnv(&D_801BCE88[arg0->unk7C.unkC], arg0->unk7C.unk0, arg0->unk7C.unk2, w, h);
+    SetDefDrawEnv(&D_801D62E0[arg0->unk7C.unkC], arg0->unk7C.unk0, arg0->unk7C.unk2 + 0xF0, w, h);
+    D_801BCE88[arg0->unk7C.unkC].ofs[0] = D_801BCE88[arg0->unk7C.unkC].clip.x + (D_801BCE88[arg0->unk7C.unkC].clip.w - 0x140) / 2;
+    D_801BCE88[arg0->unk7C.unkC].ofs[1] = D_801BCE88[arg0->unk7C.unkC].clip.y + (D_801BCE88[arg0->unk7C.unkC].clip.h - 0xF0) / 2;
+    D_801D62E0[arg0->unk7C.unkC].ofs[0] = D_801D62E0[arg0->unk7C.unkC].clip.x + (D_801D62E0[arg0->unk7C.unkC].clip.w - 0x140) / 2;
+    D_801D62E0[arg0->unk7C.unkC].ofs[1] = D_801D62E0[arg0->unk7C.unkC].clip.y + (D_801D62E0[arg0->unk7C.unkC].clip.h - 0xF0) / 2;
+    if (sub->unkE == sub->unk0 && sub->unk10 == sub->unk2 &&
+        sub->unk12 == sub->unk4 && sub->unk14 == sub->unk6) {
+        arg0->unk1 = 1;
+    }
+}
 
 void func_8005CA60(s16 arg0, s16 arg1, s16 arg2) {
     func_8005CAE0(D_800B73E8, arg0, arg1, arg2);

@@ -3722,5 +3722,6 @@ typedef struct Obj8005BF0C {
 } Obj8005BF0C;
 
 void func_8005BF0C(Obj8005BF0C *arg0);
+void func_8005C6CC(Obj8005BF0C *arg0);
 
 #endif /* FDAT201_H */
