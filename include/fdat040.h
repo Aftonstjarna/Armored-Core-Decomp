@@ -121,7 +121,9 @@ typedef struct Obj801C52F0 {
     u8 _pad60[0x4];
     Sub801C6C84 unk64;
     Sub801C6AA0 unkCC;
-    u8 _padD4[0x2C];
+    u8 _padD4[0x2A];
+    u8 unkFE;
+    u8 _padFF;
     u8 unk100;
     u8 _pad101[0x7];
     Elem801C52F0 *unk108;
@@ -387,15 +389,25 @@ typedef struct Elem801C6068 {
 } Elem801C6068;
 
 typedef struct Elem801C8750 {
-    u8 _pad0[0x6];
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
     s16 unk6;
-    u8 _pad8[0x20];
+    u8 _pad8[0x6];
+    u16 unkE;
+    u8 _pad10[0x18];
     union {
         u16 half;
         u8 bytes[2];
     } unk28;
-    u8 _pad2A[0xA];
+    u8 unk2A;
+    u8 _pad2B[0x9];
 } Elem801C8750;
+
+typedef struct Ent801C81FC {
+    s16 unk0;
+    u8 _pad2[0x16];
+} Ent801C81FC;
 
 typedef struct Task801C638C {
     void (*unk0)();
@@ -782,5 +794,6 @@ s32 func_800749A0(View801C9294 *arg0, Sub801C6AA0 *arg1, Sub801C6AA0 *arg2, Sub8
 void func_8004DFF8(Sub801C6C84 *arg0, s32 arg1, Sub801C6AA0 *arg2);
 void func_801C7794(Obj801C52F0 *arg0, Elem801C52F0 *arg1, u8 *arg2);
 void func_8007A0E4(Obj801C52F0 *arg0);
+extern Ent801C81FC D_8019880E[];
 
 #endif /* FDAT040_H */
