@@ -445,5 +445,9 @@ extern u8 D_801C74C0[];
 extern u8 D_801C74C8[];
 extern u8 D_801C74D0[];
 extern u8 D_801C74D4[];
+extern u8 D_801C74DC[];
+extern u8 D_801C74E4[];
+extern u8 D_801C74EC[];
+extern u8 D_801C74F0[];
 
 #endif /* FDAT028_H */

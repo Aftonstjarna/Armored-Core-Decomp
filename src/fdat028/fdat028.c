@@ -415,7 +415,19 @@ void func_801C6FE4(Sub801C6C1C *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat028/nonmatchings/fdat028", func_801C70CC);
+void func_801C70CC(Sub801C6C1C *arg0) {
+    Sub801C6C1C pos;
+    Sub801C54B8 *obj;
+
+    if (arg0->unk6 != 0) {
+        pos.unk0 = arg0->unk0 + (rand() & 0xFF) - 0x80;
+        pos.unk2 = arg0->unk2 + (rand() & 0xFF) - 0x80;
+        pos.unk4 = arg0->unk4 + (rand() & 0xFF) - 0x80;
+        obj = func_80086F20(0, &pos, 0x29, 0x50, (rand() & 7) + 0xA, D_801C74DC, D_801C74E4, D_801C74EC, D_801C74F0);
+        obj->unk12 = 0x14;
+        obj->unk14 = func_801C6F28;
+    }
+}
 
 void func_801C71B4(void) {
     func_8008A80C();
