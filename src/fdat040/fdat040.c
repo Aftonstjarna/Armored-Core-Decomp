@@ -26,7 +26,40 @@ s32 func_801C5320(Obj801C5320 *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("asm/USA/fdat040/nonmatchings/fdat040", func_801C53FC);
+void func_801C53FC(Obj801C5320 *arg0) {
+    u16 saved;
+
+    arg0->unk148 = 0;
+    arg0->unk15C = 0;
+    if (arg0->unk40 != 0xFF) {
+        if (func_800754D0(arg0, &D_801CCB0C) != 0) {
+            func_80078E1C(arg0);
+        }
+    } else {
+        if (arg0->unk76.unk6 == 0 && func_801C5320(arg0) != 0) {
+            arg0->unk12 = func_800132CC(arg0->unk12, arg0->unk76.unk2, 0x30);
+            arg0->unk76.unk6 = 0;
+            if (func_800148E4(arg0->unk12, arg0->unk76.unk2, 0x20) != 0) {
+                if (arg0->unk3F == 0) {
+                    D_801CCB0C.unk24.unk6 = arg0->unkFC;
+                    saved = arg0->unk76.unk2;
+                    arg0->unk76.unk2 = 0;
+                    func_80077B78(arg0, 0x27, arg0->unk0->unk1C, arg0->unk0->unk20, &D_801CCB0C.unk24, 1, 0, 1);
+                    arg0->unk148 = 0xF;
+                    arg0->unk14A = 0xB4;
+                    arg0->unk14B = 0xA0;
+                    arg0->unk14C = 0x8C;
+                    arg0->unk76.unk2 = saved;
+                    arg0->unk15C = 1;
+                    arg0->unk3F = 0x3C;
+                }
+            }
+        }
+        if (arg0->unk3F != 0) {
+            arg0->unk3F--;
+        }
+    }
+}
 
 s32 func_801C5560(Obj801C52C0 *arg0, s32 arg1, ...) {
     arg0->unk64.unk18 = -1;
@@ -284,7 +317,70 @@ s32 func_801C5DE4(Obj801C5DE4 *arg0, s32 arg1, Sub801C5D80 **arg2, ...) {
     return 0;
 }
 
-INCLUDE_ASM("asm/USA/fdat040/nonmatchings/fdat040", func_801C5E5C);
+void func_801C5E5C(Obj801C52F0 *arg0) {
+    Sub801C6020 *sub;
+    Obj801C6020 *obj;
+    s32 dir;
+    s32 dist;
+    s32 speed;
+
+    sub = arg0->unk2C;
+    dir = sub->unk10;
+    obj = arg0->unk38;
+    if (dir != 0) {
+        dist = obj->unk4 - arg0->unk10.unk2;
+        speed = sub->unk12;
+    } else {
+        dist = arg0->unk10.unk2 - obj->unk2;
+        speed = -sub->unk12;
+    }
+    if (dist < sub->unk18) {
+        speed -= sub->unk14;
+        if (speed <= 0) {
+            if (dist == 0) {
+                if (sub->unk8.unk2 != 0) {
+                    sub->unk8.unk2 = 0;
+                    func_8004CE44(arg0->unk38->unk9, &arg0->unk10, 0x78, 0);
+                }
+                return;
+            }
+            if (dist >= 4) {
+                speed = 4;
+            } else {
+                speed = dist;
+            }
+            if (dir != 0) {
+                sub->unk8.unk2 = speed;
+            } else {
+                sub->unk8.unk2 = -speed;
+            }
+            goto move;
+        }
+    } else {
+        speed += sub->unk14;
+        if (speed > sub->unk16) {
+            speed = sub->unk16;
+        }
+    }
+    if (dir != 0) {
+        sub->unk12 = speed;
+        sub->unk8.unk2 = (s16)speed >> 5;
+    } else {
+        sub->unk12 = -speed;
+        sub->unk8.unk2 = (s16)(-speed) >> 5;
+    }
+move:
+    if (func_80072A00(arg0) == 0) {
+        sub->unk12 = 0;
+        sub->unk8.unk2 = 0;
+        if (++sub->unk1A >= 0x42) {
+            func_801C5CE0(arg0, NULL, 0);
+        }
+    } else {
+        sub->unk1A = 0;
+        func_8004CC30(arg0->unk38->unk8, (u8 *)(((Elem801C5F00 *)arg0 - D_801D0B68) + 0x3000), &arg0->unk10, 0x64, 0x1F40, 0x2710, abs(sub->unk8.unk2));
+    }
+}
 
 void func_801C6020(Obj801C52F0 *arg0) {
     s32 unused[36];
