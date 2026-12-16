@@ -261,6 +261,8 @@ typedef struct Part801C7D98 {
 /* @externs */
 extern Sub801C52C0 D_801CAB88;
 void func_801CAB3C(Obj8007618C *arg0);
+Sub801C5550 *func_80072120(s32 arg0);
+void func_801C52F0();
 extern Elem801C5418 D_8019FAB8[];
 extern s16 D_801A26C0;
 extern s16 D_801A26C2;
@@ -291,6 +293,7 @@ u16 func_80073904(void);
 extern Sub8004DE88 D_80039C78;
 extern Elem801C7254 D_80198B08[];
 void func_800759A4(Obj8007618C *arg0, s32 arg1, Sub8004DE88 *arg2);
+void func_80075A90(Obj8007618C *arg0, s32 arg1, Sub8004DE88 *arg2);
 void func_80075B08(Obj8007618C *arg0, s32 arg1, Elem801C7254 *arg2);
 void func_80075FC0(Obj801C95A8 *arg0);
 s32 func_8004F024(Sub8007618C *arg0, Sub8004DE88 *arg1);
