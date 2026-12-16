@@ -237,12 +237,29 @@ struct Elem800736AC;
 
 typedef struct Sub80078CFC {
     void (*unk0)(void);
-    u8 _pad4[0xC];
+    void (*unk4)(void);
+    u8 _pad8[0x8];
     void (*unk10)(Obj80078CFC *);
     u8 _pad14[0xC];
     void (*unk20[0x20])(Obj80078CFC *);
     void (*unkA0[1])(struct Elem800736AC *);
 } Sub80078CFC;
+
+typedef struct Sub8004C340Vol {
+    u8 unk0;
+    u8 _pad1[0x4];
+} Sub8004C340Vol;
+
+typedef struct Obj8004C340 {
+    u8 unk0;
+    u8 _pad1[0x3];
+    Sub80078CFC *unk4;
+    u8 _pad8[0x4];
+    s32 unkC;
+    u16 unk10;
+    u16 unk12;
+    u16 unk14;
+} Obj8004C340;
 
 typedef struct Obj8007A108 {
     u8 _pad0[0x1];
@@ -2895,7 +2912,7 @@ extern s32 D_8019F524;
 extern s32 D_80041BA0;
 extern u8 D_80041BB8;
 extern u8 D_80041BBA;
-extern u8 D_80041BBB;
+extern Sub8004C340Vol D_80041BBB;
 extern u8 D_80041BBD;
 extern volatile u8 D_80041BC2;
 extern s8 D_80041BC8;
@@ -3060,7 +3077,7 @@ void func_8008238C();
 void func_800826FC();
 extern u16 D_8008EF4A;
 extern u16 D_800906CC[];
-extern u8 D_8019F518;
+extern Obj8004C340 D_8019F518;
 extern Elem800835A0 D_801AEB3C[0x100];
 extern Elem80085580 D_80090364[];
 void LoadAverageCol(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, u8 *arg4);
@@ -3119,7 +3136,7 @@ extern s16 D_80041B90;
 extern s16 D_80041B92;
 extern s16 D_80041B94;
 extern s16 D_80041B9A;
-extern s32 D_8008D924;
+extern volatile s32 D_8008D924;
 s32 SquareRoot0(s32 arg0);
 void func_8004DA1C(u8 arg0);
 void func_8008CA14(Sub8004DE88 *arg0, s32 arg1, char *arg2);
@@ -3786,11 +3803,14 @@ typedef struct Obj80079370 {
     s32 unk0;
     s32 unk4;
     s32 unk8;
-    u8 _padC[0x210];
+    u16 unkC;
+    u8 _padE[0x20E];
     s16 unk21C;
     s16 unk21E;
     s16 unk220;
-    u8 _pad222[0x7C];
+    u8 _pad222[0x32];
+    u8 unk254;
+    u8 _pad255[0x49];
     u16 unk29E;
     u8 _pad2A0[0x2];
     u16 unk2A2;
@@ -3981,5 +4001,34 @@ typedef struct Elem8008A464 {
 Obj800898A4 *func_800898A4(Sub8008399C *arg0, s32 *arg1, s32 *arg2, Sub8004DE88 *arg3, Sub8004DE88 *arg4, Sub8004DE88 *arg5, s32 arg6);
 s32 func_8008A464(s32 arg0, Sub8004DE88 *arg1);
 s32 func_8008A5CC(Sub8004DE88 *arg0, Sub8004DE88 *arg1);
+
+extern u8 D_801BCB40[];
+extern u8 D_801A26F8;
+extern s32 D_80048610;
+
+void InitHeap2(void *arg0, s32 arg1);
+void SsUtAllKeyOff(s32 arg0);
+void func_80057360(void);
+void func_8006DA78(void);
+void func_80073BC8(void);
+void func_80016E64(void);
+void func_8004F508(void);
+void func_800835A0(void);
+void func_8008A344(void);
+void func_800523DC(void);
+void func_80082C58(void);
+void func_8008D8DC(void);
+void func_80056C6C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, ...);
+void func_8002A4B0(s32 arg0);
+void func_8004C730(void);
+void func_80012298(void);
+void func_8008AB68(void);
+void func_80073104(void);
+void func_800736AC(void);
+void func_8008792C(void);
+void func_80083038(Sub8004CF7C *arg0);
+void func_80016D64(void);
+s32 VSync(s32 arg0);
+void func_8008AF2C(void);
 
 #endif /* FDAT202_H */
