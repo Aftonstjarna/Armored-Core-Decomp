@@ -3687,6 +3687,31 @@ typedef struct Obj80050490 {
     Obj8004F0B8 unk8;
 } Obj80050490;
 
+typedef struct Obj8005D784 {
+    Tag8005C910 tag;
+    Col8005C910 unk4;
+    s16 unk8;
+    s16 unkA;
+    s16 unkC;
+    s16 unkE;
+    s16 unk10;
+    s16 unk12;
+    s16 unk14;
+    s16 unk16;
+} Obj8005D784;
+
+typedef struct Obj8005D954 {
+    u16 unk0;
+    u16 unk2;
+    u8 unk4;
+    u8 unk5;
+    u8 unk6;
+    u8 unk7;
+} Obj8005D954;
+
+void func_8005D784(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s32 arg5, s32 arg6);
+void func_8005D954(Xy8005DEE4 *arg0, Obj8005D954 *arg1, s32 *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+
 extern s32 D_800AD958;
 s32 func_8004FE38(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5, s32 *arg6, s32 *arg7, s32 *arg8);
 u32 *func_80016190(s32 arg0);

@@ -3661,7 +3661,40 @@ void func_8005D5B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s32 *arg5,
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8005D784);
+void func_8005D784(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s32 arg5, s32 arg6) {
+    Obj8005D784 *p;
+    Mode8005DEE4 *mode;
+    u32 *ot;
+
+    p = (Obj8005D784 *)D_801ADCCC[0]->unk8;
+    ot = &D_801ADCD0.unk0[arg5];
+    D_801ADCCC[0]->unk8 += sizeof(Obj8005D784);
+    if (D_801ADCCC[0]->unk8 > D_801ADCCC[0]->unk4) {
+        return;
+    }
+    p->unk4.w = *arg4;
+    p->unk8 = p->unk10 = arg0;
+    p->unkC = p->unk14 = arg2;
+    p->unkA = p->unkE = arg1;
+    p->unk12 = p->unk16 = arg3;
+    p->tag.len = 5;
+    p->unk4.c.code = 0x28;
+    if (arg6 != -1) {
+        p->unk4.c.code = 0x2A;
+    }
+    p->tag.addr = *ot;
+    *ot = (*ot & 0xFF000000) | ((u32)p & 0xFFFFFF);
+    if (arg6 != -1) {
+        mode = (Mode8005DEE4 *)D_801ADCCC[0]->unk8;
+        D_801ADCCC[0]->unk8 += sizeof(Mode8005DEE4);
+        if (D_801ADCCC[0]->unk8 > D_801ADCCC[0]->unk4) {
+            return;
+        }
+        SetDrawMode(mode, 0, 0, (arg6 & 3) << 5, NULL);
+        mode->tag.addr = *ot;
+        *ot = (*ot & 0xFF000000) | ((u32)mode & 0xFFFFFF);
+    }
+}
 
 u8 *func_8005D928(u8 *arg0, u8 *arg1) {
     arg1[0] = *arg0++;
@@ -3670,7 +3703,40 @@ u8 *func_8005D928(u8 *arg0, u8 *arg1) {
     return arg0;
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8005D954);
+void func_8005D954(Xy8005DEE4 *arg0, Obj8005D954 *arg1, s32 *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    Gt48005E588 *p;
+    u32 *ot;
+
+    p = (Gt48005E588 *)D_801ADCCC[0]->unk8;
+    ot = &D_801ADCD0.unk0[arg3];
+    D_801ADCCC[0]->unk8 += sizeof(Gt48005E588);
+    if (D_801ADCCC[0]->unk8 > D_801ADCCC[0]->unk4) {
+        return;
+    }
+    p->unk4.w = *arg2;
+    p->unkE = arg1->unk0;
+    p->unk16 = arg1->unk2;
+    p->unk8.h.x = arg0->x;
+    p->unk8.h.y = arg0->y;
+    p->unk10.h.x = arg0->x + arg5;
+    p->unk10.h.y = arg0->y;
+    p->unk18.h.x = arg0->x;
+    p->unk18.h.y = arg0->y + arg6;
+    p->unk20.h.x = arg0->x + arg5;
+    p->unk20.h.y = arg0->y + arg6;
+    p->unkC = arg1->unk4;
+    p->unkD = arg1->unk5;
+    p->unk14 = arg1->unk4 + arg1->unk6;
+    p->unk15 = arg1->unk5;
+    p->unk1C = arg1->unk4;
+    p->unk1D = arg1->unk5 + arg1->unk7;
+    p->unk24 = arg1->unk4 + arg1->unk6;
+    p->unk25 = arg1->unk5 + arg1->unk7;
+    p->tag.len = 9;
+    p->unk4.c.code = arg4 | 0x2C;
+    p->tag.addr = *ot;
+    *ot = (*ot & 0xFF000000) | ((u32)p & 0xFFFFFF);
+}
 
 INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8005DAFC);
 
