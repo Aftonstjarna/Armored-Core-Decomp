@@ -100,7 +100,24 @@ void func_801C5A0C(Obj801C53A0 *arg0, u8 arg1) {
     func_8007732C(arg0, 0, 0, 0, &obj->unkCC, func_801C5848);
 }
 
-INCLUDE_ASM("asm/USA/fdat022/nonmatchings/fdat022", func_801C5B10);
+s32 func_801C5B10(Obj801C53A0 *arg0) {
+    Obj801C50C8 *obj;
+    Buf801C50C8 buf;
+    Sub801C6C1C vec;
+
+    obj = (Obj801C50C8 *)arg0;
+    if (func_800745D0(obj, &vec, 1, 1, 1, 1) != 0 &&
+        func_80073C2C(obj->unk48, &vec, obj->unk10.unk2, 0, 0, obj->unk36,
+                      10000, -600, 200, -512, 512, &buf) != 0 &&
+        (buf.unk16 & 2)) {
+        obj->unk76.unk0 = buf.unk18;
+        obj->unk76.unk2 = -buf.unk1A;
+        obj->unk76.unk4 = 0;
+        return 1;
+    }
+    obj->unk76.unk0 = obj->unk76.unk2 = obj->unk76.unk4 = 0;
+    return 0;
+}
 
 void func_801C5C00(Obj801C53A0 *arg0) {
     arg0->unk148 = 0;
@@ -140,7 +157,29 @@ void func_801C5C00(Obj801C53A0 *arg0) {
     arg0->unk3E--;
 }
 
-INCLUDE_ASM("asm/USA/fdat022/nonmatchings/fdat022", func_801C5E40);
+s32 func_801C5E40(Obj801C53A0 *arg0, s32 arg1, ...) {
+    s32 dist;
+    s32 r;
+
+    dist = func_80073714(arg0, 0x7FFFFFFF);
+    switch (arg1) {
+    case 0x8100:
+        return 0;
+    case 5:
+        return 0;
+    case 0:
+        if (dist > 5000) {
+            func_800759A4((s32)arg0, 1, &D_80039C78);
+        } else {
+            r = func_80014DFC(4, D_801C7530, 1);
+            if (r != 0) {
+                func_800759A4((s32)arg0, D_801C7534[r], &D_80039C78);
+            }
+        }
+        break;
+    }
+    return 0;
+}
 
 void func_801C5EF8(Obj801C53A0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (arg0->unk160 == 0) {
@@ -406,7 +445,18 @@ void func_801C6BA4(Obj801C6360 *arg0) {
     task->unk0 = func_801C6B90;
 }
 
-INCLUDE_ASM("asm/USA/fdat022/nonmatchings/fdat022", func_801C6BE0);
+void func_801C6BE0(Obj801C6BE0 *arg0) {
+    Sub801C6C1C min;
+    Sub801C6C1C max;
+
+    min.unk0 = arg0->unk0.unk0 + (arg0->unk22 << 8);
+    min.unk2 = arg0->unk0.unk2 + (arg0->unk23 << 8);
+    min.unk4 = arg0->unk0.unk4 + (arg0->unk24 << 8);
+    max.unk0 = arg0->unk0.unk0 + (arg0->unk25 << 8);
+    max.unk2 = arg0->unk0.unk2 + (arg0->unk26 << 8);
+    max.unk4 = arg0->unk0.unk4 + (arg0->unk27 << 8);
+    func_8004D610(&min, &max, arg0->unk28, arg0->unk2A, arg0->unk2B, arg0->unk2C, arg0->unk2D, arg0->unk2E);
+}
 
 void func_801C6CC0(Obj801C6360 *arg0) {
     Sub801C6360 *task;
