@@ -3916,4 +3916,63 @@ extern u8 D_800B8BB4[];
 extern u8 D_800B8C2C[][0xC];
 extern u8 D_800B8C50[][0xC];
 
+typedef struct Sub80067CF0 {
+    u8 unk0;
+    u8 _pad1[0x43];
+} Sub80067CF0;
+
+typedef struct Elem80067CF0 {
+    Sub80067CF0 unk0[16];
+    u8 _pad440[0x44C];
+} Elem80067CF0;
+
+typedef struct Blk80067CF0_C {
+    u8 unk0[0xC];
+} Blk80067CF0_C;
+
+typedef struct Blk80067CF0_60 {
+    u32 unk0[0x18];
+} Blk80067CF0_60;
+
+typedef struct Blk80067CF0_30 {
+    u8 unk0[0x30];
+} Blk80067CF0_30;
+
+typedef struct Blk80067CF0_38 {
+    u32 unk0[0xE];
+} Blk80067CF0_38;
+
+typedef struct Blk80067CF0_40 {
+    u32 unk0[0x10];
+} Blk80067CF0_40;
+
+typedef struct Obj80067CF0 {
+    u8 _pad0[0x200];
+    s32 unk200;
+    u8 _pad204[0x2C];
+    Blk80067CF0_C unk230;
+    u8 unk23C;
+    u8 unk23D;
+    s16 unk23E;
+    s32 unk240;
+    Blk8005B2CC unk244;
+    Blk80067CF0_60 unk268;
+    Blk80067CF0_30 unk2C8;
+    Blk800AAC20 unk2F8;
+    Blk800AAC20 unk398;
+    u8 unk438[0x800];
+    u8 unkC38[0x20];
+    Obj80086654 unkC58;
+    Blk80067CF0_38 unkCD0;
+    Blk80067CF0_40 unkD08;
+    Elem800AD198 unkD48;
+    Obj800960C0 unkD4F;
+} Obj80067CF0;
+
+extern Elem80067CF0 D_801EFB2C[];
+extern u32 D_8004B700[];
+extern u32 D_8004B714[];
+extern Rect8004FDF4 D_800B7618;
+extern Rect8004FDF4 D_800B7620;
+
 #endif /* FDAT201_H */

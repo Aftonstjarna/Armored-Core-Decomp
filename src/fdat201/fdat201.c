@@ -3619,7 +3619,86 @@ s32 func_80066F68(u8 *arg0) {
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80066F90);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80067CF0);
+u8 func_80067CF0(u8 arg0, s16 arg1) {
+    char path[0x20];
+    char suffix[0x10];
+    Obj80067CF0 *buf;
+    s32 fd;
+    s32 nread;
+    u8 retry;
+    u8 outer;
+
+    buf = (Obj80067CF0 *)func_80050FC4(0xE80);
+    if (func_800684A0(arg0) != 0) {
+        func_80051078((u32 *)buf);
+        return;
+    }
+    suffix[0] = D_801EFB2C[arg0].unk0[arg1].unk0;
+    suffix[1] = '\0';
+    if (arg0 == 0) {
+        __builtin_memcpy(path, D_8004B700, 18);
+    } else {
+        __builtin_memcpy(path, D_8004B714, 18);
+    }
+    strcat(path, suffix);
+    retry = 0;
+    outer = 0;
+    do {
+        while ((fd = open(path, 0x10001)) == -1) {
+            if (++retry >= 3) {
+                func_80051078((u32 *)buf);
+                return 0;
+            }
+            func_80029B90(-1);
+        }
+        retry = 0;
+        do {
+            nread = func_80029B70(fd, (u8 *)buf, 0xE80);
+            if (nread == 0xE80) {
+                break;
+            }
+        } while (++retry < 3);
+        func_80029B90(fd);
+        if (nread != 0xE80) {
+            func_80051078((u32 *)buf);
+            return 0;
+        }
+        if (func_80066F68((u8 *)&buf->unk230) == buf->unk200) {
+            break;
+        }
+        if (++outer >= 3) {
+            func_80051078((u32 *)buf);
+            return 0;
+        }
+    } while (1);
+    *(Blk80067CF0_C *)D_80031A58 = buf->unk230;
+    *(Blk80067CF0_60 *)D_800485A0 = buf->unk268;
+    *(Blk80067CF0_30 *)D_80031A64 = buf->unk2C8;
+    D_80039CA2 = buf->unk23C;
+    D_80039CA3 = buf->unk23D;
+    D_80031A94 = buf->unk2F8;
+    D_80031B34 = buf->unk398;
+    D_80039CA4 = buf->unk240;
+    *(Blk8005B2CC *)D_80031BD4 = buf->unk244;
+    D_80039CA0 = buf->unk23E;
+    D_80041B10 = buf->unkC58;
+    *(Blk80067CF0_38 *)&D_80048630 = buf->unkCD0;
+    *(Blk80067CF0_40 *)&D_80049E70 = buf->unkD08;
+    *(Elem800AD198 *)&D_80039D20 = buf->unkD48;
+    D_80049EC8 = buf->unkD4F;
+    LoadImage(&D_800B7618, buf->unk438);
+    LoadImage(&D_800B7620, buf->unkC38);
+    DrawSync(0);
+    func_800AE838();
+    func_8008C3DC();
+    func_80086EC8();
+    func_800866A8();
+    func_8009646C();
+    func_80096178();
+    D_80039CB0 = 1;
+    func_80051078((u32 *)buf);
+    return 1;
+}
 
 void func_80068458(void) {
     StartCARD();
