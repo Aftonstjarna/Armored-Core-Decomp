@@ -1751,6 +1751,21 @@ typedef struct Scr8005A364 {
     s32 unk14;
 } Scr8005A364;
 
+typedef struct Scr8005A57C {
+    s32 unk0;
+    u8 *unk4;
+    u8 *unk8;
+    u8 _padC[0xC];
+    Hdr800574D8 unk18;
+    Model80067EBC *unk1C;
+    u8 *unk20;
+    s32 unk24;
+    Sub8008C95C *unk28;
+    s32 unk2C;
+    s32 unk30;
+    Word80057A00 unk34;
+} Scr8005A57C;
+
 typedef struct Elem8005C904 {
     s32 unk0;
     s32 unk4;
@@ -3508,7 +3523,7 @@ extern u8 *D_801A5F20;
 void func_8001604C(Obj80015E48 *arg0, s32 arg1);
 void func_80053848(u16 arg0, Obj80053908 *arg1);
 void func_80056958(void);
-void func_8005A57C(s32 arg0, s32 arg1);
+void func_8005A57C(u16 arg0, s32 arg1);
 void MulMatrix2(Sub8006F234 *m0, Sub8006F234 *m1);
 void func_80062974(Elem800730DC *arg0, s32 arg1);
 void func_80062B04(void);
