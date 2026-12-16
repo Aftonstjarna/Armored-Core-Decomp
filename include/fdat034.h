@@ -180,7 +180,8 @@ typedef struct Obj8007A19C {
 typedef struct Sub801C5798 {
     u8 unk0;
     u8 unk1;
-    u8 _pad2[0x2];
+    u8 unk2;
+    u8 _pad3;
     u8 unk4;
     u8 _pad5;
     u16 unk6;
@@ -220,7 +221,9 @@ typedef struct Obj801C52C0_fdat000 {
     struct Mdl801C96FC *unk60;
     Sub801C5798 unk64;
     Sub8004DE88 unkCC;
-    u8 _padD4[0x2C];
+    u8 _padD4[0x2A];
+    u8 unkFE;
+    u8 _padFF;
     u8 unk100;
     u8 _pad101[0x7];
     Elem801C52C0 *unk108;
@@ -251,10 +254,17 @@ typedef struct Sub801C5634 {
     u8 unk6;
     u8 _pad7[0x2];
     u8 unk9;
-    u8 _padA[0x23];
+    u8 _padA[0x22];
+    u8 unk2C;
     u8 unk2D;
     u8 _pad2E[0xA];
     u16 unk38;
+    u8 _pad3A[0x2];
+    u8 unk3C[0xA];
+    u8 unk46;
+    u8 unk47;
+    u8 _pad48[0x2];
+    u8 unk4A;
 } Sub801C5634;
 
 typedef struct Elem801C6C5C {
@@ -266,13 +276,25 @@ typedef struct Elem801C6C5C {
 } Elem801C6C5C;
 
 typedef struct Elem801C8BB8 {
-    u8 _pad0[0x28];
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+    u8 _pad8[0x6];
+    s16 unkE;
+    u8 _pad10[0x18];
     union {
         u16 half;
         u8 bytes[2];
     } unk28;
-    u8 _pad2A[0xA];
+    u8 unk2A;
+    u8 _pad2B[0x9];
 } Elem801C8BB8;
+
+typedef struct Elem8019880E {
+    s16 unk0;
+    u8 _pad2[0x16];
+} Elem8019880E;
 
 typedef struct Task801C6D58 {
     void (*unk0)();
@@ -323,7 +345,7 @@ typedef struct Obj801C95A8 {
     Sub8004DE88 unkCC;
     u8 _padD4[0x34];
     Elem801C52C0 *unk108;
-    u8 _pad10C[0x29];
+    u8 unk10C[0x29];
     u8 unk135;
     u8 _pad136[0x12];
     u16 unk148;
@@ -607,5 +629,8 @@ s32 func_8004E06C(Sub8004DE88 *arg0, Sub8004DE88 *arg1, u16 arg2, u16 arg3, s32 
 s32 func_80074800(Obj801C52C0_fdat000 *arg0, Sub8004DE88 *arg1, Sub8004DE88 *arg2, s32 arg3);
 s32 func_800749A0(Obj801C52C0_fdat000 *arg0, Sub8004DE88 *arg1, Sub8004DE88 *arg2, Sub8004DE88 *arg3);
 void func_8004DFF8(Sub801C5798 *arg0, s32 arg1, Sub8004DE88 *arg2);
+void func_801C7BFC(Obj801C95A8 *arg0, Sub801C5634 *arg1, u8 *arg2);
+void func_8007A0E4(Obj801C95A8 *arg0);
+extern Elem8019880E D_8019880E[];
 
 #endif /* FDAT034_H */
