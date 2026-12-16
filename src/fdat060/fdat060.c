@@ -137,7 +137,39 @@ void func_801C5FF8(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/USA/fdat060/nonmatchings/fdat060", func_801C605C);
 
-INCLUDE_ASM("asm/USA/fdat060/nonmatchings/fdat060", func_801C627C);
+void func_801C627C(Obj801C4F4C *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4) {
+    Sub8004DE88 vec;
+    s32 anim;
+
+    if (arg0->unk160 == 0) {
+        func_80075418(arg0, arg1, arg4, 0x28, 0x100);
+        arg0->unk3C = 0;
+        arg0->unk36 |= 0x10;
+    }
+    if (arg1[4] != 0) {
+        switch (((func_80075798(arg0, arg1, arg2, arg3, 0xCCC, &vec) - 0x200) & 0xFFF) >> 10) {
+        case 0:
+            anim = 0x16;
+            break;
+        case 1:
+            anim = 0x18;
+            break;
+        case 2:
+            anim = 0x17;
+            break;
+        case 3:
+            anim = 0x19;
+            break;
+        }
+        arg0->unk3C = 0xB;
+        arg0->unk64.unk0 = 0xFF;
+        arg0->unk36 |= 0x10;
+        vec.unk0 <<= 6;
+        vec.unk2 <<= 6;
+        vec.unk4 <<= 6;
+        func_8007790C((Obj801C95B8 *)arg0, anim, 1, 0x400, &vec, func_80075750(arg0, arg1[4]), D_800764C4);
+    }
+}
 
 void func_801C640C(Obj801C4F4C *arg0) {
     arg0->unk50 = func_801C591C;
@@ -217,7 +249,28 @@ void func_801C67E8(Obj801C4F4C *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat060/nonmatchings/fdat060", func_801C68F8);
+s32 func_801C68F8(Obj801C4F4C *arg0, s32 arg1, ...) {
+    Sub8004DE88 vec;
+    Buf801C5D08 buf;
+    s32 dist;
+
+    dist = func_80073714(arg0, 0x7FFFFFFF);
+    switch (arg1) {
+    case 0x8100:
+        return 0;
+    case 5:
+        return 0;
+    case 0:
+        func_80073C2C(arg0->unk48, &vec, arg0->unk10.unk2, 0, 0, arg0->unk36, 3000, -600, 600, -1600, 1600, &buf);
+        if (dist < 2500) {
+            func_800759A4(arg0, D_801CC404[func_80014DFC(3, D_801CC400, 1)], &D_80039C78);
+        } else if (dist > 3000) {
+            func_800759A4(arg0, D_801CC40C[func_80014DFC(3, D_801CC408, 1)], &D_80039C78);
+        }
+        break;
+    }
+    return 0;
+}
 
 void func_801C6A2C(Obj801C4F4C *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (arg0->unk160 == 0) {

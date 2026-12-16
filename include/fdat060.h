@@ -386,7 +386,7 @@ s32 rand(void);
 extern u8 D_801CC3BC[];
 extern u8 D_801CC3E0[];
 void func_801C6688(Obj801C4F4C *arg0, u8 arg1);
-void func_801C68F8();
+s32 func_801C68F8(Obj801C4F4C *arg0, s32 arg1, ...);
 void func_801C67E8(Obj801C4F4C *arg0);
 void func_801C6A2C();
 void func_80078598(Obj801C4F4C *arg0);
@@ -464,5 +464,13 @@ s32 func_8006D45C(Obj801C4F4C *arg0);
 void func_8008A0B0(u8 arg0, u8 arg1, u16 arg2, u8 arg3, s32 arg4);
 s32 func_801C8270(Elem801C89A4 *arg0, s32 arg1);
 s32 func_801C8340(Elem801C89A4 *arg0, s32 arg1, s32 arg2);
+s32 func_80075798(Obj801C4F4C *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, Sub8004DE88 *arg5);
+s32 func_80075750(Obj801C4F4C *arg0, u8 arg1);
+s32 func_80073714(Obj801C4F4C *arg0, s32 arg1);
+s32 func_80014DFC(s32 arg0, u8 *arg1, s32 arg2);
+extern u8 D_801CC400[];
+extern u8 D_801CC404[];
+extern u8 D_801CC408[];
+extern u8 D_801CC40C[];
 
 #endif /* FDAT060_H */
