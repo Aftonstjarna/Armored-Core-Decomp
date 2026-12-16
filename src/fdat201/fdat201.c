@@ -5687,7 +5687,86 @@ void func_80073D20(void) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80073DDC);
+void func_80073DDC(void) {
+    s16 i;
+    s16 j;
+    s16 k;
+    u16 rHi;
+    u16 gHi;
+    u16 bHi;
+    u16 rLo;
+    u16 gLo;
+    u16 bLo;
+    u16 rStep;
+    u16 gStep;
+    u16 bStep;
+    u16 color;
+
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 4; j++) {
+            if ((u8)D_80031A64[i][j].unk0 >= 0x20) {
+                rHi = 0x1F00;
+                rLo = ((u8)D_80031A64[i][j].unk0 - 0x1E) << 8;
+            } else {
+                rHi = (u8)D_80031A64[i][j].unk0 << 8;
+                rLo = 0x100;
+            }
+            if ((u8)D_80031A64[i][j].unk1 >= 0x20) {
+                gHi = 0x1F00;
+                gLo = ((u8)D_80031A64[i][j].unk1 - 0x1E) << 8;
+            } else {
+                gHi = (u8)D_80031A64[i][j].unk1 << 8;
+                gLo = 0x100;
+            }
+            if ((u8)D_80031A64[i][j].unk2 >= 0x20) {
+                bHi = 0x1F00;
+                bLo = ((u8)D_80031A64[i][j].unk2 - 0x1E) << 8;
+            } else {
+                bHi = (u8)D_80031A64[i][j].unk2 << 8;
+                bLo = 0x100;
+            }
+            if (rLo > 0x1F00) {
+                rLo = 0x1F00;
+            }
+            if (gLo > 0x1F00) {
+                gLo = 0x1F00;
+            }
+            if (bLo > 0x1F00) {
+                bLo = 0x1F00;
+            }
+            if (rHi == 0) {
+                rHi = 1;
+            }
+            if (gHi == 0) {
+                gHi = 1;
+            }
+            if (bHi == 0) {
+                bHi = 1;
+            }
+            rStep = (rHi - rLo) / 32;
+            gStep = (gHi - gLo) / 32;
+            bStep = (bHi - bLo) / 32;
+            for (k = 0; k < 0x40; k += 2) {
+                color = (((bHi >> 8) & 0x1F) << 10) | (((gHi >> 8) & 0x1F) << 5) | ((rHi >> 8) & 0x1F);
+                D_8017E620[i][j * 0x40 + k + 1] = color;
+                D_8017E620[i][j * 0x40 + k] = color;
+                rHi -= rStep;
+                gHi -= gStep;
+                bHi -= bStep;
+                if (rHi < rLo) {
+                    rHi = rLo;
+                }
+                if (gHi < gLo) {
+                    gHi = gLo;
+                }
+                if (bHi < bLo) {
+                    bHi = bLo;
+                }
+            }
+        }
+        LoadImage(&D_800B859C[i], D_8017E620[i]);
+    }
+}
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800740AC);
 
@@ -14283,7 +14362,68 @@ s32 func_800B4370(u8 *arg0) {
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800B4398);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800B498C);
+s32 func_800B498C(u8 arg0, s16 arg1) {
+    char path[0x20];
+    char suffix[0x10];
+    Obj800B498C *buf;
+    Elem800B498C *elem;
+    s32 fd;
+    s32 nread;
+    u8 retry;
+    u8 outer;
+
+    buf = (Obj800B498C *)func_80050FC4(0x3B00);
+    if (func_800684A0(arg0) != 0) {
+        func_80051078((u32 *)buf);
+        return;
+    }
+    suffix[0] = 'Z';
+    suffix[1] = '\0';
+    if (arg0 == 0) {
+        __builtin_memcpy(path, D_8004DBEC, 18);
+    } else {
+        __builtin_memcpy(path, D_8004DC00, 18);
+    }
+    strcat(path, suffix);
+    retry = 0;
+    outer = 0;
+    do {
+        while ((fd = open(path, 0x20001)) == -1) {
+            if (++retry >= 3) {
+                goto fail1;
+            }
+            func_80029B90(-1);
+        }
+        retry = 0;
+        do {
+            nread = func_80029B70(fd, (u8 *)buf, 0x3B00);
+            if (nread == 0x3B00) {
+                break;
+            }
+        } while (++retry < 3);
+        func_80029B90(fd);
+        if (nread != 0x3B00) {
+            goto fail1;
+        }
+        if (func_800B4370((u8 *)buf->unk204) == buf->unk200) {
+            goto ok;
+        }
+    } while (++outer < 3);
+    goto fail2;
+ok:
+    elem = &buf->unk204[arg1];
+    LoadImage(&D_800BE10C, elem->unk0);
+    LoadImage(&D_800BE104, elem->unk20);
+    DrawSync(0);
+    func_80051078((u32 *)buf);
+    return 1;
+fail1:
+    func_80051078((u32 *)buf);
+    return 0;
+fail2:
+    func_80051078((u32 *)buf);
+    return 0;
+}
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800B4BD4);
 
