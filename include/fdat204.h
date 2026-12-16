@@ -3638,6 +3638,7 @@ void func_8004D5C8(void);
 s32 func_800162A0(s32 arg0);
 void PutDispEnv(Sub80056434 *arg0);
 void PutDrawEnv(Elem80056434 *arg0);
+void DrawPrim(void *arg0);
 void DrawOTag(u32 *arg0);
 s32 GetRCnt(s32 arg0);
 void func_8006BAD8(u8 *arg0);
