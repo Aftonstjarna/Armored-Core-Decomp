@@ -543,7 +543,18 @@ void func_801C674C(Obj801C6360 *arg0) {
     arg0->unk14->unk8 = func_80014D78(arg0->unk28);
 }
 
-INCLUDE_ASM("asm/USA/fdat024/nonmatchings/fdat024", func_801C67A0);
+void func_801C67A0(Obj801C67A0 *arg0) {
+    Sub801C6C1C vec1;
+    Sub801C6C1C vec2;
+
+    vec1.unk0 = arg0->unk0 + (arg0->unk22 << 8);
+    vec1.unk2 = arg0->unk2 + (arg0->unk23 << 8);
+    vec1.unk4 = arg0->unk4 + (arg0->unk24 << 8);
+    vec2.unk0 = arg0->unk0 + (arg0->unk25 << 8);
+    vec2.unk2 = arg0->unk2 + (arg0->unk26 << 8);
+    vec2.unk4 = arg0->unk4 + (arg0->unk27 << 8);
+    func_8004D610(&vec1, &vec2, arg0->unk28, arg0->unk2A, arg0->unk2B, arg0->unk2C, arg0->unk2D, arg0->unk2E);
+}
 
 void func_801C6880(Obj801C6360 *arg0) {
     Sub801C6360 *task;
