@@ -3686,7 +3686,7 @@ typedef struct Obj80088840 {
 
 extern Sub80084288 D_8008C2B4;
 Elem8006CD74 *func_800701D4(Sub8004DE88 *arg0, s32 arg1, s32 arg2, Sub8004DE88 *arg3, Sub8004DE88 *arg4, s32 arg5, s32 arg6);
-void func_80088E54(s32 arg0, Sub8004DE88 *arg1);
+s32 func_80088E54(s32 arg0, Sub8004DE88 *arg1);
 
 typedef struct Vec8004CB3C {
     s32 unk0;
@@ -4001,5 +4001,46 @@ typedef struct Obj800864C4 {
     s16 unkBE;
     s16 unkC0;
 } Obj800864C4;
+
+typedef struct Obj80088300 {
+    Obj8004F0B8 unk0;
+    u8 _pad8[0xA];
+    s16 unk12;
+    void (*unk14)(Obj8008800C *);
+    Sub80082384 unk18;
+    Obj8004F0B8 unk1E;
+    u8 _pad26[0xA];
+    u32 unk30;
+    u32 unk34;
+} Obj80088300;
+
+typedef struct Sub80088E54 {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+    s32 unk8;
+    u32 unkC;
+} Sub80088E54;
+
+typedef struct Vtbl80088E54 {
+    void (*unk0)();
+    s32 (*unk4)();
+} Vtbl80088E54;
+
+typedef struct Obj80088E54 {
+    u8 _pad0[0x16];
+    s16 unk16;
+    u8 _pad18[0x14];
+    Vtbl80088E54 *unk2C;
+} Obj80088E54;
+
+typedef struct Elem80088E54 {
+    Sub80088E54 *unk0;
+    Obj80088E54 *unk4;
+    u8 _pad8[0x14];
+} Elem80088E54;
+
+void func_8001380C(Sub8004DE88 *arg0, Sub8004DE88 *arg1, s32 arg2);
 
 #endif /* FDAT204_H */

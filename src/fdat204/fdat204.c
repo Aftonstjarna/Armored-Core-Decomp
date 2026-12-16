@@ -11919,7 +11919,28 @@ void func_800881B4(Obj8008800C *arg0) {
     arg0->unkE = func_8006D990(arg0->unkE, arg0);
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_80088300);
+Obj80088300 *func_80088300(Sub80082384 *arg0, u32 *arg1, u32 *arg2, Obj8004F0B8 *arg3, Obj8004F0B8 *arg4, Obj8004F0B8 *arg5, s32 arg6) {
+    Obj80088300 *obj;
+    s32 flag;
+
+    obj = (Obj80088300 *)func_80088928(1);
+    if (obj == (Obj80088300 *)&D_8008A7A4) {
+        return obj;
+    }
+    func_800841C0((Obj80085394 *)obj, 0, (s32)arg3, -1);
+    flag = (rand() >> 10) >= 30;
+    func_80084248((Obj80084248 *)obj, flag + 0x39, 0, arg5);
+    if (flag != 0) {
+        func_8004CECC(0x33, arg3, 0x5A, 0x12C);
+    }
+    obj->unk18 = *arg0;
+    obj->unk30 = *arg1;
+    obj->unk34 = *arg2;
+    obj->unk1E = *arg4;
+    obj->unk12 = arg6;
+    obj->unk14 = func_800881B4;
+    return obj;
+}
 
 void func_80088444(Obj8008800C *arg0) {
     arg0->unk0 += arg0->unk24.unk0;
@@ -12084,7 +12105,41 @@ void func_80088DA0(Obj80088DA0 *arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_80088E54);
+s32 func_80088E54(s32 arg0, Sub8004DE88 *arg1) {
+    Sub8004DE88 sp10;
+    Elem80088E54 *p;
+    Obj80088E54 *prev;
+    Obj80088E54 *obj;
+    Sub80088E54 *surf;
+    s32 handled;
+    s32 ret;
+
+    ret = 0;
+    prev = NULL;
+    for (p = (Elem80088E54 *)D_801EC494; p->unk0 != NULL; p++) {
+        obj = p->unk4;
+        if (obj != prev) {
+            handled = 0;
+        }
+        if (handled == 0) {
+            surf = p->unk0;
+            if ((surf->unkC & 7) == 2 || (surf->unkC & 7) == 3) {
+                func_8001380C(arg1, &sp10, -obj->unk16 & 3);
+                if (surf->unk2 * sp10.unk0 + surf->unk6 * sp10.unk4 <= 0xDDAFFF) {
+                    continue;
+                }
+            }
+            if (obj->unk2C != NULL && obj->unk2C->unk4 != NULL) {
+                handled = obj->unk2C->unk4(obj, arg0, p);
+            } else {
+                handled = 0;
+            }
+            ret |= handled;
+            prev = obj;
+        }
+    }
+    return ret;
+}
 
 void func_80088FBC(Sub8004DE88 *arg0, Sub8004DE88 *arg1) {
     Sub8004DE88 sp20;
