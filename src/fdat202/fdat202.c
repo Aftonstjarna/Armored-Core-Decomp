@@ -4063,7 +4063,59 @@ INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80060800);
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80060B54);
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_800610A4);
+void func_800610A4(Sub8007BA2C *arg0, s32 *arg1, s32 arg2, s32 arg3, s32 arg4) {
+    Line800610A4 *p3;
+    Line8005EF38 *p2;
+    Mode8005EF38 *mode;
+    Sub8008C95C *ot;
+    s32 n;
+    s32 semi;
+
+    n = arg2 >> 1;
+    ot = (Sub8008C95C *)(D_801A5F28.unk0 + arg3);
+    semi = (arg4 != -1) << 1;
+    for (n--; n != -1; n--) {
+        p3 = (Line800610A4 *)D_801A5F24[0]->unk8;
+        D_801A5F24[0]->unk8 += sizeof(Line800610A4);
+        if ((u32)D_801A5F24[0]->unk8 > (u32)D_801A5F24[0]->unk4) {
+            return;
+        }
+        p3->unk4.w = *arg1;
+        p3->unk8 = ((s32 *)arg0)[0];
+        p3->unkC = ((s32 *)arg0)[1];
+        p3->unk10 = ((s32 *)arg0)[2];
+        arg0 += 2;
+        p3->tag.unk0_24 = 5;
+        p3->unk4.b[3] = 0x48 | semi;
+        p3->unk14 = 0x55555555;
+        p3->tag.unk0_0 = ot->unk0_0;
+        ot->unk0_0 = (u32)p3;
+    }
+    if (arg2 & 1) {
+        p2 = (Line8005EF38 *)D_801A5F24[0]->unk8;
+        D_801A5F24[0]->unk8 += sizeof(Line8005EF38);
+        if ((u32)D_801A5F24[0]->unk8 > (u32)D_801A5F24[0]->unk4) {
+            return;
+        }
+        p2->unk4.w = *arg1;
+        p2->unk8 = ((s32 *)arg0)[0];
+        p2->unkC = ((s32 *)arg0)[1];
+        p2->tag.unk0_24 = 3;
+        p2->unk4.b[3] = 0x40 | semi;
+        p2->tag.unk0_0 = ot->unk0_0;
+        ot->unk0_0 = (u32)p2;
+    }
+    if (arg4 != -1) {
+        mode = (Mode8005EF38 *)D_801A5F24[0]->unk8;
+        D_801A5F24[0]->unk8 += sizeof(Mode8005EF38);
+        if ((u32)D_801A5F24[0]->unk8 > (u32)D_801A5F24[0]->unk4) {
+            return;
+        }
+        SetDrawMode(mode, 0, 0, (arg4 & 3) << 5, NULL);
+        mode->tag.unk0_0 = ot->unk0_0;
+        ot->unk0_0 = (u32)mode;
+    }
+}
 
 void func_8006131C(void) {
     Sub8004DE88 v;
@@ -6170,7 +6222,48 @@ void func_80069A5C(Obj80069A5C *arg0, s32 arg1) {
     func_80069A5C(child, arg1);
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80069F04);
+void func_80069F04(Ent80067EBC *arg0) {
+    Scr80069F04 *scr = (Scr80069F04 *)0x1F800000;
+    u8 *vtx;
+    Poly80069F04 *p;
+    Elem8005A364 *v0;
+    Elem8005A364 *v1;
+    Elem8005A364 *v2;
+
+    scr->unk7C.unk48 = (Vtx80069A5C *)&scr->unk34[0];
+    scr->unk7C.unk4C = (Vtx80069A5C *)&scr->unk34[1];
+    scr->unk7C.unk50 = (Vtx80069A5C *)&scr->unk34[2];
+    scr->unk360 = scr->unk364 = 0;
+    vtx = (u8 *)D_801A6A48;
+    while (arg0->unk0 != NULL) {
+        p = (Poly80069F04 *)arg0->unk0;
+        v0 = (Elem8005A364 *)(vtx + p->unkE);
+        v1 = (Elem8005A364 *)(vtx + p->unk10);
+        v2 = (Elem8005A364 *)(vtx + p->unk12);
+        gte_ldv0(scr->unk358 + p->unkC);
+        gte_ldrgb(&scr->unk390);
+        gte_nccs();
+        scr->unk34[0].unk10 = v0->unk0;
+        scr->unk34[1].unk10 = v1->unk0;
+        scr->unk34[2].unk10 = v2->unk0;
+        scr->unk34[0].unk14 = v0->unk4;
+        scr->unk34[1].unk14 = v1->unk4;
+        scr->unk34[2].unk14 = v2->unk4;
+        scr->unk34[0].unk0 = *(Sub8004DE88 *)(scr->unk35C + (p->unkE >> 1));
+        scr->unk34[1].unk0 = *(Sub8004DE88 *)(scr->unk35C + (p->unk10 >> 1));
+        scr->unk34[2].unk0 = *(Sub8004DE88 *)(scr->unk35C + (p->unk12 >> 1));
+        scr->unk34[0].unk8 = p->unk0.w;
+        scr->unk34[1].unk8 = p->unk4.w;
+        scr->unk34[2].unk8 = p->unk8;
+        scr->unk362 = p->unk0.h.hi;
+        scr->unk366 = p->unk4.h.hi;
+        gte_strgb(&scr->unk2C);
+        scr->unk390.unk3 = (((Ent80069F04 *)arg0)->unk7 & 2) | 0x24;
+        scr->unk370 = &scr->unk36C[((Ent80069F04 *)arg0)->unk4 * 4];
+        func_80069A5C(&scr->unk7C, ((Ent80069F04 *)arg0)->unk6);
+        arg0++;
+    }
+}
 
 void func_8006A13C(Obj8006A13C *arg0, s32 arg1) {
     Prim8006A13C *prim;

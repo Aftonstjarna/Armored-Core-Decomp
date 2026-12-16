@@ -1959,6 +1959,64 @@ typedef struct Scr80069A5C {
     Cv80067EBC unk390;
 } Scr80069A5C;
 
+typedef struct Poly80069F04 {
+    union {
+        u32 w;
+        struct {
+            u16 lo;
+            u16 hi;
+        } h;
+    } unk0;
+    union {
+        u32 w;
+        struct {
+            u16 lo;
+            u16 hi;
+        } h;
+    } unk4;
+    u32 unk8;
+    u16 unkC;
+    u16 unkE;
+    u16 unk10;
+    u16 unk12;
+} Poly80069F04;
+
+typedef struct Vtx80069F04 {
+    Sub8004DE88 unk0;
+    u32 unk8;
+    u32 unkC;
+    s32 unk10;
+    s32 unk14;
+} Vtx80069F04;
+
+typedef struct Ent80069F04 {
+    Poly80069F04 *unk0;
+    s8 unk4;
+    u8 unk5;
+    u8 unk6;
+    u8 unk7;
+} Ent80069F04;
+
+typedef struct Scr80069F04 {
+    u8 _pad0[0x2C];
+    Col80069A5C unk2C;
+    u8 _pad30[0x4];
+    Vtx80069F04 unk34[3];
+    Obj80069A5C unk7C;
+    u8 _padD4[0x284];
+    u8 *unk358;
+    u8 *unk35C;
+    u16 unk360;
+    u16 unk362;
+    u16 unk364;
+    u16 unk366;
+    u8 _pad368[0x4];
+    Tag80069A5C *unk36C;
+    Tag80069A5C *unk370;
+    u8 _pad374[0x1C];
+    Cv80067EBC unk390;
+} Scr80069F04;
+
 typedef struct Obj80068D18 {
     u32 *unk0;
     u8 _pad4[0xB1C];
@@ -2059,6 +2117,15 @@ typedef struct Line8005EF38 {
     s32 unk8;
     s32 unkC;
 } Line8005EF38;
+
+typedef struct Line800610A4 {
+    Sub8008C95C tag;
+    Word80057A00 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+} Line800610A4;
 
 typedef struct Line8004FF48 {
     Sub8008C95C tag;
