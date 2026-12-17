@@ -307,10 +307,22 @@ typedef union Un801C80E4 {
 } Un801C80E4;
 
 typedef struct Elem801C8818 {
-    u8 _pad0[0x28];
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+    u8 _pad8[0x6];
+    s16 unkE;
+    u8 _pad10[0x18];
     Un801C80E4 unk28;
-    u8 _pad2A[0xA];
+    u8 unk2A;
+    u8 _pad2B[0x9];
 } Elem801C8818;
+
+typedef struct Elem801C82C4 {
+    s16 unk0;
+    u8 _pad2[0x16];
+} Elem801C82C4;
 
 typedef struct Task801C6D58 {
     void (*unk0)();
@@ -559,6 +571,7 @@ void func_801C5C5C(Obj801C4E64 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_801C5E5C();
 extern Sub801C50B0 D_80039C78;
 extern Elem801C8818 D_80198B08[];
+extern Elem801C82C4 D_8019880E[];
 void func_800759A4(Obj801C4E64 *arg0, s32 arg1, Sub801C50B0 *arg2);
 void func_80075B08(Obj801C4E64 *arg0, s32 arg1, Elem801C8818 *arg2);
 s32 func_80075FC0(Obj801CAB6C *arg0);
