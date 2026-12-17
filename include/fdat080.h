@@ -277,8 +277,15 @@ typedef struct Elem801C5FD0 {
     u8 _pad4[0x3C];
 } Elem801C5FD0;
 
+typedef union Un801C80E4 {
+    u16 h;
+    u8 b[2];
+} Un801C80E4;
+
 typedef struct Elem801C8818 {
-    u8 _pad0[0x34];
+    u8 _pad0[0x28];
+    Un801C80E4 unk28;
+    u8 _pad2A[0xA];
 } Elem801C8818;
 
 typedef struct Task801C6D58 {
