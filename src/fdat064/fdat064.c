@@ -322,7 +322,32 @@ void func_801C6340(Elem801C5EA8 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat064/nonmatchings/fdat064", func_801C6414);
+void func_801C6414(Obj801C6414 *arg0) {
+    s32 unused[36];
+    Sub801C5EA8 *sub;
+    s32 dx;
+    s32 dy;
+    s32 dz;
+
+    sub = (Sub801C5EA8 *)func_80072120(0x1A);
+    arg0->unk2C = sub;
+    sub->unk0 = func_801C6340;
+    sub->unk4 = func_801C5F14;
+    sub->unk11 = 0;
+    sub->unk10 = 0;
+    sub->unk22 = arg0->unk10;
+    sub->unk12 = (u32)arg0->unk38->unk2 / arg0->unk38->unk0;
+    sub->unk13 = (u32)arg0->unk38->unk4 / arg0->unk38->unk0;
+    dx = arg0->unk20 - arg0->unk18;
+    dy = arg0->unk22 - arg0->unk1A;
+    dz = arg0->unk24 - arg0->unk1C;
+    if (dx < dz) {
+        dx = dz;
+    }
+    sub->unk16 = dx;
+    sub->unk18 = dy;
+    func_800131D0(&sub->unk1A, sub->unk12, arg0->unk38->unk2);
+}
 
 INCLUDE_ASM("asm/USA/fdat064/nonmatchings/fdat064", func_801C6520);
 
@@ -365,7 +390,37 @@ void func_801C6874(Obj801C52C0 *arg0) {
     arg0->unk2C->unk0 = func_801C67B4;
 }
 
-INCLUDE_ASM("asm/USA/fdat064/nonmatchings/fdat064", func_801C68C8);
+void func_801C68C8(Obj801C68C8 *arg0) {
+    Sub801C68C8 *sub;
+    Elem8019FAB8 *elem;
+    Sub8019FAB8 *actor;
+    s32 count;
+
+    sub = arg0->unk38;
+    elem = &D_8019FAB8.unk0[sub->unk2];
+    count = sub->unk3;
+    do {
+        if (elem->unkA != -1) {
+            if (elem->unk0 == 1) {
+                actor = &D_8019FAB8.unk2C00[elem->unk1];
+                if (sub->unk0 == 1 && actor->unk40 == 0xFF) {
+                    return;
+                }
+                if (actor->unk160 >= sub->unk0 - 1) {
+                    return;
+                }
+            } else if (elem->unk0 != 3) {
+                return;
+            }
+        }
+        elem++;
+        count--;
+    } while (count != 0);
+    arg0->unk2C = NULL;
+    if (func_8006D45C(arg0) != 0) {
+        func_8008A0B0(sub->unk4, sub->unk5, sub->unk6, sub->unk8, sub->unk9);
+    }
+}
 
 void func_801C69F0(Obj801C4FA0 *arg0) {
     Sub801C6778 *task;
