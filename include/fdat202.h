@@ -3210,7 +3210,6 @@ extern Elem8007BA2C D_80041024[8];
 extern u16 D_800411C0;
 void func_8007EF94(Obj8007618C *arg0, s32 arg1);
 void func_8008080C();
-void func_8007DB98();
 void func_80080D00(void);
 void func_800813D8(Obj8007618C *arg0, s32 arg1);
 s32 func_8008238C(Obj8007618C *arg0, s32 arg1, ...);
@@ -4657,5 +4656,7 @@ extern u32 D_801A5DD8[];
 s32 func_80073C2C(Obj8007618C *arg0, Sub8004DE88 *arg1, s16 arg2, s16 arg3, s32 arg4, s32 arg5, s32 arg6, s16 arg7, s16 arg8, s16 arg9, s16 arg10, Obj80073C2C *arg11);
 s32 func_80073F38(Sub8004DE88 *arg0, s16 arg1, s16 arg2, u16 arg3, s32 arg4, s32 arg5, s16 arg6, s16 arg7, s16 arg8, s16 arg9, Elem80073F38 *arg10);
 void func_80075BC0(Obj8007618C *arg0, Sub8004DE88 *arg1);
+extern s16 D_800411F0[];
+void func_8007DB98(Obj8007618C *arg0, Sub80075798 *arg1, Sub8004DE88 *arg2, Sub8004DE88 *arg3, s32 arg4);
 
 #endif /* FDAT202_H */

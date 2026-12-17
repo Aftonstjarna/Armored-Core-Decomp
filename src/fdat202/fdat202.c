@@ -13022,7 +13022,80 @@ tail:
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8007DB98);
+void func_8007DB98(Obj8007618C *arg0, Sub80075798 *arg1, Sub8004DE88 *arg2, Sub8004DE88 *arg3, s32 arg4) {
+    Sub8004DE88 sp20;
+    s32 dir;
+    s32 anim;
+
+    if (D_8019F524 & 0x400) {
+        if (arg0->unk160 != 0) {
+            arg0->unk160 += arg4;
+        }
+    } else {
+        D_800411F0[0] = 0x28;
+        if (arg0->unk160 == 0 && arg0->unk40 != 0xFE) {
+            func_80075418(arg0, (u8 *)arg1, arg4, 0x28, 0x100);
+        }
+    }
+    if (arg1->unk4 != 0) {
+        arg0->unk148 = 0;
+        arg0->unk15C = 0;
+        dir = func_80075798(arg0, arg1, arg2, arg3, 0xCCC, &sp20);
+        sp20.unk0 <<= 6;
+        sp20.unk2 <<= 6;
+        sp20.unk4 <<= 6;
+        if (arg0->unk3C == 0x22) {
+            arg0->unkCC = sp20;
+            func_80077170(arg0, D_80040FBA, 1, &arg0->unkCC, func_80079EF4);
+            return;
+        }
+        dir = ((dir - 0x200) & 0xFFF) >> 10;
+        if (arg0->unk3D == 0xC0 || sp20.unk2 < -0x1D) {
+            switch (dir) {
+                case 0:
+                    anim = 0x29;
+                    break;
+                case 1:
+                    anim = 0x2B;
+                    break;
+                case 2:
+                    anim = 0x2A;
+                    break;
+                case 3:
+                    anim = 0x2C;
+                    break;
+            }
+            arg0->unk3C = 0x81;
+            arg0->unk36 |= 0x10;
+            arg0->unkCC.unk0 += sp20.unk0;
+            arg0->unkCC.unk2 += sp20.unk2 >> 1;
+            arg0->unkCC.unk4 += sp20.unk4;
+            func_800778B8(arg0, anim, 0x400, &arg0->unkCC, func_80075750((Obj80075750 *)arg0, arg1->unk4), func_8007B548);
+        } else {
+            switch (dir) {
+                case 0:
+                    anim = 0x25;
+                    break;
+                case 1:
+                    anim = 0x27;
+                    break;
+                case 2:
+                    anim = 0x26;
+                    break;
+                case 3:
+                    anim = 0x28;
+                    break;
+            }
+            arg0->unk3C = 0x80;
+            arg0->unk64.unk0 = 0xFF;
+            arg0->unk36 |= 0x10;
+            sp20.unk0 = arg0->unkCC.unk0 + sp20.unk0;
+            sp20.unk2 = arg0->unkCC.unk2 + sp20.unk2;
+            sp20.unk4 = arg0->unkCC.unk4 + sp20.unk4;
+            func_8007790C(arg0, anim, 1, 0x400, &sp20, func_80075750((Obj80075750 *)arg0, arg1->unk4), func_8007B868);
+        }
+    }
+}
 
 void func_8007DF08(void) {
     Elem8007DF08 *e;
