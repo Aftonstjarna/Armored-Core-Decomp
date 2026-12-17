@@ -4160,4 +4160,40 @@ typedef struct Obj800AA710 {
 
 void func_800AAB98(Obj8004DEB0 *arg0);
 
+typedef struct Sub80084AE4 {
+    Obj8004DEB0 *unk0;
+    void (*unk4)();
+    Obj80056EF4 *unk8;
+    Obj80056EF4 *unkC;
+    u8 _pad10[0x34];
+    s32 unk44;
+    u8 unk48;
+    u8 unk49;
+    u8 unk4A;
+    u8 unk4B;
+    u8 unk4C;
+    u8 unk4D;
+    u8 unk4E;
+    u8 unk4F;
+    u8 unk50;
+} Sub80084AE4;
+
+typedef struct Obj80084AE4 {
+    u8 _pad0[0x1];
+    u8 unk1;
+    u8 _pad2[0x72];
+    void (*unk74)();
+    u8 _pad78[0x4];
+    Sub80084AE4 unk7C;
+} Obj80084AE4;
+
+typedef struct Sub80084AE4_S32 {
+    s32 unk0;
+} Sub80084AE4_S32;
+
+extern u8 D_800B8A5C[];
+extern u8 D_800B8A64[];
+extern u32 *D_801F3704;
+extern s32 D_801BC4AC;
+
 #endif /* FDAT201_H */

@@ -9850,7 +9850,159 @@ void func_80084A8C(s32 arg0) {
     func_8005CB94(D_800B8A30[(u8)func_80084364(arg0)], 4, 4, 0xA);
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80084AE4);
+void func_80084AE4(Obj8004DEB0 *arg0) {
+    Obj80084AE4 *obj;
+    Sub80084AE4 *sub;
+    u32 **bufp;
+    u16 mask;
+    s16 i;
+    s32 idx;
+    u16 bit;
+    u8 slots;
+
+    obj = (Obj80084AE4 *)arg0;
+    func_800845F8((Obj800845F8 *)obj);
+    sub = &obj->unk7C;
+    if (obj->unk7C.unk4B != 0 && func_800517C8() == 0) {
+        obj->unk7C.unk4B = 0;
+        func_800788C8(0xD, obj->unk7C.unk4C);
+        obj->unk7C.unk44 = func_80085258(obj->unk7C.unk4D);
+        obj->unk7C.unk4D = 0xFF;
+    } else if (sub->unk4E != 0 && func_800517C8() == 0) {
+        sub->unk4C = (sub->unk4C == 1) ? 2 : 1;
+        func_80050AF4(sub->unk4C, sub->unk4F);
+        func_80051450(0x11, sub->unk50);
+        sub->unk4E = 0;
+        sub->unk4B = 1;
+    }
+    if (sub->unk4A != func_80084290()) {
+        sub->unk8->unk2 = 1;
+    } else {
+        sub->unk8->unk2 = 0;
+    }
+    if (func_80084314(sub->unk4A) >= 5) {
+        sub->unkC->unk2 = 1;
+    } else {
+        sub->unkC->unk2 = 0;
+    }
+    if (D_801A2550.unk18 & 0x1000) {
+        D_801A2550.unk0 |= 0x1000;
+        if (D_801A2574 != 0) {
+            D_801A2550.unk4 = 6 / D_801A2574;
+            if (!(D_801A2550.unk1C & 0x1000)) {
+                D_801A2550.unk6 = 12 / D_801A2574;
+            }
+        } else {
+            D_801A2550.unk4 = 6;
+            if (!(D_801A2550.unk1C & 0x1000)) {
+                D_801A2550.unk6 = 12;
+            }
+        }
+        SsUtKeyOn(D_801A2318, 0, 1, 0x3C, 0, 0x7F, 0x7F);
+        if (sub->unk48 != 0) {
+            sub->unk48--;
+            func_80084670((Obj80084670 *)obj);
+        } else if (sub->unk4A != func_80084290()) {
+            sub->unk4A = func_8008423C(sub->unk4A);
+            func_80084670((Obj80084670 *)obj);
+        }
+    } else if (D_801A2550.unk18 & 0x4000) {
+        D_801A2550.unk0 |= 0x4000;
+        if (D_801A2574 != 0) {
+            D_801A2550.unk4 = 6 / D_801A2574;
+            if (!(D_801A2550.unk1C & 0x4000)) {
+                D_801A2550.unk6 = 12 / D_801A2574;
+            }
+        } else {
+            D_801A2550.unk4 = 6;
+            if (!(D_801A2550.unk1C & 0x4000)) {
+                D_801A2550.unk6 = 12;
+            }
+        }
+        SsUtKeyOn(D_801A2318, 0, 1, 0x3C, 0, 0x7F, 0x7F);
+        if (sub->unk48 != sub->unk49 - 1) {
+            if (sub->unk48 == 4) {
+                if (func_80084314(sub->unk4A) >= 5) {
+                    sub->unk4A = func_800841E8(sub->unk4A);
+                    func_80084670((Obj80084670 *)obj);
+                }
+            } else {
+                sub->unk48++;
+                func_80084670((Obj80084670 *)obj);
+            }
+        }
+    } else if (D_801A2550.unk18 & 0x40) {
+        idx = func_80084364((s32)obj);
+        D_801A2550.unk0 |= 0x40;
+        bit = 1 << idx;
+        if ((u16)D_80039CA0 & bit) {
+            D_80039CA0 &= ~bit;
+            SsUtKeyOn(D_801A2318, 0, 0xB, 0x3C, 0, 0x7F, 0x7F);
+            func_80084884((Obj80084670 *)obj);
+        } else {
+            mask = D_80039CA0;
+            slots = D_800B9470[D_80031A58[0]].unk12;
+            for (i = 0; i < 11; i++) {
+                if (mask & 1) {
+                    slots -= D_800BB140[i].unk4;
+                }
+                mask >>= 1;
+            }
+            if (slots < D_800BB140[(u8)idx].unk4) {
+                func_8005DED8((Obj8004DEB0 *)obj, func_80084AE4, (u8 *)"Not enough open slots.>", 0xC);
+                obj->unk74 = func_800507FC;
+                return;
+            }
+            D_80039CA0 |= bit;
+            SsUtKeyOn(D_801A2318, 0, 0xA, 0x3C, 0, 0x7F, 0x7F);
+            func_80084884((Obj80084670 *)obj);
+        }
+    } else if (D_801A2550.unk18 & 0x20) {
+        D_801A2550.unk0 |= 0x20;
+        SsUtKeyOn(D_801A2318, 0, 0, 0x3C, 0, 0x7F, 0x7F);
+        sub->unk8->unk1 = 1;
+        sub->unkC->unk1 = 1;
+        if (func_800517C8() != 0) {
+            func_80051628();
+        }
+        while (func_800517C8() != 0) {
+        }
+        MoveImage(D_800B8A5C, 0x180, 0x100);
+        MoveImage(D_800B8A64, 0x140, 0x1E2);
+        DrawSync(0);
+        func_800506EC(4);
+        func_8005015C(3)->unk1 = 1;
+        func_800506EC(6);
+        func_8005015C(5)->unk1 = 1;
+        func_800506EC(8);
+        func_8005015C(7)->unk1 = 1;
+        func_800506EC(0xA);
+        func_8005015C(9)->unk1 = 1;
+        bufp = &D_801F3704;
+        if (*bufp != NULL) {
+            func_80051078(*bufp);
+            *bufp = NULL;
+            D_801BC4AC = 0;
+        }
+        if (D_801F36D4 != NULL) {
+            func_80051078(D_801F36D4);
+            D_801F36D4 = NULL;
+            D_801BC47C = 0;
+        }
+        if (D_801F36D8 != NULL) {
+            func_80051078(D_801F36D8);
+            D_801F36D8 = NULL;
+            D_801BC480 = 0;
+        }
+        func_8005C2D0(0x10, 0x40, 0x90, 0x78, 3);
+        func_8005C2D0(0xA8, 0x22, 0x80, 0x78, 5);
+        func_8005C2D0(0xA8, 0x9E, 0x80, 0x28, 7);
+        func_8005C2D0(0x10, 0xCA, 0x120, 0x18, 9);
+        ((Sub80084AE4_S32 *)&D_801A2574)->unk0 = 2;
+        sub->unk0->unk74 = sub->unk4;
+        obj->unk1 = 1;
+    }
+}
 
 void func_800851FC(Obj8004DEB0 *arg0) {
     if (func_80050078(func_8005C2D0) == &D_801BC4F8) {
