@@ -25,7 +25,20 @@ void func_801B8490(Obj801B82DC *arg0) {
 
 INCLUDE_ASM("asm/USA/fdat184/nonmatchings/fdat184", func_801B84CC);
 
-INCLUDE_ASM("asm/USA/fdat184/nonmatchings/fdat184", func_801B8618);
+void func_801B8618(Obj801B8618 *arg0) {
+    SVECTOR box[2];
+
+    box[0].vx = arg0->unk0 + (arg0->unk22 << 8);
+    box[1].vx = arg0->unk0 + (arg0->unk25 << 8);
+    box[0].vy = arg0->unk2 + (arg0->unk23 << 8);
+    box[1].vy = arg0->unk2 + (arg0->unk26 << 8);
+    box[0].vz = arg0->unk4 + (arg0->unk24 << 8);
+    box[1].vz = arg0->unk4 + (arg0->unk27 << 8);
+    if (D_8019B492 != 0xFFFF) {
+        func_801B84CC(D_80039D30, box, arg0->unk28);
+        func_801B84CC(D_80039D34, box, arg0->unk28);
+    }
+}
 
 void func_801B8708(Obj801B82DC *arg0) {
     Sub801C5550 *task;
