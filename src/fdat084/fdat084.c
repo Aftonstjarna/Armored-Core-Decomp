@@ -1,7 +1,22 @@
 #include "common.h"
 #include "fdat084.h"
 
-INCLUDE_ASM("asm/USA/fdat084/nonmatchings/fdat084", func_801C4D14);
+s32 func_801C4D14(Obj801C4E64 *arg0) {
+    Buf801C4D14 sp30;
+    Sub801C50B0 sp60;
+
+    if (func_800745D0(arg0, &sp60, 0, 10, 1, 0) != 0) {
+        if (func_80073C2C(arg0->unk48, &sp60, arg0->unk12, 0, 0, arg0->unk36, 6000, -500, 500, -500, 500, &sp30) != 0 &&
+            (sp30.unk16 & 2)) {
+            arg0->unk64.unk12 = sp30.unk18;
+            arg0->unk64.unk14 = -sp30.unk1A;
+            arg0->unk64.unk16 = 0;
+            return 1;
+        }
+    }
+    arg0->unk64.unk12 = arg0->unk64.unk14 = arg0->unk64.unk16 = 0;
+    return 0;
+}
 
 void func_801C4DFC(Obj801C4C94 *arg0) {
     func_80075FC0(arg0);
@@ -84,7 +99,21 @@ INCLUDE_RODATA("asm/USA/fdat084/nonmatchings/fdat084", D_801C4B40);
 
 INCLUDE_ASM("asm/USA/fdat084/nonmatchings/fdat084", func_801C5158);
 
-INCLUDE_ASM("asm/USA/fdat084/nonmatchings/fdat084", func_801C525C);
+void func_801C525C(Obj801C4C94 *arg0, s32 arg1, s32 arg2) {
+    if (arg0->unk64.unk0 == 2 || arg0->unk64.unk0 == 5) {
+        func_800766E0(arg0, arg1, 1, 1, 0, 0, func_801C4F44);
+        arg0->unk72 = 0x100;
+    } else if (arg0->unk64.unk0 == arg2) {
+        if (func_8004EAD0(&arg0->unk64) != 0) {
+            func_800766E0(arg0, arg1, 1, 0, 0, 0, func_801C4F44);
+        } else {
+            func_800766E0(arg0, arg2, 1, 0, 0, 0, func_801C4F44);
+        }
+    } else if (func_801C5158(arg0) != 0) {
+        func_800766E0(arg0, arg2, 1, 0, 0, 0, func_801C4F44);
+        arg0->unk72 = 0x100;
+    }
+}
 
 void func_801C534C(s32 arg0, s32 arg1) {
     Sub801C50B0 vec;
@@ -143,9 +172,41 @@ void func_801C552C(Obj801C4E64 *arg0) {
 
 INCLUDE_ASM("asm/USA/fdat084/nonmatchings/fdat084", func_801C5584);
 
-INCLUDE_ASM("asm/USA/fdat084/nonmatchings/fdat084", func_801C56DC);
+void func_801C56DC(Obj801C4C94 *arg0, Sub801C56DC *arg1, s32 arg2, s32 arg3, s32 arg4) {
+    Sub801C50B0 sp20;
 
-INCLUDE_ASM("asm/USA/fdat084/nonmatchings/fdat084", func_801C57D4);
+    if (arg0->unk160 == 0) {
+        func_80075418(arg0, (s32)arg1, arg4, 0x28, 0x100);
+        arg0->unk36 |= 0x10;
+        arg0->unk3C = 0;
+    }
+    if (arg1->unk4 != 0) {
+        func_80075798(arg0, arg1, arg2, arg3, 0xCCC, &sp20);
+        arg0->unk3C = 3;
+        arg0->unk36 |= 0x10;
+        arg0->unk64.unk0 = 0xFF;
+        func_8007790C(arg0, 7, 1, 0x400, &sp20, func_80075750(arg0, arg1->unk4), D_800764C4);
+    }
+}
+
+void func_801C57D4(Obj801C4C94 *arg0) {
+    arg0->unk36 = 2;
+    arg0->unk50 = (void (*)(Obj801C4C94 *, u8))func_801C53B0;
+    arg0->unk54 = func_801C5584;
+    arg0->unk58 = func_801C552C;
+    arg0->unk5C = func_801C56DC;
+    arg0->unk64.unk0 = 0;
+    arg0->unk42 = 0;
+    arg0->unk164 *= 4;
+    arg0->unk44 = func_80073904();
+    if (arg0->unk54 != NULL) {
+        arg0->unk54(arg0, 0);
+    }
+    if (arg0->unk50 != NULL) {
+        arg0->unk50(arg0, arg0->unk41);
+    }
+    arg0->unk38 = 2;
+}
 
 void func_801C588C(Obj801C4C94 *arg0) {
     Sub801C50B0 vec;
