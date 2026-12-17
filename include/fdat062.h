@@ -392,5 +392,6 @@ void func_8004ECA8(Sub801C69F8 *arg0);
 s32 func_80014D78(s32 arg0);
 void func_801C63EC(Obj801C4F4C *arg0);
 void func_80075A90(Obj801C4F4C *arg0, s32 arg1, Sub8004DE88 *arg2);
+s32 func_801C9EC8(Obj801C4F4C *arg0, Sub8004DE88 *arg1);
 
 #endif /* FDAT062_H */
