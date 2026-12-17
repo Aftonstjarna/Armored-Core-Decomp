@@ -4447,18 +4447,23 @@ typedef struct Sub80084EE0Flags {
 } Sub80084EE0Flags;
 
 typedef struct Obj80085E98 {
-    u8 _pad0[0x6];
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
     s16 unk6;
-    u8 _pad8[0x8];
+    s32 unk8;
+    u8 _padC[0x2];
+    s16 unkE;
     s8 unk10;
-    u8 _pad11[0x3];
+    u8 _pad11[0x1];
+    s16 unk12;
     void (*unk14)(struct Obj80085E98 *);
     Sub8008399C unk18;
     s16 unk1E;
     Sub8004DE88 unk20;
     Sub8004DE88 unk28;
-    s32 unk30;
-    s32 unk34;
+    u32 unk30;
+    u32 unk34;
     s32 unk38;
     u8 _pad3C[0x7C];
     Sub8004DE88 unkB8;
