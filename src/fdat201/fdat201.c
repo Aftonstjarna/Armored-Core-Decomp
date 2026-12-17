@@ -11494,7 +11494,194 @@ void func_8008C3DC(void) {
     D_8019C090 = 0;
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8008C3EC);
+const Rect8004FDF4 D_8004CC18 = { 0x3C0, 0, 2, 0x18 };
+
+Obj8004DEB0 *func_8008C3EC(void) {
+    Rect8004FDF4 rect;
+    Obj8004DEB0 *obj;
+    s8 *base;
+    u8 i;
+
+    rect = D_8004CC18;
+    base = &D_8019C091;
+    *base = 0;
+    D_8019C0EA[0] = 0;
+    D_8019C092[0] = 0;
+    D_8019C093 = 0;
+    D_8019C0EE = 0;
+    D_8019C106 = 0;
+    i = 9;
+    do {
+        ((s16 *)(&D_8019C091 + 0x77))[i] = 0;
+        ((s16 *)(&D_8019C091 + 0x5F))[i] = 0;
+    } while (--i != 0xFF);
+
+    obj = func_800501BC(0);
+    obj->unk70 = func_8008C3EC;
+    obj->unk74 = func_8008CCA8;
+    obj->unk78 = func_8008DD48;
+    obj->unk2 = 0;
+    obj->unk3 = 0;
+    obj->unk6C = 0;
+    obj->unk5 = 0;
+    func_8005D71C();
+    func_80095094();
+
+    rect.x = 0x224;
+    rect.y = 0x18;
+    MoveImage((u8 *)&rect, 0x3C0, 0x20);
+    rect.x = 0x226;
+    rect.y = 0x18;
+    MoveImage((u8 *)&rect, 0x3C2, 0x20);
+    MoveImage((u8 *)&rect, 0x3C4, 0x20);
+    MoveImage((u8 *)&rect, 0x3C6, 0x20);
+    MoveImage((u8 *)&rect, 0x3C8, 0x20);
+    MoveImage((u8 *)&rect, 0x3CA, 0x20);
+    MoveImage((u8 *)&rect, 0x3CC, 0x20);
+    MoveImage((u8 *)&rect, 0x3CE, 0x20);
+    MoveImage((u8 *)&rect, 0x3D0, 0x20);
+    MoveImage((u8 *)&rect, 0x3D2, 0x20);
+    MoveImage((u8 *)&rect, 0x3D4, 0x20);
+    MoveImage((u8 *)&rect, 0x3D6, 0x20);
+    MoveImage((u8 *)&rect, 0x3D8, 0x20);
+    rect.x = 0x228;
+    rect.y = 0x18;
+    MoveImage((u8 *)&rect, 0x3DA, 0x20);
+
+    rect.x = 0x22A;
+    rect.y = 0x18;
+    MoveImage((u8 *)&rect, 0x3C0, 0x38);
+    rect.x = 0x22C;
+    rect.y = 0x18;
+    MoveImage((u8 *)&rect, 0x3C2, 0x38);
+    MoveImage((u8 *)&rect, 0x3C4, 0x38);
+    MoveImage((u8 *)&rect, 0x3C6, 0x38);
+    MoveImage((u8 *)&rect, 0x3C8, 0x38);
+    MoveImage((u8 *)&rect, 0x3CA, 0x38);
+    MoveImage((u8 *)&rect, 0x3CC, 0x38);
+    MoveImage((u8 *)&rect, 0x3CE, 0x38);
+    MoveImage((u8 *)&rect, 0x3D0, 0x38);
+    MoveImage((u8 *)&rect, 0x3D2, 0x38);
+    MoveImage((u8 *)&rect, 0x3D4, 0x38);
+    MoveImage((u8 *)&rect, 0x3D6, 0x38);
+    MoveImage((u8 *)&rect, 0x3D8, 0x38);
+    rect.x = 0x22E;
+    rect.y = 0x18;
+    MoveImage((u8 *)&rect, 0x3DA, 0x38);
+
+    rect.x = 0x224;
+    rect.y = 0x18;
+    MoveImage((u8 *)&rect, 0x3C0, 0x50);
+    rect.x = 0x226;
+    rect.y = 0x18;
+    MoveImage((u8 *)&rect, 0x3C2, 0x50);
+    MoveImage((u8 *)&rect, 0x3C4, 0x50);
+    MoveImage((u8 *)&rect, 0x3C6, 0x50);
+    MoveImage((u8 *)&rect, 0x3C8, 0x50);
+    MoveImage((u8 *)&rect, 0x3CA, 0x50);
+    MoveImage((u8 *)&rect, 0x3CC, 0x50);
+    MoveImage((u8 *)&rect, 0x3CE, 0x50);
+    MoveImage((u8 *)&rect, 0x3D0, 0x50);
+    MoveImage((u8 *)&rect, 0x3D2, 0x50);
+    MoveImage((u8 *)&rect, 0x3D4, 0x50);
+    MoveImage((u8 *)&rect, 0x3D6, 0x50);
+    MoveImage((u8 *)&rect, 0x3D8, 0x50);
+    MoveImage((u8 *)&rect, 0x3DA, 0x50);
+    MoveImage((u8 *)&rect, 0x3DC, 0x50);
+    MoveImage((u8 *)&rect, 0x3DE, 0x50);
+    MoveImage((u8 *)&rect, 0x3E0, 0x50);
+    rect.x = 0x228;
+    rect.y = 0x18;
+    MoveImage((u8 *)&rect, 0x3E2, 0x50);
+
+    rect.x = 0x22A;
+    rect.y = 0x18;
+    MoveImage((u8 *)&rect, 0x3C0, 0x68);
+    rect.x = 0x22C;
+    rect.y = 0x18;
+    MoveImage((u8 *)&rect, 0x3C2, 0x68);
+    MoveImage((u8 *)&rect, 0x3C4, 0x68);
+    MoveImage((u8 *)&rect, 0x3C6, 0x68);
+    MoveImage((u8 *)&rect, 0x3C8, 0x68);
+    MoveImage((u8 *)&rect, 0x3CA, 0x68);
+    MoveImage((u8 *)&rect, 0x3CC, 0x68);
+    MoveImage((u8 *)&rect, 0x3CE, 0x68);
+    MoveImage((u8 *)&rect, 0x3D0, 0x68);
+    MoveImage((u8 *)&rect, 0x3D2, 0x68);
+    MoveImage((u8 *)&rect, 0x3D4, 0x68);
+    MoveImage((u8 *)&rect, 0x3D6, 0x68);
+    MoveImage((u8 *)&rect, 0x3D8, 0x68);
+    MoveImage((u8 *)&rect, 0x3DA, 0x68);
+    MoveImage((u8 *)&rect, 0x3DC, 0x68);
+    MoveImage((u8 *)&rect, 0x3DE, 0x68);
+    MoveImage((u8 *)&rect, 0x3E0, 0x68);
+    rect.x = 0x22E;
+    rect.y = 0x18;
+    MoveImage((u8 *)&rect, 0x3E2, 0x68);
+
+    rect.x = 0x224;
+    rect.y = 0x18;
+    MoveImage((u8 *)&rect, 0x3C0, 0x80);
+    rect.x = 0x226;
+    rect.y = 0x18;
+    MoveImage((u8 *)&rect, 0x3C2, 0x80);
+    MoveImage((u8 *)&rect, 0x3C4, 0x80);
+    MoveImage((u8 *)&rect, 0x3C6, 0x80);
+    MoveImage((u8 *)&rect, 0x3C8, 0x80);
+    MoveImage((u8 *)&rect, 0x3CA, 0x80);
+    MoveImage((u8 *)&rect, 0x3CC, 0x80);
+    MoveImage((u8 *)&rect, 0x3CE, 0x80);
+    MoveImage((u8 *)&rect, 0x3D0, 0x80);
+    MoveImage((u8 *)&rect, 0x3D2, 0x80);
+    MoveImage((u8 *)&rect, 0x3D4, 0x80);
+    MoveImage((u8 *)&rect, 0x3D6, 0x80);
+    MoveImage((u8 *)&rect, 0x3D8, 0x80);
+    MoveImage((u8 *)&rect, 0x3DA, 0x80);
+    MoveImage((u8 *)&rect, 0x3DC, 0x80);
+    MoveImage((u8 *)&rect, 0x3DE, 0x80);
+    MoveImage((u8 *)&rect, 0x3E0, 0x80);
+    MoveImage((u8 *)&rect, 0x3E2, 0x80);
+    MoveImage((u8 *)&rect, 0x3E4, 0x80);
+    MoveImage((u8 *)&rect, 0x3E6, 0x80);
+    MoveImage((u8 *)&rect, 0x3E8, 0x80);
+    rect.x = 0x228;
+    rect.y = 0x18;
+    MoveImage((u8 *)&rect, 0x3EA, 0x80);
+
+    rect.x = 0x22A;
+    rect.y = 0x18;
+    MoveImage((u8 *)&rect, 0x3C0, 0x98);
+    rect.x = 0x22C;
+    rect.y = 0x18;
+    MoveImage((u8 *)&rect, 0x3C2, 0x98);
+    MoveImage((u8 *)&rect, 0x3C4, 0x98);
+    MoveImage((u8 *)&rect, 0x3C6, 0x98);
+    MoveImage((u8 *)&rect, 0x3C8, 0x98);
+    MoveImage((u8 *)&rect, 0x3CA, 0x98);
+    MoveImage((u8 *)&rect, 0x3CC, 0x98);
+    MoveImage((u8 *)&rect, 0x3CE, 0x98);
+    MoveImage((u8 *)&rect, 0x3D0, 0x98);
+    MoveImage((u8 *)&rect, 0x3D2, 0x98);
+    MoveImage((u8 *)&rect, 0x3D4, 0x98);
+    MoveImage((u8 *)&rect, 0x3D6, 0x98);
+    MoveImage((u8 *)&rect, 0x3D8, 0x98);
+    MoveImage((u8 *)&rect, 0x3DA, 0x98);
+    MoveImage((u8 *)&rect, 0x3DC, 0x98);
+    MoveImage((u8 *)&rect, 0x3DE, 0x98);
+    MoveImage((u8 *)&rect, 0x3E0, 0x98);
+    MoveImage((u8 *)&rect, 0x3E2, 0x98);
+    MoveImage((u8 *)&rect, 0x3E4, 0x98);
+    MoveImage((u8 *)&rect, 0x3E6, 0x98);
+    MoveImage((u8 *)&rect, 0x3E8, 0x98);
+    rect.x = 0x22E;
+    rect.y = 0x18;
+    MoveImage((u8 *)&rect, 0x3EA, 0x98);
+
+    DrawSync(0);
+    func_8005CC48();
+    D_801A2574 = 0;
+    return obj;
+}
 
 void func_8008CCA8(Obj8004DEB0 *arg0) {
     if (func_8005015C(3) == &D_801BC4F8) {
