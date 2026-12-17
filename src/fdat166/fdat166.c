@@ -1,7 +1,22 @@
 #include "common.h"
 #include "fdat166.h"
 
-INCLUDE_ASM("asm/USA/fdat166/nonmatchings/fdat166", func_801C8580);
+void func_801C8580(Obj80040FA0 *arg0, Sub801C86CC *arg1, s32 arg2) {
+    if (arg0->unk394->unk8 >= arg1->unk0.unk0 && arg0->unk394->unk8 <= arg1->unk8.unk0 &&
+        arg0->unk394->unkA >= arg1->unk0.unk2 && arg0->unk394->unkA <= arg1->unk8.unk2 &&
+        arg0->unk394->unkC >= arg1->unk0.unk4 && arg0->unk394->unkC <= arg1->unk8.unk4) {
+        arg0->unk10 |= 1 << arg2;
+    }
+
+    switch (arg2) {
+        case 1:
+            arg0->unk226 = *arg1;
+            break;
+        case 2:
+            arg0->unk236 = *arg1;
+            break;
+    }
+}
 
 void func_801C86CC(Obj801C86CC *arg0) {
     Sub801C86CC box;
