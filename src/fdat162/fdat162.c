@@ -114,9 +114,51 @@ s32 func_801C8798(Elem801C8580 *arg0, s32 arg1) {
     return 0;
 }
 
-INCLUDE_ASM("asm/USA/fdat162/nonmatchings/fdat162", func_801C8A58);
+void func_801C8A58(Elem801C8580 *arg0) {
+    u8 id;
 
-INCLUDE_ASM("asm/USA/fdat162/nonmatchings/fdat162", func_801C8B2C);
+    switch (func_801C8798(arg0, arg0->unk38->unk7)) {
+    case 1:
+        id = arg0->unk38->unk8;
+        if (id != 0) {
+            func_8004CDE8(id, (arg0 - D_801D4488) + 0x3000, &arg0->unk2C->unk22, 0x64, 0x1F40, 0x2710, 0);
+        }
+        break;
+    case 2:
+        id = arg0->unk38->unk9;
+        if (id != 0) {
+            func_8004CECC(id, &arg0->unk2C->unk22, 0x78, 0);
+        }
+        break;
+    }
+}
+
+void func_801C8B2C(Obj801C8B2C *arg0) {
+    s32 unused[0x24];
+    Sub801C8580 *task;
+    s32 dx;
+    s32 dy;
+    s32 dz;
+
+    task = (Sub801C8580 *)func_800712E0(0x1A);
+    arg0->unk2C = task;
+    task->unk0 = func_801C8A58;
+    task->unk4 = func_801C85D0;
+    task->unk11 = 0;
+    task->unk10 = 0;
+    task->unk22 = arg0->unk10;
+    task->unk12 = (u32)arg0->unk38->unk2 / arg0->unk38->unk0;
+    task->unk13 = (u32)arg0->unk38->unk4 / arg0->unk38->unk0;
+    dx = arg0->unk20 - arg0->unk18;
+    dy = arg0->unk22 - arg0->unk1A;
+    dz = arg0->unk24 - arg0->unk1C;
+    if (dx < dz) {
+        dx = dz;
+    }
+    task->unk16 = dx;
+    task->unk18 = dy;
+    func_800131D0(&task->unk1A, task->unk12, arg0->unk38->unk2);
+}
 
 void func_801C8C38(Elem801C8580 *arg0) {
     s32 idx;
