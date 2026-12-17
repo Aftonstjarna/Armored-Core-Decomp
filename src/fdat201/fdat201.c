@@ -10111,7 +10111,171 @@ void func_80086FD4(void) {
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80086FFC);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8008729C);
+Obj8004DEB0 *func_8008729C(void) {
+    Rect8004FDF4 rect = { 0x3C0, 0, 2, 0x18 };
+    s32 pad[1];
+    Obj8004DEB0 *obj;
+
+    if (D_8017F791 == 1) {
+        if ((D_801A2550.unk18 & 0xC) == 0xC) {
+            s8 *p = &D_801F3750.unk4;
+
+            if (*p == 1) {
+                *p = 0;
+            } else if (func_800867C4() == 0) {
+                *p = 1;
+            }
+        }
+        if ((D_801A2550.unk18 & 3) == 3) {
+            u8 *p = (u8 *)&D_801F3750.unk4;
+            u8 *q;
+            u8 *end;
+
+            *p = 0;
+            q = p + 0x73;
+            end = p + 0x33;
+            do {
+                *q |= 2;
+                q--;
+            } while (q != end);
+            D_80039D22 = 1;
+        }
+    }
+    {
+        Obj80088334 *alloc = (Obj80088334 *)func_80050FC4(0x6F0);
+        Obj80088334 **p = D_801F5094;
+
+        *p = alloc;
+        if (D_801F3751 >= 0) {
+            if (D_801F37C8 != 0) {
+                volatile u8 *flag = (volatile u8 *)p - 0x18CC;
+
+                do {
+                } while (*flag != 0);
+            }
+            func_80086FD4();
+            func_80086FFC();
+            {
+                s8 *p1 = &D_801F3751;
+                s32 v = *p1;
+
+                if (v != -1) {
+                    s32 first = D_801F37D4[0];
+
+                    D_801F37C9[0] = 0;
+                    if (v != first) {
+                        s32 target = v;
+
+                        p1 += 0x78;
+                    loop:
+                        if (*p1 < 0x40) {
+                            (*p1)++;
+                            if (target != D_801F37D4[*p1]) {
+                                goto loop;
+                            }
+                        }
+                    }
+                }
+            }
+            obj = func_800501BC(0);
+            obj->unk70 = func_8008729C;
+            obj->unk74 = func_800507FC;
+            obj->unk78 = func_8008878C;
+            func_80088DE4();
+        } else {
+            obj = func_800501BC(0);
+            obj->unk70 = func_8008729C;
+            obj->unk74 = func_80087AEC;
+            obj->unk78 = func_8008878C;
+        }
+    }
+    obj->unk2 = 0;
+    obj->unk3 = 0;
+    obj->unk6C = 0;
+    obj->unk5 = 0;
+    func_8008AF0C();
+    func_8005D71C();
+    rect.x = 0x224;
+    rect.y = 0x18;
+    MoveImage((u8 *)&rect, 0x3C0, 0x80);
+    rect.x = 0x226;
+    rect.y = 0x18;
+    MoveImage((u8 *)&rect, 0x3C2, 0x80);
+    MoveImage((u8 *)&rect, 0x3C4, 0x80);
+    MoveImage((u8 *)&rect, 0x3C6, 0x80);
+    MoveImage((u8 *)&rect, 0x3C8, 0x80);
+    MoveImage((u8 *)&rect, 0x3CA, 0x80);
+    MoveImage((u8 *)&rect, 0x3CC, 0x80);
+    MoveImage((u8 *)&rect, 0x3CE, 0x80);
+    MoveImage((u8 *)&rect, 0x3D0, 0x80);
+    MoveImage((u8 *)&rect, 0x3D2, 0x80);
+    MoveImage((u8 *)&rect, 0x3D4, 0x80);
+    MoveImage((u8 *)&rect, 0x3D6, 0x80);
+    MoveImage((u8 *)&rect, 0x3D8, 0x80);
+    MoveImage((u8 *)&rect, 0x3DA, 0x80);
+    MoveImage((u8 *)&rect, 0x3DC, 0x80);
+    MoveImage((u8 *)&rect, 0x3DE, 0x80);
+    MoveImage((u8 *)&rect, 0x3E0, 0x80);
+    MoveImage((u8 *)&rect, 0x3E2, 0x80);
+    MoveImage((u8 *)&rect, 0x3E4, 0x80);
+    MoveImage((u8 *)&rect, 0x3E6, 0x80);
+    MoveImage((u8 *)&rect, 0x3E8, 0x80);
+    MoveImage((u8 *)&rect, 0x3EA, 0x80);
+    MoveImage((u8 *)&rect, 0x3EC, 0x80);
+    MoveImage((u8 *)&rect, 0x3EE, 0x80);
+    MoveImage((u8 *)&rect, 0x3F0, 0x80);
+    MoveImage((u8 *)&rect, 0x3F2, 0x80);
+    MoveImage((u8 *)&rect, 0x3F4, 0x80);
+    MoveImage((u8 *)&rect, 0x3F6, 0x80);
+    MoveImage((u8 *)&rect, 0x3F8, 0x80);
+    MoveImage((u8 *)&rect, 0x3FA, 0x80);
+    MoveImage((u8 *)&rect, 0x3FC, 0x80);
+    rect.x = 0x228;
+    rect.y = 0x18;
+    MoveImage((u8 *)&rect, 0x3FE, 0x80);
+    rect.x = 0x22A;
+    rect.y = 0x18;
+    MoveImage((u8 *)&rect, 0x3C0, 0x98);
+    rect.x = 0x22C;
+    rect.y = 0x18;
+    MoveImage((u8 *)&rect, 0x3C2, 0x98);
+    MoveImage((u8 *)&rect, 0x3C4, 0x98);
+    MoveImage((u8 *)&rect, 0x3C6, 0x98);
+    MoveImage((u8 *)&rect, 0x3C8, 0x98);
+    MoveImage((u8 *)&rect, 0x3CA, 0x98);
+    MoveImage((u8 *)&rect, 0x3CC, 0x98);
+    MoveImage((u8 *)&rect, 0x3CE, 0x98);
+    MoveImage((u8 *)&rect, 0x3D0, 0x98);
+    MoveImage((u8 *)&rect, 0x3D2, 0x98);
+    MoveImage((u8 *)&rect, 0x3D4, 0x98);
+    MoveImage((u8 *)&rect, 0x3D6, 0x98);
+    MoveImage((u8 *)&rect, 0x3D8, 0x98);
+    MoveImage((u8 *)&rect, 0x3DA, 0x98);
+    MoveImage((u8 *)&rect, 0x3DC, 0x98);
+    MoveImage((u8 *)&rect, 0x3DE, 0x98);
+    MoveImage((u8 *)&rect, 0x3E0, 0x98);
+    MoveImage((u8 *)&rect, 0x3E2, 0x98);
+    MoveImage((u8 *)&rect, 0x3E4, 0x98);
+    MoveImage((u8 *)&rect, 0x3E6, 0x98);
+    MoveImage((u8 *)&rect, 0x3E8, 0x98);
+    MoveImage((u8 *)&rect, 0x3EA, 0x98);
+    MoveImage((u8 *)&rect, 0x3EC, 0x98);
+    MoveImage((u8 *)&rect, 0x3EE, 0x98);
+    MoveImage((u8 *)&rect, 0x3F0, 0x98);
+    MoveImage((u8 *)&rect, 0x3F2, 0x98);
+    MoveImage((u8 *)&rect, 0x3F4, 0x98);
+    MoveImage((u8 *)&rect, 0x3F6, 0x98);
+    MoveImage((u8 *)&rect, 0x3F8, 0x98);
+    MoveImage((u8 *)&rect, 0x3FA, 0x98);
+    MoveImage((u8 *)&rect, 0x3FC, 0x98);
+    rect.x = 0x22E;
+    rect.y = 0x18;
+    MoveImage((u8 *)&rect, 0x3FE, 0x98);
+    DrawSync(0);
+    func_8005CC48();
+    D_801A2574 = 2;
+    return obj;
+}
 
 void func_80087950(void) {
     Obj8004DEB0 *obj;

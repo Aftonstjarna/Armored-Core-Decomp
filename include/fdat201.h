@@ -3060,7 +3060,7 @@ extern u32 *D_800BE324;
 extern u32 *D_800BE34C;
 extern u32 *D_800BE354;
 extern s8 D_800B91A8;
-void func_8008729C();
+Obj8004DEB0 *func_8008729C(void);
 void func_80096944();
 void func_800B20A4();
 extern u8 D_80039CA9;
@@ -4123,5 +4123,9 @@ void SsSetSerialAttr(s16 arg0, s16 arg1, s16 arg2);
 void CdMix(u8 *arg0);
 extern s32 D_800B8B70;
 extern s32 D_800B8B74;
+
+extern u8 D_80039D22;
+void func_80087AEC(Obj8004DEB0 *arg0);
+void func_8008878C(void);
 
 #endif /* FDAT201_H */
