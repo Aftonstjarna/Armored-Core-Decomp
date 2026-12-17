@@ -4149,4 +4149,15 @@ void func_8008878C(void);
 void func_80096FFC(Obj8004DEB0 *arg0);
 void func_80097930(void);
 
+typedef struct Obj800AA710 {
+    u8 _pad0[0x74];
+    void (*unk74)();
+    u8 _pad78[0x7];
+    u8 unk7F;
+    u8 _pad80[0x1];
+    u8 unk81;
+} Obj800AA710;
+
+void func_800AAB98(Obj8004DEB0 *arg0);
+
 #endif /* FDAT201_H */

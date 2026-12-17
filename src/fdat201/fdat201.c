@@ -15195,7 +15195,73 @@ INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800AA520);
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800AA61C);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800AA710);
+void func_800AA710(Obj800AA710 *arg0) {
+    s16 i;
+
+    if (arg0->unk7F == 0) {
+        arg0->unk74 = func_800A9AFC;
+        return;
+    }
+    for (i = 0; i < 12; i++) {
+        D_80031A58[i] = D_80040830[0][i];
+    }
+    *(Elem800AD198 *)&D_80039D20 = D_80040E38[0];
+    D_80039CA0 = D_80039D1C[0];
+    func_8009C964(0);
+    if (arg0->unk81 != 0) {
+        func_800AAF20();
+        arg0->unk81 = 0;
+    }
+    if ((D_80040830[0][6] != 0xFF && D_80040830[0][6] >= 0x1F) ||
+        (D_80040830[0][7] != 0xFF && D_80040830[0][7] >= 0x1F)) {
+        Rect8004FDF4 rect1 = { 0x180, 0x100, 0x40, 0x40 };
+        Rect8004FDF4 rect2 = { 0x140, 0x1E2, 0x100, 1 };
+
+        MoveImage((u8 *)&rect1, 0x300, 0x1C0);
+        MoveImage((u8 *)&rect2, 0, 0x1ED);
+        MoveImage((u8 *)&rect2, 0, 0x1EE);
+        DrawSync(0);
+    }
+    for (i = 0; i < 12; i++) {
+        D_80031A58[i] = D_80040830[1][i];
+    }
+    *(Elem800AD198 *)&D_80039D20 = D_80040E38[1];
+    D_80039CA0 = D_80039D1C[1];
+    func_8009C964(1);
+    if (arg0->unk81 == 0) {
+        func_800AAF20();
+        arg0->unk81 = 1;
+    }
+    if ((D_80040830[1][6] != 0xFF && D_80040830[1][6] >= 0x1F) ||
+        (D_80040830[1][7] != 0xFF && D_80040830[1][7] >= 0x1F)) {
+        Rect8004FDF4 rect1 = { 0x180, 0x100, 0x40, 0x40 };
+        Rect8004FDF4 rect2 = { 0x140, 0x1E2, 0x100, 1 };
+
+        MoveImage((u8 *)&rect1, 0x300, 0x1C0);
+        MoveImage((u8 *)&rect2, 0, 0x1ED);
+        MoveImage((u8 *)&rect2, 0, 0x1EE);
+        DrawSync(0);
+    }
+    for (i = 0; i < 12; i++) {
+        D_80031A58[i] = D_80040830[0][i];
+    }
+    *(Elem800AD198 *)&D_80039D20 = D_80040E38[0];
+    D_80039CA2 = D_80039D28[0];
+    D_80039CA3 = D_80039D12[0];
+    D_80039CA0 = D_80039D1C[0];
+    func_800506EC(4);
+    func_8005015C(3)->unk1 = 1;
+    func_800506EC(6);
+    func_8005015C(5)->unk1 = 1;
+    func_800506EC(8);
+    func_8005015C(7)->unk1 = 1;
+    func_800506EC(2);
+    func_8005015C(1)->unk1 = 1;
+    func_8005C2D0(0x10, 0x28, 0x88, 0x60, 3);
+    func_8005C2D0(0xA0, 0x10, 0x98, 0x38, 5);
+    func_8005C2D0(0xB8, 0x60, 0x6C, 0x68, 7);
+    arg0->unk74 = func_800AAB98;
+}
 
 void func_800AAB98(Obj8004DEB0 *arg0) {
     if (func_80050078(func_8005C2D0) == &D_801BC4F8) {
