@@ -4563,5 +4563,9 @@ extern char D_8008D92E;
 extern s32 D_8004A394[];
 void func_80016678(s32 arg0, char *arg1);
 s32 func_800537FC(Obj80053908 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void MulMatrix0(Sub8006F234 *m0, Sub8006F234 *m1, Sub8006F234 *m2);
+void func_8005D0F0(u16 *arg0);
+u32 func_80067AB4(Sub8004DE88 *arg0, s32 arg1, s32 arg2);
+void func_800659EC(Obj80055A24 *arg0, Obj80053908 *arg1, s32 arg2, u32 arg3, u16 arg4, s32 arg5, s32 arg6);
 
 #endif /* FDAT202_H */
