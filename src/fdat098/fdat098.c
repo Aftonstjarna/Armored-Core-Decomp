@@ -353,7 +353,47 @@ void func_801C5F5C(Obj801C5F5C *arg0) {
 
 INCLUDE_ASM("asm/USA/fdat098/nonmatchings/fdat098", func_801C6068);
 
-INCLUDE_ASM("asm/USA/fdat098/nonmatchings/fdat098", func_801C62DC);
+s32 func_801C62DC(Obj801C64BC *arg0, s32 arg1, s32 arg2, ...) {
+    Sub8004DE88 pos;
+    Sub801C62DC sp20;
+    Sub801C64BC *sub;
+    s32 hp;
+
+    if (arg1 == 0x8000) {
+        sub = arg0->unk38;
+        hp = sub->unkC;
+        if (hp == 0xFFFF) {
+            return 0;
+        }
+        hp -= ((Sub801C62DC_Arg **)&arg2)[1]->unk2;
+        if (hp <= 0) {
+            pos.unk0 = (arg0->unk18 + arg0->unk20) >> 1;
+            pos.unk2 = (arg0->unk1A + arg0->unk22) >> 1;
+            pos.unk4 = (arg0->unk1C + arg0->unk24) >> 1;
+            sub->unkC = 0xFFFF;
+            if (sub->unk10 != 0) {
+                func_8004CE44(sub->unk10, &arg0->unk10, sub->unk11, 0);
+            }
+            if (sub->unkF != 0) {
+                D_801CE398.unk17 = D_801CE39C.unk17 = sub->unkF * 100;
+                func_800869F0(0, &pos, D_801CE398.unk17, sub->unkF * 2 - 1, &D_801CE398);
+            }
+            if (sub->unkE != 0) {
+                func_800873F8(arg0, &arg0->unk10, 0x1E, 0x14, sub->unkE, 0);
+            }
+            if (sub->unk12 != 0) {
+                sp20.unk0 = 0x17;
+                sp20.unk2 = sub->unk14;
+                sp20.unk4 = sub->unk13;
+                func_80087798(0, &pos, &sp20, sub->unk12, 1);
+            }
+            func_8006D39C((Obj801C52C0 *)arg0);
+        } else {
+            sub->unkC = hp;
+        }
+    }
+    return 0;
+}
 
 void func_801C64BC(Obj801C64BC *arg0) {
     s32 unused[0x24];
@@ -380,7 +420,34 @@ void func_801C64BC(Obj801C64BC *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat098/nonmatchings/fdat098", func_801C662C);
+void func_801C662C(Obj801C662C *arg0) {
+    Elem801C662C *p;
+    Elem801C5F00 *door;
+    Elem801C7044 *e;
+    s32 n;
+
+    p = &D_8019FAB8[arg0->unk38->unk0];
+    n = arg0->unk38->unk1;
+    door = &D_801D0B68[*arg0->unk28];
+    for (n--; n != -1; p++, n--) {
+        if (p->unk0 == 3) {
+            continue;
+        }
+        if (p->unk0 == 1) {
+            if (arg0->unk38->unk2 == 0) {
+                e = &D_801A26B8[p->unk1];
+                e->unk8.unk0 += door->unk2C->unk8.unk0;
+                e->unk8.unk2 += door->unk2C->unk8.unk2;
+                e->unk8.unk4 += door->unk2C->unk8.unk4;
+            }
+        } else {
+            p->unk4.unk0 += door->unk2C->unk8.unk0;
+            p->unk4.unk2 += door->unk2C->unk8.unk2;
+            p->unk4.unk4 += door->unk2C->unk8.unk4;
+            p->unk12 = func_8006E6B4(p->unk12, &p->unk4);
+        }
+    }
+}
 
 void func_801C67C8(Obj801C6710 *arg0) {
     Sub801C5CD0 *task;
