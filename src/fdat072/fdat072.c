@@ -372,7 +372,33 @@ void func_801C6020(Obj801C6870 *arg0) {
 
 INCLUDE_ASM("asm/USA/fdat072/nonmatchings/fdat072", func_801C6034);
 
-INCLUDE_ASM("asm/USA/fdat072/nonmatchings/fdat072", func_801C6260);
+void func_801C6260(Obj801C5EFC *arg0) {
+    Sub801C6954 *sub;
+    Obj801C59E8 *p;
+    s32 i;
+    s32 dx;
+    s32 dy;
+    s32 dz;
+    Sub8004DE88 v2;
+    Sub8004DE88 v1;
+
+    sub = arg0->unk14;
+    if ((++sub->unk8 & 7) == 0) {
+        p = D_801A26B8;
+        i = 16;
+        do {
+            if (p->unk0 != NULL) {
+                dx = (p->unk8.unk0 - arg0->unk0) >> 2;
+                dy = (p->unk8.unk2 - arg0->unk2) >> 2;
+                dz = (p->unk8.unk4 - arg0->unk4) >> 2;
+                if (dx * dx + dy * dy + dz * dz < sub->unkC) {
+                    func_801C636C(arg0, &v1, &v2, &v2, 0);
+                }
+            }
+            p++;
+        } while (--i != 0);
+    }
+}
 
 INCLUDE_ASM("asm/USA/fdat072/nonmatchings/fdat072", func_801C636C);
 

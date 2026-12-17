@@ -217,7 +217,7 @@ typedef struct Obj801C59E8 {
     u16 unk160;
     u8 _pad162[0x2];
     u16 unk164;
-    u8 _pad166[0x2];
+    u8 _pad166[0xA];
 } Obj801C59E8;
 
 typedef struct Elem801C5EA8 {
