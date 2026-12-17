@@ -74,6 +74,34 @@ typedef struct Obj801B8580 {
     u8 unk28;
 } Obj801B8580;
 
+typedef struct Sub801B8434 {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+    s16 unk8;
+    s16 unkA;
+    s16 unkC;
+    s16 unkE;
+} Sub801B8434;
+
+typedef struct Sub801B8434_394 {
+    u8 _pad0[0x8];
+    s16 unk8;
+    s16 unkA;
+    s16 unkC;
+} Sub801B8434_394;
+
+typedef struct Obj801B8434 {
+    u8 _pad0[0x10];
+    u16 unk10;
+    u8 _pad12[0x214];
+    Sub801B8434 unk226;
+    Sub801B8434 unk236;
+    u8 _pad246[0x14E];
+    Sub801B8434_394 *unk394;
+} Obj801B8434;
+
 /* @externs */
 extern void *D_80039D30;
 extern void *D_80039D34;
@@ -86,7 +114,7 @@ void func_801B81E8(Elem801C40F0 *arg0);
 Sub801C5550 *func_800729F8(s32 arg0);
 void func_801B82C8(Obj801C6720 *arg0);
 void func_801B8318(Obj801B8318 *arg0);
-void func_801B8434(void *arg0, void *arg1, s32 arg2);
+void func_801B8434(Obj801B8434 *arg0, Sub801B8434 *arg1, s32 arg2);
 void func_801B8580(Obj801B8580 *arg0);
 void func_80056668(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 
