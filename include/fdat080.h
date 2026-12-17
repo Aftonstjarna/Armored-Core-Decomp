@@ -25,9 +25,11 @@ typedef struct Sub801C4E64 {
     u8 unk0;
     u8 unk1;
     u8 unk2;
-    u8 _pad3[0x3];
-    s16 unk6;
-    s16 unk8;
+    u8 _pad3[0x1];
+    u8 unk4;
+    u8 _pad5[0x1];
+    u16 unk6;
+    u16 unk8;
     s16 unkA;
     s16 unkC;
     s16 unkE;
@@ -48,7 +50,10 @@ typedef struct Elem801C6B68 {
     u8 _pad18[0xA];
     u16 unk22;
     u16 unk24;
-    u8 _pad26[0xA];
+    u8 _pad26[0x6];
+    u8 unk2C;
+    u8 unk2D;
+    u8 _pad2E[0x2];
     u8 unk30;
     u8 unk31;
     u8 unk32;
@@ -56,7 +61,13 @@ typedef struct Elem801C6B68 {
     u8 _pad34[0x6];
     u8 unk3A;
     u8 unk3B;
-    u8 _pad3C[0x508];
+    u8 unk3C;
+    u8 _pad3D[0x9];
+    u8 unk46;
+    u8 unk47;
+    u8 _pad48[0x2];
+    u8 unk4A;
+    u8 _pad4B[0x4F9];
 } Elem801C6B68;
 
 typedef struct Sub801C5550 {
@@ -105,7 +116,7 @@ typedef struct Obj801C4E64 {
     u8 unk100;
     u8 _pad101[0x7];
     Elem801C6B68 *unk108;
-    u8 _pad10C[0x18];
+    u8 unk10C[0x18];
     s16 unk124;
     s16 unk126;
     s16 unk128;
@@ -585,7 +596,7 @@ void D_80076078();
 void D_800760DC();
 void D_800764C4();
 void func_801C7558();
-void func_801C7B4C();
+void func_801C7B4C(Obj801C4E64 *arg0);
 void func_801C7D00();
 void func_801C7FDC(Obj801CAB6C *arg0);
 void func_801CAB6C(Obj801CAB6C *arg0);
@@ -627,5 +638,14 @@ void func_800873F8(Obj801C6658 *arg0, Sub801C50B0 *arg1, s32 arg2, s32 arg3, s32
 void func_80073170(void);
 extern u32 D_801AC860[];
 extern s32 D_801CC6DC;
+void func_80076548(Obj801C4E64 *arg0, s32 arg1, void (*arg2)());
+void func_801C6FA0();
+void func_8004E98C(Sub801C4E64 *arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 func_8004E06C(Sub801C50B0 *arg0, Sub801C50B0 *arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 func_80074800(Obj801C4E64 *arg0, Sub801C50B0 *arg1, Sub801C50B0 *arg2, s32 arg3);
+s32 func_800749A0(Obj801C4E64 *arg0, Sub801C50B0 *arg1, Sub801C50B0 *arg2, Sub801C50B0 *arg3);
+void func_8004DFF8(Sub801C4E64 *arg0, s32 arg1, Sub801C50B0 *arg2);
+void func_801C785C(Obj801C4E64 *arg0, Elem801C6B68 *arg1, u8 *arg2);
+void func_8007A0E4(Obj801C4E64 *arg0);
 
 #endif /* FDAT080_H */
