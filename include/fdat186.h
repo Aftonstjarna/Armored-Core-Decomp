@@ -26,6 +26,27 @@ typedef struct Sub801B847C {
     s16 unk6;
 } Sub801B847C;
 
+typedef struct Sub801B8598Box {
+    Sub801B847C unk0[2];
+} Sub801B8598Box;
+
+typedef struct Sub801B8598Pos {
+    u8 _pad0[0x8];
+    s16 unk8;
+    s16 unkA;
+    s16 unkC;
+} Sub801B8598Pos;
+
+typedef struct Obj801B8598 {
+    u8 _pad0[0x10];
+    u16 unk10;
+    u8 _pad12[0x214];
+    Sub801B8598Box unk226;
+    Sub801B8598Box unk236;
+    u8 _pad246[0x14E];
+    Sub801B8598Pos *unk394;
+} Obj801B8598;
+
 typedef struct Obj801B847C {
     s16 unk0;
     s16 unk2;
@@ -68,7 +89,7 @@ void func_8004D82C(Sub801B847C *arg0, Sub801B847C *arg1, s32 arg2, s32 arg3, s32
 Sub801C5550 *func_800714A4(s32 arg0);
 void func_801B81E8();
 Sub801C5550 *func_800729F8(s32 arg0);
-void func_801B8598(void *arg0, Sub801B847C *arg1, s32 arg2);
+void func_801B8598(Obj801B8598 *arg0, Sub801B847C *arg1, s32 arg2);
 void func_801B86E4(Obj801B86E4 *arg0);
 void func_801B847C(Obj801B847C *arg0);
 
