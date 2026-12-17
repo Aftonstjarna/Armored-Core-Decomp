@@ -14004,7 +14004,39 @@ Obj80085E98 *func_80085E98(Obj8007618C *arg0, Sub8004DE88 *arg1, Sub8004DE88 *ar
     return obj;
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_800860EC);
+Obj800860EC *func_800860EC(s32 arg0, Sub8008399C *arg1, Sub8004DE88 *arg2, Sub8004DE88 *arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 *arg10, s32 *arg11, s32 arg12, s32 arg13) {
+    Sub8004DE88 dir;
+    Obj800860EC *obj;
+
+    obj = (Obj800860EC *)func_80089ECC(1);
+    if (obj == (Obj800860EC *)&D_8008EC88) {
+        return obj;
+    }
+    func_80085764((Obj80085394 *)obj, arg0, (s32)arg2, -1);
+    obj->unk10 = 2;
+    obj->unkB8 = arg6;
+    obj->unkBA = arg7;
+    obj->unkBC = 100;
+    VectorNormalSS(arg3, &dir);
+    if (arg12 != 0) {
+        dir.unk0 += (rand() & arg12) - (arg12 >> 1);
+        dir.unk2 += (rand() & arg12) - (arg12 >> 1);
+        dir.unk4 += (rand() & arg12) - (arg12 >> 1);
+    }
+    obj->unk20.unk0 = (dir.unk0 * arg4) >> 12;
+    obj->unk20.unk2 = (dir.unk2 * arg4) >> 12;
+    obj->unk20.unk4 = (dir.unk4 * arg4) >> 12;
+    obj->unk18 = *arg1;
+    obj->unk30 = *arg10;
+    obj->unk34 = *arg11;
+    obj->unk1E = arg8;
+    obj->unk28.unk6 = 0;
+    obj->unk14 = func_80083D38;
+    obj->unk38 = func_80085AFC((Obj80086598 *)obj, &obj->unk20, (s32)&dir, arg9, arg5, &obj->unk28);
+    func_80083D38((Obj80083D38 *)obj);
+    func_8004CE44(arg13, arg2, 0x5A, 0);
+    return obj;
+}
 
 Obj800862E8 *func_800862E8(s32 arg0, Sub8008399C *arg1, s32 arg2, Sub8004DE88 *arg3, Sub8004DE88 *arg4, s32 arg5, s32 arg6, s32 arg7, Obj8007618C *arg8) {
     Obj800862E8 *obj;
@@ -14490,7 +14522,51 @@ void func_80087BC8(Obj800895B0 *arg0) {
     arg0->unk12 = 0;
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80087DEC);
+Obj80087DEC *func_80087DEC(s32 arg0, Sub8004DE88 *arg1, s32 arg2, Sub8008399C *arg3, s32 arg4, s32 arg5, Sub8004DE88 *arg6) {
+    Sub8004DE88 norm;
+    Sub8004DE88 baseRot;
+    Sub8004DE88 dir;
+    Sub8004DE88 rot;
+    Obj8007618C *ent;
+    Obj80087DEC *obj;
+    Elem8008FC18 *e;
+    s32 i;
+
+    ent = (Obj8007618C *)arg0;
+    baseRot = ent->unk10;
+    baseRot.unk0 = 0x100 - baseRot.unk0;
+    e = &D_8008FC18[arg4];
+    i = e->unk8;
+    while (--i != -1) {
+        obj = (Obj80087DEC *)func_80089ECC(1);
+        if (obj == (Obj80087DEC *)&D_8008EC88) {
+            return obj;
+        }
+        func_80085764((Obj80085394 *)obj, arg0, (s32)arg1, -1);
+        rot = *arg6;
+        rot.unk0 = 0;
+        obj->unk10 = 2;
+        obj->unkB8 = 0x11A;
+        obj->unkBA = 0x38;
+        obj->unkBC = 0x64;
+        obj->unk18 = *arg3;
+        obj->unk30 = e->unk10;
+        obj->unk34 = e->unk14;
+        obj->unk14 = func_80087BC8;
+        rot = baseRot;
+        rot.unk0 += rand() & 0x1FF;
+        rot.unk2 = (rot.unk2 + (e->unkC + ((e->unkA >> 1) - (rand() & e->unkA)))) & 0xFFF;
+        func_80014774(&rot, &dir);
+        VectorNormalSS(&dir, &norm);
+        obj->unk1E = ((norm.unk0 * e->unk0) >> 12) + ((ent->unk8.unk0 - ent->unk20.unk0) >> 2);
+        obj->unk20 = ((norm.unk2 * e->unk0) >> 12) + ((ent->unk8.unk2 - ent->unk20.unk2) >> 2);
+        obj->unk22 = ((norm.unk4 * e->unk0) >> 12) + ((ent->unk8.unk4 - ent->unk20.unk4) >> 2);
+        obj->unk2C = 0;
+        obj->unk12 = e->unk4;
+    }
+    func_8004CE44(e->unk6, arg1, 0x5A, 0);
+    return obj;
+}
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_800880BC);
 
