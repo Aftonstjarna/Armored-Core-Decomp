@@ -5,7 +5,41 @@ INCLUDE_RODATA("asm/USA/fdat201/nonmatchings/fdat201", D_8004ADA0);
 INCLUDE_RODATA("asm/USA/fdat201/nonmatchings/fdat201", D_8004ADA4);
 INCLUDE_RODATA("asm/USA/fdat201/nonmatchings/fdat201", D_8004ADAC);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8004DCC0);
+Obj8004DEB0 *func_8004DCC0(void) {
+    Obj8004DEB0 *obj;
+    Rect8004FDF4 sp20;
+    Rect8004FDF4 sp28;
+
+    obj = func_800501BC(0);
+    obj->unk70 = func_8004DCC0;
+    obj->unk74 = func_8004DEB0;
+    obj->unk78 = func_800507F4;
+    obj->unk2 = 0;
+    obj->unk3 = 0;
+    obj->unk6C = 0;
+    obj->unk5 = 0;
+    obj->unkB1 = 0;
+    obj->unkAE = 0;
+    sp20 = D_8004ADA4;
+    sp28 = D_8004ADAC;
+    LoadImage(&sp28, D_8004AC18);
+    LoadImage(&sp20, D_80042B70);
+    DrawSync(0);
+    func_8005B648(0, 0, 0x140, 0xF0, 1, 0, 0);
+    obj->unk7C = func_8004F098(0, 0, -0xB36, 0, 0, 0, 2);
+    if ((D_80031A5E != 0xFF && D_80031A5E >= 0x1F) ||
+        (D_80031A5F != 0xFF && D_80031A5F >= 0x1F)) {
+        Rect8004FDF4 sp30 = { 0x300, 0x1C0, 0x40, 0x40 };
+        Rect8004FDF4 sp38 = { 0, 0x1ED, 0x100, 1 };
+
+        MoveImage((u8 *)&sp30, 0x180, 0x100);
+        MoveImage((u8 *)&sp38, 0x140, 0x1E2);
+        DrawSync(0);
+    }
+    func_8004F924();
+    D_801A2574 = 0;
+    return obj;
+}
 
 void func_8004DEB0(Obj8004DEB0 *arg0) {
     if (func_80050078(func_8004F924) == &D_801BC4F8) {
@@ -180,7 +214,7 @@ void func_8004F024(Obj8004EC24 *arg0) {
     }
 }
 
-void func_8004F098(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u16 arg4, u16 arg5, s16 arg6) {
+Obj8004DEB0 *func_8004F098(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u16 arg4, u16 arg5, s16 arg6) {
     Obj8004DEB0 *obj;
 
     obj = func_800501BC(arg6);
@@ -210,6 +244,7 @@ void func_8004F098(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u16 arg4, u16 arg5, s
     D_800B8E70 = 0;
     D_800B8E72 = 0;
     D_800B8E74 = 0;
+    return obj;
 }
 
 void func_8004F1C8(Obj8004DEB0 *arg0) {
@@ -1944,7 +1979,48 @@ void func_80055C2C(Obj8004DEB0 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80055CE0);
+void func_80055CE0(Obj8004DEB0 *arg0) {
+    Obj80053AB4 *self;
+    Sub80053AB4 *work;
+
+    self = (Obj80053AB4 *)arg0;
+    work = &self->unk7C;
+    if (func_800684A0(self->unk7C.unk28) != 0) {
+        func_800506EC(0xA);
+        func_8005015C(9)->unk1 = 1;
+        self->unk74 = func_80054258;
+    }
+    func_800B4054(self->unk7C.unk28);
+    self->unk7C.unk2C = 0;
+    self->unk7C.unk2D = 0;
+    func_800506EC(0xA);
+    func_8005015C(9)->unk1 = 1;
+    func_8005C2D0(0xC, 0x68, 0x128, 0x20, 9);
+    if (self->unk7C.unk29 == 'S') {
+        if (D_801EF6D0[self->unk7C.unk28].unk0 >= 0xE && D_801EF6D8[self->unk7C.unk28].unk0 == 0) {
+            self->unk74 = func_80054188;
+        } else {
+            self->unk74 = func_80055F70;
+        }
+    } else if (D_801EF6D8[self->unk7C.unk28].unk0 == 0) {
+        self->unk74 = func_800541F0;
+    } else {
+        self->unk74 = func_80055F70;
+    }
+    {
+        Rect8004FDF4 rect = { 0x380, 0, 0x40, 0x100 };
+
+        ClearImage((u8 *)&rect, 0, 0, 0);
+        DrawSync(0);
+    }
+    if (D_801EF6D8[work->unk28].unk0 != 0) {
+        if ((u8)func_800B4BD4(work->unk28) == 0) {
+            self->unk74 = func_80055F08;
+        } else {
+            DrawSync(0);
+        }
+    }
+}
 
 INCLUDE_RODATA("asm/USA/fdat201/nonmatchings/fdat201", D_8004B310);
 
@@ -5586,7 +5662,12 @@ INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8007053C);
 
 INCLUDE_RODATA("asm/USA/fdat201/nonmatchings/fdat201", D_8004B7F4);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80070834);
+void func_80070834(void) {
+    Rect8004FDF4 rect = { 0x340, 0x13C, 0x40, 0xC4 };
+
+    ClearImage((u8 *)&rect, 0, 0, 0);
+    DrawSync(0);
+}
 
 Obj800709D4 *func_80070890(u8 arg0) {
     Obj800709D4 *obj;

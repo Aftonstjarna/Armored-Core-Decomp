@@ -1183,6 +1183,8 @@ typedef struct Sub80053AB4 {
     u8 unk29;
     u8 unk2A;
     u8 unk2B;
+    u8 unk2C;
+    u8 unk2D;
 } Sub80053AB4;
 
 typedef struct Obj80053AB4 {
@@ -2117,7 +2119,7 @@ extern u16 D_800B6DEC[];
 extern u8 D_80039D20;
 void func_8004DF10(Obj8004DF10 *arg0);
 void func_8004F294(Obj8004DEB0 *arg0);
-void func_8004DCC0();
+Obj8004DEB0 *func_8004DCC0(void);
 Obj8004FB28 *func_8004FB28(s8 arg0);
 void func_8004E0B4(Obj8004E044 *arg0);
 void func_8005C2D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
@@ -4033,5 +4035,10 @@ extern Rect8004FDF4 D_800BDD2C;
 extern u8 D_8017F498[];
 extern u8 D_8017F4A4[];
 u8 func_800A869C(s32 arg0);
+void func_8004DEB0(Obj8004DEB0 *arg0);
+Obj8004DEB0 *func_8004F098(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u16 arg4, u16 arg5, s16 arg6);
+void func_80055F08(Obj8004DEB0 *arg0);
+void func_80055F70(Obj8004DEB0 *arg0);
+s32 func_800B4BD4(u8 arg0);
 
 #endif /* FDAT201_H */
