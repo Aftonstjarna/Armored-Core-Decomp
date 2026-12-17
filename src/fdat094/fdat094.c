@@ -305,7 +305,32 @@ s32 func_801C73F4(Elem801C7B28 *arg0, s32 arg1) {
     return 0;
 }
 
-INCLUDE_ASM("asm/USA/fdat094/nonmatchings/fdat094", func_801C74C4);
+s32 func_801C74C4(Elem801C7B28 *arg0, s32 arg1, s32 arg2) {
+    s32 ret1;
+    s32 ret2;
+
+    if (arg0->u.unk28_16 == 0) {
+        return 9999;
+    }
+    if (arg0->u.b.unk28 == arg1 || arg0->u.b.unk29 == arg1) {
+        return arg2;
+    }
+    arg2++;
+    if (arg0->u.b.unk28 != 0) {
+        ret1 = func_801C74C4(&D_80198B08[arg0->u.b.unk28], arg1, arg2);
+    } else {
+        ret1 = 9999;
+    }
+    if (arg0->u.b.unk29 != 0) {
+        ret2 = func_801C74C4(&D_80198B08[arg0->u.b.unk29], arg1, arg2);
+    } else {
+        ret2 = 9999;
+    }
+    if (ret1 <= ret2) {
+        return ret1;
+    }
+    return ret2;
+}
 
 INCLUDE_ASM("asm/USA/fdat094/nonmatchings/fdat094", func_801C75D4);
 
