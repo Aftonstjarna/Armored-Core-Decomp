@@ -248,6 +248,7 @@ u16 func_80073904(void);
 extern Sub8004DE88 D_80039C78;
 extern Elem801C721C D_80198B08[];
 void func_800759A4(Obj801C52C0 *arg0, s32 arg1, Sub8004DE88 *arg2);
+void func_80075A90(Obj801C52C0 *arg0, s32 arg1, Sub8004DE88 *arg2);
 void func_80075B08(Obj801C52C0 *arg0, s32 arg1, Elem801C721C *arg2);
 void func_80075FC0(Obj801C93D4 *arg0);
 s32 func_8004F024(Sub801C5798 *arg0, Sub8004DE88 *arg1);
