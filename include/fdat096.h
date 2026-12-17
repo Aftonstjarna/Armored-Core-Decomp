@@ -181,13 +181,15 @@ typedef struct Obj801C4EB8 {
 
 typedef struct Sub801C5EA8 {
     void (*unk0)();
-    u8 _pad4[0x4];
+    s32 (*unk4)();
     Sub801C5E78 unk8;
     u8 unk10;
     u8 unk11;
     u8 unk12;
     u8 unk13;
-    u8 _pad14[0x6];
+    u8 _pad14[0x2];
+    s16 unk16;
+    s16 unk18;
     s16 unk1A;
     s16 unk1C;
     s16 unk1E;
@@ -197,7 +199,9 @@ typedef struct Sub801C5EA8 {
 } Sub801C5EA8;
 
 typedef struct Sub801C6050 {
-    u8 _pad0[0x6];
+    u16 unk0;
+    u16 unk2;
+    u16 unk4;
     u8 unk6;
     u8 unk7;
     u8 unk8;
@@ -212,7 +216,8 @@ typedef struct Elem801C5EA8 {
     s16 unk26;
     u16 *unk28;
     Sub801C5EA8 *unk2C;
-    u8 _pad30[0x8];
+    u32 unk30;
+    u8 _pad34[0x4];
     Sub801C6050 *unk38;
     u8 _pad3C[0x4];
 } Elem801C5EA8;
@@ -349,6 +354,56 @@ typedef struct Elem801C69E4 {
     s32 unk0[0xE7];
 } Elem801C69E4;
 
+typedef struct Obj801C58C4 {
+    u8 _pad0[0x10];
+    Sub801C5E78 unk10;
+    Sub801C5E78 unk18;
+    Sub801C5E78 unk20;
+    u8 _pad28[0x4];
+    Sub801C5EA8 *unk2C;
+    u8 _pad30[0x8];
+    Sub801C6050 *unk38;
+} Obj801C58C4;
+
+typedef struct Sub801C6640 {
+    u16 unk0;
+    u8 unk2;
+    u8 unk3;
+    u8 unk4;
+    u8 unk5;
+    u16 unk6;
+    u8 unk8;
+    u8 unk9;
+} Sub801C6640;
+
+typedef struct Obj801C6640 {
+    u8 _pad0[0x2C];
+    Sub801C5D10 *unk2C;
+    u8 _pad30[0x8];
+    Sub801C6640 *unk38;
+} Obj801C6640;
+
+typedef struct Elem801C6640A {
+    u8 unk0;
+    u8 unk1;
+    u8 _pad2[0x8];
+    s16 unkA;
+    u8 _padC[0x20];
+} Elem801C6640A;
+
+typedef struct Elem801C6640B {
+    u8 _pad0[0x40];
+    u8 unk40;
+    u8 _pad41[0x11F];
+    u16 unk160;
+    u8 _pad162[0xE];
+} Elem801C6640B;
+
+typedef struct Tbl8019FAB8 {
+    Elem801C6640A unk0[0x100];
+    Elem801C6640B unk2C00[1];
+} Tbl8019FAB8;
+
 /* @externs */
 extern Elem801C52C0 D_801CC098;
 void func_801CC04C(Obj801C52C0 *arg0);
@@ -455,5 +510,17 @@ extern Elem801C69E4 D_80040FA0[];
 extern u8 D_80039C5D;
 extern u8 D_80039D00;
 void func_80075A90(Obj801C52C0 *arg0, s32 arg1, Sub801C5E78 *arg2);
+void func_800529F0(s32 arg0, s32 arg1, s32 arg2);
+void func_800131D0(s16 *arg0, s32 arg1, u16 arg2);
+extern Tbl8019FAB8 D_8019FAB8;
+s32 func_8006D45C(Obj801C6640 *arg0);
+void func_8008A0B0(u8 arg0, u8 arg1, u16 arg2, u8 arg3, s32 arg4);
+extern u16 D_801D0B52;
+extern u8 D_801AC8A0;
+extern u8 D_801AC8A1;
+extern u8 D_801AC8A2;
+extern u8 D_801AC8A3;
+extern u8 D_80041BBB;
+void SsSetMVol(s32 arg0, s32 arg1);
 
 #endif /* FDAT096_H */
