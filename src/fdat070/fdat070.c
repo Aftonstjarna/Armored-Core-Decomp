@@ -40,9 +40,31 @@ void func_801C4FD0(Obj801C4FD0 *arg0) {
 
 INCLUDE_ASM("asm/USA/fdat070/nonmatchings/fdat070", func_801C51A8);
 
-INCLUDE_ASM("asm/USA/fdat070/nonmatchings/fdat070", func_801C52E0);
+void func_801C52E0(Obj801C4FD0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    if (arg0->unk160 == 0) {
+        func_80075418(arg0, arg1, arg4, 0x28, 0x100);
+        arg0->unk36 |= 0x10;
+        arg0->unk3C = 0;
+    }
+    arg0->unk3E = rand() & 1;
+}
 
-INCLUDE_ASM("asm/USA/fdat070/nonmatchings/fdat070", func_801C5344);
+void func_801C5344(Obj801C4FD0 *arg0) {
+    arg0->unk36 = 2;
+    arg0->unk50 = func_801C4DD8;
+    arg0->unk54 = func_801C51A8;
+    arg0->unk58 = func_801C4FD0;
+    arg0->unk5C = func_801C52E0;
+    arg0->unk7C = 0;
+    arg0->unk41 = 0;
+    arg0->unk164 <<= 2;
+    if (arg0->unk54 != NULL) {
+        arg0->unk54(arg0, 0);
+    }
+    if (arg0->unk50 != NULL) {
+        arg0->unk50(arg0, arg0->unk41);
+    }
+}
 
 INCLUDE_ASM("asm/USA/fdat070/nonmatchings/fdat070", func_801C53E0);
 
