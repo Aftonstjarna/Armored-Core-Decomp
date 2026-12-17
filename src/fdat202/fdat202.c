@@ -15127,7 +15127,117 @@ Obj80085A14 *func_80085A14(s32 arg0, s32 arg1, Sub8004DE88 *arg2, s32 arg3, Pair
     return obj;
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80085AFC);
+s32 func_80085AFC(Obj80086598 *arg0, Sub8004DE88 *arg1, s32 arg2, s32 arg3, s32 arg4, Sub8004DE88 *arg5) {
+    Sub8004DE88 unused;
+    Sub80087BC8 seg;
+    Sub8004DE88 *dir;
+    Obj80087BC8 *hit;
+    s32 len;
+    s32 steps;
+    s32 dx;
+    s32 dy;
+    s32 dz;
+    s32 maxAbs;
+    s32 tmp;
+    s32 axis;
+    s32 num;
+    s32 den;
+
+    dir = (Sub8004DE88 *)arg2;
+    len = SquareRoot0(arg1->unk0 * arg1->unk0 + arg1->unk2 * arg1->unk2 + arg1->unk4 * arg1->unk4);
+    if (len == 0) {
+        arg0->unk12 = 0;
+        return;
+    }
+    steps = (arg4 / len) + 1;
+    seg.unk0 = arg0->unk0.unk0;
+    seg.unk4 = arg0->unk0.unk2;
+    seg.unk8 = arg0->unk0.unk4;
+    if (arg3 != 0) {
+        seg.unk0 -= (dir->unk0 * arg3) >> 12;
+        seg.unk4 -= (dir->unk2 * arg3) >> 12;
+        seg.unk8 -= (dir->unk4 * arg3) >> 12;
+    }
+    if (arg4 > 15000) {
+        dx = arg1->unk0 * steps;
+        dy = arg1->unk2 * steps;
+        dz = arg1->unk4 * steps;
+        seg.unkC = arg0->unk0.unk0 + (dx >> 1);
+        seg.unk10 = arg0->unk0.unk2 + (dy >> 1);
+        seg.unk14 = arg0->unk0.unk4 + (dz >> 1);
+        hit = func_800705D8(&seg, arg5, 6);
+        if (hit != NULL) {
+            goto found;
+        }
+        seg.unk0 = seg.unkC;
+        seg.unk4 = seg.unk10;
+        seg.unk8 = seg.unk14;
+        seg.unkC = arg0->unk0.unk0 + dx;
+        seg.unk10 = arg0->unk0.unk2 + dy;
+        seg.unk14 = arg0->unk0.unk4 + dz;
+        hit = func_800705D8(&seg, arg5, 6);
+        if (hit != NULL) {
+            goto found;
+        }
+        goto miss;
+    } else {
+        seg.unkC = arg0->unk0.unk0 + arg1->unk0 * steps;
+        seg.unk10 = arg0->unk0.unk2 + arg1->unk2 * steps;
+        seg.unk14 = arg0->unk0.unk4 + arg1->unk4 * steps;
+        hit = func_800705D8(&seg, arg5, 6);
+        if (hit == NULL) {
+            goto miss;
+        }
+    }
+found:
+    if (hit->unk0->unkE & 1) {
+        arg5->unk6 = 2;
+    } else {
+        arg5->unk6 = 1;
+    }
+    if (arg1->unk0 >= 0) {
+        tmp = arg1->unk0;
+    } else {
+        tmp = -arg1->unk0;
+    }
+    maxAbs = tmp;
+    axis = 0;
+    if (arg1->unk2 >= 0) {
+        tmp = arg1->unk2;
+    } else {
+        tmp = -arg1->unk2;
+    }
+    if (maxAbs < tmp) {
+        maxAbs = tmp;
+        axis = 1;
+    }
+    if (arg1->unk4 >= 0) {
+        tmp = arg1->unk4;
+    } else {
+        tmp = -arg1->unk4;
+    }
+    if (maxAbs < tmp) {
+        num = arg5->unk4 - arg0->unk0.unk4;
+        den = arg1->unk4;
+    do_div:
+        if ((arg0->unk12 = num / den) < 0) {
+            arg0->unk12 = 0;
+        }
+    } else if (axis != 0) {
+        num = arg5->unk2 - arg0->unk0.unk2;
+        den = arg1->unk2;
+        goto do_div;
+    } else {
+        num = arg5->unk0 - arg0->unk0.unk0;
+        den = arg1->unk0;
+        goto do_div;
+    }
+    return hit->unk4;
+miss:
+    arg5->unk6 = 0;
+    arg0->unk12 = steps;
+    return 0;
+}
 
 Obj80085E98 *func_80085E98(Obj8007618C *arg0, Sub8004DE88 *arg1, Sub8004DE88 *arg2, Sub8004DE88 *arg3, s32 arg4, s32 arg5, s32 arg6, s32 *arg7, s32 arg8, s32 arg9, s32 arg10, s32 *arg11, s32 *arg12, s32 arg13, s32 arg14) {
     Sub8004DE88 dir;
