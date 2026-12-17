@@ -147,7 +147,39 @@ void func_801C6038(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/USA/fdat082/nonmatchings/fdat082", func_801C609C);
 
-INCLUDE_ASM("asm/USA/fdat082/nonmatchings/fdat082", func_801C62BC);
+void func_801C62BC(Obj801C5D08 *arg0, Sub801C62BC *arg1, s32 arg2, s32 arg3, s32 arg4) {
+    Sub801C50B0 vec;
+    s32 motion;
+
+    if (arg0->unk160 == 0) {
+        func_80075418(arg0, arg1, arg4, 0x28, 0x100);
+        arg0->unk36 |= 0x10;
+        arg0->unk3C = 0;
+    }
+    if (arg1->unk4 != 0) {
+        switch (((func_80075798(arg0, arg1, arg2, arg3, 0xCCC, &vec) - 0x200) & 0xFFF) >> 10) {
+        case 0:
+            motion = 0x16;
+            break;
+        case 1:
+            motion = 0x18;
+            break;
+        case 2:
+            motion = 0x17;
+            break;
+        case 3:
+            motion = 0x19;
+            break;
+        }
+        arg0->unk3C = 0xB;
+        arg0->unk36 |= 0x10;
+        arg0->unk64 = 0xFF;
+        vec.unk0 <<= 6;
+        vec.unk2 <<= 6;
+        vec.unk4 <<= 6;
+        func_8007790C((Obj801CB4AC *)arg0, motion, 1, 0x400, &vec, func_80075750(arg0, arg1->unk4), D_800764C4);
+    }
+}
 
 void func_801C644C(Obj801C5D08 *arg0) {
     arg0->unk50 = func_801C595C;
@@ -428,7 +460,35 @@ void func_801C6DCC(Obj801C6D0C *arg0) {
     arg0->unk2C->unk4 = func_801C6DA8;
 }
 
-INCLUDE_ASM("asm/USA/fdat082/nonmatchings/fdat082", func_801C6E40);
+s32 func_801C6E40(Obj801C6B04 *arg0, s32 arg1) {
+    Sub801C50B0 sp18;
+    s32 hit;
+
+    if (arg1 == 0) {
+        if (func_8008A0B0(arg0->unk22, arg0->unk23, arg0->unk24, arg0->unk26, arg0->unk27) != 0) {
+            if (arg0->unk28 != 0) {
+                arg0->unk6 = -1;
+                arg0->unk14 = NULL;
+                func_80073170();
+            }
+        }
+    } else if (arg0->unk28 == 2) {
+        func_8008A0B0(arg0->unk2A, arg0->unk2B, arg0->unk2C, arg0->unk2E, arg0->unk2F);
+        hit = D_801AC860[arg0->unkE >> 5] & (1 << (arg0->unkE & 0x1F));
+        if (hit != 0) {
+            sp18.unk0 = arg0->unk0;
+            sp18.unk4 = arg0->unk4;
+            sp18.unk2 = arg0->unk2 - (arg0->unk20 >> 1);
+            func_80086854(0, &sp18, D_801CD600);
+            func_800873F8(arg0, &sp18, 0xA, 0x14, 8, 0);
+        }
+        arg0->unk6 = -1;
+        arg0->unk14 = NULL;
+        arg0->unk1C |= 0xC000;
+        func_80073170();
+    }
+    return 1;
+}
 
 s32 func_801C6F80(s32 arg0, s32 arg1) {
     if (arg0 == 7) {
