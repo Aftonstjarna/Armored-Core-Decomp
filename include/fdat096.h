@@ -7,14 +7,16 @@
 typedef struct Sub801C5D10 {
     void (*unk0)();
     void (*unk4)();
-    u8 _pad8[0x8];
+    u8 _pad8[0x2];
+    s16 unkA;
+    u8 _padC[0x4];
     u8 unk10;
     u8 _pad11;
     s16 unk12;
-    u16 unk14;
-    s16 unk16;
+    s16 unk14;
+    u16 unk16;
     u16 unk18;
-    s16 unk1A;
+    u16 unk1A;
 } Sub801C5D10;
 
 typedef struct Obj801C5D10 {
@@ -23,7 +25,8 @@ typedef struct Obj801C5D10 {
     s16 unk4;
     u8 _pad6;
     u8 unk7;
-    u8 _pad8[0x2];
+    u8 unk8;
+    u8 unk9;
     u8 unkA;
 } Obj801C5D10;
 
@@ -413,6 +416,46 @@ typedef struct Tbl8019FAB8 {
     Elem801C6640B unk2C00[1];
 } Tbl8019FAB8;
 
+typedef struct Cfg801C605C {
+    u8 _pad0[0xC];
+    u16 unkC;
+    u8 unkE;
+    u8 unkF;
+    u8 unk10;
+    u8 unk11;
+    u8 unk12;
+    u8 unk13;
+    u16 unk14;
+} Cfg801C605C;
+
+typedef struct Obj801C605C {
+    u8 _pad0[0x10];
+    Sub801C5E78 unk10;
+    Sub801C5E78 unk18;
+    Sub801C5E78 unk20;
+    u8 _pad28[0x10];
+    Cfg801C605C *unk38;
+} Obj801C605C;
+
+typedef struct Dmg801C605C {
+    u8 _pad0[0x2];
+    u16 unk2;
+} Dmg801C605C;
+
+typedef struct Param801C605C {
+    u8 unk0;
+    u8 _pad1;
+    u16 unk2;
+    u8 unk4;
+    u8 _pad5;
+} Param801C605C;
+
+typedef struct Exp801CDAF4 {
+    u32 unk0 : 17;
+    u32 unk1 : 10;
+    u32 unk2 : 5;
+} Exp801CDAF4;
+
 /* @externs */
 extern Elem801C52C0 D_801CC098;
 void func_801CC04C(Obj801C52C0 *arg0);
@@ -532,5 +575,12 @@ extern u8 D_801AC8A2;
 extern u8 D_801AC8A3;
 extern u8 D_80041BBB;
 void SsSetMVol(s32 arg0, s32 arg1);
+s32 func_80072A00(Obj801C52C0 *arg0);
+extern Exp801CDAF4 D_801CDAF4;
+extern Exp801CDAF4 D_801CDAF8;
+void func_800869F0(s32 arg0, Sub801C5E78 *arg1, s32 arg2, s32 arg3, Exp801CDAF4 *arg4);
+void func_800873F8(Obj801C605C *arg0, Sub801C5E78 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+void func_80087798(s32 arg0, Sub801C5E78 *arg1, Param801C605C *arg2, s32 arg3, s32 arg4);
+void func_8006D39C(Obj801C605C *arg0);
 
 #endif /* FDAT096_H */

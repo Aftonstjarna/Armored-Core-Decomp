@@ -243,7 +243,77 @@ s32 func_801C5AD4(Obj801C5AD4 *arg0, s32 arg1, Sub801C5A70 **arg2, ...) {
     return 0;
 }
 
-INCLUDE_ASM("asm/USA/fdat096/nonmatchings/fdat096", func_801C5B4C);
+void func_801C5B4C(Obj801C52C0 *arg0) {
+    Sub801C5D10 *sub;
+    Obj801C5D10 *cfg;
+    s32 dir;
+    s32 dist;
+    s32 vel;
+
+    sub = arg0->unk2C;
+    dir = sub->unk10;
+    cfg = arg0->unk38;
+    if (dir != 0) {
+        dist = cfg->unk4 - arg0->unk10.unk2;
+        vel = sub->unk12;
+    } else {
+        dist = arg0->unk10.unk2 - cfg->unk2;
+        vel = -sub->unk12;
+    }
+    if (dist < sub->unk18) {
+        vel -= sub->unk14;
+        if (vel <= 0) {
+            if (dist == 0) {
+                if (sub->unkA != 0) {
+                    sub->unkA = 0;
+                    func_8004CE44(arg0->unk38->unk9, &arg0->unk10, 0x78, 0);
+                }
+                return;
+            }
+            vel = dist;
+            if (vel >= 4) {
+                vel = 4;
+            }
+            if (dir != 0) {
+                sub->unkA = vel;
+            } else {
+                sub->unkA = -vel;
+            }
+            goto step;
+        }
+    } else {
+        vel += sub->unk14;
+        if (vel > sub->unk16) {
+            vel = sub->unk16;
+        }
+    }
+    if (dir != 0) {
+        sub->unk12 = vel;
+        sub->unkA = sub->unk12 >> 5;
+    } else {
+        sub->unk12 = -vel;
+        sub->unkA = sub->unk12 >> 5;
+    }
+step:
+    if (func_80072A00(arg0) == 0) {
+        sub->unk12 = 0;
+        sub->unkA = 0;
+        if (++sub->unk1A >= 0x42) {
+            func_801C59D0(arg0, NULL, 0);
+        }
+    } else {
+        sub->unk1A = 0;
+        func_8004CC30(
+            arg0->unk38->unk8,
+            (u8 *)(((Elem801C5EA8 *)arg0 - D_801D0B68) + 0x3000),
+            &arg0->unk10,
+            0x64,
+            0x1F40,
+            0x2710,
+            abs(sub->unkA)
+        );
+    }
+}
 
 void func_801C5D10(Obj801C52C0 *arg0) {
     s32 unused[0x24];
@@ -273,7 +343,47 @@ void func_801C5DAC(Obj801C52C0 *arg0) {
 
 INCLUDE_ASM("asm/USA/fdat096/nonmatchings/fdat096", func_801C5DE8);
 
-INCLUDE_ASM("asm/USA/fdat096/nonmatchings/fdat096", func_801C605C);
+s32 func_801C605C(Obj801C605C *arg0, s32 arg1, s32 arg2, ...) {
+    Sub801C5E78 pos;
+    Param801C605C param;
+    Cfg801C605C *cfg;
+    s32 hp;
+
+    if (arg1 == 0x8000) {
+        cfg = arg0->unk38;
+        hp = cfg->unkC;
+        if (hp == 0xFFFF) {
+            return 0;
+        }
+        hp -= ((Dmg801C605C **)&arg2)[1]->unk2;
+        if (hp <= 0) {
+            pos.unk0 = (arg0->unk18.unk0 + arg0->unk20.unk0) >> 1;
+            pos.unk2 = (arg0->unk18.unk2 + arg0->unk20.unk2) >> 1;
+            pos.unk4 = (arg0->unk18.unk4 + arg0->unk20.unk4) >> 1;
+            cfg->unkC = 0xFFFF;
+            if (cfg->unk10 != 0) {
+                func_8004CE44(cfg->unk10, &arg0->unk10, cfg->unk11, 0);
+            }
+            if (cfg->unkF != 0) {
+                D_801CDAF4.unk1 = D_801CDAF8.unk1 = cfg->unkF * 100;
+                func_800869F0(0, &pos, D_801CDAF4.unk1, cfg->unkF * 2 - 1, &D_801CDAF4);
+            }
+            if (cfg->unkE != 0) {
+                func_800873F8(arg0, &arg0->unk10, 0x1E, 0x14, cfg->unkE, 0);
+            }
+            if (cfg->unk12 != 0) {
+                param.unk0 = 0x17;
+                param.unk2 = cfg->unk14;
+                param.unk4 = cfg->unk13;
+                func_80087798(0, &pos, &param, cfg->unk12, 1);
+            }
+            func_8006D39C(arg0);
+            return 0;
+        }
+        cfg->unkC = hp;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/USA/fdat096/nonmatchings/fdat096", func_801C623C);
 
