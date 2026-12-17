@@ -4036,7 +4036,7 @@ typedef struct Elem80084DAC {
 } Elem80084DAC;
 
 typedef struct Obj80084DAC {
-    u8 _pad0[0x8];
+    Sub8004DE88 unk0;
     u32 unk8;
     u8 _padC[0x2];
     s16 unkE;
@@ -4361,5 +4361,8 @@ typedef struct Obj80083D38 {
 void *func_8006D8F8(s32 arg0, Obj80085580 *arg1, s32 arg2, s32 arg3, s32 *arg4);
 Obj80085394 *func_80086BC4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 void func_80083D38(Obj80083D38 *arg0);
+s32 func_80014988(s32 arg0, s32 arg1, s32 arg2);
+s32 func_8006D5BC(Elem80074728 *arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 func_80083FA0(Obj80084DAC *arg0, s32 arg1, s32 arg2, Sub8004DE88 *arg3, Sub8004DE88 *arg4, Sub8004DE88 *arg5);
 
 #endif /* FDAT202_H */
