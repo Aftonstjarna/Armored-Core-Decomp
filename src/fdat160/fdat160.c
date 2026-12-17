@@ -61,7 +61,47 @@ void func_801C88E4(Obj801C8580 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat160/nonmatchings/fdat160", func_801C89F0);
+s32 func_801C89F0(Obj801C89F0 *arg0, void *arg1) {
+    Sub801C88E4 sp18;
+    Sub801C89F0 sp20;
+    Sub801C5550 *sub;
+
+    sub = arg0->unk14;
+    if (arg1 == NULL) {
+        return;
+    }
+    if (sub->unk9 != 0) {
+        return 0;
+    }
+    sub->unk9 = 1;
+    arg0->unk1C |= 0x4000;
+    func_80072330();
+    if (D_801B4158[(s16)arg0->unkE >> 5] & (1 << (arg0->unkE & 0x1F))) {
+        sp18.unk0 = arg0->unk0.unk0;
+        sp18.unk4 = arg0->unk0.unk4;
+        sp18.unk2 = arg0->unk0.unk2 - (arg0->unk20 >> 1);
+        func_800852B0(0, (Obj801C8580 *)&sp18, &D_801C8F48);
+        func_80085E54(arg0, &sp18, 0xA, 0x14, 8, 0);
+    }
+    if (arg0->unk24 != 0) {
+        sp20.unk0 = 0x17;
+        sp20.unk2 = arg0->unk26;
+        sp20.unk4 = arg0->unk25;
+        sp20.unk8 = arg0->unk0;
+        func_800861F4(0, arg0, &sp20, arg0->unk24, 1);
+    }
+    if (arg0->unk22 != 0) {
+        arg0->unk0.unk6 = D_801A4C68[arg0->unk22].unk6;
+        sub->unk0 = func_801C8580;
+        sub->unk8 = 0;
+    } else {
+        arg0->unk0.unk6 = -1;
+        arg0->unk14 = NULL;
+        arg0->unk1C |= 0x8000;
+        func_80072330();
+    }
+    return 0;
+}
 
 void func_801C8BA8(Obj801B82DC *arg0) {
     Sub801C5550 *task;
@@ -88,7 +128,24 @@ void func_801C8BA8(Obj801B82DC *arg0) {
     arg0->unk14->unk9 = 0;
 }
 
-INCLUDE_ASM("asm/USA/fdat160/nonmatchings/fdat160", func_801C8CBC);
+void func_801C8CBC(Elem801C8E08 *arg0, Sub801C88E4 *arg1, s32 arg2) {
+    Elem801C88E4 *p;
+
+    p = arg0->unk394;
+    if (p->unk8 >= arg1[0].unk0 && p->unk8 <= arg1[1].unk0 &&
+        p->unkA >= arg1[0].unk2 && p->unkA <= arg1[1].unk2 &&
+        p->unkC >= arg1[0].unk4 && p->unkC <= arg1[1].unk4) {
+        arg0->unk10 |= 1 << arg2;
+    }
+    switch (arg2) {
+    case 1:
+        arg0->unk226 = *(Sub801C8CBC *)arg1;
+        break;
+    case 2:
+        arg0->unk236 = *(Sub801C8CBC *)arg1;
+        break;
+    }
+}
 
 void func_801C8E08(Obj801C8E08 *arg0) {
     Sub801C88E4 box[2];
