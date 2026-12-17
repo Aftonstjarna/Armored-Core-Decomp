@@ -11,7 +11,13 @@ INCLUDE_ASM("asm/USA/fdat074/nonmatchings/fdat074", func_801C5390);
 
 INCLUDE_ASM("asm/USA/fdat074/nonmatchings/fdat074", func_801C5498);
 
-INCLUDE_ASM("asm/USA/fdat074/nonmatchings/fdat074", func_801C56A4);
+void func_801C56A4(Obj801C56A4 *arg0, s32 arg1) {
+    Sub801C4C94 vec;
+
+    vec.unk0 = vec.unk4 = 0;
+    vec.unk2 = arg0->unk2C - func_80014D78(300) - 500;
+    func_80075A90(arg0, arg1, &vec);
+}
 
 INCLUDE_ASM("asm/USA/fdat074/nonmatchings/fdat074", func_801C5704);
 
