@@ -227,7 +227,12 @@ typedef struct Sub801C5634 {
 } Sub801C5634;
 
 typedef struct Elem801C80AC {
-    u8 _pad0[0x34];
+    u8 _pad0[0x28];
+    union {
+        u8 b[2];
+        u16 h;
+    } unk28;
+    u8 _pad2A[0xA];
 } Elem801C80AC;
 
 typedef struct Obj801CA400 {
