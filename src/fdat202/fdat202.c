@@ -16007,7 +16007,65 @@ Obj8008840C *func_8008840C(Obj8007618C *arg0, Sub8004DE88 *arg1, Sub8004DE88 *ar
     return obj;
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80088664);
+void func_80088664(Obj800889B4 *arg0) {
+    Sub8004DE88 sp30;
+    Elem8008FC48 *e;
+    s32 hit;
+    s32 val;
+
+    e = &D_8008FC48[arg0->unk1E];
+    if (arg0->unk12 == 0) {
+        if (arg0->unk28.unk6 != 0) {
+            sp30.unk0 = arg0->unk28.unk0 - arg0->unk0.unk0;
+            sp30.unk2 = arg0->unk28.unk2 - arg0->unk0.unk2;
+            sp30.unk4 = arg0->unk28.unk4 - arg0->unk0.unk4;
+            if (func_8006D534(arg0->unk8, (s32)arg0, (s32)&sp30, &arg0->unk28) != 0) {
+                goto hit_check;
+            }
+        explode:
+            if (arg0->unk28.unk6 != 0) {
+                if (arg0->unk28.unk6 == 2) {
+                    val = (arg0->unk30 >> 17) & 0x3FF;
+                    func_80086C9C(0, &arg0->unk28, 0x28, val, val << 2, val >> 4, val >> 2,
+                                  (-val) >> 8, (-val) >> 3, val >> 2, 0x41, NULL);
+                }
+                if (arg0->unk28.unk6 == 1) {
+                    if (e->unkC_0 == 1) {
+                        func_80086854(0, (Obj800895B0 *)&arg0->unk28, (s32 *)&arg0->unk30);
+                    } else {
+                        func_800869F0(0, &arg0->unk28, e->unkC_8, e->unkC_0, (s32 *)&arg0->unk30);
+                    }
+                }
+                arg0->unk0 = arg0->unk28;
+                arg0->unkE = func_8006E6B4(arg0->unkE, (Obj800895B0 *)arg0);
+                func_800873F8(arg0->unk38, &arg0->unk28, arg0->unk34 & 0x3FF, (arg0->unk34 >> 10) & 0xFF, (arg0->unk34 >> 18) & 0x1F, 1);
+                func_800835E8(arg0->unk8, arg0->unk38, arg0->unk18.unk0, (s16 *)&arg0->unk20, &arg0->unk28);
+                arg0->unk12 = 0;
+            }
+        }
+    } else {
+    hit_check:
+        hit = func_8006D534(arg0->unk8, (s32)arg0, (s32)&arg0->unk20, &arg0->unk28);
+        if (hit != 0) {
+            func_800873F8(hit, &arg0->unk28, arg0->unk34 & 0x3FF, (arg0->unk34 >> 10) & 0xFF, (arg0->unk34 >> 18) & 0x1F, 1);
+            func_800835E8(arg0->unk8, hit, arg0->unk18.unk0, (s16 *)&arg0->unk20, &arg0->unk28);
+            goto explode;
+        }
+    }
+    arg0->unk0.unk0 += arg0->unk20.unk0;
+    arg0->unk0.unk2 += arg0->unk20.unk2;
+    arg0->unk0.unk4 += arg0->unk20.unk4;
+    arg0->unkE = func_8006E6B4(arg0->unkE, (Obj800895B0 *)arg0);
+    if (e->unkC_24 != 0) {
+        func_80085948(0, (s32)arg0, D_8008FEC8[e->unkC_26].unk0, D_8008FEC8[e->unkC_26].unk2, 100, arg0->unkE, &e->unk1C)->unk12 = 0;
+    }
+    if (e->unk10 != 0) {
+        arg0->unkB8++;
+    }
+    if (e->unk12 != 0) {
+        arg0->unkBA += e->unk12;
+    }
+}
 
 Obj800889B4 *func_800889B4(Obj8007618C *arg0, Sub8004DE88 *arg1, Sub8004DE88 *arg2, Sub8004DE88 *arg3, s32 arg4, s32 arg5) {
     Sub8004DE88 dir;

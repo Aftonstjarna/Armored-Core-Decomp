@@ -4622,17 +4622,20 @@ typedef struct Elem8008FC48 {
 } Elem8008FC48;
 
 typedef struct Obj800889B4 {
-    u8 _pad0[0xE];
+    Sub8004DE88 unk0;
+    s32 unk8;
+    u8 _padC[0x2];
     s16 unkE;
     s8 unk10;
-    u8 _pad11[0x3];
+    u8 _pad11;
+    s16 unk12;
     void (*unk14)(struct Obj800889B4 *);
     Sub8008399C unk18;
     s16 unk1E;
     Sub8004DE88 unk20;
     Sub8004DE88 unk28;
-    s32 unk30;
-    s32 unk34;
+    u32 unk30;
+    u32 unk34;
     s32 unk38;
     u8 _pad3C[0x7C];
     s16 unkB8;
