@@ -10338,7 +10338,65 @@ s32 func_80075750(Obj80075750 *arg0, s32 arg1) {
     return v;
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80075798);
+s32 func_80075798(Obj8007618C *arg0, Sub80075798 *arg1, Sub8004DE88 *arg2, Sub8004DE88 *arg3, s32 arg4, Sub8004DE88 *arg5) {
+    Sub8004DE88 sp10;
+    Sub8004DE88 sp18;
+    Sub8004DE88 sp20;
+    s32 scale;
+    s32 ret;
+    s32 dx;
+    s32 dy;
+    s32 dz;
+    s32 limXZ;
+    s32 limY;
+
+    scale = ((arg4 << 3) * arg1->unk4) >> 12;
+    sp18.unk0 = arg0->unk8.unk0 - arg3->unk0;
+    sp18.unk2 = 0;
+    sp18.unk4 = arg0->unk8.unk4 - arg3->unk4;
+    VectorNormalSS(&sp18, &sp20);
+    VectorNormalSS(arg2, &sp10);
+    sp10.unk4 += sp20.unk4 >> 4;
+    sp10.unk0 += sp20.unk0 >> 4;
+    ret = 0x800 - (arg0->unk10.unk2 - ratan2(sp10.unk4, sp10.unk0));
+    sp10.unk0 = (sp10.unk0 * scale) >> 13;
+    sp10.unk2 = (sp10.unk2 * scale) >> 12;
+    sp10.unk4 = (sp10.unk4 * scale) >> 13;
+
+    limXZ = arg0->unk28;
+    dx = (sp10.unk0 + arg0->unk8.unk0) - arg0->unk20.unk0;
+    if (dx > 0) {
+        if (dx > limXZ) {
+            dx = limXZ;
+        }
+    } else if (dx < -limXZ) {
+        dx = -limXZ;
+    }
+
+    dz = (sp10.unk4 + arg0->unk8.unk4) - arg0->unk20.unk4;
+    if (dz > 0) {
+        if (dz > limXZ) {
+            dz = limXZ;
+        }
+    } else if (dz < -limXZ) {
+        dz = -limXZ;
+    }
+
+    limY = arg0->unk2A >> 1;
+    dy = (sp10.unk2 + arg0->unk8.unk2) - arg0->unk20.unk2;
+    if (dy > 0) {
+        if (dy > limY) {
+            dy = limY;
+        }
+    } else if (dy < -limY) {
+        dy = -limY;
+    }
+
+    arg5->unk0 = dx;
+    arg5->unk2 = dy;
+    arg5->unk4 = dz;
+    return ret;
+}
 
 void func_800759A4(Obj8007618C *arg0, s32 arg1, Sub8004DE88 *arg2) {
     arg0->unk41 = arg1;
@@ -10637,7 +10695,77 @@ void func_800766E0(Obj8007618C *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s3
     func_8004DEAC(&arg0->unk64, temp, &sp18, &sp20);
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_800767D8);
+void func_800767D8(Obj8007618C *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    Sub8004DE88 sp18;
+    Sub8004DE88 sp20;
+    Sub8004DE88 sp28;
+    Sub8004DE88 sp30;
+    Sub8004CF7C sp38;
+    s32 temp;
+    s32 result;
+    s32 a;
+    s32 b;
+
+    if (arg0->unk3D != 0x10) {
+        arg0->unk1C = 0;
+        arg0->unk1A = 0;
+        arg0->unk18 = 0;
+    }
+    func_80076548(arg0, 0x10, arg6);
+    if (arg3 != 0) {
+        func_8004EA98(&arg0->unk64, arg1, arg2, 0);
+    } else {
+        func_8004E98C(&arg0->unk64, arg1, arg2, 0);
+        func_8004EA3C(&arg0->unk64, arg4, arg5);
+    }
+    temp = func_8004E22C(&arg0->unk64, &arg0->unk10, &arg0->unk10, &sp18, &sp28);
+    sp20 = sp18;
+    sp18.unk2 += SquareRoot0(sp18.unk0 * sp18.unk0 + sp18.unk4 * sp18.unk4) >> 1;
+    result = func_800749A0(arg0, &arg0->unk8, &sp30, &sp18);
+    if ((u16)(sp18.unk2 + 2) < 5) {
+        func_80014338(&sp18, arg0->unk64.unk6, &sp38.unk0);
+        sp38.unk0.unk0 += arg0->unk8.unk0;
+        sp38.unk8.unk0 = sp38.unk0.unk0;
+        sp38.unk0.unk2 += arg0->unk8.unk2;
+        sp38.unk8.unk2 = sp38.unk0.unk2 + 0x40;
+        sp38.unk0.unk2 -= arg0->unk64.unk8;
+        sp38.unk0.unk4 += arg0->unk8.unk4;
+        sp38.unk8.unk4 = sp38.unk0.unk4;
+        if (func_80071DC4((s32)&sp38, arg0->unk3A) != NULL) {
+            func_8004DEAC(&arg0->unk64, temp, &sp18, &sp28);
+            a = sp18.unk0;
+            b = sp20.unk0;
+            if (a < 0) {
+                a = -a;
+            }
+            if (b < 0) {
+                b = -b;
+            }
+            a = a < (b >> 1);
+            if (a) {
+                goto callback;
+            }
+            a = sp18.unk4;
+            b = sp20.unk4;
+            if (a < 0) {
+                a = -a;
+            }
+            if (b < 0) {
+                b = -b;
+            }
+            a = a < (b >> 1);
+            if (a) {
+                goto callback;
+            }
+            return;
+        }
+    }
+    func_8004DEAC(&arg0->unk64, temp, &D_80039C78, &sp28);
+callback:
+    if (arg0->unk54 != NULL) {
+        arg0->unk54(arg0, 5, result);
+    }
+}
 
 void func_80076A84(Obj8007618C *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     Sub8004DE88 sp18;

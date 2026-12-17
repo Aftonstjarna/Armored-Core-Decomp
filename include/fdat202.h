@@ -4270,6 +4270,12 @@ typedef struct Sub800754D0 {
     s16 unk22;
 } Sub800754D0;
 
+typedef struct Sub80075798 {
+    u8 _pad0[0x4];
+    u8 unk4;
+} Sub80075798;
+
+void func_80014338(Sub8004DE88 *arg0, s32 arg1, Sub8004DE88 *arg2);
 Obj80085328 *func_80086AD8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 #endif /* FDAT202_H */
