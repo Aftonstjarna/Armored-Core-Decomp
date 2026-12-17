@@ -339,11 +339,71 @@ INCLUDE_ASM("asm/USA/fdat062/nonmatchings/fdat062", func_801C77F8);
 
 INCLUDE_ASM("asm/USA/fdat062/nonmatchings/fdat062", func_801C79AC);
 
-INCLUDE_ASM("asm/USA/fdat062/nonmatchings/fdat062", func_801C7C88);
+void func_801C7C88(Obj801CA818 *arg0) {
+    s32 ret;
 
-INCLUDE_ASM("asm/USA/fdat062/nonmatchings/fdat062", func_801C7D90);
+    ret = func_80075FC0(arg0);
+    if (arg0->unk12 != (ret & 0xFFF)) {
+        func_8004CC30(0xD, D_801A5DC0->unk1300, &arg0->unk8, 0x28, 0x1F40, 0x2710, 0);
+    }
+    arg0->unkCC.unk2 = 0;
+    if (abs(arg0->unkCC.unk0) <= 0x200) {
+        arg0->unkCC.unk0 = 0;
+    } else {
+        arg0->unkCC.unk0 -= arg0->unkCC.unk0 >> 3;
+    }
+    if (abs(arg0->unkCC.unk4) <= 0x200) {
+        arg0->unkCC.unk4 = 0;
+    } else {
+        arg0->unkCC.unk4 -= arg0->unkCC.unk4 >> 3;
+    }
+    if (func_8004F080(&arg0->unk64, &arg0->unk8) == 0 && arg0->unk50 != NULL) {
+        arg0->unk50(arg0, arg0->unk41);
+    }
+}
 
-INCLUDE_ASM("asm/USA/fdat062/nonmatchings/fdat062", func_801C7E60);
+s32 func_801C7D90(Elem801C84C4 *arg0, s32 arg1) {
+    if (arg0->unk28.b[0] == arg1 || arg0->unk28.b[1] == arg1) {
+        return 1;
+    }
+    if (arg0->unk28.h == 0) {
+        return 0;
+    }
+    if (arg0->unk28.b[0] != 0 && func_801C7D90(&D_80198B08[arg0->unk28.b[0]], arg1) != 0) {
+        return 1;
+    }
+    if (arg0->unk28.b[1] != 0 && func_801C7D90(&D_80198B08[arg0->unk28.b[1]], arg1) != 0) {
+        return 1;
+    }
+    return 0;
+}
+
+s32 func_801C7E60(Elem801C84C4 *arg0, s32 arg1, s32 arg2) {
+    s32 depth0;
+    s32 depth1;
+
+    if (arg0->unk28.h == 0) {
+        return 9999;
+    }
+    if (arg0->unk28.b[0] == arg1 || arg0->unk28.b[1] == arg1) {
+        return arg2;
+    }
+    arg2++;
+    if (arg0->unk28.b[0] != 0) {
+        depth0 = func_801C7E60(&D_80198B08[arg0->unk28.b[0]], arg1, arg2);
+    } else {
+        depth0 = 9999;
+    }
+    if (arg0->unk28.b[1] != 0) {
+        depth1 = func_801C7E60(&D_80198B08[arg0->unk28.b[1]], arg1, arg2);
+    } else {
+        depth1 = 9999;
+    }
+    if (depth0 <= depth1) {
+        return depth0;
+    }
+    return depth1;
+}
 
 INCLUDE_ASM("asm/USA/fdat062/nonmatchings/fdat062", func_801C7F70);
 
