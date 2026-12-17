@@ -2365,7 +2365,7 @@ void SetGeomScreen(s32 arg0);
 extern s32 D_80039D14;
 void func_800A2F14(Obj800A3088 *arg0);
 extern u8 D_800BDBBC;
-void func_800A448C(u8 arg0, s32 arg1);
+void func_800A448C(s16 arg0, u8 arg1);
 void func_800A304C(Obj8004DEB0 *arg0);
 void func_80051450(u16 arg0, u16 arg1);
 void func_800A3088(Obj800A3088 *arg0);
@@ -4078,5 +4078,34 @@ extern s16 D_800B8FC4[];
 void func_80094E08(void);
 
 void func_800A6034(Obj8004DEB0 *arg0);
+
+typedef struct Sub800A448C {
+    s32 unk0;
+    u16 unk4;
+    u16 unk6;
+} Sub800A448C;
+
+void func_8002A490(void *arg0, s32 arg1, s32 arg2);
+void func_8009406C(void);
+void func_80095044(void);
+extern u8 D_800B8BA8[];
+extern u8 D_800B8C74[][0xC];
+typedef struct Str8_80094EC0 {
+    s8 b[8];
+} Str8_80094EC0;
+
+typedef struct Str2_80094EC0 {
+    s8 b[2];
+} Str2_80094EC0;
+
+extern Obj80056EF4 *volatile D_8019C1A0;
+extern Obj80056EF4 *D_8019C1A4;
+extern Obj80056EF4 *D_8019C1A8;
+extern Sub800A448C D_800BDC68[];
+extern u8 D_800BDCB8[];
+extern u8 D_800BDCC4[];
+extern DispEnv800A46AC D_8017F3E8;
+void SsSetSerialAttr(s16 arg0, s16 arg1, s16 arg2);
+void CdMix(u8 *arg0);
 
 #endif /* FDAT201_H */

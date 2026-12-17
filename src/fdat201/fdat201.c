@@ -11117,7 +11117,23 @@ void func_8008DDA0(Obj8004DEB0 *arg0) {
 
 INCLUDE_RODATA("asm/USA/fdat201/nonmatchings/fdat201", D_8004CC2C);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8008DE30);
+void func_8008DE30(u8 arg0, u8 arg1) {
+    u8 names[10][13] = {
+        "HEAD        ",
+        "CORE        ",
+        "ARMS        ",
+        "LEGS        ",
+        "GENERATOR   ",
+        "FCS         ",
+        "OPTION PARTS",
+        "BOOSTERS    ",
+        "BACK WEAPON ",
+        "ARM WEAPON  ",
+    };
+
+    func_8005D15C(names[arg0], (u8)(arg1 / 5) * 0x18 + 0x3C0, (u8)(arg1 % 5) * 0x10 + 0xB0);
+    DrawSync(0);
+}
 
 void func_8008DF6C(Obj8005D9E8 *arg0) {
     s32 i;
@@ -11622,7 +11638,27 @@ void func_80094E58(Obj8004DEB0 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80094EC0);
+void func_80094EC0(Obj8004DEB0 *arg0) {
+    u8 buf1[9];
+    u8 buf2[9];
+
+    *(Str8_80094EC0 *)buf1 = *(const Str8_80094EC0 *)"CREDITS";
+    func_8002A490(buf1 + 8, 0, 1);
+    *(Str2_80094EC0 *)buf2 = *(const Str2_80094EC0 *)"C";
+    func_8002A490(buf2 + 2, 0, 7);
+    if (func_80050078(func_8005BA2C) == &D_801BC4F8) {
+        func_8005D15C(buf1, 0x3F0, 0xD0);
+        D_8019C1A0 = func_8005CAE0(D_800B8C74[0], 8, 5, 0x10);
+        D_8019C1A0->unk16 = 0x14;
+        func_8005D15C(buf2, 0x3FE, 0xD0);
+        (D_8019C1A4 = func_8005CAE0(D_800B8C74[1], 0x80, 5, 0x10))->unk16 = 0x14;
+        func_8009406C();
+        (D_8019C1A8 = func_8005CAE0(D_800B8C74[2], 0x40, 5, 0x10))->unk16 = 0x14;
+        DrawSync(0);
+        func_8005CAE0(D_800B8BA8, 0, 0, 0x10);
+        arg0->unk74 = func_80095044;
+    }
+}
 
 void func_80095044(void) {
 }
@@ -13011,7 +13047,43 @@ Obj8004DEB0 *func_800A4408(void) {
     return (Obj8004DEB0 *)obj;
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800A448C);
+void func_800A448C(s16 arg0, u8 arg1) {
+    s32 res;
+
+    SsSetSerialAttr(0, 0, 1);
+    SsSetSerialVol(0, 0x7F, 0x7F);
+    SsSetMVol(0x7F, 0x7F);
+    CdMix(D_800BDCB8);
+    SetDispMask(0);
+    D_8017F434 = func_80050FC4(0x8000);
+    D_8017F438 = (u32 *)func_80050FC4(0x25800);
+    D_8017F43C = (u32 *)func_80050FC4(0x25800);
+    D_8017F440 = (u32 *)func_80050FC4(0x2D00);
+    D_8017F444 = (u32 *)func_80050FC4(0x2D00);
+    {
+        Rect8004FDF4 rect = { 0, 0, 0x1E0, 0x1E0 };
+
+        ClearImage((u8 *)&rect, 0, 0, 0);
+        DrawSync(0);
+    }
+    D_8017F44C = D_800BDC68[arg0].unk4;
+    res = func_800A46AC(D_800BDC68[arg0].unk0, arg1);
+    if (arg0 == 0 && res == 0) {
+        D_8017F44C = D_800BDC68[2].unk4;
+        func_800A46AC(D_800BDC68[2].unk0, arg1);
+    }
+    SetDispMask(0);
+    SetDefDispEnv(&D_8017F3E8, 0, 0xF0, 0x140, 0xF0);
+    PutDispEnv(&D_8017F3E8);
+    ClearImage(D_800BDCC4, 0, 0, 0);
+    DrawSync(0);
+    SetDispMask(1);
+    func_80051078(D_8017F444);
+    func_80051078(D_8017F440);
+    func_80051078(D_8017F43C);
+    func_80051078(D_8017F438);
+    func_80051078((u32 *)D_8017F434);
+}
 
 s32 func_800A46AC(s32 arg0, u8 arg1) {
     DispEnv800A46AC disp;
