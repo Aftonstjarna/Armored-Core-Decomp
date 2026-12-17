@@ -2847,7 +2847,7 @@ extern s16 D_8019C0EE;
 extern s16 D_8019C104[];
 extern s16 D_8019C106;
 extern u8 D_800B8BC0[];
-void func_80095824();
+void func_80095824(Obj80095094 *arg0);
 extern u8 D_800B8BD8[];
 void func_80095FE0(Obj8008AF0C *arg0);
 void func_8009972C(void);
