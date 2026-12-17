@@ -9651,7 +9651,69 @@ void func_800736AC(void) {
     } while (i != 0);
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80073714);
+s32 func_80073714(Obj80078CFC *arg0, s32 arg1) {
+    Obj80078CFC *p;
+    Obj80078CFC *q;
+    Obj80078CFC *best_target;
+    s32 best_score;
+    s32 best_dist;
+    s32 team;
+    s32 i;
+    s32 j;
+    s32 dx;
+    s32 dz;
+    s32 dist;
+    s32 ally_count;
+    s32 target_count;
+    s32 score;
+
+    p = (Obj80078CFC *)D_801A26B8;
+    best_target = NULL;
+    i = 0x10;
+    best_dist = 10000;
+    best_score = 0x7FFFFFFF;
+    arg1 >>= 2;
+    team = arg0->unk36 & 7;
+
+    do {
+        if (p->unk0 != NULL && (p->unk36 & 7) != team && (p != (Obj80078CFC *)D_801A26B8 || !(D_8019F524 & 0x400))) {
+            dx = (p->unk8 - arg0->unk8) >> 1;
+            dz = (p->unkC - arg0->unkC) >> 1;
+            dist = SquareRoot0(dx * dx + dz * dz);
+            if (dist < arg1) {
+                ally_count = 0;
+                target_count = 1;
+                j = 0x10;
+                q = (Obj80078CFC *)D_801A26B8;
+                do {
+                    if (q->unk0 != NULL && (q->unk36 & 7) == team) {
+                        ally_count++;
+                        if (q != arg0 && q->unk48 == p) {
+                            target_count++;
+                        }
+                    }
+                    q++;
+                } while (--j != 0);
+                if (ally_count >= 2) {
+                    score = (dist * target_count) / ally_count;
+                } else {
+                    score = dist;
+                }
+                if (score < best_score) {
+                    best_score = score;
+                    best_dist = dist;
+                    best_target = p;
+                }
+            }
+        }
+        p++;
+    } while (--i != 0);
+    arg0->unk48 = best_target;
+    if (best_target == NULL) {
+        return -1;
+    }
+    return best_dist << 2;
+}
 
 u16 func_80073904(void) {
     return func_8001628C();
@@ -10217,7 +10279,52 @@ void func_80075418(Obj8007618C *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_800754D0);
+s32 func_800754D0(Obj8007618C *arg0, Sub800754D0 *arg1) {
+    if (arg0->unk40 == 0) {
+        Sub8004DE88 pos;
+
+        pos.unk0 = arg0->unk8.unk0;
+        pos.unk2 = arg0->unk8.unk2 - (arg0->unk64.unk8 >> 1);
+        pos.unk4 = arg0->unk8.unk4;
+        if (arg1->unkC != 0) {
+            func_80086AD8(0, (s32)&pos, arg1->unk8, arg1->unkA, arg1->unkC);
+        }
+        func_800869F0(0, &pos, arg0->unk64.unk6 * 2, arg1->unkE, (s32 *)arg1);
+        func_800873F8((s32)arg0, &pos, arg1->unk14, arg1->unk16, arg1->unk18, 0);
+        func_8004CC30(arg1->unk10, 0, (Sub8004C98C *)&pos, arg1->unk12, 0x4E20, 0x4650, arg1->unk13);
+        if (arg0->unk2E <= arg0->unk8.unk2 && arg0->unk2E >= arg0->unk8.unk2 - arg0->unk2A) {
+            pos.unk2 = arg0->unk2E;
+            func_80086DDC(
+                0,
+                &pos,
+                arg0->unk64.unk6,
+                arg1->unkE,
+                0x28,
+                arg1->unk0_17,
+                arg1->unk0_17 << 2,
+                arg1->unk0_17 >> 1,
+                arg1->unk0_17 << 1,
+                0x40
+            );
+        }
+        return 1;
+    } else {
+        if (!(arg0->unk40 & 1)) {
+            Sub8004DE88 pos;
+
+            pos.unk0 = arg0->unk8.unk0 + func_80014D78(arg0->unk64.unk6 * 2) - arg0->unk64.unk6;
+            pos.unk4 = arg0->unk8.unk4 + func_80014D78(arg0->unk64.unk6 * 2) - arg0->unk64.unk6;
+            pos.unk2 = arg0->unk8.unk2 - func_80014D78(arg0->unk64.unk8);
+            func_80086854(0, (Obj800895B0 *)&pos, &arg1->unk4);
+            func_800873F8((s32)arg0, &pos, arg1->unk1E, arg1->unk20, arg1->unk22, 1);
+            if (!(arg0->unk40 & 3)) {
+                func_8004CC30(arg1->unk1A, 0, (Sub8004C98C *)&pos, arg1->unk1C, 0x3E80, 0x4650, arg1->unk1D);
+            }
+        }
+        arg0->unk40--;
+        return 0;
+    }
+}
 
 s32 func_80075750(Obj80075750 *arg0, s32 arg1) {
     s32 v;

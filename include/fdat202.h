@@ -4247,4 +4247,29 @@ extern s32 D_80090910;
 extern Sub8004DE88 D_80090914;
 extern Elem80074728 *D_8009091C;
 
+typedef struct Sub800754D0 {
+    u32 unk0_0 : 17;
+    u32 unk0_17 : 10;
+    u32 unk0_27 : 5;
+    s32 unk4;
+    s16 unk8;
+    s16 unkA;
+    s16 unkC;
+    s16 unkE;
+    s16 unk10;
+    u8 unk12;
+    s8 unk13;
+    s16 unk14;
+    s16 unk16;
+    s16 unk18;
+    s16 unk1A;
+    u8 unk1C;
+    s8 unk1D;
+    s16 unk1E;
+    s16 unk20;
+    s16 unk22;
+} Sub800754D0;
+
+Obj80085328 *func_80086AD8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+
 #endif /* FDAT202_H */
