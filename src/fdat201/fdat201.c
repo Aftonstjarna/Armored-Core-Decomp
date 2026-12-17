@@ -11240,7 +11240,7 @@ void func_8008DF6C(Obj8005D9E8 *arg0) {
         func_800953AC();
         D_8019C092[0] %= 10;
         for (i = 3; i != -1; i--) {
-            func_8008DE30((i + D_8019C093[0]) % 10, i);
+            func_8008DE30((i + D_8019C093) % 10, i);
         }
         for (i = 3; i != -1; i--) {
             (D_8019C178[i] = (Obj8004DEB0 *)func_8005CAE0(D_800B8BE4[i + 2], 8, (s16)(i * 0x18 + 5), 6))->unk16 = 0x14;
@@ -11836,11 +11836,69 @@ void func_800953AC(void) {
     task->unk42 = 0;
     task->unk44 = 0;
     task->unk48 = 0;
-    task->unk4C = (D_8019C092[0] - D_8019C093[0]) * 0x18;
+    task->unk4C = (D_8019C092[0] - D_8019C093) * 0x18;
     task->unk50 = 0;
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8009544C);
+void func_8009544C(Obj80056EF4 *arg0) {
+    s32 prev;
+    s32 i;
+
+    prev = D_8019C092[0];
+    if ((D_801A2550.unk18 & 0x1000) && !(D_801A2550.unk1C & 0x1000)) {
+        SsUtKeyOn(D_801A2318, 0, 1, 0x3C, 0, 0x7F, 0x7F);
+        D_8019C092[0]--;
+        if (D_8019C092[0] < 0) {
+            D_8019C092[0] = 0;
+        }
+        if (arg0->unk4C <= 0) {
+            Rect8004FDF4 rect = { 0x3C0, 0xB0, 0x18, 0x10 };
+
+            if (prev != D_8019C092[0]) {
+                for (i = 3; i != 0; i--) {
+                    rect.y = (i - 1) * 0x10 + 0xB0;
+                    MoveImage((u8 *)&rect, rect.x, rect.y + 0x10);
+                }
+                func_8008DE30(D_8019C092[0], 0);
+                D_8019C093--;
+            }
+        } else {
+            arg0->unk4C -= 0x18;
+        }
+    } else if ((D_801A2550.unk18 & 0x4000) && !(D_801A2550.unk1C & 0x4000)) {
+        SsUtKeyOn(D_801A2318, 0, 1, 0x3C, 0, 0x7F, 0x7F);
+        D_8019C092[0]++;
+        if (D_8019C092[0] >= 10) {
+            D_8019C092[0] = 9;
+        }
+        if (arg0->unk4C >= 0x48) {
+            Rect8004FDF4 rect = { 0x3C0, 0xB0, 0x18, 0x10 };
+
+            if (prev != D_8019C092[0]) {
+                for (i = 1; i < 4; i++) {
+                    rect.y = i * 0x10 + 0xB0;
+                    MoveImage((u8 *)&rect, rect.x, rect.y - 0x10);
+                }
+                func_8008DE30(D_8019C092[0], 3);
+                D_8019C093++;
+            }
+        } else {
+            arg0->unk4C += 0x18;
+        }
+    }
+    if (!(D_801A2550.unk14 & 0x5000)) {
+        D_800B8B70 = 0;
+    } else {
+        D_800B8B70 += 1 << D_801A2574;
+    }
+    if (D_800B8B70 >= 0x14) {
+        D_800B8B74 += 1 << D_801A2574;
+        if (D_800B8B74 >= 5) {
+            D_800B8B74 = 0;
+            D_801A2550.unk14 = 0;
+        }
+    }
+}
 
 void func_80095778(Obj8004DEB0 *arg0) {
     arg0->unk1 = 1;

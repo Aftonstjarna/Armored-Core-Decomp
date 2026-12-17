@@ -2787,7 +2787,7 @@ extern Obj8004DEB0 *D_8019C174[];
 void func_8008DD50();
 void func_8008E260();
 void func_800953AC(void);
-void func_8009544C();
+void func_8009544C(Obj80056EF4 *arg0);
 extern Obj8004DEB0 *D_8019C154[];
 extern Obj8004DEB0 *D_8019C158[];
 extern Obj8004DEB0 *D_8019C15C[];
@@ -2999,7 +2999,7 @@ s32 func_80084364(s32 arg0);
 extern u8 D_800B8B64[];
 void func_8008C064(Obj8004DEB0 *arg0);
 extern s8 D_8019C092[];
-extern s8 D_8019C093[];
+extern s8 D_8019C093;
 extern u8 D_800B8B9C[];
 extern u16 D_80039D08;
 extern u16 D_80039D0A;
@@ -4121,5 +4121,7 @@ extern u8 D_800BDCC4[];
 extern DispEnv800A46AC D_8017F3E8;
 void SsSetSerialAttr(s16 arg0, s16 arg1, s16 arg2);
 void CdMix(u8 *arg0);
+extern s32 D_800B8B70;
+extern s32 D_800B8B74;
 
 #endif /* FDAT201_H */
