@@ -213,8 +213,16 @@ typedef struct Sub801C5D08 {
 typedef struct Buf801C5D08 {
     u8 _pad0[0x16];
     u16 unk16;
-    u8 _pad18[0x18];
+    s16 unk18;
+    s16 unk1A;
+    u8 _pad1C[0x14];
 } Buf801C5D08;
+
+typedef struct Sub801C5BE0 {
+    u8 unk0;
+    u8 _pad1;
+    u16 unk2;
+} Sub801C5BE0;
 
 typedef struct Obj801C5D08 {
     Sub801C5D08 *unk0;
@@ -228,7 +236,10 @@ typedef struct Obj801C5D08 {
     u8 unk40;
     u8 _pad41[0x7];
     s32 unk48;
-    u8 _pad4C[0xB0];
+    u8 _pad4C[0x2A];
+    s16 unk76;
+    s16 unk78;
+    u8 _pad7A[0x82];
     u8 unkFC;
     u8 _padFD[0xB];
     u8 unk108;
@@ -300,6 +311,59 @@ typedef struct Part801C7DA8 {
     u8 _pad0[0x14];
     Slot801C7DA8 unk14[1];
 } Part801C7DA8;
+
+typedef struct Obj801C63EC {
+    u8 _pad0[0x41];
+    u8 unk41;
+    u8 unk42;
+    u8 _pad43;
+    u16 unk44;
+    u8 _pad46[0xA];
+    void (*unk50)();
+    void (*unk54)();
+    void (*unk58)();
+    void (*unk5C)();
+    u8 _pad60[0x4];
+    u8 unk64;
+    u8 _pad65[0x11];
+    Sub8004DE88 unk76;
+    u8 _pad7E[0x8A];
+    u8 unk108;
+    u8 _pad109[0x5B];
+    u16 unk164;
+} Obj801C63EC;
+
+typedef struct Sub801C6554 {
+    u16 unk0;
+    u8 unk2;
+    u8 unk3;
+    u8 unk4;
+    u8 unk5;
+    u16 unk6;
+    u8 unk8;
+    u8 unk9;
+} Sub801C6554;
+
+typedef struct Elem801C6554A {
+    u8 unk0;
+    u8 unk1;
+    u8 _pad2[0x8];
+    s16 unkA;
+    u8 _padC[0x20];
+} Elem801C6554A;
+
+typedef struct Elem801C6554B {
+    u8 _pad0[0x40];
+    u8 unk40;
+    u8 _pad41[0x11F];
+    u16 unk160;
+    u8 _pad162[0xE];
+} Elem801C6554B;
+
+typedef struct Global8019FAB8 {
+    Elem801C6554A unk0[0x100];
+    Elem801C6554B unk2C00[1];
+} Global8019FAB8;
 
 /* @externs */
 extern Elem801C6814 D_801CBEDC;
@@ -393,5 +457,10 @@ s32 func_80014D78(s32 arg0);
 void func_801C63EC(Obj801C4F4C *arg0);
 void func_80075A90(Obj801C4F4C *arg0, s32 arg1, Sub8004DE88 *arg2);
 s32 func_801C9EC8(Obj801C4F4C *arg0, Sub8004DE88 *arg1);
+s16 func_800132CC(s16 arg0, s16 arg1, s16 arg2);
+void func_801C58FC();
+void func_801C603C();
+void func_801C625C();
+extern Global8019FAB8 D_8019FAB8;
 
 #endif /* FDAT062_H */
