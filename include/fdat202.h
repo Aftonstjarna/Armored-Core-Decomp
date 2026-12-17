@@ -1124,6 +1124,43 @@ typedef struct Obj8006EE8C {
     s16 unk104;
 } Obj8006EE8C;
 
+typedef struct Obj8006EB10 {
+    u8 _pad0[0x58];
+    Sub8004DE88 unk58;
+    s32 unk60;
+    Sub8004DE88 unk64;
+    Sub8004DE88 unk6C;
+    u8 _pad74[0x28];
+    u32 unk9C_0 : 2;
+    u32 unk9C_2 : 2;
+    u32 unk9C_4 : 12;
+    s16 unk9E[3];
+    s32 unkA4;
+    u32 unkA8;
+    u32 unkAC_0 : 3;
+    u32 unkAC_3 : 12;
+    u32 unkAC_15 : 4;
+    u32 unkAC_19 : 12;
+    u32 unkAC_31 : 1;
+    u8 _padB0[0x10];
+    Sub8004DE88 *unkC0[4];
+    s32 unkD0;
+    u8 _padD4[0x18];
+    s16 unkEC;
+    s16 unkEE;
+    s16 unkF0;
+    s16 unkF2;
+    s16 unkF4;
+    s16 unkF6;
+    s16 unkF8;
+    s16 unkFA;
+    s16 unkFC;
+    s16 unkFE;
+    s16 unk100;
+    s16 unk102;
+    s16 unk104;
+} Obj8006EB10;
+
 typedef struct Obj80073170 {
     Elem800736AC unk0[0x200];
     Elem800736AC *unk6800[0x80];
