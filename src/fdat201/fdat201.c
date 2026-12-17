@@ -15250,7 +15250,40 @@ void func_800AD40C(Obj8004DEB0 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800AD4F8);
+const Rect8004FDF4 D_8004D530 = { 0x340, 0x13C, 0x40, 0xC4 };
+
+void func_800AD4F8(Obj8004DEB0 *arg0) {
+    if (func_80050078(func_8005BA2C) == &D_801BC4F8) {
+        Rect8004FDF4 rect;
+
+        func_8005D71C();
+        rect = D_8004D530;
+        ClearImage((u8 *)&rect, 0, 0, 0);
+        func_8005D2DC((u8 *)"NAME         ", 0x340, 0x13C);
+        func_8005D2DC((u8 *)"TYPE         ", 0x340, 0x144);
+        func_8005D2DC((u8 *)"E.C.         ", 0x340, 0x14C);
+        func_8005D2DC((u8 *)"ARMOR POINT  ", 0x340, 0x154);
+        func_8005D2DC((u8 *)"WEIGHT       ", 0x340, 0x15C);
+        func_8005D2DC((u8 *)"LEFT         ", 0x340, 0x164);
+        func_8005D21C((u8 *)"E", 0x3E0, 0xC0);
+        func_8005D2DC((u8 *)".", 0x3E2, 0xC0);
+        func_8005D21C((u8 *)"P          ", 0x3E3, 0xC0);
+        func_8005D2DC((u8 *)".", 0x3E5, 0xC0);
+        func_8005D2DC((u8 *)"ENERGY POINT", 0x3E0, 0xC8);
+        func_8005D21C((u8 *)"A", 0x3E0, 0xD0);
+        func_8005D2DC((u8 *)".", 0x3E2, 0xD0);
+        func_8005D21C((u8 *)"P          ", 0x3E3, 0xD0);
+        func_8005D2DC((u8 *)".", 0x3E5, 0xD0);
+        func_8005D2DC((u8 *)"ARMOR POINT ", 0x3E0, 0xD8);
+        func_8005D21C((u8 *)"W", 0x3E0, 0xE0);
+        func_8005D2DC((u8 *)".", 0x3E2, 0xE0);
+        func_8005D21C((u8 *)"P          ", 0x3E3, 0xE0);
+        func_8005D2DC((u8 *)".", 0x3E5, 0xE0);
+        func_8005D2DC((u8 *)"WEIGHT POINT", 0x3E0, 0xE8);
+        func_80072838();
+        arg0->unk74 = func_800AD730;
+    }
+}
 
 void func_800AD730(Obj8004DEB0 *arg0) {
     if (func_800517C8() == 0) {
