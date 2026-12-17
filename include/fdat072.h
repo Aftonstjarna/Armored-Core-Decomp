@@ -31,7 +31,7 @@ typedef struct Sub801C6954 {
     void (*unk0)();
     void (*unk4)();
     s8 unk8;
-    s8 unk9;
+    u8 unk9;
     u8 _padA[0x2];
     u32 unkC;
 } Sub801C6954;
@@ -113,8 +113,36 @@ typedef struct Obj801C5560 {
 } Obj801C5560;
 
 typedef struct Elem801C6524 {
-    u8 _pad0[0x34];
+    u8 _pad0[0x6];
+    s16 unk6;
+    u8 _pad8[0x2C];
 } Elem801C6524;
+
+typedef struct Sub801C636C {
+    u8 unk0;
+    u8 _pad1;
+    u16 unk2;
+    u8 unk4;
+    u8 _pad5[3];
+    Sub8004DE88 unk8;
+} Sub801C636C;
+
+typedef struct Obj801C636C {
+    Sub8004DE88 unk0;
+    u8 _pad8[0x6];
+    u16 unkE;
+    u8 _pad10[0x4];
+    Sub801C6954 *unk14;
+    u8 _pad18[0x4];
+    u16 unk1C;
+    u8 _pad1E[0x2];
+    u16 unk20;
+    u8 unk22;
+    u8 unk23;
+    u8 unk24;
+    u8 unk25;
+    u16 unk26;
+} Obj801C636C;
 
 typedef struct Obj801C5EFC {
     s16 unk0;
@@ -279,7 +307,7 @@ void func_801C5D98();
 Sub801C6954 *func_80073674(s32 arg0);
 void func_801C6638();
 void func_801C4EE8(Obj801C5560 *arg0, s32 arg1);
-void func_801C539C();
+s32 func_801C539C(Obj801C5560 *arg0, s32 arg1, ...);
 void func_801C5158();
 void func_801C550C(Obj801C5560 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 rand();
@@ -287,7 +315,7 @@ extern Elem801C6524 D_80198B08[];
 void func_801C6020();
 void func_801C6034();
 void func_801C6260();
-void func_801C636C();
+s32 func_801C636C();
 void func_80078598(Obj801C5560 *arg0);
 void func_8007732C(Obj801C5560 *arg0, s32 arg1, s32 arg2, s32 arg3, Sub8004DE88 *arg4, void (*arg5)());
 void func_801C4D28(Obj801C5560 *arg0);
@@ -345,5 +373,17 @@ extern Sub8004DE88 D_80039C78;
 extern Obj8019FAB8 D_8019FAB8;
 s32 func_8006D45C(Obj801C5EC0 *arg0);
 s32 func_8008A0B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 func_80073714(Obj801C5560 *arg0, s32 arg1);
+void func_80075B08(Obj801C5560 *arg0, s32 arg1, Sub8004DE88 *arg2);
+s32 func_80014DFC(s32 arg0, u8 *arg1, s32 arg2);
+void func_800759A4(Obj801C5560 *arg0, s32 arg1, Sub8004DE88 *arg2);
+extern u8 D_801C6AC0[];
+extern u8 D_801C6AC8[];
+extern u8 D_801C6AD0[];
+extern u8 D_801C6ADC[];
+extern s32 D_801C6C08;
+void func_80073170(void);
+void func_800873F8(Obj801C636C *arg0, Sub8004DE88 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+void func_80087798(s32 arg0, Obj801C636C *arg1, Sub801C636C *arg2, s32 arg3, s32 arg4);
 
 #endif /* FDAT072_H */
