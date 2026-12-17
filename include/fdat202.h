@@ -765,7 +765,8 @@ typedef struct Elem800730DC {
     u32 unk30_14 : 1;
     u32 unk30_15 : 1;
     u32 unk30_16 : 1;
-    u32 unk30_17 : 7;
+    u32 unk30_17 : 1;
+    u32 unk30_18 : 6;
     u32 unk30_24 : 4;
     u32 unk30_28 : 4;
     u32 unk34_0 : 12;
@@ -1156,16 +1157,23 @@ typedef struct Obj80073598 {
 } Obj80073598;
 
 typedef struct Elem8007DF08 {
-    u8 _pad0[0x7];
+    u8 unk0;
+    u8 _pad1[0x6];
     u8 unk7;
     u8 unk8;
     u8 unk9;
-    u8 _padA[0x32];
+    u8 _padA[0x2];
+    u8 unkC;
+    u8 _padD[0x2F];
 } Elem8007DF08;
 
 typedef struct Obj8007DF08 {
     u8 unk0;
-    u8 _pad1[0x2C1];
+    u8 _pad1[0x6B];
+    Elem8007BA2C unk6C[8];
+    u8 _pad1EC[0xD4];
+    u8 unk2C0;
+    u8 _pad2C1[0x1];
     Elem8007DF08 unk2C2[1];
 } Obj8007DF08;
 
@@ -1501,7 +1509,8 @@ typedef struct Obj80057A00 {
     u8 _padB30[0x5DC8];
     u32 unk68F8[16];
     u32 unk6938[16];
-    u8 _pad6978[0xC4];
+    Word80057A00 unk6978;
+    u8 _pad697C[0xC0];
     Light8005C904 unk6A3C[32];
     s32 unk773C;
     Elem800730DC *unk7740;
@@ -4162,5 +4171,22 @@ typedef struct Scr8005C710 {
 
 void func_800519F8(Obj800519F8 *arg0);
 void func_80051D04(Obj800519F8 *arg0);
+void func_80050468(void);
+void func_8005156C(Elem8007DF08 *arg0, Elem8007BA2C *arg1);
+void func_80052048(Elem8007BA2C *arg0);
+extern u8 D_801A26F4;
+extern u8 D_801A26F5;
+s32 func_800126D8(Sub8004DE88 *arg0, s32 arg1, s32 arg2, Sub8004DE88 *arg3);
+extern Elem80074728 *D_800908EC;
+extern Obj80073598 **D_800908F0;
+extern Elem800730DC *D_800908F4;
+extern s32 D_800908F8;
+extern s32 D_800908FC;
+extern s32 D_80090900;
+extern s32 D_80090908;
+extern s32 D_8009090C;
+extern s32 D_80090910;
+extern Sub8004DE88 D_80090914;
+extern Elem80074728 *D_8009091C;
 
 #endif /* FDAT202_H */
