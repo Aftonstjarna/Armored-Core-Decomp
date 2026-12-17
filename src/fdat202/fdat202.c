@@ -1343,7 +1343,54 @@ void func_80051CDC(s32 arg0, s32 arg1, s32 arg2) {
     func_800513EC(arg0, arg1, arg2 * 2, D_8008DB0C);
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80051D04);
+void func_80051D04(Obj800519F8 *arg0) {
+    s32 sp28[4];
+    s32 flag;
+    s32 sx;
+    s32 sy;
+    s32 diff;
+
+    if (arg0->unk0 == 0) {
+        return;
+    }
+    RotTrans((Sub8004DE88 *)arg0->unk10, sp28, &flag);
+    if (sp28[2] <= 0) {
+        return;
+    }
+    sx = (sp28[0] * 320) / sp28[2];
+    sy = (sp28[1] * 320) / sp28[2];
+    diff = (sx - arg0->unkC) >> 2;
+    if (diff == 0) {
+        arg0->unkC = sx;
+    } else {
+        sx = (arg0->unkC += diff);
+    }
+    diff = (sy - arg0->unkE) >> 2;
+    if (diff == 0) {
+        arg0->unkE = sy;
+    } else {
+        sy = (arg0->unkE += diff);
+    }
+    if (sx < -0xBC || sx > 0xBC || sy < -0x86 || sy > 0x86) {
+        return;
+    }
+    sx += 0xA0;
+    sy += 0x78;
+    if (arg0->unk16 & 8) {
+        func_80051C94(sx, sy, 0xC);
+        func_80051150(sx + 0x16, sy + 7, 0x10, 0x38, 0, D_8004ADC0);
+        func_800514C0(0xE, sx, sy, 2, 0x10, 4, 0x16, 0xC, 0x26, 0xC);
+        func_80051CDC(sx, sy, arg0->unk26);
+    } else {
+        char buf[16];
+        s32 len;
+
+        func_80051C94(sx, sy, 0xB);
+        func_800125D0(buf, arg0->unk4);
+        len = func_80051150(sx + 0x17, sy + 7, 0x10, 0x38, 0, buf);
+        func_800514C0(0xD, sx, sy, 2, 0x10, 4, 0x16, 0xC, len + 0x16, 0xC);
+    }
+}
 
 void func_80051F28(s32 *arg0) {
     Sub8004DE88 unused;
@@ -4170,7 +4217,85 @@ void func_8005BE20(u16 arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8005C630);
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8005C710);
+s32 func_8005C710(s16 *arg0, s16 *arg1) {
+    Scr8005C710 *sp;
+    s32 mask;
+    s32 ret;
+
+    sp = (Scr8005C710 *)0x1F800000;
+    sp->unk0.unk4 = sp->unk8.unk4 = sp->unk10.unk4 = sp->unk18.unk4 = arg0[2];
+    sp->unk20.unk0 = sp->unk0.unk0 = arg0[0];
+    sp->unk20.unk2 = sp->unk0.unk2 = arg0[1];
+    ret = func_8005C630((Sub8004F1D4 *)&sp->unk0);
+    if (ret < 0) {
+        return 0;
+    }
+    mask = ret;
+    if (mask == 0) {
+        return 1;
+    }
+    sp->unk28.unk0 = sp->unk8.unk0 = arg1[0];
+    sp->unk28.unk2 = sp->unk8.unk2 = arg1[1];
+    ret = func_8005C630((Sub8004F1D4 *)&sp->unk8);
+    if (ret < 0) {
+        return 0;
+    }
+    mask &= ret;
+    if (mask == 0) {
+        return 1;
+    }
+    sp->unk30.unk0 = sp->unk10.unk0 = arg0[0];
+    sp->unk30.unk2 = sp->unk10.unk2 = arg1[1];
+    ret = func_8005C630((Sub8004F1D4 *)&sp->unk10);
+    if (ret < 0) {
+        return 0;
+    }
+    mask &= ret;
+    if (mask == 0) {
+        return 1;
+    }
+    sp->unk38.unk0 = sp->unk18.unk0 = arg1[0];
+    sp->unk38.unk2 = sp->unk18.unk2 = arg0[1];
+    ret = func_8005C630((Sub8004F1D4 *)&sp->unk18);
+    if (ret < 0) {
+        return 0;
+    }
+    mask &= ret;
+    if (mask == 0) {
+        return 1;
+    }
+    sp->unk20.unk4 = sp->unk28.unk4 = sp->unk30.unk4 = sp->unk38.unk4 = arg1[2];
+    ret = func_8005C630((Sub8004F1D4 *)&sp->unk20);
+    if (ret < 0) {
+        return 0;
+    }
+    mask &= ret;
+    if (mask == 0) {
+        return 1;
+    }
+    ret = func_8005C630((Sub8004F1D4 *)&sp->unk28);
+    if (ret < 0) {
+        return 0;
+    }
+    mask &= ret;
+    if (mask == 0) {
+        return 1;
+    }
+    ret = func_8005C630((Sub8004F1D4 *)&sp->unk30);
+    if (ret < 0) {
+        return 0;
+    }
+    mask &= ret;
+    if (mask == 0) {
+        return 1;
+    }
+    ret = func_8005C630((Sub8004F1D4 *)&sp->unk38);
+    if (ret < 0) {
+        return 0;
+    }
+    mask &= ret;
+    return mask == 0;
+}
 
 void func_8005C904(Elem800730DC *arg0, s32 arg1, Elem8005C904 **arg2, Elem8005C904 **arg3, Sub8004DE88 *arg4) {
     Vec8004C98C out;

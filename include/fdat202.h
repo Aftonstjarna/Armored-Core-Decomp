@@ -4121,6 +4121,18 @@ typedef struct Obj800519F8 {
     u8 _pad28[0x8];
 } Obj800519F8;
 
+typedef struct Scr8005C710 {
+    Sub8004DE88 unk0;
+    Sub8004DE88 unk8;
+    Sub8004DE88 unk10;
+    Sub8004DE88 unk18;
+    Sub8004DE88 unk20;
+    Sub8004DE88 unk28;
+    Sub8004DE88 unk30;
+    Sub8004DE88 unk38;
+} Scr8005C710;
+
 void func_800519F8(Obj800519F8 *arg0);
+void func_80051D04(Obj800519F8 *arg0);
 
 #endif /* FDAT202_H */
