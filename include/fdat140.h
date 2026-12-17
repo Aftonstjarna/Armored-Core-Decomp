@@ -332,6 +332,7 @@ void func_801C6550();
 void func_801C6704();
 void func_801C69E0(Obj801C93D4 *arg0);
 s32 func_801C6AE8(Elem801C721C *arg0, s32 arg1);
+s32 func_801C6BB8(Elem801C721C *arg0, s32 arg1, s32 arg2);
 void func_801C9570();
 s32 ratan2(s32 arg0, s32 arg1);
 s32 abs(s32 arg0);
