@@ -233,6 +233,7 @@ typedef struct Obj80078CFC {
     u8 _pad166[0xA];
 } Obj80078CFC;
 
+struct Elem800730DC;
 struct Elem800736AC;
 
 typedef struct Sub80078CFC {
@@ -241,7 +242,8 @@ typedef struct Sub80078CFC {
     u8 _pad8[0x8];
     void (*unk10)(Obj80078CFC *);
     u8 _pad14[0xC];
-    void (*unk20[0x20])(Obj80078CFC *);
+    void (*unk20[0x10])(Obj80078CFC *);
+    void (*unk60[0x10])(struct Elem800730DC *);
     void (*unkA0[1])(struct Elem800736AC *);
 } Sub80078CFC;
 
@@ -761,7 +763,8 @@ typedef struct Elem800730DC {
     Sub80073104 *unk2C;
     u32 unk30_0 : 8;
     u32 unk30_8 : 1;
-    u32 unk30_9 : 3;
+    u32 unk30_9 : 1;
+    u32 unk30_10 : 2;
     u32 unk30_12 : 1;
     u32 unk30_13 : 1;
     u32 unk30_14 : 1;
@@ -775,7 +778,10 @@ typedef struct Elem800730DC {
     u32 unk34_12 : 12;
     u32 unk34_24 : 1;
     u32 unk34_25 : 7;
-    u8 _pad38[0x8];
+    u16 *unk38;
+    u8 unk3C;
+    u8 unk3D;
+    u8 _pad3E[0x2];
 } Elem800730DC;
 
 typedef struct Sub8004F1D4 {
@@ -4576,5 +4582,7 @@ void MulMatrix0(Sub8006F234 *m0, Sub8006F234 *m1, Sub8006F234 *m2);
 void func_8005D0F0(u16 *arg0);
 u32 func_80067AB4(Sub8004DE88 *arg0, s32 arg1, s32 arg2);
 void func_800659EC(Obj80055A24 *arg0, Obj80053908 *arg1, s32 arg2, u32 arg3, u16 arg4, s32 arg5, s32 arg6);
+extern u8 D_801D8B68[];
+void func_80071E14(u8 *arg0, s32 arg1);
 
 #endif /* FDAT202_H */

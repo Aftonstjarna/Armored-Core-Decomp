@@ -9846,7 +9846,112 @@ Elem80071DC4 *func_80071DC4(s32 arg0, s32 arg1) {
     return NULL;
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80071E14);
+void func_80071E14(u8 *arg0, s32 arg1) {
+    u8 *p;
+    u8 *srcBase;
+    u32 n;
+    u32 *srcW;
+    u32 *dstW;
+    u8 *pSrc;
+    Elem800730DC *pDst;
+    Elem800730DC *elem;
+    u16 *dataPtr;
+    s32 i;
+    s32 j;
+    u32 w0;
+    u32 w1;
+    s32 b0;
+    s32 b1;
+
+    D_801E8B6C = 0;
+    func_8006DA20();
+    p = arg0;
+    arg1 = (arg1 + 3) & ~3;
+    n = (u32)(arg1 - 0x6800) >> 2;
+    srcBase = p + 0x6800;
+    srcW = (u32 *)srcBase + n;
+    dstW = (u32 *)D_801D8B68 + n;
+    while (n-- != 0) {
+        *--dstW = *--srcW;
+    }
+    pSrc = p + 0x6800;
+    pDst = (Elem800730DC *)D_801D8B68;
+    n = 0x200;
+    do {
+        pSrc -= 0x34;
+        pDst--;
+        srcW = (u32 *)(pSrc + 0x34);
+        dstW = (u32 *)((u8 *)pDst + 0x34);
+        j = 0xD;
+        do {
+            *--dstW = *--srcW;
+        } while (--j != 0);
+    } while (--n != 0);
+
+    elem = D_801D0B68;
+    p = (u8 *)elem;
+    dataPtr = (u16 *)D_801D8B68;
+    for (i = 0; i < 0x200; elem++, i++) {
+        p += 0x28;
+        w0 = *(u32 *)p;
+        p += 4;
+        w1 = *(u32 *)p;
+        p += 4;
+        b0 = *p++;
+        b1 = *p++;
+        *(u32 *)((u8 *)elem + 0x30) = w0;
+        *(u32 *)((u8 *)elem + 0x34) = w1;
+        p += 0xE;
+        if (elem->unk30_15) {
+            elem->unk34_0 = (elem->unk34_0 * elem->unk34_0) >> 12;
+        }
+        elem->unk3C = b0;
+        elem->unk3D = b1;
+        if (elem->unk6 != -1 && elem->unk1E != -1) {
+            elem->unk28 = dataPtr;
+            dataPtr += elem->unk26 + elem->unkE;
+            elem->unk16 = ((u16)elem->unk16 >> 10) & 3;
+            if (b0 == 0) {
+                elem->unk38 = NULL;
+            } else {
+                elem->unk38 = dataPtr;
+                dataPtr += b0;
+            }
+            if (elem->unk30_9) {
+                func_8006DC3C((Sub8004DE88 *)&elem->unk18, i);
+            } else {
+                func_8006DC3C((Sub8004DE88 *)elem, i);
+            }
+            D_801E8B6C = i + 1;
+            elem->unk2C = NULL;
+        } else {
+            elem->unk6 = -1;
+            elem->unk2C = NULL;
+            elem->unk28 = NULL;
+        }
+    }
+    D_801E8B70 = (D_801E8B6C + 0x1F) / 0x20;
+    D_801E8B68 = (u8 *)(((u32)dataPtr + 3) & ~3);
+
+    elem = D_801D0B68;
+    i = 0x200;
+    do {
+        if (elem->unk6 != -1) {
+            if (elem->unk3D != 0xFF) {
+                D_8019F51C->unk60[elem->unk3D](elem);
+            }
+            if (elem->unk30_9) {
+                elem->unk0 = elem->unk18;
+                elem->unk2 = elem->unk1A;
+                elem->unk4 = elem->unk1C;
+                elem->unk8 = elem->unk20;
+                elem->unkA = elem->unk22;
+                elem->unkC = elem->unk24;
+            }
+        }
+        elem++;
+    } while (--i != 0);
+}
 
 Sub80072120 *func_80072120(s32 arg0) {
     u8 unused[0x90];
