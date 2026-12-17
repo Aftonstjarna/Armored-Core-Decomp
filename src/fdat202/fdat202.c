@@ -5222,7 +5222,100 @@ void func_8005E9A8(Sub8007BA2C *arg0, Sub8005E9A8 *arg1, Word80057A00 *arg2, s32
     ot->unk0_0 = (u32)p;
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8005EB50);
+void func_8005EB50(s32 arg0, u8 arg1, u8 *arg2) {
+    s32 vec[4];
+    u8 col0[4];
+    u8 col1[4];
+    u8 col2[4];
+    Sub8007BA2C pos;
+    Sub8005E9A8 *tex;
+    s32 horizon;
+    s32 skyBot;
+    s32 skyTop;
+    s32 h;
+    s32 ang;
+    u8 *ptr;
+
+    s32 tmp;
+
+    arg2 = func_8005E97C(arg2, col0);
+    arg2 = func_8005E97C(arg2, col1);
+    func_8005E97C(arg2, col2);
+    ApplyMatrix(&D_801AD7EC, &D_8008E4EC, vec);
+    arg0 >>= 9;
+    if (vec[2] < 0x400) {
+        if (vec[1] > 0) {
+            skyBot = 0x100;
+        } else {
+            skyBot = -0x100;
+        }
+    } else {
+        skyBot = (vec[1] * 320) / vec[2];
+    }
+    tmp = skyBot + 0x7A;
+    horizon = tmp + arg0;
+    skyBot = horizon;
+    if (arg1 & 2) {
+        if (arg1 & 8) {
+            h = 0x40;
+            tex = &D_8008E500;
+            skyBot = horizon - 0x3F;
+        } else {
+            h = 0x20;
+            tex = &D_8008E4F4;
+        }
+    }
+    skyTop = skyBot - 0x180;
+    if (skyTop > 0 && (arg1 & 1)) {
+        if (skyTop >= 0x200) {
+            skyTop = 0x1FF;
+        }
+        func_8005E7D8(0, 0, 0x140, skyTop, (Word80057A00 *)col0, 0x1FFF, -1);
+    }
+    if (horizon > 0) {
+        if (horizon - h < 0xF0 && (arg1 & 2)) {
+            pos.unk2 = horizon - h;
+            ang = (ratan2(D_801AD674.unk0 - D_801AD66C.unk0, D_801AD674.unk4 - D_801AD66C.unk4) >> 1) & 0x1FF;
+            ptr = &D_8008E510[ang >> 7];
+            ang &= 0x7F;
+            pos.unk0 = 0;
+            tex->unk4 = ang;
+            tex->unk6 = 0x80 - ang;
+            tex->unk5 = *ptr++;
+            func_8005E9A8(&pos, tex, &D_8008E50C, 0x1FFF, 0, tex->unk6, h);
+            pos.unk0 += tex->unk6;
+            tex->unk4 = 0;
+            tex->unk6 = 0x80;
+            tex->unk5 = *ptr++;
+            func_8005E9A8(&pos, tex, &D_8008E50C, 0x1FFF, 0, tex->unk6, h);
+            pos.unk0 += 0x80;
+            if (ang < 0x40) {
+                tex->unk6 = ang + 0x40;
+                tex->unk5 = *ptr;
+                func_8005E9A8(&pos, tex, &D_8008E50C, 0x1FFF, 0, tex->unk6, h);
+            } else {
+                tex->unk5 = *ptr++;
+                func_8005E9A8(&pos, tex, &D_8008E50C, 0x1FFF, 0, tex->unk6, h);
+                pos.unk0 += 0x80;
+                tex->unk6 = ang - 0x40;
+                tex->unk5 = *ptr;
+                func_8005E9A8(&pos, tex, &D_8008E50C, 0x1FFF, 0, tex->unk6, h);
+            }
+        }
+        if (skyTop < 0xF0 && (arg1 & 1)) {
+            if (skyTop < 0) {
+                skyTop = 0;
+            }
+            func_8005E604(0, skyTop, 0x140, skyBot, (Word80057A00 *)col0, (Word80057A00 *)col0, (Word80057A00 *)col1, (Word80057A00 *)col1, 0x1FFF, -1);
+        }
+    }
+    if (horizon < 0xF0 && (arg1 & 4)) {
+        if (horizon < 0) {
+            horizon = 0;
+        }
+        func_8005E7D8(0, horizon, 0x140, 0xF0, (Word80057A00 *)col2, 0x1FFF, -1);
+    }
+}
 
 void func_8005EF38(Node8005EF38 *arg0) {
     Scr8005EF38 *sp;
