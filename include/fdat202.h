@@ -254,7 +254,7 @@ typedef struct Obj8004C340 {
     u8 unk0;
     u8 _pad1[0x3];
     Sub80078CFC *unk4;
-    u8 _pad8[0x4];
+    u8 *unk8;
     s32 unkC;
     u16 unk10;
     u16 unk12;
@@ -1252,7 +1252,7 @@ typedef struct Elem80055A24 {
 
 typedef struct Blk80055A24 {
     s32 unk0;
-    u8 _pad4[0x4];
+    u32 unk4;
     s32 unk8;
     Elem80055A24 unkC[1];
 } Blk80055A24;
@@ -3504,7 +3504,7 @@ Sub80073674 *func_80073674(s32 arg0);
 void func_8002A480(void *arg0, void *arg1, s32 arg2);
 extern Elem80073B74 D_8019FAB8[];
 void func_80073958(void);
-void func_80073AD8(Obj80073AD8 *arg0, s32 *arg1, s16 arg2);
+void func_80073AD8(Obj80073AD8 *arg0, s32 *arg1, s32 arg2);
 void func_80073B74(u16 *arg0);
 Sub8004DE88 *func_80074280(Obj8007618C *arg0);
 void func_800759A4(Obj8007618C *arg0, s32 arg1, Sub8004DE88 *arg2);
@@ -4548,5 +4548,20 @@ extern Elem8008FC48 D_8008FC48[];
 extern Pair8006131C D_8008FEC8[];
 void func_800880BC(Obj8008840C *arg0);
 void func_80088664(Obj800889B4 *arg0);
+extern u8 D_8004121B;
+extern u8 D_8004121D[];
+extern u8 D_8004121E;
+extern u8 D_8004121F;
+extern u8 D_80041220;
+extern u8 D_80041221;
+extern u8 D_80041222;
+extern u8 D_80041223;
+extern u8 D_80041224;
+extern char D_8008D929;
+extern char D_8008D92D;
+extern char D_8008D92E;
+extern s32 D_8004A394[];
+void func_80016678(s32 arg0, char *arg1);
+s32 func_800537FC(Obj80053908 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 #endif /* FDAT202_H */
