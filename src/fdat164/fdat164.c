@@ -3,9 +3,72 @@
 
 INCLUDE_ASM("asm/USA/fdat164/nonmatchings/fdat164", func_801C8580);
 
-INCLUDE_ASM("asm/USA/fdat164/nonmatchings/fdat164", func_801C87F4);
+s32 func_801C87F4(Obj801C87F4 *arg0, s32 arg1, Sub801C87F4_Arg *arg2, ...) {
+    Sub801C8C90 pos;
+    Sub801C87F4_Cfg cfg;
+    Sub801C87F4_38 *sub;
+    s32 hp;
 
-INCLUDE_ASM("asm/USA/fdat164/nonmatchings/fdat164", func_801C89D4);
+    if (arg1 == 0x8000) {
+        sub = arg0->unk38;
+        hp = sub->unkC;
+        if (hp == 0xFFFF) {
+            return 0;
+        }
+        hp -= (&arg2)[1]->unk2;
+        if (hp <= 0) {
+            pos.unk0 = (arg0->unk18 + arg0->unk20) >> 1;
+            pos.unk2 = (arg0->unk1A + arg0->unk22) >> 1;
+            pos.unk4 = (arg0->unk1C + arg0->unk24) >> 1;
+            sub->unkC = 0xFFFF;
+            if (sub->unk10 != 0) {
+                func_8004CECC(sub->unk10, &arg0->unk10, sub->unk11, 0);
+            }
+            if (sub->unkF != 0) {
+                D_801C8E3C.unk0_17 = D_801C8E40.unk0_17 = sub->unkF * 100;
+                func_8008544C(0, &pos, D_801C8E3C.unk0_17, sub->unkF * 2 - 1, &D_801C8E3C);
+            }
+            if (sub->unkE != 0) {
+                func_80085E54(arg0, &arg0->unk10, 0x1E, 0x14, sub->unkE, 0);
+            }
+            if (sub->unk12 != 0) {
+                cfg.unk0 = 0x17;
+                cfg.unk2 = sub->unk14;
+                cfg.unk4 = sub->unk13;
+                func_800861F4(0, &pos, &cfg, sub->unk12, 1);
+            }
+            func_8006C678(arg0);
+            return 0;
+        }
+        sub->unkC = hp;
+    }
+    return 0;
+}
+
+void func_801C89D4(Obj801C87F4 *arg0) {
+    s32 unused[0x24];
+    Sub801C89D4 *task;
+
+    task = func_800712E0(0x14);
+    arg0->unk2C = task;
+    task->unk0 = func_801C8580;
+    task->unk10.unk0 = arg0->unk38->unk0;
+    arg0->unk38->unk0 = (arg0->unk38->unk0 < 0) ? -arg0->unk38->unk0 : arg0->unk38->unk0;
+    task->unk10.unk2 = arg0->unk38->unk2;
+    arg0->unk38->unk2 = (arg0->unk38->unk2 < 0) ? -arg0->unk38->unk2 : arg0->unk38->unk2;
+    task->unk10.unk4 = arg0->unk38->unk4;
+    arg0->unk38->unk4 = (arg0->unk38->unk4 < 0) ? -arg0->unk38->unk4 : arg0->unk38->unk4;
+    task->unk10 = D_80039C78;
+    task->unk18 = arg0->unk0;
+    task->unk1A = arg0->unk2;
+    task->unk1C = arg0->unk4;
+    task->unk1E = arg0->unk8;
+    task->unk20 = arg0->unkA;
+    task->unk22 = arg0->unkC;
+    if (arg0->unk38->unkC != 0) {
+        arg0->unk2C->unk4 = func_801C87F4;
+    }
+}
 
 INCLUDE_ASM("asm/USA/fdat164/nonmatchings/fdat164", func_801C8B44);
 
