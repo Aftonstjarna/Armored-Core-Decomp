@@ -601,8 +601,21 @@ typedef struct Elem8004CF0C {
 
 typedef struct Sub8004CF0C {
     s16 unk0;
-    u8 _pad2[0x8];
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+    u16 unk8;
 } Sub8004CF0C;
+
+typedef struct Elem8004D178 {
+    u16 unk0;
+    s8 unk2;
+    u8 unk3;
+    u8 unk4;
+    u8 unk5;
+    s16 unk6;
+    s16 unk8;
+} Elem8004D178;
 
 typedef struct Obj8004DCF8 {
     u8 _pad0[0x30];
@@ -2264,6 +2277,18 @@ typedef struct Line8004FF48 {
     s16 unkC;
     s16 unkE;
 } Line8004FF48;
+
+typedef struct Line800501DC {
+    Sub8008C95C tag;
+    Word80057A00 unk4;
+    s16 unk8;
+    s16 unkA;
+    s16 unkC;
+    s16 unkE;
+    s16 unk10;
+    s16 unk12;
+    u32 unk14;
+} Line800501DC;
 
 typedef struct Mode8005EF38 {
     Sub8008C95C tag;
@@ -4069,5 +4094,9 @@ void func_80083038(Sub8004CF7C *arg0);
 void func_80016D64(void);
 s32 VSync(s32 arg0);
 void func_8008AF2C(void);
+extern s32 D_800411A4;
+Elem8004D178 *func_8004D044(s32 arg0, s32 arg1, s32 arg2);
+s16 SsUtSetVVol(s16 vc, s16 voll, s16 volr);
+s16 SsUtChangePitch(s16 vc, s16 vabid, s16 prog, s16 old_note, s16 old_fine, s16 new_note, s16 new_fine);
 
 #endif /* FDAT202_H */
