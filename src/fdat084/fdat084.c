@@ -170,7 +170,56 @@ void func_801C552C(Obj801C4E64 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat084/nonmatchings/fdat084", func_801C5584);
+s32 func_801C5584(Obj801C4C94 *arg0, s32 arg1, ...) {
+    s32 dist;
+
+    dist = func_80073714(arg0, 0x7FFFFFFF);
+    switch (arg1) {
+    case 0x8100:
+        return 0;
+    case 5:
+        switch (arg0->unk41) {
+        case 1:
+            arg0->unk41 = 2;
+            break;
+        case 2:
+            arg0->unk41 = 1;
+            break;
+        }
+        return 0;
+    }
+    if (arg0->unk42 != 0) {
+        return 0;
+    }
+    if (dist > 6000) {
+        func_801C534C((s32)arg0, 1);
+        return 0;
+    }
+    if (dist < 1000) {
+        func_801C534C((s32)arg0, 2);
+        return 0;
+    }
+    if (dist < 5000 && func_80073924(arg0->unk44) > 120) {
+        func_800759A4((s32)arg0, 4, &D_80039C78);
+        arg0->unk44 = func_80073904() + (rand() & 0x7F);
+        return 0;
+    }
+    switch (rand() & 0x1F) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+        func_801C534C((s32)arg0, 1);
+        break;
+    case 6:
+    case 7:
+        func_801C534C((s32)arg0, 2);
+        break;
+    }
+    return 0;
+}
 
 void func_801C56DC(Obj801C4C94 *arg0, Sub801C56DC *arg1, s32 arg2, s32 arg3, s32 arg4) {
     Sub801C50B0 sp20;
@@ -367,7 +416,40 @@ s32 func_801C5FCC(Obj801C5FCC *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("asm/USA/fdat084/nonmatchings/fdat084", func_801C60A8);
+void func_801C60A8(Obj801C4E64 *arg0) {
+    u16 saved;
+    u16 *ptr;
+
+    arg0->unk148 = 0;
+    arg0->unk15C = 0;
+    if (arg0->unk40 != 0xFF) {
+        if (func_800754D0(arg0, &D_801C792C) != 0) {
+            func_80078E1C(arg0);
+        }
+    } else {
+        if (arg0->unk64.unk18 == 0 && func_801C5FCC((Obj801C5FCC *)arg0) != 0) {
+            arg0->unk12 = func_800132CC(arg0->unk12, arg0->unk64.unk14, 0x30);
+            arg0->unk64.unk18 = 0;
+            if (func_800148E4(arg0->unk12, arg0->unk64.unk14, 0x20) != 0 && arg0->unk3F == 0) {
+                ptr = &D_801C7956;
+                *ptr = arg0->unkFC;
+                saved = arg0->unk64.unk14;
+                arg0->unk64.unk14 = 0;
+                func_80077B78(arg0, 0x27, arg0->unk0->unk1C, arg0->unk0->unk20, (u8 *)ptr - 6, 1, 0, 1);
+                arg0->unk148 = 0xF;
+                arg0->unk14A = 0xB4;
+                arg0->unk14B = 0xA0;
+                arg0->unk14C = 0x8C;
+                arg0->unk64.unk14 = saved;
+                arg0->unk15C = 1;
+                arg0->unk3F = 0x3C;
+            }
+        }
+        if (arg0->unk3F != 0) {
+            arg0->unk3F--;
+        }
+    }
+}
 
 s32 func_801C620C(Obj801C4C94 *arg0, s32 arg1, ...) {
     arg0->unk7C = -1;
