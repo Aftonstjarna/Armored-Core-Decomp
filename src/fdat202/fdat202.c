@@ -14570,11 +14570,84 @@ Obj80087DEC *func_80087DEC(s32 arg0, Sub8004DE88 *arg1, s32 arg2, Sub8008399C *a
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_800880BC);
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8008840C);
+Obj8008840C *func_8008840C(Obj8007618C *arg0, Sub8004DE88 *arg1, Sub8004DE88 *arg2, Sub8004DE88 *arg3, s32 arg4, s32 arg5) {
+    Sub8004DE88 dir;
+    Obj8008840C *obj;
+    Elem8008FB58 *e;
+
+    obj = (Obj8008840C *)func_80089ECC(1);
+    if (obj == (Obj8008840C *)&D_8008EC88) {
+        return obj;
+    }
+    func_80085764((Obj80085394 *)obj, (s32)arg0, (s32)arg1, -1);
+    obj->unk18 = *(Sub8008399C *)arg3;
+    e = &D_8008FB58[arg5];
+    obj->unk30 = e->unk10;
+    obj->unk34 = e->unk14;
+    obj->unk14 = func_800880BC;
+    obj->unk10 = 1;
+    obj->unkB8 = *arg1;
+    obj->unkC0 = e->unkC;
+    obj->unkC4 = e->unk6;
+    obj->unkC6 = e->unk4;
+    VectorNormalSS(arg2, &dir);
+    if (e->unk2 != 0) {
+        dir.unk0 += (rand() & e->unk2) - (e->unk2 >> 1);
+        dir.unk2 += (rand() & e->unk2) - (e->unk2 >> 1);
+        dir.unk4 += (rand() & e->unk2) - (e->unk2 >> 1);
+    }
+    obj->unk1E.unk0 = (dir.unk0 * e->unk0) >> 12;
+    obj->unk1E.unk2 = (dir.unk2 * e->unk0) >> 12;
+    obj->unk1E.unk4 = (dir.unk4 * e->unk0) >> 12;
+    obj->unk26.unk6 = 0;
+    obj->unk38 = func_80085AFC((Obj80086598 *)obj, &obj->unk1E, (s32)&dir, e->unk8, arg4, &obj->unk26);
+    obj->unk1E.unk6 = 2;
+    func_8004CE44(e->unkA, arg1, 0x7F, 0);
+    return obj;
+}
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80088664);
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_800889B4);
+Obj800889B4 *func_800889B4(Obj8007618C *arg0, Sub8004DE88 *arg1, Sub8004DE88 *arg2, Sub8004DE88 *arg3, s32 arg4, s32 arg5) {
+    Sub8004DE88 dir;
+    Obj800889B4 *obj;
+    Elem8008FC48 *e;
+    s32 i;
+
+    e = &D_8008FC48[arg5];
+    for (i = 0; i < (s32)e->unkC_16; i++) {
+        obj = (Obj800889B4 *)func_80089ECC(1);
+        if (obj == (Obj800889B4 *)&D_8008EC88) {
+            return obj;
+        }
+        func_80085764((Obj80085394 *)obj, (s32)arg0, (s32)arg1, -1);
+        obj->unk1E = arg5;
+        obj->unk18 = *(Sub8008399C *)arg3;
+        obj->unk30 = e->unk20;
+        obj->unk34 = e->unk24;
+        obj->unk20.unk6 = arg4 / e->unk0;
+        obj->unk14 = func_80088664;
+        obj->unk10 = 2;
+        obj->unkB8 = e->unk6;
+        obj->unkBA = e->unk4;
+        obj->unkBC = 100;
+        VectorNormalSS(arg2, &dir);
+        if (e->unk2 > 0) {
+            dir.unk0 += (rand() & e->unk2) - (e->unk2 >> 1);
+            dir.unk2 += (rand() & e->unk2) - (e->unk2 >> 1);
+            dir.unk4 += (rand() & e->unk2) - (e->unk2 >> 1);
+        }
+        obj->unk20.unk0 = (dir.unk0 * e->unk0) >> 12;
+        obj->unk20.unk2 = (dir.unk2 * e->unk0) >> 12;
+        obj->unk20.unk4 = (dir.unk4 * e->unk0) >> 12;
+        obj->unk28.unk6 = 0;
+        obj->unk38 = func_80085AFC((Obj80086598 *)obj, &obj->unk20, (s32)&dir, e->unk8, arg4, &obj->unk28);
+        if (e->unkC_24 != 0) {
+            func_80085948(0, (s32)obj, D_8008FEC8[e->unkC_26].unk0, D_8008FEC8[e->unkC_26].unk2, 100, obj->unkE, &e->unk1C)->unk12 = 0;
+        }
+    }
+    func_8004CE44(e->unkA, arg1, 0x64, 0);
+}
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80088C80);
 
