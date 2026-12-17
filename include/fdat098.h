@@ -705,5 +705,6 @@ extern Elem801C7044 D_801A26B8[];
 Sub801C6CE0 *func_80086854(s32 arg0, Obj801C75A4 *arg1, s32 *arg2);
 s32 func_8004F080(Sub801C605C *arg0, Sub8004DE88 *arg1);
 s32 func_801C8D90(Elem801C7308 *arg0, s32 arg1);
+s32 func_801C8E60(Elem801C7308 *arg0, s32 arg1, s32 arg2);
 
 #endif /* FDAT098_H */
