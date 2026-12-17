@@ -196,7 +196,9 @@ typedef struct Obj801C7360 {
 typedef struct Elem801C7308 {
     u8 _pad0[0x6];
     s16 unk6;
-    u8 _pad8[0x2C];
+    u8 _pad8[0xC];
+    s32 unk14;
+    u8 _pad18[0x1C];
 } Elem801C7308;
 
 typedef struct Sub801C683C {
@@ -485,5 +487,8 @@ Sub801C5550 *func_80072120(s32 arg0);
 void func_801C6538();
 extern u8 D_80031A94[];
 extern u8 D_80031B34[];
+void func_8008A80C(void);
+extern s32 D_801CD4C0;
+void func_80075A90(Obj801C6508 *arg0, s32 arg1, Sub8004DE88 *arg2);
 
 #endif /* FDAT086_H */
