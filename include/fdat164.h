@@ -32,8 +32,27 @@ typedef struct Sub801C8C90 {
     s16 unk6;
 } Sub801C8C90;
 
+typedef struct Sub801C8B44_Box {
+    Sub801C8C90 unk0;
+    Sub801C8C90 unk8;
+} Sub801C8B44_Box;
+
+typedef struct Sub801C8B44_394 {
+    u8 _pad0[0x8];
+    s16 unk8;
+    s16 unkA;
+    s16 unkC;
+} Sub801C8B44_394;
+
 typedef struct Obj80040FA0 {
-    u8 _pad0[0x39C];
+    u8 _pad0[0x10];
+    u16 unk10;
+    u8 _pad12[0x214];
+    Sub801C8B44_Box unk226;
+    Sub801C8B44_Box unk236;
+    u8 _pad246[0x14E];
+    Sub801C8B44_394 *unk394;
+    u8 _pad398[0x4];
 } Obj80040FA0;
 
 typedef struct Sub801C8DCC {

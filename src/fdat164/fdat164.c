@@ -70,7 +70,25 @@ void func_801C89D4(Obj801C87F4 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat164/nonmatchings/fdat164", func_801C8B44);
+void func_801C8B44(Obj80040FA0 *arg0, Sub801C8C90 *arg1, s32 arg2) {
+    Sub801C8B44_394 *sub;
+
+    sub = arg0->unk394;
+    if (sub->unk8 >= arg1[0].unk0 && sub->unk8 <= arg1[1].unk0 &&
+        sub->unkA >= arg1[0].unk2 && sub->unkA <= arg1[1].unk2 &&
+        sub->unkC >= arg1[0].unk4 && sub->unkC <= arg1[1].unk4) {
+        arg0->unk10 |= 1 << arg2;
+    }
+
+    switch (arg2) {
+        case 1:
+            arg0->unk226 = *(Sub801C8B44_Box *)arg1;
+            break;
+        case 2:
+            arg0->unk236 = *(Sub801C8B44_Box *)arg1;
+            break;
+    }
+}
 
 void func_801C8C90(Obj801B82DC *arg0) {
     Sub801C8C90 box[2];
