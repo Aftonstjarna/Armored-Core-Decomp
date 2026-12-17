@@ -3439,7 +3439,8 @@ void func_8007BA98(Obj8007618C *arg0, Obj8007A108 *arg1, s32 arg2, s32 arg3, s32
 s32 func_8007C730(Obj8007A108 *arg0);
 s32 func_800745D0(Obj8007618C *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, ...);
 void VectorNormalSS(Sub8004DE88 *arg0, Sub8004DE88 *arg1);
-void func_80085E98(Obj8007618C *arg0, Sub8004DE88 *arg1, Sub8004DE88 *arg2, Sub8004DE88 *arg3, s32 arg4, s32 arg5, s32 arg6, s32 *arg7, s32 arg8, s32 arg9, s32 arg10, s32 *arg11, s32 *arg12, s32 arg13, s32 arg14);
+struct Obj80085E98;
+struct Obj80085E98 *func_80085E98(Obj8007618C *arg0, Sub8004DE88 *arg1, Sub8004DE88 *arg2, Sub8004DE88 *arg3, s32 arg4, s32 arg5, s32 arg6, s32 *arg7, s32 arg8, s32 arg9, s32 arg10, s32 *arg11, s32 *arg12, s32 arg13, s32 arg14);
 void func_800889B4(Obj8007618C *arg0, Sub8004DE88 *arg1, Sub8004DE88 *arg2, Sub8004DE88 *arg3, s32 arg4, s32 arg5);
 s32 func_80015258(Sub8004DE88 *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4, Sub8004DE88 *arg5, s32 arg6, s32 arg7);
 void func_80014AE4(s32 arg0, s32 arg1, s32 arg2, Sub8004DE88 *arg3);
@@ -4110,7 +4111,12 @@ extern Elem800862E8 D_8009019C[];
 Obj800862E8 *func_800862E8(s32 arg0, Sub8008399C *arg1, s32 arg2, Sub8004DE88 *arg3, Sub8004DE88 *arg4, s32 arg5, s32 arg6, s32 arg7, Obj8007618C *arg8);
 
 typedef struct Obj80086598 {
-    u8 _pad0[0x14];
+    Sub8004DE88 unk0;
+    s32 unk8;
+    u8 _padC[0x2];
+    s16 unkE;
+    u8 _pad10[0x2];
+    s16 unk12;
     void (*unk14)(struct Obj80086598 *);
     Sub8008399C unk18;
     Sub8004DE88 unk1E;
@@ -4119,7 +4125,8 @@ typedef struct Obj80086598 {
     s32 unk30;
     s32 unk34;
     s32 unk38;
-    u8 _pad3C[0x82];
+    u8 _pad3C[0x80];
+    u16 unkBC;
     s16 unkBE;
     u8 _padC0[0x6];
     u16 unkC6;
@@ -4364,5 +4371,44 @@ void func_80083D38(Obj80083D38 *arg0);
 s32 func_80014988(s32 arg0, s32 arg1, s32 arg2);
 s32 func_8006D5BC(Elem80074728 *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_80083FA0(Obj80084DAC *arg0, s32 arg1, s32 arg2, Sub8004DE88 *arg3, Sub8004DE88 *arg4, Sub8004DE88 *arg5);
+
+typedef struct Sub80084EE0 {
+    u16 unk0;
+    u16 unk2;
+    u8 unk4;
+    u8 unk5;
+} Sub80084EE0;
+
+typedef struct Sub80084EE0Flags {
+    u32 unk0_0 : 10;
+    u32 unk0_10 : 3;
+    u32 unk0_13 : 4;
+    u32 unk0_17 : 10;
+    u32 unk0_27 : 5;
+} Sub80084EE0Flags;
+
+typedef struct Obj80085E98 {
+    u8 _pad0[0x6];
+    s16 unk6;
+    u8 _pad8[0x8];
+    s8 unk10;
+    u8 _pad11[0x3];
+    void (*unk14)(struct Obj80085E98 *);
+    Sub8008399C unk18;
+    s16 unk1E;
+    Sub8004DE88 unk20;
+    Sub8004DE88 unk28;
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
+    u8 _pad3C[0x7C];
+    Sub8004DE88 unkB8;
+    Pair8006131C unkC0;
+    s16 unkC4;
+    s16 unkC6;
+} Obj80085E98;
+
+extern s32 D_80090794;
+void func_80083A10(Obj80085E98 *arg0);
 
 #endif /* FDAT202_H */
