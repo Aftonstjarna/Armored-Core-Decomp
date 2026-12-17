@@ -10862,7 +10862,40 @@ void func_80076E20(Obj8007618C *arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_8004DFF8(&arg0->unk64, ret, (s16 *)&sp20);
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80076F60);
+void func_80076F60(Obj8007618C *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    Sub8004DE88 sp18;
+    Sub8004DE88 sp20;
+    Sub8004DE88 sp28;
+    Sub8004CF7C sp30;
+    s32 ret;
+
+    func_80076D20(arg0, arg1, arg2, arg3);
+    sp18.unk0 = arg0->unkCC.unk0 >> 6;
+    sp18.unk2 = arg0->unkCC.unk2 >> 6;
+    sp18.unk4 = arg0->unkCC.unk4 >> 6;
+    sp18.unk2 += SquareRoot0(sp18.unk0 * sp18.unk0 + sp18.unk4 * sp18.unk4) >> 1;
+    ret = func_8004E06C(&sp18, &sp20, arg0->unk28 >> 1, arg0->unk2A >> 1, arg0->unk64.unk4);
+    func_800749A0(arg0, &arg0->unk8, &sp28, &sp20);
+    if ((u16)(sp20.unk2 + 2) < 5) {
+        func_80014338(&sp20, arg0->unk64.unk6, &sp30.unk0);
+        sp30.unk0.unk0 += arg0->unk8.unk0;
+        sp30.unk8.unk0 = sp30.unk0.unk0;
+        sp30.unk0.unk2 += arg0->unk8.unk2;
+        sp30.unk8.unk2 = sp30.unk0.unk2 + 0x40;
+        sp30.unk0.unk2 -= arg0->unk64.unk8;
+        sp30.unk0.unk4 += arg0->unk8.unk4;
+        sp30.unk8.unk4 = sp30.unk0.unk4;
+        if (func_80071DC4((s32)&sp30, arg0->unk3A) != NULL) {
+            arg0->unkCC.unk0 = (sp20.unk0 << 6) / ret;
+            arg0->unkCC.unk2 = (sp20.unk2 << 6) / ret;
+            arg0->unkCC.unk4 = (sp20.unk4 << 6) / ret;
+            func_8004DFF8(&arg0->unk64, ret, (s16 *)&sp20);
+            return;
+        }
+    }
+    arg0->unkCC = D_80039C78;
+    func_8004DFF8(&arg0->unk64, 2, (s16 *)&D_80039C78);
+}
 
 void func_80077170(Obj8007618C *arg0, s32 arg1, s32 arg2, Sub8004DE88 *arg3, void (*arg4)()) {
     Sub8004DE88 sp18;
@@ -10892,7 +10925,45 @@ void func_80077170(Obj8007618C *arg0, s32 arg1, s32 arg2, Sub8004DE88 *arg3, voi
     func_8004DFF8(&arg0->unk64, ret, (s16 *)&sp20);
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8007732C);
+void func_8007732C(Obj8007618C *arg0, s32 arg1, s32 arg2, s32 arg3, Sub8004DE88 *arg4, void (*arg5)()) {
+    Sub8004DE88 sp18;
+    Sub8004DE88 sp20;
+    Sub8004DE88 sp28;
+    Sub8004DE88 sp30;
+    Sub8004DE88 sp38;
+    s32 ret;
+
+    func_80076548(arg0, 0xB0, (s32)arg5);
+    if (arg1 != -1) {
+        func_8004E98C(&arg0->unk64, arg1, arg2, arg3);
+    } else {
+        arg0->unk64.unkC = arg2;
+    }
+    sp18.unk0 = arg4->unk0 >> 6;
+    sp18.unk4 = arg4->unk4 >> 6;
+    sp18.unk2 = SquareRoot0(sp18.unk0 * sp18.unk0 + sp18.unk4 * sp18.unk4) >> 2;
+    ret = func_8004E06C(&sp18, &sp28, arg0->unk28 - (arg0->unk28 >> 2), arg0->unk2A - (arg0->unk2A >> 2), arg0->unk64.unk4);
+    sp18 = sp28;
+    sp38.unk0 = arg0->unk8.unk0 + sp28.unk0;
+    sp38.unk2 = arg0->unk8.unk2 + sp28.unk2;
+    sp38.unk4 = arg0->unk8.unk4 + sp28.unk4;
+    if (func_80074800(arg0, &sp38, &sp18, 0) != NULL) {
+        if (sp18.unk2 <= 0) {
+            sp28.unk2 = 0;
+        }
+        sp18 = sp28;
+    }
+    if (func_800749A0(arg0, &arg0->unk8, &sp30, &sp28) != 0) {
+        if (((sp18.unk0 - sp28.unk0) < 0 ? -(sp18.unk0 - sp28.unk0) : (sp18.unk0 - sp28.unk0)) >= 7) {
+            arg4->unk0 = (sp28.unk0 << 6) / ret;
+        }
+        if (((sp18.unk4 - sp28.unk4) < 0 ? -(sp18.unk4 - sp28.unk4) : (sp18.unk4 - sp28.unk4)) >= 7) {
+            arg4->unk4 = (sp28.unk4 << 6) / ret;
+        }
+        arg4->unk2 = (sp28.unk2 << 6) / ret;
+    }
+    func_8004DFF8(&arg0->unk64, ret, (s16 *)&sp28);
+}
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_800775B8);
 
