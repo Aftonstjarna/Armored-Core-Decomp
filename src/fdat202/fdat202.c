@@ -1176,7 +1176,67 @@ INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80050468);
 void func_80051148(void) {
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80051150);
+s32 func_80051150(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, char *arg5) {
+    s32 width;
+    s32 *color;
+    u8 *str;
+    u8 c;
+    s32 idx;
+    Poly8005E9A8 *p;
+    Elem8006131C *glyph;
+
+    width = 0;
+    color = &D_8008DA1C[arg4];
+    str = (u8 *)arg5;
+    while ((c = *str++) != 0) {
+        if (c == '\\') {
+            c = *str++;
+            if (c >= '0' && c <= '9') {
+                color = &D_8008DA1C[c - '0'];
+            }
+        } else if (c >= 0x21 && c < 0x80) {
+            idx = D_8008DA3C[c];
+            if (idx != -1) {
+                p = (Poly8005E9A8 *)D_801A5F24[0]->unk8;
+                D_801A5F24[0]->unk8 += sizeof(Poly8005E9A8);
+                if ((u32)D_801A5F24[0]->unk8 > (u32)D_801A5F24[0]->unk4) {
+                    break;
+                }
+                idx += arg3;
+                glyph = &D_8008ED68[idx];
+                p->unk4.w = *color;
+                p->unkE = glyph->unk0;
+                p->unk16 = glyph->unk2;
+                p->unk8 = arg0;
+                p->unkA = arg1;
+                p->unk10 = arg0 + glyph->unk6;
+                p->unk12 = arg1;
+                p->unk18 = arg0;
+                p->unk1A = arg1 + glyph->unk7;
+                p->unk20 = arg0 + glyph->unk6;
+                p->unk22 = arg1 + glyph->unk7;
+                p->unkC = glyph->unk4;
+                p->unkD = glyph->unk5;
+                p->unk14 = glyph->unk4 + glyph->unk6;
+                p->unk15 = glyph->unk5;
+                p->unk1C = glyph->unk4;
+                p->unk1D = glyph->unk5 + glyph->unk7;
+                p->unk24 = glyph->unk4 + glyph->unk6;
+                p->unk25 = glyph->unk5 + glyph->unk7;
+                p->tag.unk0_24 = 9;
+                p->unk4.b[3] = 0x2C;
+                p->tag.unk0_0 = ((Sub8008C95C *)D_801A5F28.unk0)[arg2].unk0_0;
+                ((Sub8008C95C *)D_801A5F28.unk0)[arg2].unk0_0 = (u32)p;
+                arg0 += glyph->unk6 + 1;
+                width += glyph->unk6 + 1;
+            }
+        } else if (c == ' ') {
+            arg0 += D_8008ED68[arg3 + 10].unk6 + 1;
+            width += D_8008ED68[arg3 + 10].unk6 + 1;
+        }
+    }
+    return width;
+}
 
 void func_800513EC(s32 arg0, s32 arg1, s32 arg2, Elem80051CDC *arg3) {
     Sub8007BA2C pt;
@@ -1220,7 +1280,59 @@ void func_800519B0(s32 arg0, s32 arg1, s32 arg2) {
     func_800513EC(arg0, arg1, 4, &D_8008DB0C[-8]);
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_800519F8);
+void func_800519F8(Obj800519F8 *arg0) {
+    s32 sp28[4];
+    s32 flag;
+    s32 sx;
+    s32 sy;
+    s32 diff;
+
+    if (arg0->unk0 == 0) {
+        return;
+    }
+    RotTrans((Sub8004DE88 *)arg0->unk10, sp28, &flag);
+    if (sp28[2] <= 0) {
+        return;
+    }
+    sx = (sp28[0] * 320) / sp28[2];
+    sy = (sp28[1] * 320) / sp28[2];
+    diff = (sx - arg0->unkC) >> 2;
+    if (diff == 0) {
+        arg0->unkC = sx;
+    } else {
+        sx = (arg0->unkC += diff);
+    }
+    diff = (sy - arg0->unkE) >> 2;
+    if (diff == 0) {
+        arg0->unkE = sy;
+    } else {
+        sy = (arg0->unkE += diff);
+    }
+    if (sx < -0xBC || sx > 0xBC || sy < -0x86 || sy > 0x86) {
+        return;
+    }
+    sx += 0xA0;
+    sy += 0x78;
+    if (arg0->unk16 & 8) {
+        func_800519B0(sx, sy, 0xC);
+        func_80051150(sx + 0xE, sy - 0xF, 0x10, 0x38, 0, D_8004ADC0);
+        func_800514C0(0xE, sx, sy, 2, 8, -6, 0xE, -0xA, 0x1E, -0xA);
+    } else {
+        char buf[16];
+        s32 len;
+
+        func_800519B0(sx, sy, 0xB);
+        func_800125D0(buf, arg0->unk4);
+        len = func_80051150(sx + 0xF, sy - 0xF, 0x10, 0x38, 0, buf);
+        func_800514C0(0xD, sx, sy, 2, 8, -6, 0xE, -0xA, len + 0xE, -0xA);
+        if (arg0->unk16 & 4) {
+            len = func_800125D0(buf, arg0->unk26);
+            len = len * 4 + 0xD;
+            len = func_80051150(sx - len, sy + 5, 0x10, 0x38, 0, buf);
+            func_800514C0(0xD, sx, sy, 2, -8, 6, -0xE, 0xA, -0xE - len, 0xA);
+        }
+    }
+}
 
 void func_80051C94(s32 arg0, s32 arg1, s32 arg2) {
     D_8008DB0C[-4].unk8 = D_8008DB0C[-3].unk8 = D_8008DB0C[-2].unk8 = D_8008DB0C[-1].unk8 = arg2;

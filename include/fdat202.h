@@ -2681,7 +2681,12 @@ typedef struct Seg8007D2F8 {
 } Seg8007D2F8;
 
 typedef struct Elem8006131C {
-    u8 _pad0[0x8];
+    u16 unk0;
+    u16 unk2;
+    u8 unk4;
+    u8 unk5;
+    u8 unk6;
+    u8 unk7;
     Pair8006131C unk8;
 } Elem8006131C;
 
@@ -3227,7 +3232,7 @@ extern u8 *D_801D0B5C[];
 extern Elem8008C178 *D_801D0B60[];
 extern u16 *D_801D0B64;
 void *func_8008C154(s32 arg0);
-void func_80051150(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, char *arg5);
+s32 func_80051150(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, char *arg5);
 extern Sub8004DE88 D_80090824[];
 extern Sub8004DE88 D_8009083C;
 extern s32 D_80090844[];
@@ -4098,5 +4103,24 @@ extern s32 D_800411A4;
 Elem8004D178 *func_8004D044(s32 arg0, s32 arg1, s32 arg2);
 s16 SsUtSetVVol(s16 vc, s16 voll, s16 volr);
 s16 SsUtChangePitch(s16 vc, s16 vabid, s16 prog, s16 old_note, s16 old_fine, s16 new_note, s16 new_fine);
+
+extern s8 D_8008DA3C[];
+extern char D_8004ADC0[];
+s32 func_800125D0(char *arg0, s32 arg1);
+
+typedef struct Obj800519F8 {
+    s32 unk0;
+    s32 unk4;
+    u8 _pad8[0x4];
+    s16 unkC;
+    s16 unkE;
+    s16 unk10[3];
+    u16 unk16;
+    u8 _pad18[0xE];
+    s16 unk26;
+    u8 _pad28[0x8];
+} Obj800519F8;
+
+void func_800519F8(Obj800519F8 *arg0);
 
 #endif /* FDAT202_H */
