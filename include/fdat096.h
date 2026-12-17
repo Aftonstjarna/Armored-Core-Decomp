@@ -13,14 +13,18 @@ typedef struct Sub801C5D10 {
     s16 unk12;
     u16 unk14;
     s16 unk16;
-    s16 unk18;
+    u16 unk18;
     s16 unk1A;
 } Sub801C5D10;
 
 typedef struct Obj801C5D10 {
     u16 unk0;
-    u8 _pad2[0x5];
+    s16 unk2;
+    s16 unk4;
+    u8 _pad6;
     u8 unk7;
+    u8 _pad8[0x2];
+    u8 unkA;
 } Obj801C5D10;
 
 typedef struct Elem801C52C0 {
@@ -67,7 +71,8 @@ typedef struct Sub801C605C {
 typedef struct Obj801C52C0 {
     u8 _pad0[0x8];
     Sub801C5E78 unk8;
-    u8 _pad10[0x1C];
+    Sub801C5E78 unk10;
+    u8 _pad18[0x14];
     Sub801C5D10 *unk2C;
     u8 _pad30[0x6];
     s16 unk36;
@@ -322,6 +327,28 @@ typedef struct Elem801C6064 {
     u8 _pad4[0x3C];
 } Elem801C6064;
 
+typedef struct Sub801C5A70 {
+    u8 _pad0[0xC];
+    s32 unkC;
+} Sub801C5A70;
+
+typedef struct Sub801C5AD4 {
+    u8 unk0;
+} Sub801C5AD4;
+
+typedef struct Obj801C5AD4 {
+    u8 _pad0[0x10];
+    Sub801C5E78 unk10;
+    u8 _pad18[0x10];
+    u16 *unk28;
+    u8 _pad2C[0xC];
+    Sub801C5AD4 *unk38;
+} Obj801C5AD4;
+
+typedef struct Elem801C69E4 {
+    s32 unk0[0xE7];
+} Elem801C69E4;
+
 /* @externs */
 extern Elem801C52C0 D_801CC098;
 void func_801CC04C(Obj801C52C0 *arg0);
@@ -329,8 +356,8 @@ extern Elem801C52C0 D_801CC5DC[];
 extern Elem801C52C0 D_801CD5A8;
 Sub801C5D10 *func_80072120(s32 arg0);
 void func_801C5B4C();
-void func_801C5A70();
-void func_801C5AD4();
+s32 func_801C5A70(Obj801C52C0 *arg0, s32 arg1, Sub801C5A70 **arg2, ...);
+s32 func_801C5AD4(Obj801C5AD4 *arg0, s32 arg1, Sub801C5A70 **arg2, ...);
 void func_801C63AC();
 void func_801C6640();
 extern Obj801C5E78 *D_801A5DC0;
@@ -422,5 +449,11 @@ void func_8001380C(Sub801C5E78 *arg0, Sub801C5E78 *arg1, s32 arg2);
 void func_80072180(Elem801C5EA8 *arg0);
 s32 func_801C54E0(struct Obj801C4EB8 *arg0);
 void func_801C5374(Elem801C5EA8 *arg0, s32 arg1);
+void func_801C68C4();
+void func_8008C2FC(s32 arg0, void (*arg1)());
+extern Elem801C69E4 D_80040FA0[];
+extern u8 D_80039C5D;
+extern u8 D_80039D00;
+void func_80075A90(Obj801C52C0 *arg0, s32 arg1, Sub801C5E78 *arg2);
 
 #endif /* FDAT096_H */
