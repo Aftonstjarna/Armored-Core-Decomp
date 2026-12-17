@@ -11846,7 +11846,63 @@ INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8007C7C8);
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8007CD74);
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8007D068);
+void func_8007D068(Obj8007618C *arg0, Obj8007A108 *arg1) {
+    Tbl8007D068 *tbl;
+    Elem8007D068 *p;
+    Elem8007D068 *best;
+    Elem8007D068 *hit;
+    s32 maxVal;
+    s32 i;
+
+    tbl = &D_8008E610[arg1->unk1];
+    arg0->unk64.unk12 = D_80039C78;
+    arg0->unk64.unk12.unk6 = arg1->unkA;
+    if (arg0->unk3F == 0) {
+        if (arg0->unk3E == 0) {
+            if (D_80040FA4.unk20 != NULL && D_80040FA4.unk20->unk6 == -1) {
+                D_80040FA4.unk20 = NULL;
+            }
+            func_8007C02C(arg0, arg1, tbl);
+            if ((D_80040FA4.unk4 & D_8004123C) || (D_80040FC2 == 0 && (arg1->unkC & 0x80))) {
+                best = NULL;
+                maxVal = 0;
+                i = 8;
+                p = D_80040FA4.unk80;
+                do {
+                    if (p->unk0 != 0 && (p->unk16 & 8)) {
+                        if (maxVal < p->unk26) {
+                            best = p;
+                            maxVal = p->unk26;
+                        }
+                        arg0->unk3E += p->unk26;
+                    }
+                    p++;
+                } while (--i != 0);
+                if (arg0->unk3E != 0) {
+                    D_80040FA4.unk20 = NULL;
+                    D_80040FA4.unk7C = best;
+                    arg0->unk3E <<= 2;
+                }
+            }
+        } else {
+            if ((arg0->unk3E & 3) == 0) {
+                hit = func_8007CD74(arg0, arg1, tbl, tbl->unk2, arg1->unk2, arg1->unk3);
+                func_8007CD74(arg0, arg1, tbl, tbl->unk3, arg1->unk4, arg1->unk5);
+                if (hit != NULL) {
+                    func_80089F7C(D_80041024[0].unk0, 2, arg0);
+                    if (--hit->unk26 == 0) {
+                        hit->unk16 &= ~8;
+                    }
+                }
+            }
+            if (--arg0->unk3E == 0) {
+                arg0->unk3F = arg1->unk23;
+            }
+        }
+    } else {
+        arg0->unk3F--;
+    }
+}
 
 void func_8007D2F8(Obj8007618C *arg0, Obj8007A108 *arg1) {
     Seg8007D2F8 seg;
