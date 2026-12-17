@@ -7,14 +7,26 @@ void func_801C5384(Obj801C52C0 *arg0) {
     func_801CCB4C(arg0);
 }
 
-INCLUDE_ASM("asm/USA/fdat090/nonmatchings/fdat090", func_801C53B4);
+s32 func_801C53B4(Obj801C52C0 *arg0) {
+    Sub801C53B4 sp30;
+
+    if (func_80073C2C(arg0->unk48, &arg0->unk8, arg0->unk12, 0, 0, arg0->unk36, arg0->unkFC, 0, 0x400, -0x800, 0x800, &sp30) != 0 &&
+        (sp30.unk16 & 2)) {
+        arg0->unk64.unk12.unk0 = sp30.unk18;
+        arg0->unk64.unk12.unk2 = sp30.unk1A + arg0->unk12;
+        arg0->unk64.unk12.unk4 = 0;
+        return 1;
+    }
+    arg0->unk64.unk12 = D_80039C78;
+    return 0;
+}
 
 INCLUDE_ASM("asm/USA/fdat090/nonmatchings/fdat090", func_801C5490);
 
 s32 func_801C55F4(Obj801C52C0 *arg0, s32 arg1, ...) {
-    arg0->unk64.unk18 = -1;
+    arg0->unk64.unk12.unk6 = -1;
     if (func_80073714(arg0, arg0->unkFC) != -1) {
-        arg0->unk64.unk18 = 0;
+        arg0->unk64.unk12.unk6 = 0;
     }
     return 0;
 }
@@ -46,7 +58,21 @@ INCLUDE_ASM("asm/USA/fdat090/nonmatchings/fdat090", func_801C5718);
 
 INCLUDE_ASM("asm/USA/fdat090/nonmatchings/fdat090", func_801C5910);
 
-INCLUDE_ASM("asm/USA/fdat090/nonmatchings/fdat090", func_801C5A08);
+s32 func_801C5A08(Obj801C52C0 *arg0) {
+    Sub801C53B4 sp30;
+    Sub801C55B4 sp60;
+
+    if (func_800745D0(arg0, &sp60, 1, 6, 1, 1) != 0 &&
+        func_80073C2C(arg0->unk48, &sp60, arg0->unk12, 0, 0, arg0->unk36, 0x1F40, -0x400, 0x200, -0x200, 0x200, &sp30) != 0 &&
+        (sp30.unk16 & 2)) {
+        arg0->unk64.unk12.unk0 = sp30.unk18;
+        arg0->unk64.unk12.unk2 = -sp30.unk1A;
+        return 1;
+    }
+    arg0->unk64.unk12.unk2 = 0;
+    arg0->unk64.unk12.unk0 = 0;
+    return 0;
+}
 
 INCLUDE_ASM("asm/USA/fdat090/nonmatchings/fdat090", func_801C5AEC);
 
@@ -61,9 +87,42 @@ void func_801C5D50(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/USA/fdat090/nonmatchings/fdat090", func_801C5DB4);
 
-INCLUDE_ASM("asm/USA/fdat090/nonmatchings/fdat090", func_801C5FC0);
+void func_801C5FC0(Obj801C52C0 *arg0, Sub801C5FC0 *arg1, s32 arg2, s32 arg3, s32 arg4) {
+    Sub801C55B4 sp18;
 
-INCLUDE_ASM("asm/USA/fdat090/nonmatchings/fdat090", func_801C60A8);
+    if (arg0->unk160 == 0) {
+        func_80075418(arg0, (s32)arg1, arg4, 0x28, 0x100);
+        arg0->unk3C = 0;
+        arg0->unk36 |= 0x10;
+    }
+    if (arg1->unk4 != 0) {
+        func_80075798(arg0, arg1, arg2, arg3, 0xCCC, &arg0->unkCC);
+        arg0->unkCC.unk0 <<= 6;
+        arg0->unkCC.unk2 <<= 6;
+        arg0->unkCC.unk4 <<= 6;
+        arg0->unkCC.unk6 = func_80075750(arg0, arg4);
+        arg0->unk64.unk0 = 0;
+    }
+}
+
+void func_801C60A8(Obj801C52C0 *arg0) {
+    arg0->unk36 = 2;
+    arg0->unk50 = func_801C5910;
+    arg0->unk54 = func_801C5DB4;
+    arg0->unk58 = func_801C5AEC;
+    arg0->unk5C = func_801C5FC0;
+    arg0->unk64.unk0 = 0;
+    arg0->unk42 = 1;
+    arg0->unk164 <<= 2;
+    arg0->unk44 = func_80073904();
+    if (arg0->unk54 != NULL) {
+        arg0->unk54(arg0, 0);
+    }
+    if (arg0->unk50 != NULL) {
+        arg0->unk50(arg0, arg0->unk41);
+    }
+    arg0->unk64.unk12 = D_80039C78;
+}
 
 void func_801C6180(Elem801C5F00 *arg0, s32 arg1) {
     s32 count;
@@ -444,7 +503,18 @@ void func_801C73B8(Obj801C6730 *arg0) {
     arg0->unk14->unk8 = func_80014D78(arg0->unk28);
 }
 
-INCLUDE_ASM("asm/USA/fdat090/nonmatchings/fdat090", func_801C7424);
+void func_801C7424(Obj801C7424 *arg0) {
+    Sub801C55B4 sp20;
+    s16 sp28[3];
+
+    sp20.unk0 = arg0->unk0 + ((s8)arg0->unk22 << 8);
+    sp20.unk2 = arg0->unk2 + ((s8)arg0->unk23 << 8);
+    sp20.unk4 = arg0->unk4 + ((s8)arg0->unk24 << 8);
+    sp28[0] = arg0->unk0 + ((s8)arg0->unk25 << 8);
+    sp28[1] = arg0->unk2 + ((s8)arg0->unk26 << 8);
+    sp28[2] = arg0->unk4 + ((s8)arg0->unk27 << 8);
+    func_8004D610(&sp20, sp28, arg0->unk28, arg0->unk2A, arg0->unk2B, arg0->unk2C, arg0->unk2D, arg0->unk2E);
+}
 
 void func_801C7504(Obj801C6730 *arg0) {
     Sub801C6730 *task;
@@ -622,7 +692,7 @@ void func_801C9DA8(Obj801C52C0 *arg0, Sub801C7DA8 *arg1) {
     ok = func_801C9B1C(arg0, arg1, 0, tbl->unk0);
     if (sub->unk0 != 0
         || (arg0->unk3C == 0x22 && arg0->unk64.unk0 == arg0->unk135 && func_8004EBF8(&arg0->unk64))) {
-        arg0->unk64.unk18 = arg1->unkB;
+        arg0->unk64.unk12.unk6 = arg1->unkB;
         mdl = arg0->unk60;
         if (mdl != NULL && mdl->unkE == arg1->unkB) {
             hdr = D_801A6134[arg0->unk8.unk6];
