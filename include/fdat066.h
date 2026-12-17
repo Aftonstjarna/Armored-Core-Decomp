@@ -169,8 +169,15 @@ typedef struct Obj801C6870 {
 } Obj801C6870;
 
 typedef struct Elem801C5F64 {
-    u8 _pad0[0x34];
+    u8 _pad0[0x6];
+    s16 unk6;
+    u8 _pad8[0x2C];
 } Elem801C5F64;
+
+typedef struct Elem801C63F8 {
+    s16 unk0;
+    u8 _pad2[0x16];
+} Elem801C63F8;
 
 typedef struct Obj801CA514 {
     u8 _pad0[0x8];
@@ -376,5 +383,8 @@ void func_8007790C(Obj801CA514 *arg0, s32 arg1, s32 arg2, s32 arg3, Sub801C6510 
 void func_801C6590(struct Obj801C52C0 *arg0, Sub801C5634 *arg1);
 void func_801C66F4(Obj801C52C0 *arg0, s32 arg1);
 s32 func_801CA650(Obj801CA514 *arg0);
+extern s32 D_801CC0BC;
+extern Elem801C63F8 D_8019880E[];
+void func_80075A90(Obj801C52C0 *arg0, s32 arg1, s32 arg2);
 
 #endif /* FDAT066_H */
