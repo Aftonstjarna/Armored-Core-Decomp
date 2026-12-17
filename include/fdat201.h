@@ -3063,7 +3063,7 @@ extern u32 *D_800BE34C;
 extern u32 *D_800BE354;
 extern s8 D_800B91A8;
 Obj8004DEB0 *func_8008729C(void);
-void func_80096944();
+Obj8004DEB0 *func_80096944(void);
 void func_800B20A4();
 extern u8 D_80039CA9;
 s32 func_80015D80(s32 arg0, s32 arg1);
@@ -4129,5 +4129,7 @@ extern s32 D_800B8B74;
 extern u8 D_80039D22;
 void func_80087AEC(Obj8004DEB0 *arg0);
 void func_8008878C(void);
+void func_80096FFC(Obj8004DEB0 *arg0);
+void func_80097930(void);
 
 #endif /* FDAT201_H */
