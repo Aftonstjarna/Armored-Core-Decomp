@@ -76,7 +76,24 @@ void func_801B86EC(Obj801B82DC *arg0) {
     task->unk0 = func_801B860C;
 }
 
-INCLUDE_ASM("asm/USA/fdat182/nonmatchings/fdat182", func_801B8728);
+void func_801B8728(Obj801B8728 *arg0, Sub801B860C *arg1, s32 arg2) {
+    Elem801B8728 *pos;
+
+    pos = arg0->unk394;
+    if (pos->unk8 >= arg1[0].unk0 && pos->unk8 <= arg1[1].unk0 &&
+        pos->unkA >= arg1[0].unk2 && pos->unkA <= arg1[1].unk2 &&
+        pos->unkC >= arg1[0].unk4 && pos->unkC <= arg1[1].unk4) {
+        arg0->unk10 |= 1 << arg2;
+    }
+    switch (arg2) {
+        case 1:
+            arg0->unk226 = *(Sub801B8728 *)arg1;
+            break;
+        case 2:
+            arg0->unk236 = *(Sub801B8728 *)arg1;
+            break;
+    }
+}
 
 void func_801B8874(Obj801B8874 *arg0) {
     Sub801B860C box[2];
