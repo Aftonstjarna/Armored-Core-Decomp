@@ -1,7 +1,25 @@
 #include "common.h"
 #include "fdat180.h"
 
-INCLUDE_ASM("asm/USA/fdat180/nonmatchings/fdat180", func_801B81E8);
+void func_801B81E8(Elem801C40F0 *arg0) {
+    s32 idx;
+    Sub801B81E8 *sub;
+
+    idx = arg0 - D_801C40F0;
+    if (D_801A3DE8[idx >> 5] & (1 << (idx & 0x1F))) {
+        sub = arg0->unk38;
+        func_8004D82C(
+            arg0->unk18,
+            arg0->unk20,
+            sub->unk0,
+            sub->unk2,
+            sub->unk3,
+            sub->unk4,
+            sub->unk5,
+            sub->unk6
+        );
+    }
+}
 
 void func_801B8280(Obj801B8280 *arg0) {
     s32 unused[0x24];
