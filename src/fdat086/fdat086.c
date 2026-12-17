@@ -133,7 +133,39 @@ void func_801C5FD8(Obj801C6508 *arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/USA/fdat086/nonmatchings/fdat086", func_801C603C);
 
-INCLUDE_ASM("asm/USA/fdat086/nonmatchings/fdat086", func_801C625C);
+void func_801C625C(Obj801C5D08 *arg0, Sub801C625C *arg1, s32 arg2, s32 arg3, s32 arg4) {
+    Sub8004DE88 vec;
+    s32 motion;
+
+    if (arg0->unk160 == 0) {
+        func_80075418(arg0, arg1, arg4, 0x28, 0x100);
+        arg0->unk36 |= 0x10;
+        arg0->unk3C = 0;
+    }
+    if (arg1->unk4 != 0) {
+        switch (((func_80075798(arg0, arg1, arg2, arg3, 0xCCC, &vec) - 0x200) & 0xFFF) >> 10) {
+        case 0:
+            motion = 0x16;
+            break;
+        case 1:
+            motion = 0x18;
+            break;
+        case 2:
+            motion = 0x17;
+            break;
+        case 3:
+            motion = 0x19;
+            break;
+        }
+        arg0->unk3C = 0xB;
+        arg0->unk36 |= 0x10;
+        arg0->unk64 = 0xFF;
+        vec.unk0 <<= 6;
+        vec.unk2 <<= 6;
+        vec.unk4 <<= 6;
+        func_8007790C((Obj801CB8A4 *)arg0, motion, 1, 0x400, &vec, func_80075750(arg0, arg1->unk4), D_800764C4);
+    }
+}
 
 void func_801C63EC(Obj801C6508 *arg0) {
     arg0->unk50 = func_801C58FC;
@@ -254,7 +286,48 @@ void func_801C6BA0(Obj801C6800 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat086/nonmatchings/fdat086", func_801C6CAC);
+s32 func_801C6CAC(Obj801C6CAC *arg0, s32 arg1) {
+    Sub8004DE88 pos;
+    Buf801C6CAC buf;
+    Sub801C6800 *sub;
+    s32 hit;
+
+    sub = arg0->unk14;
+    if (arg1 != 0) {
+        if (sub->unk9 != 0) {
+            return 0;
+        }
+        sub->unk9 = 1;
+        arg0->unk1C |= 0x4000;
+        func_80073170();
+        hit = D_801AC860[(s16)arg0->unkE >> 5] & (1 << (arg0->unkE & 0x1F));
+        if (hit != 0) {
+            pos.unk0 = arg0->unk0.unk0;
+            pos.unk4 = arg0->unk0.unk4;
+            pos.unk2 = arg0->unk0.unk2 - (arg0->unk20 >> 1);
+            func_80086854(0, (Obj801C6800 *)&pos, &D_801CD4B8);
+            func_800873F8(arg0, &pos, 0xA, 0x14, 8, 0);
+        }
+        if (arg0->unk24 != 0) {
+            buf.unk0 = 0x17;
+            buf.unk2 = arg0->unk26;
+            buf.unk4 = arg0->unk25;
+            buf.unk8 = arg0->unk0;
+            func_80087798(0, arg0, &buf, arg0->unk24, 1);
+        }
+        if (arg0->unk22 != 0) {
+            arg0->unk0.unk6 = D_80198B08[arg0->unk22].unk6;
+            sub->unk0 = func_801C683C;
+            sub->unk8 = 0;
+        } else {
+            arg0->unk0.unk6 = -1;
+            arg0->unk14 = NULL;
+            arg0->unk1C |= 0x8000;
+            func_80073170();
+        }
+        return 0;
+    }
+}
 
 void func_801C6E64(Obj801C6800 *arg0) {
     arg0->unk14 = func_80073674(8);
