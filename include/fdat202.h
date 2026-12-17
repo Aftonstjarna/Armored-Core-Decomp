@@ -3562,6 +3562,7 @@ extern Elem8004D558 D_80042A86[];
 
 s32 func_8004C25C(void);
 void func_8004D558(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void func_8004D610(Sub8004DE88 *arg0, Sub8004DE88 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 s32 func_8004EADC(Sub8007618C *arg0);
 void func_80060B54(Sub8007BA2C *arg0, Elem8006131C *arg1, s32 arg2, s32 *arg3, s32 arg4, s32 arg5);
 extern s32 D_8008D934;
