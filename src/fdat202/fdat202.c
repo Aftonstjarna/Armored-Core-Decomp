@@ -8443,7 +8443,108 @@ void func_8006DFCC(Scr8006DFCC *arg0, u32 arg1, u32 arg2, u32 arg3) {
     } while (--i != 0);
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8006E0C0);
+void func_8006E0C0(Sub80087BC8 *arg0, Scr800705D8 *arg1) {
+    s32 i;
+    s32 *p;
+    s32 tmp;
+    s32 diff;
+    s32 x;
+    s32 y;
+    s32 z;
+    s32 dx;
+    s32 dy;
+    s32 dz;
+    s32 count;
+    s32 sx;
+    s32 sy;
+    s32 sz;
+    s32 maxd;
+    s32 ex;
+    s32 ey;
+    s32 ez;
+
+    i = D_801E8B70;
+    p = arg1->unk0;
+    arg1->unk0[16] = i;
+    do {
+        *p++ = 0;
+    } while (--i != 0);
+
+    tmp = arg0->unk0 >> 10;
+    diff = (arg0->unkC >> 10) - tmp;
+    x = tmp + 0x20;
+    if (diff > 0) {
+        dx = diff;
+        sx = 1;
+    } else {
+        dx = -diff;
+        sx = -1;
+    }
+
+    tmp = arg0->unk4 >> 10;
+    diff = (arg0->unk10 >> 10) - tmp;
+    y = tmp + 0x20;
+    if (diff > 0) {
+        dy = diff;
+        sy = 1;
+    } else {
+        dy = -diff;
+        sy = -1;
+    }
+
+    tmp = arg0->unk8 >> 10;
+    diff = (arg0->unk14 >> 10) - tmp;
+    z = tmp + 0x20;
+    if (diff > 0) {
+        dz = diff;
+        sz = 1;
+    } else {
+        dz = -diff;
+        sz = -1;
+    }
+
+    maxd = dx;
+    if (maxd < dy) {
+        maxd = dy;
+    }
+    if (maxd < dz) {
+        maxd = dz;
+    }
+
+    ex = ey = ez = maxd >> 1;
+    count = maxd;
+
+    while (1) {
+        func_8006DFCC((Scr8006DFCC *)arg1, x, y, z);
+        if (sx != 0) {
+            func_8006DFCC((Scr8006DFCC *)arg1, x + sx, y, z);
+        }
+        if (sy != 0) {
+            func_8006DFCC((Scr8006DFCC *)arg1, x, y + sy, z);
+        }
+        if (sz != 0) {
+            func_8006DFCC((Scr8006DFCC *)arg1, x, y, z + sz);
+        }
+        if (count-- <= 0) {
+            break;
+        }
+        ex -= dx;
+        if (ex <= 0) {
+            x += sx;
+            ex += maxd;
+        }
+        ey -= dy;
+        if (ey <= 0) {
+            y += sy;
+            ey += maxd;
+        }
+        ez -= dz;
+        if (ez <= 0) {
+            z += sz;
+            ez += maxd;
+        }
+    }
+}
 
 void func_8006E308(u32 *arg0, s32 arg1) {
     arg0[arg1 >> 5] |= 1 << (arg1 & 0x1F);
@@ -8525,7 +8626,49 @@ void func_8006E7D4(s32 *arg0, Elem800730DC *arg1) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8006E8D4);
+s32 func_8006E8D4(Obj8006EE8C *arg0, s32 arg1, s32 arg2) {
+    s32 unused[2];
+    s32 t;
+    u32 pt;
+    s32 ret;
+
+    pt = (u16)arg2;
+    pt |= arg1 << 16;
+    t = -(arg0->unkFE * arg1 + arg0->unk100 * arg2 + arg0->unkA4) / arg0->unkFC;
+    if (arg0->unkFC <= 0) {
+        if (t < arg0->unk102 || t > arg0->unk104) {
+            return 0;
+        }
+        ret = 1;
+    check:
+        if (arg0->unkA8_0 != 1) {
+            return ret;
+        }
+        func_8006F028(arg0->unkEC, arg0->unkF0, pt, &arg0->unkD4);
+        func_8006F028(arg0->unkF4, arg0->unkEC, pt, &arg0->unkD8);
+        if (arg0->unkAC_19 == 0xFFF) {
+            func_8006F028(arg0->unkF0, arg0->unkF4, pt, &arg0->unkDC);
+            if ((arg0->unkD4 >= 0 && arg0->unkD8 >= 0 && arg0->unkDC >= 0) ||
+                (arg0->unkD4 <= 0 && arg0->unkD8 <= 0 && arg0->unkDC <= 0)) {
+                return ret;
+            }
+        } else {
+            func_8006F028(arg0->unkF0, arg0->unkF8, pt, &arg0->unkDC);
+            func_8006F028(arg0->unkF8, arg0->unkF4, pt, &arg0->unkE0);
+            if ((arg0->unkD4 >= 0 && arg0->unkD8 >= 0 && arg0->unkDC >= 0 && arg0->unkE0 >= 0) ||
+                (arg0->unkD4 <= 0 && arg0->unkD8 <= 0 && arg0->unkDC <= 0 && arg0->unkE0 <= 0)) {
+                return ret;
+            }
+        }
+        return 0;
+    } else {
+        if (t < arg0->unk102 || t > arg0->unk104) {
+            return 0;
+        }
+        ret = 2;
+        goto check;
+    }
+}
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8006EB10);
 
