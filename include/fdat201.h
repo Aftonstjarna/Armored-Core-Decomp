@@ -4041,4 +4041,42 @@ void func_80055F08(Obj8004DEB0 *arg0);
 void func_80055F70(Obj8004DEB0 *arg0);
 s32 func_800B4BD4(u8 arg0);
 
+typedef struct DVec80064C18 {
+    s16 vx;
+    s16 vy;
+} DVec80064C18;
+
+typedef struct SprtUV80064C18 {
+    u8 u0;
+    u8 v0;
+    u16 clut;
+    s16 w;
+    s16 h;
+} SprtUV80064C18;
+
+typedef struct Arg80064C18 {
+    SprtUV80064C18 unk0;
+    s32 unk8;
+} Arg80064C18;
+
+typedef struct ModeSprt80064C18 {
+    Mode8006CC78 mode;
+    PTag8006C554 tag;
+    Elem8006F708 rgb;
+    s16 x0;
+    s16 y0;
+    SprtUV80064C18 uv;
+} ModeSprt80064C18;
+
+extern Rect8004FDF4 D_800B75A0[];
+extern Elem8006F708 D_800B91A4;
+void MargePrim(void *p0, void *p1);
+void SetDrawArea(Mode8006CC78 *p, Rect8004FDF4 *r);
+
+extern u8 D_800B8B78[];
+extern s16 D_800B8FC4[];
+void func_80094E08(void);
+
+void func_800A6034(Obj8004DEB0 *arg0);
+
 #endif /* FDAT201_H */
