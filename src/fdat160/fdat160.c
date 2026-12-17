@@ -1,7 +1,32 @@
 #include "common.h"
 #include "fdat160.h"
 
-INCLUDE_ASM("asm/USA/fdat160/nonmatchings/fdat160", func_801C8580);
+void func_801C8580(Obj801C8580 *arg0) {
+    Sub801C5550 *sub;
+    s32 hit;
+    Sub801C8580 *task;
+    s32 dx;
+    s32 dy;
+    s32 dz;
+
+    sub = arg0->unk14;
+    if (!(sub->unk8 & 7)) {
+        hit = D_801B4158[(s16)arg0->unkE >> 5] & (1 << (arg0->unkE & 0x1F));
+        if (hit != 0) {
+            dx = D_801AB750 - arg0->unk0;
+            dy = D_801AB752 - arg0->unk2;
+            dz = D_801AB754 - arg0->unk4;
+            if (SquareRoot0(dx * dx + dy * dy + dz * dz) < 0x1770) {
+                task = func_800852B0(0, arg0, &D_801C8F44);
+                task->unk10 = 5;
+                task->unkBC = 0xC8;
+                task->unkBA = 0xC8;
+                task->unkBE = 0x64;
+            }
+        }
+    }
+    sub->unk8++;
+}
 
 void func_801C86A4(Obj801C6870 *arg0) {
     arg0->unkA += 0x80;
@@ -9,7 +34,32 @@ void func_801C86A4(Obj801C6870 *arg0) {
 
 INCLUDE_ASM("asm/USA/fdat160/nonmatchings/fdat160", func_801C86B8);
 
-INCLUDE_ASM("asm/USA/fdat160/nonmatchings/fdat160", func_801C88E4);
+void func_801C88E4(Obj801C8580 *arg0) {
+    Sub801C5550 *sub;
+    Elem801C88E4 *p;
+    Sub801C88E4 sp18;
+    Sub801C88E4 sp20;
+    s32 i;
+    s32 dx;
+    s32 dy;
+    s32 dz;
+
+    sub = arg0->unk14;
+    sub->unk8++;
+    if (!(sub->unk8 & 7)) {
+        p = D_801AB748;
+        for (i = 2; i != 0; p++, i--) {
+            if (p->unk0 != 0) {
+                dx = (p->unk8 - arg0->unk0) >> 2;
+                dy = (p->unkA - arg0->unk2) >> 2;
+                dz = (p->unkC - arg0->unk4) >> 2;
+                if ((u32)(dx * dx + dy * dy + dz * dz) < sub->unkC) {
+                    func_801C89F0(arg0, &sp20, &sp18, &sp18, 0);
+                }
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/USA/fdat160/nonmatchings/fdat160", func_801C89F0);
 
@@ -40,7 +90,20 @@ void func_801C8BA8(Obj801B82DC *arg0) {
 
 INCLUDE_ASM("asm/USA/fdat160/nonmatchings/fdat160", func_801C8CBC);
 
-INCLUDE_ASM("asm/USA/fdat160/nonmatchings/fdat160", func_801C8E08);
+void func_801C8E08(Obj801C8E08 *arg0) {
+    Sub801C88E4 box[2];
+
+    box[0].unk0 = arg0->unk0 + ((s8)arg0->unk22 << 8);
+    box[1].unk0 = arg0->unk0 + ((s8)arg0->unk25 << 8);
+    box[0].unk2 = arg0->unk2 + ((s8)arg0->unk23 << 8);
+    box[1].unk2 = arg0->unk2 + ((s8)arg0->unk26 << 8);
+    box[0].unk4 = arg0->unk4 + ((s8)arg0->unk24 << 8);
+    box[1].unk4 = arg0->unk4 + ((s8)arg0->unk27 << 8);
+    if (D_801AB68A != 0xFFFF) {
+        func_801C8CBC(&D_80040FA0[0], box, arg0->unk28);
+        func_801C8CBC(&D_80040FA0[1], box, arg0->unk28);
+    }
+}
 
 void func_801C8F00(Obj801B82DC *arg0) {
     Sub801C5550 *task;
