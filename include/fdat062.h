@@ -33,7 +33,8 @@ typedef struct Sub801C66B8 {
 typedef struct Sub801C69F8 {
     u8 unk0;
     u8 unk1;
-    u8 _pad2[0x4];
+    u8 unk2;
+    u8 _pad3[0x3];
     s16 unk6;
     s16 unk8;
     s16 unkA;
@@ -387,5 +388,9 @@ void func_80014AE4(s32 arg0, s32 arg1, s32 arg2, Sub8004DE88 *arg3);
 void func_80086448(Obj801C4F4C *arg0, Sub8004DE88 *arg1, Sub8004DE88 *arg2, Sub8004DE88 *arg3, Sub8004DE88 *arg4, s32 arg5, s32 arg6, s32 arg7);
 void func_8008840C(Obj801C4F4C *arg0, Sub8004DE88 *arg1, Sub8004DE88 *arg2, Sub8004DE88 *arg3, s32 arg4, s32 arg5);
 void func_8008915C(Obj801C4F4C *arg0, Sub8004DE88 *arg1, Sub8004DE88 *arg2, Sub8004DE88 *arg3, s32 arg4, s32 arg5, s32 arg6, Sub8004DE88 *arg7);
+void func_8004ECA8(Sub801C69F8 *arg0);
+s32 func_80014D78(s32 arg0);
+void func_801C63EC(Obj801C4F4C *arg0);
+void func_80075A90(Obj801C4F4C *arg0, s32 arg1, Sub8004DE88 *arg2);
 
 #endif /* FDAT062_H */
