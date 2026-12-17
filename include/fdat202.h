@@ -1316,7 +1316,9 @@ typedef struct Scr800564AC {
     VECTOR unk40;
     Obj80053908 *unk50;
     Un800564AC unk54;
-    u8 _pad58[0x28];
+    Hdr800574D8 unk58;
+    u8 *unk5C;
+    u8 _pad60[0x20];
     s32 unk80;
     s32 unk84;
     s32 unk88;
@@ -3533,11 +3535,37 @@ extern Elem8006131C D_8008EFFC;
 s32 func_80016A84(s32 arg0);
 void func_800501DC(Elem800835A0 *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 arg4, s32 arg5);
 void func_80052440(Elem80052338 *arg0);
+typedef struct Pk800560F4 {
+    Hdr800574D8 unk0;
+    u32 unk4;
+    u32 unk8;
+    u16 unkC;
+    u16 unkE;
+    u16 unk10;
+    u16 unk12;
+    u16 unk14;
+    u16 unk16;
+    u16 unk18;
+    u16 unk1A;
+    u16 unk1C;
+    u16 unk1E;
+    u16 unk20;
+    u16 unk22;
+} Pk800560F4;
+
 typedef struct Elem80056304 {
-    u8 _pad0[0xC];
+    Hdr800574D8 *unk0;
+    Sub80055EB8 unk4;
     s32 unkC;
-    u8 _pad10[0x10];
+    u32 unk10;
+    u32 unk14;
+    u16 unk18;
+    u16 unk1A;
+    u16 unk1C;
+    u8 _pad1E[0x2];
 } Elem80056304;
+
+void func_80057C44(s16 *arg0, Obj80053908 *arg1, s32 arg2);
 
 extern Elem80056958 D_800B1248[];
 extern u8 D_8014C7C8[];
