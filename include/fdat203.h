@@ -284,7 +284,8 @@ typedef struct Obj800781F0 {
     u8 _pad50[0x30];
     Obj8008196C *unk80;
     Elem8007A590 unk84[8];
-    u8 _pad204[0xC];
+    s32 unk204;
+    u8 _pad208[0x8];
     u16 unk210;
     u8 _pad212[0x2];
     u16 unk214;
@@ -815,7 +816,11 @@ typedef struct Elem8004C840 {
 typedef struct Elem8004D6E4 {
     u16 unk0;
     s8 unk2;
-    u8 _pad3[0x7];
+    u8 unk3;
+    u8 unk4;
+    u8 unk5;
+    s16 unk6;
+    s16 unk8;
 } Elem8004D6E4;
 
 typedef struct Elem800529A8 {
@@ -1338,7 +1343,10 @@ typedef struct Elem8004CF0C {
 
 typedef struct Sub8004CF0C {
     s16 unk0;
-    u8 _pad2[0x8];
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+    u16 unk8;
 } Sub8004CF0C;
 
 typedef struct Sub8007334C {
@@ -4369,6 +4377,31 @@ typedef struct Elem800890A4 {
 
 void func_8001380C(Sub8004DE88 *arg0, Sub8004DE88 *arg1, s32 arg2);
 extern u16 D_80194740;
+typedef struct Line80050AF0 {
+    Tag800573FC tag;
+    u8 r0;
+    u8 g0;
+    u8 b0;
+    u8 code;
+    s16 unk8;
+    s16 unkA;
+    s16 unkC;
+    s16 unkE;
+    s16 unk10;
+    s16 unk12;
+    u32 unk14;
+} Line80050AF0;
+
+typedef struct Snd80041BD0 {
+    Elem8004C840 unk0[0x42];
+    Elem8004D6E4 unk210[0x17];
+    Elem8004DF14 unk2F6[0x40];
+    Sub8004CF0C unk4B6[1];
+} Snd80041BD0;
+
+Elem8004D6E4 *func_8004D260(s32 arg0, s32 arg1, s32 arg2);
+s16 SsUtSetVVol(s16 voice, s16 voll, s16 volr);
+s16 SsUtChangePitch(s16 voice, s16 vabId, s16 prog, s16 oldNote, s16 oldFine, s16 newNote, s16 newFine);
 void DrawPrim(void *arg0);
 
 #endif /* FDAT203_H */

@@ -477,7 +477,82 @@ void func_8004D23C(s32 arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8004D260);
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8004D394);
+void func_8004D394(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    Sub8004CF0C *entry;
+    Elem8004C840 *vab;
+    Elem8004D6E4 *p;
+    s32 note;
+    s32 fine;
+    s32 i;
+    s32 voice;
+    s8 vc;
+    s32 maxVol;
+
+    if (arg0 == 0xFF) {
+        return;
+    }
+    entry = &((Snd80041BD0 *)D_80041BD0)->unk4B6[arg0 & 0xFF];
+    if (entry->unk0 == -1) {
+        return;
+    }
+    vab = &((Snd80041BD0 *)D_80041BD0)->unk0[entry->unk0];
+    if (vab->unk0 == -1 || vab->unk0 == 0xFE) {
+        return;
+    }
+    arg4 += entry->unk6 * 16;
+    note = arg4 >> 4;
+    if (note < 0) {
+        note = 0;
+    } else if (note >= 0x80) {
+        note = 0x7F;
+    }
+    fine = (arg4 & 0xF) * 8;
+    if (arg1 != 0) {
+        p = D_80041DE0;
+        for (i = 22; i != -1; i--, p++) {
+            vc = p->unk2;
+            if (vc != -1 && (p->unk0 & ~0x8000) == arg1) {
+                goto found;
+            }
+        }
+        p = func_8004D260(arg0, arg2, arg3);
+        if (p == NULL) {
+            return;
+        }
+        p->unk0 = arg1 | 0x8000;
+    } else {
+        p = func_8004D260(arg0, arg2, arg3);
+        if (p == NULL) {
+            return;
+        }
+        p->unk0 = 0;
+    }
+    voice = p - D_80041DE0;
+    p->unk2 = SsUtKeyOnV(voice, vab->unk0, entry->unk2, entry->unk4, note, fine, arg2, arg3);
+    if (voice == p->unk2) {
+        goto set_fields;
+    }
+    p->unk2 = -1;
+    return;
+
+found:
+    SsUtSetVVol(vc, arg2, arg3);
+    SsUtChangePitch(p->unk2, vab->unk0, entry->unk2, p->unk4, p->unk5, note, fine);
+    p->unk0 |= 0x8000;
+    goto done;
+
+set_fields:
+    maxVol = arg2;
+    if (arg2 < arg3) {
+        maxVol = arg3;
+    }
+    p->unk3 = maxVol;
+    p->unk4 = note;
+    p->unk5 = fine;
+    p->unk6 = arg0;
+done:
+    p->unk8 = (entry->unk8 * (arg2 + arg3)) >> 8;
+}
 
 void func_8004D640(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 note;
@@ -1244,7 +1319,61 @@ void func_80050998(Sub80050998 *arg0, s32 *arg1, s32 arg2, s32 arg3) {
     func_80050858(pt3.unk0, pt3.unk2, pt0.unk0, pt0.unk2, arg1);
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_80050AF0);
+void func_80050AF0(Sub8004F1D4 *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 arg4, s32 arg5) {
+    s32 unused[2];
+    s32 dx;
+    s32 dz;
+    s32 dy;
+    Line80050AF0 *p;
+
+    dx = D_80039D18->unk394->unk8.unk0 - arg0->unk0;
+    if (dx > D_80039D18->unk270 || dx < -D_80039D18->unk270) {
+        return;
+    }
+    dz = D_80039D18->unk394->unk8.unk4 - arg0->unk4;
+    if (dz > D_80039D18->unk270 || dz < -D_80039D18->unk270) {
+        return;
+    }
+    if (dx * dx + dz * dz > D_80039D18->unk204) {
+        return;
+    }
+    p = (Line80050AF0 *)D_8019D95C[0]->unk8;
+    D_8019D95C[0]->unk8 += sizeof(Line80050AF0);
+    if (D_8019D95C[0]->unk8 > D_8019D95C[0]->unk4) {
+        return;
+    }
+    dy = D_80039D18->unk394->unk8.unk2 - arg0->unk2;
+    func_800507B8(dx, dz, arg4, arg5, (Sub800507B8 *)&p->unk8);
+    if (dy >= 0) {
+        if (dy > 0x1000) {
+            dy = 0x1000;
+        }
+        LoadAverageCol((u8 *)arg2, (u8 *)arg1, 0x1000 - dy, dy, &p->r0);
+        p->unk8 += 0x11A;
+        p->unkA += 0x4F;
+        p->unkC = p->unk8 - 1;
+        p->unkE = p->unkA + 1;
+        p->unk10 = p->unk8 + 1;
+        p->unk12 = p->unkA + 1;
+    } else {
+        dy = -dy;
+        if (dy > 0x1000) {
+            dy = 0x1000;
+        }
+        LoadAverageCol((u8 *)arg2, (u8 *)arg3, 0x1000 - dy, dy, &p->r0);
+        p->unk8 += 0x11A;
+        p->unkA += 0x51;
+        p->unkC = p->unk8 - 1;
+        p->unkE = p->unkA - 1;
+        p->unk10 = p->unk8 + 1;
+        p->unk12 = p->unkA - 1;
+    }
+    p->tag.len = 5;
+    p->code = 0x48;
+    p->unk14 = 0x55555555;
+    p->tag.addr = D_8019D960.unk0[10];
+    D_8019D960.unk0[10] = (D_8019D960.unk0[10] & 0xFF000000) | ((u32)p & 0xFFFFFF);
+}
 
 INCLUDE_RODATA("asm/USA/fdat203/nonmatchings/fdat203", D_8004ADA0);
 
