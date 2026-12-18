@@ -249,11 +249,14 @@ typedef struct Elem8007A590 {
 } Elem8007A590;
 
 typedef struct Elem8007CB08 {
-    u8 _pad0[0x7];
+    u8 unk0;
+    u8 _pad1[0x6];
     u8 unk7;
     u8 unk8;
     u8 unk9;
-    u8 _padA[0x32];
+    u8 _padA[0x2];
+    u8 unkC;
+    u8 _padD[0x2F];
 } Elem8007CB08;
 
 typedef struct Obj800781F0 {
@@ -341,7 +344,9 @@ typedef struct Obj800781F0 {
     u8 _pad2B4[0xA];
     u16 unk2BE;
     s32 unk2C0;
-    u8 _pad2C4[0x16];
+    u8 _pad2C4[0x14];
+    u8 unk2D8;
+    u8 _pad2D9[0x1];
     Elem8007CB08 unk2DA[3];
     u8 _pad38E[0x2];
     u8 unk390;
@@ -1618,7 +1623,9 @@ typedef struct Obj800573FC {
     u8 _pad671[0x5DD7];
     u32 unk6448[16];
     u32 unk6488[16];
-    u8 _pad64C8[0xC4];
+    u8 unk64C8[3];
+    u8 unk64CB;
+    u8 _pad64CC[0xC0];
     Light8005C2F4 unk658C[32];
     s32 unk728C;
     Elem8006DC20 *unk7290;
@@ -4475,5 +4482,11 @@ typedef struct Scr80055AF0 {
 typedef struct Scr8005C100 {
     Sub8004DE88 v[8];
 } Scr8005C100;
+
+void func_80050D78(void);
+void func_80051B84(void);
+void func_80052238(Elem8007CB08 *arg0, Elem8007A590 *arg1);
+void func_80052D18(Elem8007A590 *arg0);
+void func_80057640(s32 arg0, Sub80053304 *arg1, s32 arg2);
 
 #endif /* FDAT203_H */

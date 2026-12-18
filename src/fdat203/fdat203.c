@@ -4663,7 +4663,49 @@ void func_8005D500(s32 arg0, s32 arg1, Sub8004F1D4 *arg2, Sub8004DE88 *arg3, Sub
     func_8005D15C(arg1, (Cv8005C910 *)arg5, ot);
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8005D66C);
+void func_8005D66C(s32 arg0, u16 arg1, Sub8004F1D4 *arg2, Sub8004F1D4 *arg3, s32 arg4, s32 arg5, s32 arg6) {
+    Sub8004DE88 pos;
+    Sub8004DE88 rot;
+    u8 unused[0x10];
+    s32 ot;
+    Sub80053304 *mdl;
+
+    ot = arg5;
+    pos.unk0 = arg2->unk0 - D_8019D960.unk72A4.unk14;
+    pos.unk2 = arg2->unk2 - D_8019D960.unk72A4.unk18;
+    pos.unk4 = arg2->unk4 - D_8019D960.unk72A4.unk1C;
+    if (pos.unk2 <= 0) {
+        ot = arg6;
+    }
+    mdl = D_8019D960.unkC[arg1];
+    if ((s8)arg0 == 0) {
+        D_8019D960.unk8 = (Lod800584F4 *)((u8 *)mdl + mdl->unk8);
+        ApplyMatrix(&D_8019D960.unk72A4, &pos, D_800AD190.t);
+        rot.unk0 = arg3->unk0;
+        rot.unk4 = arg3->unk4;
+        rot.unk2 = 0x800 - arg3->unk2;
+        RotMatrixYXZ(&rot, (Obj80013A88 *)&D_800AD190);
+        if (pos.unk0 > 0x1000 || pos.unk2 > 0x1000 || pos.unk4 > 0x1000
+            || pos.unk0 < -0x1000 || pos.unk2 < -0x1000 || pos.unk4 < -0x1000) {
+            MulMatrix2(&D_8019D960.unk72D4, (Obj80013A88 *)&D_800AD190);
+            D_80194734 = 0;
+        } else {
+            MulMatrix2(&D_8019D960.unk72A4, (Obj80013A88 *)&D_800AD190);
+            D_80194734 = 2;
+            D_800AD190.t[0] <<= 2;
+            D_800AD190.t[1] <<= 2;
+            D_800AD190.t[2] <<= 2;
+        }
+    } else {
+        ApplyMatrix(&D_8019D960.unk72A4, &pos, D_800AD190.t);
+        D_800AD190.t[0] <<= D_80194734;
+        D_800AD190.t[1] <<= D_80194734;
+        D_800AD190.t[2] <<= D_80194734;
+    }
+    if (arg4 != 0) {
+        func_80057640(arg4, mdl, ot);
+    }
+}
 
 INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8005D8B4);
 
@@ -5448,7 +5490,50 @@ void func_800614C8(s32 arg0) {
     D_8019D95C[0]->unk8 = (u8 *)sp->unk0;
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_80061A44);
+void func_80061A44(void) {
+    Elem8007CB08 *p;
+    Elem8007A590 *e;
+    s32 i;
+
+    if (D_8019D960.unk64CB != 0) {
+        func_8005DFF8(0, 0, 0x140, 0xF0, (s32 *)&D_8019D960.unk64C8, 1, D_8019D960.unk64CB);
+    }
+    func_80051B84();
+    if (D_801A3D94 == 0) {
+        return;
+    }
+    func_80050D78();
+    if (D_80039D18->unk2D8 == 0 || D_80039D18->unk394->unk3C == 0x20) {
+        return;
+    }
+    SetRotMatrix(&D_8019D960.unk72A4);
+    SetTransMatrix((Obj80013A88 *)((u8 *)D_8019D960.unk72C4 - (u32)&((Obj80013A88 *)0)->unk14));
+    p = &D_80039D18->unk2DA[D_80039D18->unk18];
+    switch (p->unk0) {
+        case 0:
+            if (!(p->unkC & 4)) {
+                func_800526C4((Obj800526C4 *)D_80039D18->unk84);
+            }
+            func_80052238(p, D_80039D18->unk84);
+            break;
+        case 1:
+            for (i = 8, e = D_80039D18->unk84; i != 0; i--, e++) {
+                func_800529D0((Obj800526C4 *)e);
+            }
+            func_80052BF4((s32 *)D_80039D18->unk80);
+            func_80052238(p, NULL);
+            break;
+        case 2:
+            if (D_80039D18->unk394->unk3C == 0x22
+                || D_80039D18->unk27A == 1
+                || D_80039D18->unk27A == 3
+                || (D_80039D18->unk27A == 2 && D_80039D18->unk394->unk3D != 0xC0)) {
+                func_80052D18(D_80039D18->unk84);
+                func_80052238(p, D_80039D18->unk84);
+            }
+            break;
+    }
+}
 
 void func_80061C54(s32 arg0, s32 arg1, s32 arg2) {
     Cv80067EBC *dst;
