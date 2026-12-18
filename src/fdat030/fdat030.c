@@ -593,7 +593,86 @@ void func_801C63C0(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3) {
     *arg3 = func_801C62A0(diff) + avg;
 }
 
-INCLUDE_ASM("asm/USA/fdat030/nonmatchings/fdat030", func_801C64CC);
+void func_801C64CC(Obj8007618C *arg0, Sub8004DE88 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    Buf801C64CC buf[64];
+    Sub8004DE88 unused;
+    Sub8004DE88 rot;
+    Sub8004DE88 vel;
+    Sub8004DE88 rotVel;
+    Sub8004DE88 tmpRot;
+    Elem801C787C *elem2;
+    Elem801C5EA8 *elem3;
+    Buf801C64CC *p;
+    Sub80087070 *obj;
+    s32 i;
+    s32 val;
+
+    if (arg4 > 64) {
+        arg4 = 64;
+    }
+    if ((Elem801C75B8 *)arg0 >= D_801A26B8 && (Elem801C75B8 *)arg0 <= &D_801A26B8[15]) {
+        if (arg0->unk32 & 1) {
+            return;
+        }
+        if (func_800564AC(arg0->unk60, arg0->unk8.unk6 + 0x80, &arg0->unk8, &arg0->unk10, arg4, buf) == 0) {
+            return;
+        }
+    spawn:
+        val = func_8006E6B4(-1, (Obj801C787C *)arg1);
+        p = buf;
+        for (i = arg4; --i != -1; p++) {
+            if (p->unkC != -1) {
+                vel.unk0 = func_80014DAC(50);
+                vel.unk2 = func_80014DAC(50) - 35;
+                vel.unk4 = func_80014DAC(50);
+                rotVel.unk0 = func_80014DAC(128);
+                rotVel.unk2 = func_80014DAC(128);
+                rotVel.unk4 = func_80014DAC(128);
+                rot.unk0 = rand() & 0xFFF;
+                rot.unk2 = rand() & 0xFFF;
+                rot.unk4 = rand() & 0xFFF;
+                if (arg5 == 0) {
+                    arg1 = &p->unk4;
+                }
+                obj = func_80087070(arg0, arg1, &rot, D_801C7B70, &vel, &rotVel, arg2, val);
+                obj->unk12 = func_80014DAC(arg3 >> 2) + arg3;
+            }
+        }
+        return;
+    }
+    if ((Elem801C787C *)arg0 >= D_80198B08 && (Elem801C787C *)arg0 <= &D_80198B08[511]) {
+        elem2 = (Elem801C787C *)arg0;
+        if (func_800564AC(elem2->unk10, (s16)elem2->unk6 + 0xA0, (Sub8004DE88 *)elem2, &elem2->unk8, arg4, buf) != 0) {
+            goto spawn;
+        }
+        return;
+    }
+    if ((Elem801C5EA8 *)arg0 >= D_801D0B68 && (Elem801C5EA8 *)arg0 <= &D_801D0B68[D_801E8B6C - 1]) {
+        elem3 = (Elem801C5EA8 *)arg0;
+        if (!(elem3->unk30 & 0x20000)) {
+            return;
+        }
+        tmpRot.unk4 = 0;
+        tmpRot.unk0 = 0;
+        tmpRot.unk2 = (u16)elem3->unk16 << 10;
+        if (func_800564AC(0, elem3->unk1E + 0x104, (Sub8004DE88 *)&elem3->unk10, &tmpRot, arg4, buf) == 0) {
+            return;
+        }
+        p = buf;
+        for (i = arg4; --i != -1; p++) {
+            if (p->unkC != -1) {
+                if (p->unk1A == 0) {
+                    func_801C63C0(&p->unk10, &p->unk14, &p->unk18, &p->unk1C);
+                    func_801C63C0(&p->unk11, &p->unk15, &p->unk19, &p->unk1D);
+                } else {
+                    func_801C62DC(&p->unk10, &p->unk14, &p->unk18);
+                    func_801C62DC(&p->unk11, &p->unk15, &p->unk19);
+                }
+            }
+        }
+        goto spawn;
+    }
+}
 
 s32 func_801C6864(Obj8007618C *arg0, Sub801C6864 *arg1) {
     Sub8004DE88 pos;

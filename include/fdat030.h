@@ -69,7 +69,9 @@ typedef struct Obj8007618C {
     u16 unk2A;
     u8 _pad2C[0x2];
     s16 unk2E;
-    u8 _pad30[0x6];
+    u8 _pad30[0x2];
+    u16 unk32;
+    u8 _pad34[0x2];
     u16 unk36;
     u16 unk38;
     u8 _pad3A[0x2];
@@ -265,7 +267,9 @@ typedef struct Elem801C787C {
     s16 unk2;
     s16 unk4;
     u16 unk6;
-    u8 _pad8[0x20];
+    Sub8004DE88 unk8;
+    s32 unk10;
+    u8 _pad14[0x14];
     u8 unk28;
     u8 _pad29[0xB];
 } Elem801C787C;
@@ -309,9 +313,14 @@ typedef struct Sub801C6050 {
 } Sub801C6050;
 
 typedef struct Elem801C5EA8 {
-    u8 _pad0[0x16];
+    u8 _pad0[0x10];
+    s16 unk10;
+    s16 unk12;
+    s16 unk14;
     s16 unk16;
-    u8 _pad18[0xE];
+    u8 _pad18[0x6];
+    s16 unk1E;
+    u8 _pad20[0x6];
     s16 unk26;
     u16 *unk28;
     Sub801C5EA8 *unk2C;
@@ -471,6 +480,29 @@ typedef struct Sub801C6864 {
     s16 unk22;
 } Sub801C6864;
 
+typedef struct Buf801C64CC {
+    u8 _pad0[0x4];
+    Sub8004DE88 unk4;
+    s32 unkC;
+    u8 unk10;
+    u8 unk11;
+    u8 _pad12[0x2];
+    u8 unk14;
+    u8 unk15;
+    u8 _pad16[0x2];
+    u8 unk18;
+    u8 unk19;
+    u16 unk1A;
+    u8 unk1C;
+    u8 unk1D;
+    u8 _pad1E[0x2];
+} Buf801C64CC;
+
+typedef struct Sub80087070 {
+    u8 _pad0[0x12];
+    s16 unk12;
+} Sub80087070;
+
 /* @externs */
 s32 rand(void);
 s32 func_801C4C94(Obj8007618C *arg0);
@@ -576,6 +608,11 @@ void func_80086DDC(s32 arg0, Sub8004DE88 *arg1, s32 arg2, s32 arg3, s32 arg4, s3
 void func_80014AE4(s32 arg0, s32 arg1, s32 arg2, Sub8004DE88 *arg3);
 s16 func_800132CC(s16 arg0, s16 arg1, s16 arg2);
 void func_80014338(Sub8004DE88 *arg0, s32 arg1, Sub8004DE88 *arg2);
-s16 func_8006E6B4(s16 arg0, Obj801C787C *arg1);
+s32 func_8006E6B4(s16 arg0, Obj801C787C *arg1);
+extern s32 D_801E8B6C;
+extern u8 D_801C7B70[];
+s32 func_800564AC(s32 arg0, s32 arg1, Sub8004DE88 *arg2, Sub8004DE88 *arg3, s32 arg4, Buf801C64CC *arg5);
+s32 func_80014DAC(s32 arg0);
+Sub80087070 *func_80087070(Obj8007618C *arg0, Sub8004DE88 *arg1, Sub8004DE88 *arg2, u8 *arg3, Sub8004DE88 *arg4, Sub8004DE88 *arg5, s32 arg6, s32 arg7);
 
 #endif /* FDAT030_H */
