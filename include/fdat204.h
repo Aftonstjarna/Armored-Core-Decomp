@@ -1700,6 +1700,15 @@ typedef struct Obj8006E698 {
     Elem8006E698 *unkB8;
     u32 unkBC;
     Sub8004DE88 *unkC0[4];
+    u8 _padD0[0x4];
+    s32 unkD4[4];
+    u8 _padE4[0x8];
+    s32 unkEC[4];
+    s16 unkFC;
+    s16 unkFE;
+    s16 unk100;
+    s16 unk102;
+    s16 unk104;
 } Obj8006E698;
 
 typedef struct Sub80073508_unk0 {
@@ -3944,8 +3953,10 @@ typedef struct Sub80073004 {
     s32 unk4;
 } Sub80073004;
 
+s32 func_8006DA94(Obj8006E698 *arg0, s32 arg1, s32 arg2);
 s32 func_8006DCD0(s32 arg0, Obj8006E698 *arg1);
 s32 func_8006E04C(Obj8006E698 *arg0);
+void func_8006E1E8(s32 arg0, s32 arg1, s32 arg2, s32 *arg3);
 void func_8006E4C0(s32 arg0, Obj8006E698 *arg1);
 void func_8006E5A0(Obj8006E698 *arg0);
 
