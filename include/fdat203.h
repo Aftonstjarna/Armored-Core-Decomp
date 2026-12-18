@@ -4844,11 +4844,14 @@ typedef struct Elem80087660 {
     s16 unk8;
     u8 unkA;
     u8 unkB;
-    u32 unkC_0 : 16;
+    u32 unkC_0 : 8;
+    u32 unkC_8 : 8;
     u32 unkC_16 : 8;
     u32 unkC_24 : 2;
     u32 unkC_26 : 6;
-    u8 _pad10[0xC];
+    s16 unk10;
+    s16 unk12;
+    u8 _pad14[0x8];
     Sub800844D8 unk1C;
     u32 unk20;
     u32 unk24;
@@ -4861,10 +4864,13 @@ typedef struct Sub80087660 {
 
 typedef struct Obj80087660 {
     Sub8004F1D4 unk0;
-    u8 _pad6[0x8];
+    u8 _pad6[0x2];
+    s32 unk8;
+    u8 _padC[0x2];
     s16 unkE;
     u8 unk10;
-    u8 _pad11[0x3];
+    u8 _pad11[0x1];
+    s16 unk12;
     void (*unk14)();
     Sub8004F1D4 unk18;
     s16 unk1E;
@@ -4883,7 +4889,7 @@ extern Elem800870B8 D_8008B848[];
 extern Elem80087660 D_8008B938[];
 extern Sub80087660 D_8008BBB8[];
 void func_80086D68(Obj800870B8 *arg0);
-void func_80087310(void);
+void func_80087310(Obj80087660 *arg0);
 typedef struct Ptr8019B488 {
     u8 *unk0;
 } Ptr8019B488;
