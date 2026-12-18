@@ -4489,4 +4489,20 @@ void func_80052238(Elem8007CB08 *arg0, Elem8007A590 *arg1);
 void func_80052D18(Elem8007A590 *arg0);
 void func_80057640(s32 arg0, Sub80053304 *arg1, s32 arg2);
 
+extern Obj800732FC *D_8008C85C;
+extern Obj8007291C **D_8008C860;
+extern Elem8006DC20 *D_8008C864;
+extern s32 D_8008C868;
+extern s32 D_8008C86C;
+extern s32 D_8008C870;
+extern s32 D_8008C878;
+extern s32 D_8008C87C;
+extern s32 D_8008C880;
+extern Sub8004DE88 D_8008C884;
+extern Obj800732FC *D_8008C88C;
+
+s32 func_800126D8(Sub8004DE88 *arg0, s32 arg1, s32 arg2, void *arg3);
+void *func_8006CAC8(s32 *arg0);
+void func_8006D46C(s32 *arg0, s32 arg1, s32 arg2, s32 arg3);
+
 #endif /* FDAT203_H */

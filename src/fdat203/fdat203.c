@@ -8172,7 +8172,53 @@ void func_8006CA5C(Obj800732FC *arg0, s16 *arg1, s32 arg2, s32 arg3) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8006CAC8);
+void *func_8006CAC8(s32 *arg0) {
+    Sub8004F1D4 pos;
+    Obj8007291C *p;
+    s32 dist;
+
+    while (D_8008C868 != 0) {
+        if (D_8008C88C != D_8008C85C && D_8008C85C->unk0 != NULL) {
+            pos.unk0 = D_8008C85C->unk8.unk0;
+            pos.unk2 = D_8008C85C->unk8.unk2 - (D_8008C85C->unk64.unk8 >> 1);
+            pos.unk4 = D_8008C85C->unk8.unk4;
+            dist = func_800126D8(&D_8008C884, D_8008C878, D_8008C880, &pos);
+            if (dist >= 0 && dist >= D_8008C87C) {
+                *arg0 = dist;
+                D_8008C868--;
+                return D_8008C85C++;
+            }
+        }
+        D_8008C85C++;
+        D_8008C868--;
+    }
+
+    while (D_8008C86C != 0) {
+        p = *D_8008C860++;
+        dist = func_800126D8(&D_8008C884, D_8008C878, D_8008C880, p);
+        if (dist >= 0 && dist >= D_8008C87C) {
+            *arg0 = dist;
+            D_8008C86C--;
+            return p;
+        }
+        D_8008C86C--;
+    }
+
+    while (D_8008C870 != 0) {
+        if (D_8008C864->unk0.unk6 != -1 && D_8008C864->unk30_17) {
+            dist = func_800126D8(&D_8008C884, D_8008C878, D_8008C880, &D_8008C864->unk10);
+            if (dist >= 0 && dist >= D_8008C87C) {
+                *arg0 = dist;
+                D_8008C870--;
+                return D_8008C864++;
+            }
+        }
+        D_8008C864++;
+        D_8008C870--;
+    }
+
+    return NULL;
+}
 
 INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8006CD98);
 
@@ -8304,7 +8350,107 @@ INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8006D394);
 
 INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8006D46C);
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8006D560);
+void func_8006D560(Sub8006D560 *arg0, s32 *arg1) {
+    s32 *dst;
+    s32 i;
+    s32 x;
+    s32 y;
+    s32 z;
+    s32 dx;
+    s32 dy;
+    s32 dz;
+    s32 count;
+    s32 sx;
+    s32 sy;
+    s32 sz;
+    s32 maxD;
+    s32 errX;
+    s32 errY;
+    s32 errZ;
+    s32 t;
+    s32 d;
+
+    i = D_801DC0F8;
+    dst = arg1;
+    dst[16] = i;
+    do {
+        *dst++ = 0;
+    } while (--i != 0);
+
+    t = arg0->unk0 >> 10;
+    d = (arg0->unkC >> 10) - t;
+    x = t + 0x20;
+    if (d > 0) {
+        dx = d;
+        sx = 1;
+    } else {
+        dx = -d;
+        sx = -1;
+    }
+
+    t = arg0->unk4 >> 10;
+    d = (arg0->unk10 >> 10) - t;
+    y = t + 0x20;
+    if (d > 0) {
+        dy = d;
+        sy = 1;
+    } else {
+        dy = -d;
+        sy = -1;
+    }
+
+    t = arg0->unk8 >> 10;
+    d = (arg0->unk14 >> 10) - t;
+    z = t + 0x20;
+    if (d > 0) {
+        dz = d;
+        sz = 1;
+    } else {
+        dz = -d;
+        sz = -1;
+    }
+
+    maxD = dx;
+    if (maxD < dy) {
+        maxD = dy;
+    }
+    if (maxD < dz) {
+        maxD = dz;
+    }
+
+    errX = errY = errZ = maxD >> 1;
+    count = maxD;
+    while (1) {
+        func_8006D46C(arg1, x, y, z);
+        if (sx != 0) {
+            func_8006D46C(arg1, x + sx, y, z);
+        }
+        if (sy != 0) {
+            func_8006D46C(arg1, x, y + sy, z);
+        }
+        if (sz != 0) {
+            func_8006D46C(arg1, x, y, z + sz);
+        }
+        if (count-- <= 0) {
+            break;
+        }
+        errX -= dx;
+        if (errX <= 0) {
+            x += sx;
+            errX += maxD;
+        }
+        errY -= dy;
+        if (errY <= 0) {
+            y += sy;
+            errY += maxD;
+        }
+        errZ -= dz;
+        if (errZ <= 0) {
+            z += sz;
+            errZ += maxD;
+        }
+    }
+}
 
 void func_8006D7A8(u32 *arg0, s32 arg1) {
     arg0[arg1 >> 5] |= 1 << (arg1 & 0x1F);
