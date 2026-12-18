@@ -426,6 +426,19 @@ typedef struct Tbl8008E530 {
     Color801C856C unk18;
 } Tbl8008E530;
 
+typedef struct Tbl8008E610 {
+    u8 unk0;
+    u8 unk1;
+    u8 _pad2[0x2];
+    u16 unk4;
+    u16 unk6;
+} Tbl8008E610;
+
+typedef struct Sub801C88DC {
+    u8 _pad0[0x38];
+    u16 unk38;
+} Sub801C88DC;
+
 /* @externs */
 extern Sub801C52C0 D_801CAB88;
 void func_801CAB3C(Obj8007618C *arg0);
@@ -552,6 +565,7 @@ extern Tbl8008FC48 D_8008FC48[];
 extern Tbl8008FEE8 D_8008FEE8[];
 extern Tbl8008FB58 D_8008FB58[];
 extern Tbl8008E530 D_8008E530[];
+extern Tbl8008E610 D_8008E610[];
 void func_80077B78(Obj8007618C *arg0, s32 arg1, u16 arg2, u8 arg3, Param801C856C *arg4, s32 arg5, s32 arg6, s32 arg7, ...);
 
 #endif /* FDAT026_H */
