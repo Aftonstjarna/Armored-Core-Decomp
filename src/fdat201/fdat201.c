@@ -11302,7 +11302,42 @@ s32 func_800892AC(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8008935C);
+s32 func_8008935C(void) {
+    s32 armWeight;
+    s32 total;
+
+    armWeight = D_800B9E18[D_80031A5B].unk4;
+    if (D_80031A5C != 0xFF) {
+        armWeight += D_800BAB00[D_80031A5C].unk4;
+    }
+    if (D_80031A5D != 0xFF) {
+        armWeight += D_800BA158[D_80031A5D].unk4;
+    }
+    if (D_800B9470[D_80031A58[0]].unkE < armWeight) {
+        return 1;
+    }
+    total = D_800B9218[D_80031A5A].unk4;
+    total += D_800B9470[D_80031A58[0]].unk4;
+    total += D_800B9E18[D_80031A5B].unk4;
+    total += D_800BACF0[D_80031A61].unk4;
+    if (D_80031A5E != 0xFF) {
+        total += D_800BA418[D_80031A5E].unk4;
+    }
+    if (D_80031A5F != 0xFF) {
+        total += D_800BA418[D_80031A5F].unk4;
+    }
+    if (D_80031A5C != 0xFF) {
+        total += D_800BAB00[D_80031A5C].unk4;
+    }
+    if (D_80031A5D != 0xFF) {
+        total += D_800BA158[D_80031A5D].unk4;
+    }
+    if (D_80031A59 != 0xFF) {
+        total += D_800BABD0[D_80031A59].unk4;
+    }
+    total += D_800BAFF0[D_80031A60].unk4;
+    return D_800B9518[D_80031A63].unkE < total;
+}
 
 s32 func_800895D4(void) {
     s32 total;

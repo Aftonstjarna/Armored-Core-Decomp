@@ -4263,4 +4263,6 @@ void func_8006E924(Obj80068A20 *arg0, s16 arg1);
 void func_8006EC38(Obj80068A20 *arg0, s16 arg1);
 void func_8006EF54(Obj80068A20 *arg0, s16 arg1);
 
+s32 func_8008935C(void);
+
 #endif /* FDAT201_H */
