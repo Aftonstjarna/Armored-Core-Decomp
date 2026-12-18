@@ -5540,7 +5540,49 @@ void func_8006C554(Obj80068A20 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8006C934);
+void func_8006C934(Obj80068A20 *arg0) {
+    Tile8006C554 *p;
+    Sub8006DCEC *cursor;
+    s16 i;
+
+    p = (Tile8006C554 *)D_801EF6C8.next;
+    cursor = arg0->unk98;
+    D_801EF6C8.next += 0x10 * sizeof(Tile8006C554);
+    for (i = 0; i < 0x10; i++) {
+        p->tag.len = 3;
+        p->rgb.unk3 = 0x60;
+        if (arg0->unk7C.unkA != i) {
+            p->x0 = (i * 8 + 0xAC - D_801BCE18[D_801EF6C8.cur].draw.ofs[0]) +
+                    D_801BCE18[D_801EF6C8.cur].draw.clip.x;
+            p->y0 = (s16)(D_801BCE18[D_801EF6C8.cur].draw.clip.y + 0xC0) -
+                    D_801BCE18[D_801EF6C8.cur].draw.ofs[1];
+            p->w = 8;
+            p->h = 0x10;
+            if (i == 0) {
+                p->rgb = D_800B7E48;
+            } else {
+                p->rgb = D_8017E5D8[i];
+            }
+            ((PTag8006C554 *)p)->addr = ((PTag8006C554 *)&cursor->unk18[D_801EF6C8.cur][8])->addr;
+            ((PTag8006C554 *)&cursor->unk18[D_801EF6C8.cur][8])->addr = (u32)p;
+        } else {
+            p->x0 = (i * 8 + 0xA8 - D_801BCE18[D_801EF6C8.cur].draw.ofs[0]) +
+                    D_801BCE18[D_801EF6C8.cur].draw.clip.x;
+            p->y0 = (s16)(D_801BCE18[D_801EF6C8.cur].draw.clip.y + 0xBC) -
+                    D_801BCE18[D_801EF6C8.cur].draw.ofs[1];
+            p->w = 0xF;
+            p->h = 0x17;
+            if (i == 0) {
+                p->rgb = D_800B7E48;
+            } else {
+                p->rgb = D_8017E5D8[i];
+            }
+            ((PTag8006C554 *)p)->addr = ((PTag8006C554 *)&cursor->unk18[D_801EF6C8.cur][7])->addr;
+            ((PTag8006C554 *)&cursor->unk18[D_801EF6C8.cur][7])->addr = (u32)p;
+        }
+        p++;
+    }
+}
 
 void func_8006CC78(Obj80068A20 *arg0) {
     Tile8006C554 *tile;
@@ -6482,7 +6524,54 @@ void func_8007046C(Obj800703D0 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8007053C);
+void func_8007053C(Sub80068A20 *arg0, s16 arg1, s16 arg2, s16 arg3, s32 *arg4, s16 arg5) {
+    Sub8007053C *work;
+    Obj8006FC84 *grid;
+    Tile8006C554 *p;
+    s16 scale;
+    s16 gx;
+    s16 gy;
+    s16 baseX;
+    s16 baseY;
+
+    work = (Sub8007053C *)arg0;
+    grid = work->unk20;
+    scale = work->unk8;
+    if (arg1 >= 0 && arg1 < 0x40 && arg2 >= 0 && arg2 < 0x40) {
+        gx = grid->unk7C;
+        gy = grid->unk7E;
+        baseX = -D_801BCE18[D_801EF6C8.cur].draw.ofs[0] + D_801BCE18[D_801EF6C8.cur].draw.clip.x;
+        baseY = -D_801BCE18[D_801EF6C8.cur].draw.ofs[1] + D_801BCE18[D_801EF6C8.cur].draw.clip.y;
+        p = (Tile8006C554 *)D_801EF6C8.next;
+        D_801EF6C8.next += sizeof(Tile8006C554);
+        p->tag.len = 3;
+        p->rgb.unk3 = 0x60;
+        p->w = p->h = 1;
+        p->x0 = arg1 + (s16)(baseX + 0x28);
+        p->y0 = arg2 + (s16)(baseY + 0x30);
+        p->rgb = *(Elem8006F708 *)arg4;
+        ((PTag8006C554 *)p)->addr =
+            ((PTag8006C554 *)&work->unk1C->unk18[D_801EF6C8.cur][arg3])->addr;
+        ((PTag8006C554 *)&work->unk1C->unk18[D_801EF6C8.cur][arg3])->addr = (u32)p;
+
+        if (arg5 != 0) {
+            if (arg1 >= gx && arg2 >= gy && arg1 < gx + 0x40 / (scale / 2) &&
+                arg2 < gy + 0x40 / (scale / 2)) {
+                p = (Tile8006C554 *)D_801EF6C8.next;
+                D_801EF6C8.next += sizeof(Tile8006C554);
+                p->x0 = (arg1 - gx) * scale + (s16)(baseX + 0xAC);
+                p->tag.len = 3;
+                p->rgb.unk3 = 0x60;
+                p->w = p->h = scale;
+                p->y0 = (arg2 - gy) * scale + (s16)(baseY + 0x24);
+                p->rgb = *(Elem8006F708 *)arg4;
+                ((PTag8006C554 *)p)->addr =
+                    ((PTag8006C554 *)&work->unk1C->unk18[D_801EF6C8.cur][arg3])->addr;
+                ((PTag8006C554 *)&work->unk1C->unk18[D_801EF6C8.cur][arg3])->addr = (u32)p;
+            }
+        }
+    }
+}
 
 INCLUDE_RODATA("asm/USA/fdat201/nonmatchings/fdat201", D_8004B7F4);
 

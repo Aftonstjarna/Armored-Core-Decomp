@@ -3339,7 +3339,14 @@ void func_8004FDEC(void);
 u32 *malloc2(s32 arg0);
 extern volatile s32 D_800CF378;
 void func_800165E4(u16 arg0, u16 arg1, u32 *arg2);
-void func_8007053C(Sub80068A20 *arg0, s16 arg1, s16 arg2, s16 arg3, s32 *arg4, s32 arg5);
+typedef struct Sub8007053C {
+    u8 _pad0[0x8];
+    u8 unk8;
+    u8 _pad9[0x13];
+    Sub8006DCEC *unk1C;
+    Obj8006FC84 *unk20;
+} Sub8007053C;
+void func_8007053C(Sub80068A20 *arg0, s16 arg1, s16 arg2, s16 arg3, s32 *arg4, s16 arg5);
 extern s32 D_800B7E54;
 extern u8 D_800B8B40[];
 void func_8008BD48();
