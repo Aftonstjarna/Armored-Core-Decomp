@@ -4561,5 +4561,6 @@ typedef struct Obj80074250 {
 void func_800705A4(s32 arg0, s32 arg1, s32 arg2, s32 *arg3);
 s32 func_80074250(Obj800732FC *arg0, Obj80074250 *arg1);
 Obj80085500 *func_80085784(s32 arg0, Sub8004F1D4 *arg1, s32 arg2, s32 arg3, s32 arg4);
+void func_80014338(Sub8004DE88 *arg0, s32 arg1, Sub8004DE88 *arg2);
 
 #endif /* FDAT203_H */
