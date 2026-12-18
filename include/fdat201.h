@@ -3901,7 +3901,13 @@ typedef struct Obj800B32D4 {
 } Obj800B32D4;
 extern u8 D_800BDEFC[];
 extern u8 D_800BDF08[][12];
+typedef struct Obj800B3748 {
+    u8 _pad0[0x7C];
+    u16 unk7C;
+} Obj800B3748;
+
 void func_800B3414(void);
+Obj800B3748 *func_800B3748(u16 arg0, void *arg1, void *arg2, u16 arg3, s16 arg4);
 void func_800B3E98(Obj800B32D4 *arg0);
 void func_800B3FFC(Obj8004DEB0 *arg0);
 
