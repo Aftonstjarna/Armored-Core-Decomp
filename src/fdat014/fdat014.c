@@ -596,9 +596,96 @@ void func_801C63DC(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3) {
 
 INCLUDE_ASM("asm/USA/fdat014/nonmatchings/fdat014", func_801C64E8);
 
-INCLUDE_ASM("asm/USA/fdat014/nonmatchings/fdat014", func_801C6880);
+s32 func_801C6880(Obj801C4C94 *arg0, Sub801C6880 *arg1) {
+    Sub801C4C94 sp28;
+    Sub801C4C94 sp30;
+    s16 y;
 
-INCLUDE_ASM("asm/USA/fdat014/nonmatchings/fdat014", func_801C6B00);
+    if (arg0->unk40 == 0) {
+        sp28.unk0 = arg0->unk8.unk0;
+        sp28.unk2 = arg0->unk8.unk2 - (arg0->unk64.unk8 >> 1);
+        sp28.unk4 = arg0->unk8.unk4;
+        if (arg1->unkC != 0) {
+            func_80086AD8(0, &sp28, arg1->unk8, arg1->unkA, arg1->unkC);
+        }
+        func_800869F0(0, &sp28, arg0->unk64.unk6 * 2, arg1->unkE, arg1);
+        func_801C64E8(arg0, &sp28, arg1->unk14, arg1->unk16, arg1->unk18, 0);
+        func_8004CC30(arg1->unk10, NULL, &sp28, arg1->unk12, 20000, 18000, arg1->unk13);
+        y = arg0->unk2E;
+        if (arg0->unk8.unk2 >= y && y >= arg0->unk8.unk2 - arg0->unk2A) {
+            sp28.unk2 = y;
+            func_80086DDC(0, &sp28, arg0->unk64.unk6, arg1->unkE, 0x28, arg1->unk0.unk0_17, arg1->unk0.unk0_17 * 4, arg1->unk0.unk0_17 >> 1, arg1->unk0.unk0_17 * 2, 0x40);
+        }
+        return 1;
+    }
+    if (!(arg0->unk40 & 1)) {
+        sp30.unk0 = arg0->unk8.unk0 + func_80014D78(arg0->unk64.unk6 * 2) - arg0->unk64.unk6;
+        sp30.unk4 = arg0->unk8.unk4 + func_80014D78(arg0->unk64.unk6 * 2) - arg0->unk64.unk6;
+        sp30.unk2 = arg0->unk8.unk2 - func_80014D78(arg0->unk64.unk8);
+        func_80086854(0, &sp30, arg1->unk4);
+        func_800873F8(arg0, &sp30, arg1->unk1E, arg1->unk20, arg1->unk22, 1);
+        if (!(arg0->unk40 & 3)) {
+            func_8004CC30(arg1->unk1A, NULL, &sp30, arg1->unk1C, 16000, 18000, arg1->unk1D);
+        }
+    }
+    arg0->unk40--;
+    return 0;
+}
+
+s32 func_801C6B00(Obj801C6B00 *arg0, s32 arg1, s32 arg2, ...) {
+    Sub801C4C94 sp18;
+    Sub801C6568 sp20;
+    Sub801C6B00 *sub;
+    s32 hp;
+
+    if (arg1 == 0x8000) {
+        sub = arg0->unk38;
+        hp = sub->unk0;
+        if (hp == 0xFFFF) {
+            return 0;
+        }
+        hp -= ((Sub801C6B00Hit **)&arg2)[1]->unk2;
+        if (hp <= 0) {
+            sp18.unk0 = (arg0->unk18.unk0 + arg0->unk20.unk0) >> 1;
+            sp18.unk2 = (arg0->unk18.unk2 + arg0->unk20.unk2) >> 1;
+            sp18.unk4 = (arg0->unk18.unk4 + arg0->unk20.unk4) >> 1;
+            sub->unk0 = 0xFFFF;
+            if (sub->unk4 != 0) {
+                func_8004CE44(sub->unk4, &arg0->unk10, sub->unk5, 0);
+            }
+            if (sub->unk3 != 0) {
+                D_801C8510.unk0_17 = D_801C8514.unk0_17 = sub->unk3 * 100;
+                func_800869F0(0, &sp18, D_801C8510.unk0_17, sub->unk3 * 2 - 1, &D_801C8510);
+            }
+            if (sub->unk2 != 0) {
+                func_800873F8(arg0, &arg0->unk10, 30, 20, sub->unk2, 0);
+            }
+            if (sub->unkC != 0 && sub->unkC != 0x63) {
+                sp20.unk0 = 0x17;
+                sp20.unk2 = sub->unkE;
+                sp20.unk4 = sub->unkD;
+                func_80087798(0, &sp18, &sp20, sub->unkC, 1);
+            }
+            if (func_8006D45C(arg0) != 0) {
+                if (sub->unkC != 0x63) {
+                    func_8006D39C(arg0);
+                } else {
+                    arg0->unk2C = NULL;
+                }
+                func_8008A0B0(sub->unk6, sub->unk7, sub->unk8, sub->unkA, sub->unkB);
+            } else {
+                if (sub->unkC != 0x63) {
+                    func_8006D39C(arg0);
+                } else {
+                    arg0->unk2C = NULL;
+                }
+            }
+        } else {
+            sub->unk0 = hp;
+        }
+    }
+    return 0;
+}
 
 void func_801C6D58(Obj801C6D58 *arg0) {
     Task801C6D58 *task;
