@@ -900,7 +900,10 @@ typedef struct Elem80073290 {
     u8 _pad2E[0x2];
     s16 unk30;
     u16 unk32;
-    u8 _pad34[0x18];
+    u8 _pad34[0x2];
+    u16 unk36;
+    u16 unk38;
+    u8 _pad3A[0x12];
     s32 unk4C;
     s32 unk50;
     s32 unk54;
@@ -4650,6 +4653,18 @@ typedef struct Obj80070FD4 {
     u32 unk30;
     u32 unk34;
 } Obj80070FD4;
+
+typedef struct Obj80072AD4 {
+    Elem80073290 *unk0;
+    s32 unk4;
+    u8 _pad8[0x8];
+    s16 unk10;
+    s16 unk12;
+    s16 unk14;
+    u16 unk16;
+    Obj8004F0B8 unk18;
+    u8 _pad20[0x10];
+} Obj80072AD4;
 
 extern u8 D_801DC488[];
 
