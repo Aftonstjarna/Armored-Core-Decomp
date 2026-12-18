@@ -793,7 +793,88 @@ tail:
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat020/nonmatchings/fdat020", func_801C8420);
+void func_801C8420(Obj801C52C0 *arg0, Sub801C7DA8 *arg1) {
+    Sub801C8420 sp20;
+    s32 unused[2];
+    Tbl8008E530 *entry;
+    Info801C8420 *info;
+    s32 speed;
+    s32 idx;
+    s32 ok;
+
+    idx = 0;
+    if ((arg1->unk2 & 0xFF00) != 0) {
+        switch (arg1->unk2 & 0xF000) {
+        case 0x2000:
+            speed = D_8008FC48[(arg1->unk2 & 0xF00) >> 8].unk0;
+            break;
+        case 0x4000:
+            speed = D_8008FEE8[(arg1->unk2 & 0xF00) >> 8].unk0;
+            break;
+        case 0x6000:
+            speed = D_8008FB58[(arg1->unk2 & 0xF00) >> 8].unk0;
+            break;
+        case 0x7000:
+            speed = 0x258;
+            break;
+        }
+    } else {
+        entry = &D_8008E530[arg1->unk2 & 0xF];
+        speed = entry->unk8;
+        sp20.unk4 = speed;
+        sp20.unk8 = entry->unkC;
+        sp20.unkA = entry->unkE;
+        sp20.unkC = entry->unk10;
+        sp20.unkE = entry->unk12;
+        sp20.unk10 = arg1->unk4;
+        sp20.unk12 = entry->unk18;
+        sp20.unk18 = entry->unk0;
+        sp20.unk1C = entry->unk4;
+    }
+    ok = func_801C79C0(arg0, arg1, 0, speed);
+    arg0->unk64.unk18 = arg1->unkB;
+    if (arg0->unk64.unk1 == 0xFF) {
+        if (arg0->unk3F == 0) {
+            if (arg0->unk3E == 0) {
+                if (ok == 0) {
+                    return;
+                }
+                if (arg1->unkF < (rand() & 0xFF)) {
+                    return;
+                }
+                arg0->unk3E = arg1->unk10;
+            }
+            if (!(arg1->unk2 & 0x40)) {
+                sp20.unk0 = arg1->unk5;
+                sp20.unk2 = arg1->unk6;
+            } else if (arg0->unk3E & 1) {
+                sp20.unk0 = arg1->unk5;
+                sp20.unk2 = arg1->unk6;
+            } else {
+                sp20.unk0 = arg1->unk7;
+                sp20.unk2 = arg1->unk8;
+            }
+            if (arg1->unk2 & 0x20) {
+                sp20.unk0 |= 0x8000;
+            }
+            sp20.unk0 |= arg1->unk2 & 0xFF00;
+            sp20.unk6 = arg1->unk12 + 0x190;
+            info = (Info801C8420 *)&arg1->unk22;
+            func_80077B78(arg0, info->unk0, info->unk2, info->unk4, &sp20, 1, idx, idx + 1);
+            arg0->unk14E = 0xB4;
+            arg0->unk14F = 0xA0;
+            arg0->unk150 = 0x8C;
+            arg0->unk148 |= 0xF0;
+            arg0->unk15C |= 1 << sp20.unk2;
+            if (--arg0->unk3E == 0) {
+                arg0->unk64.unk1 = arg1->unkC;
+                arg0->unk3F = arg1->unk20;
+            }
+        } else {
+            arg0->unk3F--;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/USA/fdat020/nonmatchings/fdat020", func_801C8790);
 
