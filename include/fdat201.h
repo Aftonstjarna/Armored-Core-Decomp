@@ -2853,7 +2853,7 @@ void func_8008CCA8(Obj8004DEB0 *arg0);
 void func_8008DD48(void);
 void func_8008D560();
 void func_80095130(void);
-void func_800951B0();
+void func_800951B0(Obj80095094 *arg0);
 extern Obj8004DEB0 *D_8019C14C[];
 extern Obj8004DEB0 *D_8019C150[];
 extern Obj8004DEB0 *D_8019C170[];
@@ -4284,5 +4284,20 @@ extern u8 D_8019C097[];
 
 void func_8008D060(void);
 void func_8008D2E0(void);
+
+typedef struct Obj80031BD4 {
+    u8 unk0[0x12];
+    u8 unk12[0x12];
+} Obj80031BD4;
+
+typedef struct Elem800B2398 {
+    u8 *unk0;
+    u8 *unk4;
+    s32 unk8;
+    u32 unkC;
+} Elem800B2398;
+
+extern Elem800B2398 D_800BE0B8;
+extern Elem800B3010 D_800BDFD4[];
 
 #endif /* FDAT201_H */
