@@ -363,7 +363,8 @@ typedef struct Obj80077EAC {
     s16 unk224;
     u8 _pad226[0x28];
     s16 unk24E;
-    u8 _pad250[0x4];
+    s16 unk250;
+    u8 _pad252[0x2];
     s32 unk254;
     u8 _pad258[0x1];
     u8 unk259;

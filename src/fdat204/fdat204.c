@@ -12734,7 +12734,88 @@ tail:
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8007C3F0);
+void func_8007C3F0(Obj80073138 *arg0, Obj8007435C *arg1, Obj8004F0B8 *arg2, Obj8004F0B8 *arg3, s32 arg4) {
+    Obj8004F0B8 sp20;
+    Obj80077EAC *saved;
+    s32 anim;
+    s32 dir;
+
+    saved = D_80039D18;
+    if (arg0 == (Obj80073138 *)D_801AB748) {
+        D_80039D18 = &D_80040FA0[0];
+    } else {
+        D_80039D18 = &D_80040FA0[1];
+    }
+    if (D_801AB684.unk0 & 0x400) {
+        if (arg0->unk160 != 0) {
+            arg0->unk160 += arg4;
+        }
+    } else {
+        D_80039D18->unk250 = 0x28;
+        if (arg0->unk160 == 0 && arg0->unk40 != 0xFE) {
+            func_80073FDC(arg0, (Obj80073DE8 *)arg1, arg4, 0x28, 0x100);
+        }
+    }
+    if (arg1->unk4 != 0) {
+        arg0->unk148 = 0;
+        arg0->unk15C = 0;
+        dir = func_8007435C(arg0, arg1, arg2, arg3, 0xCCC, &sp20);
+        sp20.unk0 <<= 6;
+        sp20.unk2 <<= 6;
+        sp20.unk4 <<= 6;
+        if (arg0->unk3C == 0x22) {
+            *(Obj8004F0B8 *)&arg0->unkCC = sp20;
+            func_80075D34(arg0, D_80039D18->unk1A, 1, &arg0->unkCC, func_80078688);
+        } else {
+            dir = ((dir - 0x200) & 0xFFF) >> 10;
+            if (arg0->unk3D == 0xC0 || sp20.unk2 < -0x1D) {
+                switch (dir) {
+                case 0:
+                    anim = 0x29;
+                    break;
+                case 1:
+                    anim = 0x2B;
+                    break;
+                case 2:
+                    anim = 0x2A;
+                    break;
+                case 3:
+                    anim = 0x2C;
+                    break;
+                }
+                arg0->unk3C = 0x81;
+                arg0->unk36 |= 0x10;
+                arg0->unkCC += sp20.unk0;
+                arg0->unkCE += sp20.unk2 >> 1;
+                arg0->unkD0 += sp20.unk4;
+                func_8007647C(arg0, anim, 0x400, &arg0->unkCC, func_80074314((Obj80074314 *)arg0, arg1->unk4), func_80079D4C);
+            } else {
+                switch (dir) {
+                case 0:
+                    anim = 0x25;
+                    break;
+                case 1:
+                    anim = 0x27;
+                    break;
+                case 2:
+                    anim = 0x26;
+                    break;
+                case 3:
+                    anim = 0x28;
+                    break;
+                }
+                arg0->unk3C = 0x80;
+                arg0->unk36 |= 0x10;
+                arg0->unk64.unk0 = 0xFF;
+                sp20.unk0 = arg0->unkCC + sp20.unk0;
+                sp20.unk2 = arg0->unkCE + sp20.unk2;
+                sp20.unk4 = arg0->unkD0 + sp20.unk4;
+                func_800764D0(arg0, anim, 1, 0x400, &sp20.unk0, func_80074314((Obj80074314 *)arg0, arg1->unk4), func_8007A078);
+            }
+        }
+    }
+    D_80039D18 = saved;
+}
 
 void func_8007C7B4(void) {
     Elem8007C7B4 *e;
