@@ -483,11 +483,57 @@ typedef struct Obj801C6664 {
     u8 unk2E;
 } Obj801C6664;
 
+typedef struct Sub801C5E5C {
+    u16 unk0;
+    u8 unk2;
+    u8 unk3;
+    u8 unk4;
+    u8 unk5;
+    u8 unk6;
+    u8 unk7;
+    u16 unk8;
+    u8 unkA;
+    u8 unkB;
+    u8 unkC;
+    u8 unkD;
+    u16 unkE;
+} Sub801C5E5C;
+
+typedef struct Obj801C5E5C {
+    u8 _pad0[0x10];
+    Sub8004DE88 unk10;
+    Sub8004DE88 unk18;
+    Sub8004DE88 unk20;
+    u8 _pad28[0x4];
+    Sub801C60B4 *unk2C;
+    u8 _pad30[0x8];
+    Sub801C5E5C *unk38;
+} Obj801C5E5C;
+
+typedef struct Arg801C5E5C {
+    u8 _pad0[0x2];
+    u16 unk2;
+} Arg801C5E5C;
+
+typedef struct Buf801C5E5C {
+    u8 unk0;
+    u8 _pad1;
+    u16 unk2;
+    u8 unk4;
+    u8 _pad5;
+} Buf801C5E5C;
+
+typedef struct Sub801CCA74 {
+    u32 unk0_0 : 17;
+    u32 unk0_17 : 10;
+    u32 unk0_27 : 5;
+} Sub801CCA74;
+
 /* @externs */
 extern Elem801C52C0 D_801CC4EC;
 void func_801CC4A0(Obj801C52C0 *arg0);
 Sub801C60B4 *func_80072120(s32 arg0);
-void func_801C5E5C();
+s32 func_801C5E5C(Obj801C5E5C *arg0, s32 arg1, s32 arg2, ...);
 void func_801C60F0();
 void func_8006D39C(Obj801C52C0 *arg0);
 s32 func_8006D45C();
@@ -632,5 +678,14 @@ void func_8004DFF8(Sub801C5798 *arg0, s32 arg1, Sub8004DE88 *arg2);
 void func_801C7BFC(Obj801C95A8 *arg0, Sub801C5634 *arg1, u8 *arg2);
 void func_8007A0E4(Obj801C95A8 *arg0);
 extern Elem8019880E D_8019880E[];
+void func_800784F8(Obj801C95A8 *arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_80075BC0(Obj801C95A8 *arg0, Sub8004DE88 *arg1);
+void func_80014728(s32 arg0, Sub8004DE88 *arg1);
+void func_800143B8(Sub8004DE88 *arg0, s32 arg1, s32 arg2, Sub8004DE88 *arg3);
+void func_8004C98C(s32 arg0, u8 *arg1, Sub8004DE88 *arg2, Sub8004DE88 *arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8);
+extern Sub801CCA74 D_801CCA74;
+extern Sub801CCA74 D_801CCA78;
+void func_800869F0(s32 arg0, Sub8004DE88 *arg1, s32 arg2, s32 arg3, Sub801CCA74 *arg4);
+void func_80087798(s32 arg0, Sub8004DE88 *arg1, Buf801C5E5C *arg2, s32 arg3, s32 arg4);
 
 #endif /* FDAT034_H */
