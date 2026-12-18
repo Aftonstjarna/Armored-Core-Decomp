@@ -3566,7 +3566,7 @@ extern u8 D_8004C1B4[];
 extern u8 D_8004C1D8[];
 extern u8 D_8004C1F8[];
 extern u8 D_8004C20C[];
-u16 func_8007C2F0(Owner8007C240 *arg0, s32 arg1);
+u16 func_8007C2F0(Owner8007C240 *arg0, u8 arg1);
 void func_8007AAF0();
 void func_8007AC74(Obj8004DEB0 *arg0);
 void func_8007BA10();

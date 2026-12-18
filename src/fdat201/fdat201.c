@@ -9418,7 +9418,125 @@ void func_8007C240(Obj8007C240 *arg0) {
     sub->unk28 = arg0->unk7C;
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8007C2F0);
+u16 func_8007C2F0(Owner8007C240 *arg0, u8 arg1) {
+    Sub8007C240 *sub;
+    Ptr80078D84 *ent;
+    s16 cur;
+    s16 i;
+    u32 bits;
+
+    sub = &arg0->unk7C;
+    ent = D_800BCAB0[sub->unk14].unkC;
+    cur = sub->unk2A;
+    if (arg1 == 0x4E) {
+        if (cur == 0xFF) {
+            cur = 0x3F;
+        }
+        if (cur < 0x1F || cur == 0x3F) {
+            if (cur == 0x3F) {
+                bits = ent->unk0;
+                cur = -1;
+            } else {
+                bits = (u32)ent->unk0 >> (sub->unk2A + 1);
+            }
+            for (i = cur + 1; i < 0x20; i++, bits >>= 1) {
+                if (bits & 1) {
+                    return i;
+                }
+            }
+            bits = ent->unk4;
+            for (i = 0x20; i < 0x40; i++) {
+                if (bits & 1) {
+                    return i;
+                }
+                bits >>= 1;
+            }
+            bits = ent->unk0;
+            for (i = 0; i <= cur; i++) {
+                if (bits & 1) {
+                    return i;
+                }
+                bits >>= 1;
+            }
+        } else {
+            bits = (u32)ent->unk4 >> (cur - 0x1F);
+            for (i = cur + 1; i < 0x40; i++) {
+                if (bits & 1) {
+                    return i;
+                }
+                bits >>= 1;
+            }
+            bits = ent->unk0;
+            for (i = 0; i < 0x20; i++) {
+                if (bits & 1) {
+                    return i;
+                }
+                bits >>= 1;
+            }
+            bits = ent->unk4;
+            for (i = 0x20; i <= cur; i++) {
+                if (bits & 1) {
+                    return i;
+                }
+                bits >>= 1;
+            }
+        }
+    } else {
+        if (cur == 0xFF) {
+            cur = 0;
+        }
+        if (cur <= 0x20 && cur != 0) {
+            bits = (u32)ent->unk0 << (0x20 - cur);
+            for (i = cur - 1; i >= 0; i--) {
+                if (bits & 0x80000000) {
+                    return i;
+                }
+                bits <<= 1;
+            }
+            bits = ent->unk4;
+            for (i = 0x3F; i >= 0x20; i--) {
+                if (bits & 0x80000000) {
+                    return i;
+                }
+                bits <<= 1;
+            }
+            bits = ent->unk0;
+            for (i = 0x1F; i >= cur; i--) {
+                if (bits & 0x80000000) {
+                    return i;
+                }
+                bits <<= 1;
+            }
+        } else {
+            if (cur == 0) {
+                bits = ent->unk4;
+                cur = 0x40;
+            } else {
+                bits = (u32)ent->unk4 << (0x40 - cur);
+            }
+            for (i = cur - 1; i >= 0x20; i--) {
+                if (bits & 0x80000000) {
+                    return i;
+                }
+                bits <<= 1;
+            }
+            bits = ent->unk0;
+            for (i = 0x1F; i >= 0; i--) {
+                if (bits & 0x80000000) {
+                    return i;
+                }
+                bits <<= 1;
+            }
+            bits = ent->unk4;
+            for (i = 0x3F; i >= sub->unk2A; i--) {
+                if (bits & 0x80000000) {
+                    return i;
+                }
+                bits <<= 1;
+            }
+        }
+    }
+}
 
 Obj800A8974 *func_8007C68C(void) {
     Obj800A8974 *obj;
