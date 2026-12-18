@@ -4280,6 +4280,7 @@ typedef struct Obj8008D060_B {
 
 extern Obj8008D060_B D_8019C0EC;
 extern Obj8008D060 D_8019C11C;
+extern u8 D_8019C097[];
 
 void func_8008D060(void);
 void func_8008D2E0(void);

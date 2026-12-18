@@ -12499,7 +12499,28 @@ void func_8008E7E0(Obj8004DEB0 *arg0) {
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8008E880);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8008EC30);
+void func_8008EC30(s32 arg0, u8 *arg1) {
+    s32 i;
+
+    arg1[0] = (arg0 % 1000000) / 100000 + '0';
+    arg1[1] = (arg0 % 100000) / 10000 + '0';
+    arg1[2] = (arg0 % 10000) / 1000 + '0';
+    arg1[3] = (arg0 % 1000) / 100 + '0';
+    arg1[4] = (arg0 % 100) / 10 + '0';
+    arg1[5] = arg0 % 10 + '0';
+    arg1[6] = 'C';
+    arg1[7] = 0;
+    for (i = 0; arg1[i] != 0; i++) {
+        if (arg1[i] == '0') {
+            arg1[i] = ' ';
+        } else {
+            break;
+        }
+    }
+    if (arg1[i] == 0) {
+        arg1[i - 1] = '0';
+    }
+}
 
 void func_8008EE88(u8 *arg0, u8 *arg1) {
     s32 i;
@@ -12842,7 +12863,46 @@ void func_80093BA8(Obj8004DEB0 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80093C3C);
+void func_80093C3C(Obj8004DEB0 *arg0) {
+    S16x10 tbl = D_8004CC2C;
+    u8 *buf;
+    s16 *offsets;
+    u8 a;
+    s16 b;
+    s16 idx;
+    u16 partIdx;
+    u8 *src;
+    u8 *dst;
+
+    buf = D_8019C097;
+    if (func_80050078(func_8005BA2C) == &D_801BC4F8) {
+        if (D_8019C091 == 0) {
+            offsets = (s16 *)(buf + 0x8F);
+            idx = D_8019C0EA[0] + offsets[D_8019C092[0]];
+            a = D_8019C092[0];
+            b = (s8)D_8019C24C[idx];
+        } else {
+            idx = D_8019C0EA[0];
+            b = (s8)D_8019C24C[idx];
+            a = D_8019C1AC[idx];
+        }
+        func_800506EC(0x12);
+        buf[0] = '@';
+        buf[1] = '0';
+        partIdx = tbl.h[a] + b;
+        src = &D_8019C360[partIdx * 0x4E];
+        dst = buf + 2;
+        while (*src != 0xD) {
+            *dst++ = *src++;
+            *dst++ = *src++;
+            *dst = 0;
+        }
+        *dst = '>';
+        dst[1] = 0;
+        func_8005CB94(buf, 8, 4, 0x12);
+        arg0->unk74 = func_80093E3C;
+    }
+}
 
 void func_80093E3C(Obj8004DEB0 *arg0) {
     if (((D_801A2550.unk18 & 0x1000) && !(D_801A2550.unk1C & 0x1000)) ||
