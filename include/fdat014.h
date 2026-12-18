@@ -249,7 +249,9 @@ typedef struct Elem801C75F0 {
     s16 unk2;
     s16 unk4;
     s16 unk6;
-    u8 _pad8[0x20];
+    Sub801C4C94 unk8;
+    void *unk10;
+    u8 _pad14[0x14];
     u8 unk28;
     u8 _pad29[0xB];
 } Elem801C75F0;
@@ -359,9 +361,17 @@ typedef struct Elem801C5314 {
 } Elem801C5314;
 
 typedef struct Elem801C53D4 {
-    u8 _pad0[0x2C];
+    u8 _pad0[0x10];
+    s16 unk10;
+    s16 unk12;
+    s16 unk14;
+    u16 unk16;
+    u8 _pad18[0x6];
+    s16 unk1E;
+    u8 _pad20[0xC];
     Sub801C5550 *unk2C;
-    u8 _pad30[0x10];
+    u32 unk30;
+    u8 _pad34[0xC];
 } Elem801C53D4;
 
 typedef struct Sub801C6A40 {
@@ -456,7 +466,12 @@ typedef struct Elem801A26B8 {
     s32 unk0;
     u8 _pad4[0x4];
     Sub801C4C94 unk8;
-    u8 _pad10[0x160];
+    Sub801C4C94 unk10;
+    u8 _pad18[0x1A];
+    u16 unk32;
+    u8 _pad34[0x2C];
+    void *unk60;
+    u8 _pad64[0x10C];
 } Elem801A26B8;
 
 typedef struct Sub801C7438 {
@@ -543,6 +558,29 @@ typedef struct Obj801C6B00 {
     u8 _pad30[0x8];
     Sub801C6B00 *unk38;
 } Obj801C6B00;
+
+typedef struct Sub801C64E8 {
+    u8 _pad0[0x4];
+    Sub801C4C94 unk4;
+    s32 unkC;
+    u8 unk10;
+    u8 unk11;
+    u16 unk12;
+    u8 unk14;
+    u8 unk15;
+    u16 unk16;
+    u8 unk18;
+    u8 unk19;
+    u16 unk1A;
+    u8 unk1C;
+    u8 unk1D;
+    u16 unk1E;
+} Sub801C64E8;
+
+typedef struct Obj801C64E8 {
+    u8 _pad0[0x12];
+    s16 unk12;
+} Obj801C64E8;
 
 /* @externs */
 void func_8004EC4C(Sub801C4D98 *arg0);
@@ -664,6 +702,11 @@ extern Sub801C8510 D_801C8514;
 void func_80014AE4(s32 arg0, s32 arg1, s32 arg2, Sub801C4C94 *arg3);
 s16 func_800132CC(s16 arg0, s16 arg1, s16 arg2);
 void func_80014338(Sub801C4C94 *arg0, s32 arg1, Sub801C4C94 *arg2);
-s16 func_8006E6B4(s16 arg0, Obj801C7100 *arg1);
+s32 func_8006E6B4(s16 arg0, void *arg1);
+s32 func_800564AC(void *arg0, s32 arg1, void *arg2, Sub801C4C94 *arg3, s32 arg4, Sub801C64E8 *arg5);
+s32 func_80014DAC(s32 arg0);
+Obj801C64E8 *func_80087070(void *arg0, Sub801C4C94 *arg1, Sub801C4C94 *arg2, void *arg3, Sub801C4C94 *arg4, Sub801C4C94 *arg5, s32 arg6, s32 arg7);
+extern u8 D_801C8500[];
+extern s32 D_801E8B6C;
 
 #endif /* FDAT014_H */
