@@ -1674,6 +1674,7 @@ typedef struct Sub80070A44 {
 typedef struct Sub800A57F0 {
     u8 _pad0[0xE];
     s8 unkE;
+    u8 unkF;
 } Sub800A57F0;
 
 typedef struct Obj80071A18 {
@@ -3022,7 +3023,10 @@ void func_800A62C4(Obj8004DEB0 *arg0);
 void func_800A636C();
 void func_800A6494(Obj8004DEB0 *arg0);
 void func_800A6D24(Obj8004DEB0 *arg0);
-void func_800A6664();
+void func_800A6664(Obj8004DEB0 *arg0);
+void func_800A6948(Obj8004DEB0 *arg0);
+void func_800A6A04(Obj8004DEB0 *arg0);
+void func_800A6A64(Obj8004DEB0 *arg0);
 void func_800A8560(u8 *arg0);
 extern u8 D_8004D344[];
 extern u8 D_8004D350[];
