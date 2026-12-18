@@ -14598,7 +14598,68 @@ void func_80082648(Obj800825D4 *arg0, Sub8004F1D4 *arg1, s32 arg2, s32 arg3, s32
     func_800825D4(arg0);
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_800826BC);
+void func_800826BC(Obj80084B44 *arg0) {
+    Sub8004F1D4 diff;
+    s32 ret;
+    s32 r;
+
+    if (arg0->unk20.unk6 < 0x100) {
+        if (arg0->unk12 < 2) {
+            if (arg0->unk28.unk6 != 0) {
+                diff.unk0 = arg0->unk28.unk0 - arg0->unk0.unk0;
+                diff.unk2 = arg0->unk28.unk2 - arg0->unk0.unk2;
+                diff.unk4 = arg0->unk28.unk4 - arg0->unk0.unk4;
+                ret = func_8006C9D4(arg0->unk8, (s32)arg0, (s32)&diff, (Obj8006C9D4 *)&arg0->unk28);
+                if (ret != 0) {
+                    goto hit_target;
+                }
+            explode:
+                if (arg0->unk28.unk6 != 0) {
+                    if (arg0->unk28.unk6 == 2) {
+                        r = (arg0->unk30 >> 17) & 0x3FF;
+                        func_80085948(0, (Sub8004F1D4 *)&arg0->unk28, 0x28, r, r << 2, r >> 4, r >> 2, -r >> 8, -r >> 3, r >> 2, 0x41, 0);
+                    } else {
+                        func_80085500(0, (Sub8004F1D4 *)&arg0->unk28, &arg0->unk30);
+                    }
+                    *(Sub8004DE88 *)&arg0->unk0 = arg0->unk28;
+                    arg0->unkE = func_8006DB54(arg0->unkE, (Obj8008825C *)arg0);
+                    func_800860A4(arg0->unk38, (Obj8006C9D4 *)&arg0->unk28,
+                                  arg0->unk34 & 0x3FF, (arg0->unk34 >> 10) & 0xFF, (arg0->unk34 >> 18) & 0x1F, 1);
+                    func_80082284(arg0->unk8, arg0->unk38, (u8 *)&arg0->unk18, &arg0->unk20.unk0, (Obj8006C9D4 *)&arg0->unk28);
+                }
+            }
+            arg0->unk12 = arg0->unk1E - arg0->unk20.unk6;
+            arg0->unk20.unk6 = arg0->unk12 + 0x100;
+        } else {
+            ret = func_8006C9D4(arg0->unk8, (s32)arg0, (s32)&arg0->unk20, (Obj8006C9D4 *)&arg0->unk28);
+            if (ret != 0) {
+            hit_target:
+                func_800860A4(ret, (Obj8006C9D4 *)&arg0->unk28,
+                              arg0->unk34 & 0x3FF, (arg0->unk34 >> 10) & 0xFF, (arg0->unk34 >> 18) & 0x1F, 1);
+                func_80082284(arg0->unk8, ret, (u8 *)&arg0->unk18, &arg0->unk20.unk0, (Obj8006C9D4 *)&arg0->unk28);
+                goto explode;
+            }
+            if (arg0->unk20.unk6 == 0) {
+                arg0->unkB8.unk0 += arg0->unk20.unk0;
+                arg0->unkB8.unk2 += arg0->unk20.unk2;
+                arg0->unkB8.unk4 += arg0->unk20.unk4;
+            } else {
+                arg0->unk20.unk6--;
+            }
+            arg0->unk0.unk0 += arg0->unk20.unk0;
+            arg0->unk0.unk2 += arg0->unk20.unk2;
+            arg0->unk0.unk4 += arg0->unk20.unk4;
+            arg0->unkE = func_8006DB54(arg0->unkE, (Obj8008825C *)arg0);
+            return;
+        }
+    }
+    if (arg0->unk20.unk6 > 0x100) {
+        arg0->unkB8.unk0 += arg0->unk20.unk0;
+        arg0->unkB8.unk2 += arg0->unk20.unk2;
+        arg0->unkB8.unk4 += arg0->unk20.unk4;
+        arg0->unk20.unk6--;
+    }
+}
 
 void func_800829E4(Obj800829E4 *arg0) {
     Sub8004F1D4 diff;

@@ -4421,11 +4421,14 @@ typedef struct Obj80085244 {
 } Obj80085244;
 
 typedef struct Obj80084B44 {
-    u8 _pad0[0x6];
+    Sub8004F1D4 unk0;
     s16 unk6;
-    u8 _pad8[0x8];
+    s32 unk8;
+    u8 _padC[0x2];
+    s16 unkE;
     u8 unk10;
-    u8 _pad11[0x3];
+    u8 _pad11[0x1];
+    s16 unk12;
     void (*unk14)();
     Sub8004F1D4 unk18;
     s16 unk1E;
