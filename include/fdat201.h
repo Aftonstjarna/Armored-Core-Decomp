@@ -4300,4 +4300,32 @@ typedef struct Elem800B2398 {
 extern Elem800B2398 D_800BE0B8;
 extern Elem800B3010 D_800BDFD4[];
 
+void func_800978A8(Obj8004DEB0 *arg0);
+void func_800997C8(void);
+void func_80099E30(Obj8004DEB0 *arg0);
+Obj80056EF4 *func_8009A3B8(void);
+void func_8009A4FC(Obj8004DEB0 *arg0);
+Obj80056EF4 *func_8009A508(void);
+void func_8009A64C(Obj8004DEB0 *arg0);
+void func_800A3334();
+
+extern u8 D_80039CA8;
+extern u8 D_800BDBFC[];
+extern u8 D_800BDC08[];
+extern u8 D_800BDC38[];
+
+typedef struct Sub800A310C {
+    Obj8004DEB0 *unk0;
+    Obj8004DEB0 *unk4;
+    s16 unk8;
+    s16 unkA;
+    u8 _padC[0x4];
+    Obj8004DEB0 *unk10;
+    Obj80056EF4 *unk14;
+    Obj80056EF4 *unk18;
+    Obj80056EF4 *unk1C;
+    u8 _pad20[0x3];
+    u8 unk23;
+} Sub800A310C;
+
 #endif /* FDAT201_H */
