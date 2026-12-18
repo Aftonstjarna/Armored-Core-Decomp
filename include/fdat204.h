@@ -4623,4 +4623,15 @@ void func_8007297C(Obj8007297C *arg0, s32 *arg1, s32 arg2);
 s32 func_80052848(Obj80052658 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_8004F2A8(s32 arg0);
 
+extern Sub8004DE88 D_80089F58;
+extern Obj8005D954 D_80089F60;
+extern Obj8005D954 D_80089F6C;
+extern s32 D_80089F78;
+extern u8 D_80089F7C[];
+extern s16 D_801B4F8C;
+extern s16 D_801B4F90;
+extern s16 D_801B4F94;
+extern s16 D_801B4F98;
+extern Rot8005BAA8 D_801B510C;
+
 #endif /* FDAT204_H */

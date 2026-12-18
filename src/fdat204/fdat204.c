@@ -5065,7 +5065,99 @@ void func_8005D954(Xy8005DEE4 *arg0, Obj8005D954 *arg1, s32 *arg2, s32 arg3, s32
     *ot = (*ot & 0xFF000000) | ((u32)p & 0xFFFFFF);
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8005DAFC);
+void func_8005DAFC(s32 arg0, u8 arg1, u8 *arg2) {
+    s32 vec[3];
+    u8 col0[4];
+    u8 col1[4];
+    u8 col2[4];
+    Xy8005DEE4 xy;
+    Obj8005D954 *tex;
+    u8 *vptr;
+    s32 ang;
+    s32 tmp;
+    s32 y0;
+    s32 y1;
+    s32 y2;
+    s32 h;
+
+    arg2 = func_8005D928(arg2, col0);
+    arg2 = func_8005D928(arg2, col1);
+    func_8005D928(arg2, col2);
+    ApplyMatrix(&D_801B510C, &D_80089F58, vec);
+    arg0 >>= 9;
+    if (vec[2] < 0x400) {
+        if (vec[1] > 0) {
+            y2 = 0x100;
+        } else {
+            y2 = -0x100;
+        }
+    } else {
+        y2 = (vec[1] * 0xA0) / vec[2];
+    }
+    tmp = y2 + 0x3E;
+    y1 = tmp + arg0;
+    y2 = y1;
+    if (arg1 & 2) {
+        if (arg1 & 8) {
+            h = 0x40;
+            tex = &D_80089F6C;
+            y2 = y1 - 0x3F;
+        } else {
+            h = 0x20;
+            tex = &D_80089F60;
+        }
+    }
+    y0 = y2 - 0x180;
+    if (y0 > 0 && (arg1 & 1)) {
+        if (y0 >= 0x200) {
+            y0 = 0x1FF;
+        }
+        func_8005D784(0, 0, 0x9E, y0, (s32 *)col0, 0x1FFF, -1);
+    }
+    if (y1 > 0) {
+        if (y1 - h < 0x78 && (arg1 & 2)) {
+            xy.y = y1 - h;
+            ang = (ratan2(D_801B4F94 - D_801B4F8C, D_801B4F98 - D_801B4F90) >> 1) & 0x1FF;
+            vptr = &D_80089F7C[ang >> 7];
+            ang &= 0x7F;
+            xy.x = 0;
+            tex->unk4 = ang;
+            tex->unk6 = 0x80 - ang;
+            tex->unk5 = *vptr++;
+            func_8005D954(&xy, tex, &D_80089F78, 0x1FFF, 0, tex->unk6, h);
+            xy.x += tex->unk6;
+            tex->unk4 = 0;
+            tex->unk6 = 0x80;
+            tex->unk5 = *vptr++;
+            func_8005D954(&xy, tex, &D_80089F78, 0x1FFF, 0, tex->unk6, h);
+            xy.x += 0x80;
+            if (ang < 0x40) {
+                tex->unk6 = ang + 0x40;
+                tex->unk5 = *vptr;
+                func_8005D954(&xy, tex, &D_80089F78, 0x1FFF, 0, tex->unk6, h);
+            } else {
+                tex->unk5 = *vptr++;
+                func_8005D954(&xy, tex, &D_80089F78, 0x1FFF, 0, tex->unk6, h);
+                xy.x += 0x80;
+                tex->unk6 = ang - 0x40;
+                tex->unk5 = *vptr;
+                func_8005D954(&xy, tex, &D_80089F78, 0x1FFF, 0, tex->unk6, h);
+            }
+        }
+        if (y0 < 0x78 && (arg1 & 1)) {
+            if (y0 < 0) {
+                y0 = 0;
+            }
+            func_8005D5B0(0, y0, 0x9E, y2, (s32 *)col0, (s32 *)col0, (s32 *)col1, (s32 *)col1, 0x1FFF, -1);
+        }
+    }
+    if (y1 < 0x78 && (arg1 & 4)) {
+        if (y1 < 0) {
+            y1 = 0;
+        }
+        func_8005D784(0, y1, 0x9E, 0x78, (s32 *)col2, 0x1FFF, -1);
+    }
+}
 
 void func_8005DEE4(Node8005DEE4 *arg0) {
     Spad8005DEE4 *sp;
