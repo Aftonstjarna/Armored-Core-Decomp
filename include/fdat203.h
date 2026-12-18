@@ -4292,7 +4292,7 @@ typedef struct Elem80083A58 {
 } Elem80083A58;
 
 typedef struct Obj80083A58 {
-    u8 _pad0[0x8];
+    Sub8004DE88 unk0;
     s32 unk8;
     u8 _padC[0x2];
     s16 unkE;
@@ -4623,5 +4623,7 @@ typedef struct Obj800829E4 {
 void *func_8006CD98(s32 arg0, Obj8008422C *arg1, s32 arg2, s32 arg3, s32 *arg4);
 Obj80085500 *func_80085870(s32 arg0, Sub8004F1D4 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 void func_800829E4(Obj800829E4 *arg0);
+s32 func_80014988(s32 arg0, s32 arg1, s32 arg2);
+s32 func_80082C4C(Obj80083A58 *arg0, s32 arg1, s32 arg2, Sub8004F1D4 *arg3, Sub8004DE88 *arg4, Sub8004F1D4 *arg5);
 
 #endif /* FDAT203_H */
