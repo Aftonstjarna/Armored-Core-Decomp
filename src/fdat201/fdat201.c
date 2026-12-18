@@ -18446,7 +18446,72 @@ void func_800AAF20(void) {
     DrawSync(0);
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800AB584);
+void func_800AB584(Obj800AB584 *arg0) {
+    Sub800AB584 *sub;
+    u8 ret;
+
+    sub = &arg0->unk7C;
+    ret = func_800517C8();
+    if ((D_801A2550.unk18 & 0x2000) && ret == 0) {
+        SsUtKeyOn(D_801A2318, 0, 1, 0x3C, 0, 0x7F, 0x7F);
+        D_80039CAE++;
+        if (D_80039CAE == 0x55) {
+            D_80039CAE = 0x50;
+        }
+        func_800AB8D8();
+    } else if ((D_801A2550.unk18 & 0x8000) && ret == 0) {
+        SsUtKeyOn(D_801A2318, 0, 1, 0x3C, 0, 0x7F, 0x7F);
+        D_80039CAE--;
+        if (D_80039CAE == 0x4F) {
+            D_80039CAE = 0x54;
+        }
+        func_800AB8D8();
+    } else if ((D_801A2550.unk18 & 0x20000000) && ret == 0) {
+        SsUtKeyOn(D_801A2318, 0, 1, 0x3C, 0, 0x7F, 0x7F);
+        D_80039CAE++;
+        if (D_80039CAE == 0x55) {
+            D_80039CAE = 0x50;
+        }
+        func_800AB8D8();
+    } else if ((D_801A2550.unk18 & 0x80000000) && ret == 0) {
+        SsUtKeyOn(D_801A2318, 0, 1, 0x3C, 0, 0x7F, 0x7F);
+        D_80039CAE--;
+        if (D_80039CAE == 0x4F) {
+            D_80039CAE = 0x54;
+        }
+        func_800AB8D8();
+    } else if (D_801A2550.unk18 & 0x400040) {
+        if (D_801A2550.unk18 & 0x40) {
+            D_801A2550.unk0 |= 0x40;
+        }
+        if (D_801A2550.unk18 & 0x400000) {
+            D_801A2550.unk0 |= 0x400000;
+        }
+        SsUtKeyOn(D_801A2318, 0, 2, 0x3C, 0, 0x7F, 0x7F);
+        sub->unk8->unk1 = 1;
+        sub->unkC->unk1 = 1;
+        arg0->unk74 = func_800A9AFC;
+        while (func_800517C8() != 0) {
+        }
+        func_800A9068();
+    } else if (D_801A2550.unk18 & 0x200020) {
+        if (D_801A2550.unk18 & 0x20) {
+            D_801A2550.unk0 |= 0x20;
+        }
+        if (D_801A2550.unk18 & 0x200000) {
+            D_801A2550.unk0 |= 0x200000;
+        }
+        SsUtKeyOn(D_801A2318, 0, 0, 0x3C, 0, 0x7F, 0x7F);
+        D_80039CAE = arg0->unk7C.unk6;
+        func_800AB8D8();
+        while (func_800517C8() != 0) {
+        }
+        func_800A9068();
+        sub->unk8->unk1 = 1;
+        sub->unkC->unk1 = 1;
+        arg0->unk74 = func_800A9AFC;
+    }
+}
 
 void func_800AB8D8(void) {
     if (func_800517C8() != 0) {

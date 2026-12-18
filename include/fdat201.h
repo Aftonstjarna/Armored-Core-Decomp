@@ -4511,4 +4511,21 @@ void func_800A3D30(Obj800A3D30 *arg0);
 void func_800A3D90(Obj8004DEB0 *arg0);
 void func_800A3E5C(Obj8004DEB0 *arg0);
 
+typedef struct Sub800AB584 {
+    u8 _pad0[0x6];
+    u8 unk6;
+    u8 _pad7[0x1];
+    Obj80056EF4 *unk8;
+    Obj80056EF4 *unkC;
+} Sub800AB584;
+
+typedef struct Obj800AB584 {
+    u8 _pad0[0x74];
+    void (*unk74)();
+    u8 _pad78[0x4];
+    Sub800AB584 unk7C;
+} Obj800AB584;
+
+void func_800AB8D8(void);
+
 #endif /* FDAT201_H */
