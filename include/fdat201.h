@@ -2514,7 +2514,7 @@ s32 CdRead2(s32 arg0);
 void VSync(s32 arg0);
 s32 func_800A4EAC(void);
 void func_800A5118(Obj8004DEB0 *arg0);
-void func_8005EB80(s32 arg0);
+void func_8005EB80(u8 arg0);
 void func_80074A18(void);
 void func_800A5170(Obj8004DEB0 *arg0);
 void func_800A51B8(Obj8004DEB0 *arg0);
