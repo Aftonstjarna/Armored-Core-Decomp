@@ -1395,7 +1395,120 @@ void func_8004FD18(Blk80055A24 *arg0) {
 
 INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8004FE84);
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8005034C);
+s32 func_8005034C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5, s32 *arg6, s32 *arg7, s32 *arg8) {
+    s32 dx;
+    s32 dy;
+    s32 absDx;
+    s32 absDy;
+    s32 m;
+    s32 c;
+    s32 a;
+    s32 b;
+    s32 d;
+    s32 disc;
+    s32 root;
+    s32 rx0;
+    s32 ry0;
+    s32 rx1;
+    s32 ry1;
+    s32 tmp;
+
+    dx = arg2 - arg0;
+    absDx = abs(dx);
+    dy = arg3 - arg1;
+    absDy = abs(dy);
+
+    if (absDx > absDy) {
+    x_major:
+        m = (dy << 6) / dx;
+        c = ((-m * arg0) >> 6) + arg1;
+        a = m * m + 0x1000;
+        b = (m * c) << 1;
+        d = c * c - arg4;
+        disc = ((b >> 6) * (b >> 6)) - ((a >> 4) * (d >> 6));
+        if (disc < 0) {
+            return 0;
+        }
+        root = SquareRoot0(disc) << 6;
+        rx0 = ((-b + root) << 5) / a;
+        rx1 = ((-b - root) << 5) / a;
+        if (dx < 0) {
+            tmp = arg0;
+            arg0 = arg2;
+            arg2 = tmp;
+            tmp = arg1;
+            arg1 = arg3;
+            arg3 = tmp;
+        }
+        if (rx0 < arg0) {
+            rx0 = arg0;
+            ry0 = arg1;
+        } else if (rx0 > arg2) {
+            rx0 = arg2;
+            ry0 = arg3;
+        } else {
+            ry0 = ((m * rx0) >> 6) + c;
+        }
+        if (rx1 < arg0) {
+            rx1 = arg0;
+            ry1 = arg1;
+        } else if (rx1 > arg2) {
+            rx1 = arg2;
+            ry1 = arg3;
+        } else {
+            ry1 = ((m * rx1) >> 6) + c;
+        }
+    } else if (absDx < absDy) {
+        m = (dx << 6) / dy;
+        c = ((-m * arg1) >> 6) + arg0;
+        a = m * m + 0x1000;
+        b = (m * c) << 1;
+        d = c * c - arg4;
+        disc = ((b >> 6) * (b >> 6)) - ((a >> 4) * (d >> 6));
+        if (disc < 0) {
+            return 0;
+        }
+        root = SquareRoot0(disc) << 6;
+        ry0 = ((-b + root) << 5) / a;
+        ry1 = ((-b - root) << 5) / a;
+        if (dy < 0) {
+            tmp = arg1;
+            arg1 = arg3;
+            arg3 = tmp;
+            tmp = arg0;
+            arg0 = arg2;
+            arg2 = tmp;
+        }
+        if (ry0 < arg1) {
+            rx0 = arg0;
+            ry0 = arg1;
+        } else if (ry0 > arg3) {
+            rx0 = arg2;
+            ry0 = arg3;
+        } else {
+            rx0 = ((m * ry0) >> 6) + c;
+        }
+        if (ry1 < arg1) {
+            rx1 = arg0;
+            ry1 = arg1;
+        } else if (ry1 > arg3) {
+            rx1 = arg2;
+            ry1 = arg3;
+        } else {
+            rx1 = ((m * ry1) >> 6) + c;
+        }
+    } else if (dx != 0) {
+        goto x_major;
+    } else {
+        return 0;
+    }
+
+    *arg5 = rx0;
+    *arg6 = ry0;
+    *arg7 = rx1;
+    *arg8 = ry1;
+    return 1;
+}
 
 void func_800506A4(s32 arg0, s32 arg1) {
     Elem8008223C *p;
