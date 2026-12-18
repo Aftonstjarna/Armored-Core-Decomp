@@ -790,7 +790,8 @@ typedef struct Sub8007789C {
     u8 _pad4[0xC];
     void (*unk10)(Obj8007789C *);
     u8 _pad14[0xC];
-    void (*unk20[0x20])(Obj8007789C *);
+    void (*unk20[0x10])(Obj8007789C *);
+    void (*unk60[0x10])(struct Elem8007229C *);
     void (*unkA0[1])(struct Elem8007286C *);
 } Sub8007789C;
 
@@ -1086,7 +1087,7 @@ typedef struct Elem8007229C {
     s16 unk8;
     s16 unkA;
     s16 unkC;
-    u8 _padE[0x2];
+    s16 unkE;
     s16 unk10;
     s16 unk12;
     s16 unk14;
@@ -1103,7 +1104,8 @@ typedef struct Elem8007229C {
     Sub8007229C *unk2C;
     u32 unk30_0 : 8;
     u32 unk30_8 : 1;
-    u32 unk30_9 : 3;
+    u32 unk30_9 : 1;
+    u32 unk30_10 : 2;
     u32 unk30_12 : 1;
     u32 unk30_13 : 1;
     u32 unk30_14 : 1;
@@ -1116,7 +1118,10 @@ typedef struct Elem8007229C {
     u32 unk34_12 : 12;
     u32 unk34_24 : 1;
     u32 unk34_25 : 7;
-    u8 _pad38[0x8];
+    u16 *unk38;
+    u8 unk3C;
+    u8 unk3D;
+    u8 _pad3E[0x2];
 } Elem8007229C;
 
 typedef struct Obj80088DA0 {
@@ -4633,5 +4638,13 @@ extern s16 D_801B4F90;
 extern s16 D_801B4F94;
 extern s16 D_801B4F98;
 extern Rot8005BAA8 D_801B510C;
+
+typedef struct Obj80070FD4 {
+    u8 _pad0[0x30];
+    u32 unk30;
+    u32 unk34;
+} Obj80070FD4;
+
+extern u8 D_801DC488[];
 
 #endif /* FDAT204_H */

@@ -8838,7 +8838,124 @@ s32 func_8006D638(s32 *arg0, s32 arg1) {
     return arg0[arg1 >> 5] & (1 << (arg1 & 0x1F));
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8006D65C);
+Elem8007229C *func_8006D65C(Elem8007229C *arg0, Sub8004DE88 *arg1) {
+    Elem8007229C *best;
+    s32 bestScore;
+    s32 idx;
+    Elem8007229C *e;
+    s32 score;
+    s32 i;
+    u16 *p;
+
+    func_8006D0A0(arg1, (s32 *)0x1F800000);
+    idx = func_8006ED2C((s32 *)0x1F800000, D_801EC490);
+    best = NULL;
+    bestScore = 0x10000;
+    for (; idx != -1; idx = func_8006ED2C(NULL)) {
+        e = &D_801D4488[idx];
+        if (!e->unk30_9
+            && arg1->unk0 >= e->unk0 && arg1->unk0 <= e->unk8
+            && arg1->unk2 >= e->unk2 && arg1->unk2 <= e->unkA
+            && arg1->unk4 >= e->unk4 && arg1->unk4 <= e->unkC) {
+            if (arg0 == NULL) {
+                goto ret_e;
+            }
+            if (!e->unk30_14) {
+                if (e == arg0) {
+                ret_e:
+                    return e;
+                }
+                score = 0;
+            } else {
+                score = 0x400;
+            }
+            p = arg0->unk28;
+            for (i = 1; i <= arg0->unk26; i++, p++) {
+                if ((*p & 0x1FF) == idx) {
+                    score += i;
+                    goto check_score;
+                }
+            }
+            score = 0x4000;
+        check_score:
+            if (score < bestScore) {
+                bestScore = score;
+                best = e;
+            }
+        }
+    }
+    if (best == NULL) {
+        if (arg0 != NULL) {
+            s32 minDist;
+            s32 dx;
+            s32 dy;
+            s32 dz;
+            s32 dist;
+
+            e = arg0;
+            minDist = 0x7FFFFFFF;
+            i = e->unk26;
+            p = e->unk28;
+            do {
+                if (!e->unk30_9) {
+                    dx = e->unk10 - arg1->unk0;
+                    if (dx < 0) {
+                        dx = -dx;
+                    }
+                    dy = e->unk12 - arg1->unk2;
+                    if (dy < 0) {
+                        dy = -dy;
+                    }
+                    dz = e->unk14 - arg1->unk4;
+                    if (dz < 0) {
+                        dz = -dz;
+                    }
+                    dist = dx + dy + dz;
+                    if (dist < minDist) {
+                        best = e;
+                        minDist = dist;
+                    }
+                }
+                e = &D_801D4488[*p++ & 0x1FF];
+            } while (--i != -1);
+            return best;
+        } else {
+            Elem8007229C *cur;
+            s32 minDist;
+            s32 dx;
+            s32 dy;
+            s32 dz;
+            s32 dist;
+
+            i = D_801EC48C;
+            minDist = 0x7FFFFFFF;
+            cur = D_801D4488;
+            do {
+                if (cur->unk6 != -1 && !cur->unk30_9) {
+                    dx = cur->unk10 - arg1->unk0;
+                    if (dx < 0) {
+                        dx = -dx;
+                    }
+                    dy = cur->unk12 - arg1->unk2;
+                    if (dy < 0) {
+                        dy = -dy;
+                    }
+                    dz = cur->unk14 - arg1->unk4;
+                    if (dz < 0) {
+                        dz = -dz;
+                    }
+                    dist = dx + dy + dz;
+                    if (dist < minDist) {
+                        best = cur;
+                        minDist = dist;
+                    }
+                }
+                cur++;
+            } while (--i != 0);
+        }
+    }
+    return best;
+}
 
 INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8006D990);
 
@@ -9620,7 +9737,114 @@ s32 func_80070F84(s32 arg0, s32 arg1) {
     return 0;
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_80070FD4);
+void func_80070FD4(u8 *arg0, u32 arg1) {
+    u32 n;
+    u32 *src;
+    u32 *dst;
+    u8 *srcRec;
+    u8 *dstRec;
+    s32 i;
+    s32 j;
+    Elem8007229C *e;
+    u8 *p;
+    u16 *ptr;
+    u32 w0;
+    u32 w1;
+    s32 b0;
+    s32 b1;
+    u32 *end;
+
+    D_801EC48C = 0;
+    func_8006CCFC();
+    p = arg0;
+    arg1 = (arg1 + 3) & ~3;
+    n = (arg1 - 0x6800) >> 2;
+    end = (u32 *)(p + 0x6800);
+    src = end + n;
+    dst = (u32 *)D_801DC488 + n;
+    while (n-- != 0) {
+        *--dst = *--src;
+    }
+
+    srcRec = p + 0x6800;
+    dstRec = D_801DC488;
+    n = 0x200;
+    do {
+        srcRec -= 0x34;
+        dstRec -= 0x40;
+        src = (u32 *)(srcRec + 0x34);
+        dst = (u32 *)(dstRec + 0x34);
+        j = 0xD;
+        do {
+            *--dst = *--src;
+        } while (--j != 0);
+    } while (--n != 0);
+
+    e = D_801D4488;
+    p = (u8 *)D_801D4488;
+    ptr = (u16 *)D_801DC488;
+    for (i = 0; i < 0x200; e++, i++) {
+        p += 0x28;
+        w0 = *(u32 *)p;
+        p += 4;
+        w1 = *(u32 *)p;
+        p += 4;
+        b0 = *p++;
+        b1 = *p++;
+        p += 0xE;
+        ((Obj80070FD4 *)e)->unk30 = w0;
+        ((Obj80070FD4 *)e)->unk34 = w1;
+        if (e->unk30_15) {
+            e->unk34_0 = (e->unk34_0 * e->unk34_0) >> 12;
+        }
+        e->unk3C = b0;
+        e->unk3D = b1;
+        if (e->unk6 != -1 && e->unk1E != -1) {
+            e->unk28 = ptr;
+            ptr += e->unk26 + e->unkE;
+            e->unk16 = ((u16)e->unk16 >> 10) & 3;
+            if (b0 == 0) {
+                e->unk38 = NULL;
+            } else {
+                e->unk38 = ptr;
+                ptr += b0;
+            }
+            if (e->unk30_9) {
+                func_8006CF18((Obj8006CF18 *)&e->unk18, i);
+            } else {
+                func_8006CF18((Obj8006CF18 *)e, i);
+            }
+            D_801EC48C = i + 1;
+            e->unk2C = NULL;
+        } else {
+            e->unk6 = -1;
+            e->unk2C = NULL;
+            e->unk28 = NULL;
+        }
+    }
+
+    D_801EC490 = (D_801EC48C + 0x1F) / 0x20;
+    D_801EC488[0] = (u8 *)(((u32)ptr + 3) & ~3);
+
+    e = D_801D4488;
+    i = 0x200;
+    do {
+        if (e->unk6 != -1) {
+            if (e->unk3D != 0xFF) {
+                D_801AB67C->unk60[e->unk3D](e);
+            }
+            if (e->unk30_9) {
+                e->unk0 = e->unk18;
+                e->unk2 = e->unk1A;
+                e->unk4 = e->unk1C;
+                e->unk8 = e->unk20;
+                e->unkA = e->unk22;
+                e->unkC = e->unk24;
+            }
+        }
+        e++;
+    } while (--i != 0);
+}
 
 Obj800712E0 *func_800712E0(s32 arg0) {
     u8 unused[0x90];
