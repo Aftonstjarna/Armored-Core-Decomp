@@ -4501,7 +4501,49 @@ void func_8005CCB4(s32 arg0, s32 arg1, Sub8004F1D4 *arg2, Sub8004DE88 *arg3, Sub
     func_8005C910(arg1, (Cv8005C910 *)arg5, ot);
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8005CE20);
+void func_8005CE20(s32 arg0, u16 arg1, Sv80060B08 *arg2, Sub8004F1D4 *arg3, s32 arg4, s32 arg5, s32 arg6) {
+    Sub8004DE88 pos;
+    Sub8004DE88 rot;
+    s32 unused[4];
+    Obj80052658 *p;
+    s32 ot;
+
+    ot = arg5;
+    pos.unk0 = arg2->unk0 - D_801ADCD0.unk72E0[0];
+    pos.unk2 = arg2->unk2 - D_801ADCD0.unk72E0[1];
+    pos.unk4 = arg2->unk4 - D_801ADCD0.unk72E0[2];
+    if (pos.unk2 <= 0) {
+        ot = arg6;
+    }
+    p = D_801ADCD0.unkC[arg1];
+    if ((s8)arg0 == 0) {
+        D_801ADCD0.unk8 = (u8 *)p + p->unk8;
+        ApplyMatrix(&D_801ADCD0.unk72CC, &pos, D_800AD348.t);
+        rot.unk0 = arg3->unk0;
+        rot.unk4 = arg3->unk4;
+        rot.unk2 = 0x800 - arg3->unk2;
+        RotMatrixYXZ(&rot, &D_800AD348);
+        if (pos.unk0 > 0x1000 || pos.unk2 > 0x1000 || pos.unk4 > 0x1000 ||
+            pos.unk0 < -0x1000 || pos.unk2 < -0x1000 || pos.unk4 < -0x1000) {
+            MulMatrix2(&D_801ADCD0.unk72FC, &D_800AD348);
+            D_801A4964 = 0;
+        } else {
+            MulMatrix2(&D_801ADCD0.unk72CC, &D_800AD348);
+            D_801A4964 = 2;
+            D_800AD348.t[0] <<= 2;
+            D_800AD348.t[1] <<= 2;
+            D_800AD348.t[2] <<= 2;
+        }
+    } else {
+        ApplyMatrix(&D_801ADCD0.unk72CC, &pos, D_800AD348.t);
+        D_800AD348.t[0] <<= D_801A4964;
+        D_800AD348.t[1] <<= D_801A4964;
+        D_800AD348.t[2] <<= D_801A4964;
+    }
+    if (arg4 != 0) {
+        func_80056DF4(arg4, p, ot);
+    }
+}
 
 INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8005D068);
 
@@ -7965,7 +8007,62 @@ void func_8006C898(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8006C904);
+void *func_8006C904(void *arg0) {
+    Sub8004DE88 pos;
+    s32 ret;
+    Elem80073290 *p1;
+    void *p2;
+    Elem8007229C *p3;
+    u32 *ret1;
+    u8 *tmp;
+
+    while (D_8008CA20 != 0) {
+        if (D_8008CA44 != (s32)D_8008CA14) {
+            p1 = (Elem80073290 *)D_8008CA14;
+            if (p1->unk0 != 0) {
+                pos.unk0 = p1->unk8.unk0;
+                pos.unk2 = p1->unk8.unk2 - (p1->unk6C >> 1);
+                pos.unk4 = p1->unk8.unk4;
+                ret = func_800126D8(&D_8008CA3C, D_8008CA30, D_8008CA38, &pos);
+                if (ret >= 0 && ret >= D_8008CA34) {
+                    *(s32 *)arg0 = ret;
+                    D_8008CA20--;
+                    ret1 = D_8008CA14;
+                    D_8008CA14 += 0x5C;
+                    return ret1;
+                }
+            }
+        }
+        D_8008CA14 += 0x5C;
+        D_8008CA20--;
+    }
+    while (D_8008CA24 != 0) {
+        tmp = D_8008CA18;
+        D_8008CA18 = tmp + 4;
+        p2 = *(void **)tmp;
+        ret = func_800126D8(&D_8008CA3C, D_8008CA30, D_8008CA38, p2);
+        if (ret >= 0 && ret >= D_8008CA34) {
+            *(s32 *)arg0 = ret;
+            D_8008CA24--;
+            return p2;
+        }
+        D_8008CA24--;
+    }
+    while (D_8008CA28 != 0) {
+        p3 = D_8008CA1C;
+        if (p3->unk6 != -1 && p3->unk30_17) {
+            ret = func_800126D8(&D_8008CA3C, D_8008CA30, D_8008CA38, &p3->unk10);
+            if (ret >= 0 && ret >= D_8008CA34) {
+                *(s32 *)arg0 = ret;
+                D_8008CA28--;
+                return D_8008CA1C++;
+            }
+        }
+        D_8008CA1C++;
+        D_8008CA28--;
+    }
+    return NULL;
+}
 
 void *func_8006CBD4(s32 arg0, Sub8004DE88 *arg1, s32 arg2, s32 arg3, void *arg4) {
     D_8008CA44 = arg0;

@@ -1088,7 +1088,8 @@ typedef struct Elem8007229C {
     u32 unk30_14 : 1;
     u32 unk30_15 : 1;
     u32 unk30_16 : 1;
-    u32 unk30_17 : 11;
+    u32 unk30_17 : 1;
+    u32 unk30_18 : 10;
     u32 unk30_28 : 4;
     u32 unk34_0 : 12;
     u32 unk34_12 : 12;
@@ -4271,5 +4272,7 @@ typedef struct Scr8005B8B4 {
 } Scr8005B8B4;
 
 s32 func_8005B8B4(Sub8004F1D4 *arg0, Sub8004F1D4 *arg1);
+void func_80056DF4(s32 arg0, Obj80052658 *arg1, s32 arg2);
+s32 func_800126D8(Sub8004DE88 *arg0, s32 arg1, s32 arg2, void *arg3);
 
 #endif /* FDAT204_H */
