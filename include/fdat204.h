@@ -339,7 +339,8 @@ typedef struct Obj80077EAC {
     u8 _pad50[0x30];
     Obj8008166C *unk80;
     Elem8007A240 unk84[8];
-    u8 _pad204[0xC];
+    s32 unk204;
+    u8 _pad208[0x8];
     u16 unk210;
     u8 _pad212[0x2];
     u16 unk214;
@@ -1104,9 +1105,13 @@ typedef struct Obj80088DA0 {
 } Obj80088DA0;
 
 typedef struct Elem80016D64 {
-    s16 unk0;
+    u16 unk0;
     s8 unk2;
-    u8 _pad3[7];
+    u8 unk3;
+    u8 unk4;
+    u8 unk5;
+    s16 unk6;
+    s16 unk8;
 } Elem80016D64;
 
 typedef struct Elem80051FF8 {
@@ -1228,7 +1233,10 @@ typedef struct Elem8004CF0C {
 
 typedef struct Sub8004CF0C {
     s16 unk0;
-    u8 _pad2[0x8];
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+    u16 unk8;
 } Sub8004CF0C;
 
 typedef struct Sub800707D0 {
@@ -3378,6 +3386,9 @@ void SsVabClose(s16 arg0);
 extern Sub8004CF0C D_80042086[];
 void SsUtKeyOffV(s16 arg0);
 s16 SsUtKeyOnV(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7);
+s16 SsUtSetVVol(s16 arg0, s16 arg1, s16 arg2);
+s16 SsUtChangePitch(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6);
+Elem80016D64 *func_8004D144(s32 arg0, s32 arg1, s32 arg2);
 extern s32 D_800894C0[];
 void func_80060050(Sub800507B8 *arg0, s32 *arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_80072598(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
@@ -3864,6 +3875,18 @@ typedef struct Line80050344 {
     s16 unkC;
     s16 unkE;
 } Line80050344;
+
+typedef struct Line800505E8 {
+    Tag8005C910 tag;
+    Col8005C910 unk4;
+    s16 unk8;
+    s16 unkA;
+    s16 unkC;
+    s16 unkE;
+    s16 unk10;
+    s16 unk12;
+    u32 unk14;
+} Line800505E8;
 
 typedef struct Obj80050490 {
     Obj8004F0B8 unk0;
