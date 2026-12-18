@@ -4624,17 +4624,22 @@ typedef struct Elem80087410 {
     u32 unkE : 8;
     u32 unkF_0 : 2;
     u32 unkF_2 : 6;
-    u8 _pad10[0xC];
+    s16 unk10;
+    s16 unk12;
+    u8 _pad14[0x8];
     Sub80084288 unk1C;
     u32 unk20;
     u32 unk24;
 } Elem80087410;
 
 typedef struct Obj80087410 {
-    u8 _pad0[0xE];
+    Obj8004F0B8 unk0;
+    s32 unk8;
+    u8 _padC[0x2];
     s16 unkE;
     s8 unk10;
-    u8 _pad11[0x3];
+    u8 _pad11[0x1];
+    s16 unk12;
     void (*unk14)(struct Obj80087410 *);
     Sub80082384 unk18;
     s16 unk1E;
