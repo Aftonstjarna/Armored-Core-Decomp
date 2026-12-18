@@ -158,7 +158,49 @@ void func_801C5848(Obj801C572C *arg0) {
     task->unk0 = func_801C5768;
 }
 
-INCLUDE_ASM("asm/USA/fdat046/nonmatchings/fdat046", func_801C5884);
+void func_801C5884(Obj801C5884 *arg0) {
+    Seg801C7DA8 sp10;
+    Obj801C52C0 *obj;
+    s32 i;
+
+    sp10.unk0.unk0 = arg0->unk0 + ((s8)arg0->unk22 << 8);
+    sp10.unk8.unk0 = arg0->unk0 + ((s8)arg0->unk25 << 8);
+    sp10.unk0.unk2 = arg0->unk2 + ((s8)arg0->unk23 << 8);
+    sp10.unk8.unk2 = arg0->unk2 + ((s8)arg0->unk26 << 8);
+    sp10.unk0.unk4 = arg0->unk4 + ((s8)arg0->unk24 << 8);
+    sp10.unk8.unk4 = arg0->unk4 + ((s8)arg0->unk27 << 8);
+
+    if (D_8019F52A != 0xFFFF) {
+        if (D_801A26B8[0].unk8.unk0 >= sp10.unk0.unk0 && D_801A26B8[0].unk8.unk0 <= sp10.unk8.unk0 &&
+            D_801A26B8[0].unk8.unk2 >= sp10.unk0.unk2 && D_801A26B8[0].unk8.unk2 <= sp10.unk8.unk2 &&
+            D_801A26B8[0].unk8.unk4 >= sp10.unk0.unk4 && D_801A26B8[0].unk8.unk4 <= sp10.unk8.unk4) {
+            D_80040FB0.unk0 |= 1 << arg0->unk28;
+        }
+        switch (arg0->unk28) {
+            case 1:
+                D_800411C6 = sp10;
+                break;
+            case 2:
+                D_800411D6 = sp10;
+                break;
+        }
+    }
+
+    if (arg0->unk28 == 1) {
+        obj = &D_801A26B8[1];
+        for (i = 15; i != 0; obj++, i--) {
+            if (obj->unk0 != 0 && (obj->unk36 & 0x100)) {
+                if (obj->unk8.unk0 < sp10.unk0.unk0 || obj->unk8.unk0 > sp10.unk8.unk0 ||
+                    obj->unk8.unk2 < sp10.unk0.unk2 || obj->unk8.unk2 > sp10.unk8.unk2 ||
+                    obj->unk8.unk4 < sp10.unk0.unk4 || obj->unk8.unk4 > sp10.unk8.unk4) {
+                    if (obj->unk54 != NULL) {
+                        obj->unk54(obj, 8, &sp10);
+                    }
+                }
+            }
+        }
+    }
+}
 
 void func_801C5BA0(Obj801C572C *arg0) {
     Sub801C572C *task;
@@ -291,7 +333,50 @@ INCLUDE_ASM("asm/USA/fdat046/nonmatchings/fdat046", func_801C6308);
 
 INCLUDE_ASM("asm/USA/fdat046/nonmatchings/fdat046", func_801C65F4);
 
-INCLUDE_ASM("asm/USA/fdat046/nonmatchings/fdat046", func_801C68F8);
+void func_801C68F8(Obj801C52C0 *arg0, Sub801C5634 *arg1, u8 *arg2) {
+    Seg801C7DA8 sp20;
+    Seg801C7DA8 sp30;
+    Sub801C5C04 sp40;
+    Sub801C5C04 sp48;
+    Sub801C5C04 sp50;
+    Bits801CBC70 sp58;
+    s32 range;
+    s32 count;
+    Obj801C52C0 *hit;
+
+    if (arg1->unk42 & 0x8000) {
+        Bits801CBC70 init = { 0x1C4A, 0x12C, 0x1F };
+
+        sp58 = init;
+        range = arg1->unk42 & 0xFFF;
+        func_80014728(arg0->unk10.unk2, &sp50);
+        sp40.unk0 = arg0->unk8.unk0 + ((sp50.unk0 * range) >> 12);
+        sp40.unk4 = arg0->unk8.unk4 + ((sp50.unk4 * range) >> 12);
+        sp40.unk2 = arg0->unk8.unk2;
+        hit = func_8006D5BC(arg0, &arg0->unk8, range, arg0->unk64.unk8);
+        count = 10;
+        if (hit != NULL && hit >= &D_801A26B8[0] && hit <= &D_801A26B8[15]) {
+            sp50.unk2 = (hit->unk8.unk2 - (hit->unk64.unk8 >> 1)) - (arg0->unk8.unk2 - (arg0->unk64.unk8 >> 1));
+            sp48.unk0 = hit->unk8.unk0 - (sp50.unk0 >> 1);
+            sp48.unk4 = hit->unk8.unk4 - (sp50.unk4 >> 1);
+            sp48.unk2 = hit->unk8.unk2 - (arg0->unk64.unk8 >> 1);
+            func_800835E8(arg0, hit, arg2, &sp50, &arg0->unk8);
+            func_800873F8(hit, &sp48, 0x14, 0x14, count, 1);
+            func_800869F0(0, &sp48, 0x1F4, 6, &sp58);
+        }
+    } else if (func_800745D0(arg0, &sp20, arg1->unk2C, arg1->unk2D, 2, 0, 1) != 0) {
+        sp30.unk0.unk0 = (arg0->unk10C.unk0.unk0 + sp20.unk0.unk0) >> 1;
+        sp30.unk0.unk2 = (arg0->unk10C.unk0.unk2 + sp20.unk0.unk2) >> 1;
+        sp30.unk0.unk4 = (arg0->unk10C.unk0.unk4 + sp20.unk0.unk4) >> 1;
+        sp30.unk8.unk0 = (arg0->unk10C.unk8.unk0 + sp20.unk8.unk0) >> 1;
+        sp30.unk8.unk2 = (arg0->unk10C.unk8.unk2 + sp20.unk8.unk2) >> 1;
+        sp30.unk8.unk4 = (arg0->unk10C.unk8.unk4 + sp20.unk8.unk4) >> 1;
+        func_8007A334(arg0, &sp30, arg2);
+        func_8007A334(arg0, &sp20, arg2);
+        arg0->unk10C.unk0 = sp20.unk0;
+        arg0->unk10C.unk8 = sp20.unk8;
+    }
+}
 
 void func_801C6BE8(Obj801C52C0 *arg0) {
     Sub801C5634 *sub;
