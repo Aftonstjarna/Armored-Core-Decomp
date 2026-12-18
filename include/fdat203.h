@@ -4268,6 +4268,14 @@ typedef struct Sub8005E1C8 {
 } Sub8005E1C8;
 
 void func_8005E1C8(Sub800507B8 *arg0, Sub8005E1C8 *arg1, s32 *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+extern Obj80013A88 D_801A4D74;
+extern Sub8004DE88 D_8008A1DC;
+extern Sub8005E1C8 D_8008A1E4;
+extern Sub8005E1C8 D_8008A1F0;
+extern s32 D_8008A1FC;
+extern u8 D_8008A200[8];
+extern Sub8004DE88 D_801A4BF4;
+extern Sub8004DE88 D_801A4BFC;
 
 typedef struct Obj800731C8 {
     s32 unk0;

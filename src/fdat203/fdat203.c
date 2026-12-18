@@ -5277,7 +5277,99 @@ void func_8005E1C8(Sub800507B8 *arg0, Sub8005E1C8 *arg1, s32 *arg2, s32 arg3, s3
     *ot = (*ot & 0xFF000000) | ((u32)p & 0xFFFFFF);
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8005E370);
+void func_8005E370(s32 arg0, u8 arg1, u8 *arg2) {
+    Vec8004CE38 vec;
+    u8 col0[4];
+    u8 col1[4];
+    u8 col2[4];
+    Sub800507B8 pos;
+    s32 y;
+    s32 tmp;
+    s32 yHorizon;
+    s32 y0;
+    s32 h;
+    Sub8005E1C8 *tex;
+    s32 ang;
+    u8 *p;
+
+    arg2 = func_8005E19C(arg2, col0);
+    arg2 = func_8005E19C(arg2, col1);
+    func_8005E19C(arg2, col2);
+    ApplyMatrix(&D_801A4D74, &D_8008A1DC, &vec.unk0);
+    arg0 >>= 9;
+    if (vec.unk8 < 0x400) {
+        if (vec.unk4 > 0) {
+            y = 0x100;
+        } else {
+            y = -0x100;
+        }
+    } else {
+        y = (vec.unk4 * 0x140) / vec.unk8;
+    }
+    tmp = y + 0x7A;
+    yHorizon = tmp + arg0;
+    y = yHorizon;
+    if (arg1 & 2) {
+        if (arg1 & 8) {
+            h = 0x40;
+            tex = &D_8008A1F0;
+            y = yHorizon - 0x3F;
+        } else {
+            h = 0x20;
+            tex = &D_8008A1E4;
+        }
+    }
+    y0 = y - 0x180;
+    if (y0 > 0 && (arg1 & 1)) {
+        if (y0 >= 0x200) {
+            y0 = 0x1FF;
+        }
+        func_8005DFF8(0, 0, 0x140, y0, (s32 *)col0, 0x1FFF, -1);
+    }
+    if (yHorizon > 0) {
+        if (yHorizon - h < 0xF0 && (arg1 & 2)) {
+            pos.unk2 = yHorizon - h;
+            ang = (ratan2(D_801A4BFC.unk0 - D_801A4BF4.unk0, D_801A4BFC.unk4 - D_801A4BF4.unk4) >> 1) & 0x1FF;
+            p = &D_8008A200[ang >> 7];
+            ang &= 0x7F;
+            pos.unk0 = 0;
+            tex->unk4 = ang;
+            tex->unk6 = 0x80 - ang;
+            tex->unk5 = *p++;
+            func_8005E1C8(&pos, tex, &D_8008A1FC, 0x1FFF, 0, tex->unk6, h);
+            pos.unk0 += tex->unk6;
+            tex->unk4 = 0;
+            tex->unk6 = 0x80;
+            tex->unk5 = *p++;
+            func_8005E1C8(&pos, tex, &D_8008A1FC, 0x1FFF, 0, tex->unk6, h);
+            pos.unk0 += 0x80;
+            if (ang < 0x40) {
+                tex->unk6 = ang + 0x40;
+                tex->unk5 = *p;
+                func_8005E1C8(&pos, tex, &D_8008A1FC, 0x1FFF, 0, tex->unk6, h);
+            } else {
+                tex->unk5 = *p++;
+                func_8005E1C8(&pos, tex, &D_8008A1FC, 0x1FFF, 0, tex->unk6, h);
+                pos.unk0 += 0x80;
+                tex->unk6 = ang - 0x40;
+                tex->unk5 = *p;
+                func_8005E1C8(&pos, tex, &D_8008A1FC, 0x1FFF, 0, tex->unk6, h);
+            }
+        }
+        if (y0 < 0xF0 && (arg1 & 1)) {
+            if (y0 < 0) {
+                y0 = 0;
+            }
+            func_8005DE24(0, y0, 0x140, y, (s32 *)col0, (s32 *)col0, (s32 *)col1, (s32 *)col1, 0x1FFF, -1);
+        }
+    }
+    if (yHorizon < 0xF0 && (arg1 & 4)) {
+        if (yHorizon < 0) {
+            yHorizon = 0;
+        }
+        func_8005DFF8(0, yHorizon, 0x140, 0xF0, (s32 *)col2, 0x1FFF, -1);
+    }
+}
 
 void func_8005E758(Node8005E758 *arg0) {
     Spad8005E758 *sp;
