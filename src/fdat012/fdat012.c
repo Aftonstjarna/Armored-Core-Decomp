@@ -269,7 +269,53 @@ s32 func_801C5C40(Obj801C4C94 *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("asm/USA/fdat012/nonmatchings/fdat012", func_801C5D48);
+void func_801C5D48(View801C6454 *arg0) {
+    Sub801C4C94 vec;
+    s32 t;
+    s32 diff;
+    Sub801C4E00 *info;
+
+    func_80078598(arg0);
+    arg0->unk148 = 0xF0;
+    arg0->unk15C = 0;
+    t = (rsin(arg0->unkFC) + 0x1000) >> 1;
+    arg0->unkFC += 0x40;
+    LoadAverageCol(D_801C7C5C, D_801C7C60, t, 0x1000 - t, arg0->unk14E);
+    diff = arg0->unk2C - arg0->unk8.unk2;
+    if (diff >= 0 && diff <= 0x1000) {
+        vec.unk0 = arg0->unk8.unk0;
+        vec.unk4 = arg0->unk8.unk4;
+        vec.unk2 = arg0->unk2C;
+        func_80056B54(arg0, &vec, 0, arg0->unk10.unk6, 0xFFFF, arg0->unk14E, (diff >> 2) + 0x400);
+    }
+    if (arg0->unk40 != 0xFF) {
+        if (func_800754D0((Obj801C4C94 *)arg0, D_801C7C64) != 0) {
+            func_80078E1C((Obj801C4C94 *)arg0);
+        }
+    } else if (arg0->unk42 == 1) {
+        if (func_801C5C40((Obj801C4C94 *)arg0) != 0) {
+            if (arg0->unk3C.unk0_b[1] == 0xC0 && arg0->unk3C.unk0_b[2] == 0) {
+                if (func_80073714((Obj801C4C94 *)arg0, 0x7FFFFFFF) < 0x5DC && rand() < 0xCCD) {
+                    arg0->unk3C.unk0_b[2] = 5;
+                }
+            } else if (arg0->unk3C.unk0_b[3] == 0) {
+                info = arg0->unk0;
+                func_80077B78((Obj801C4C94 *)arg0, 0x17, info->unk1C, info->unk20, D_801C7C88, 1, 0, 1);
+                arg0->unk3C.unk0_b[3] = 1;
+                arg0->unk148 = 0xFF;
+                arg0->unk14A = 0xB4;
+                arg0->unk14B = 0xA0;
+                arg0->unk14C = 0x8C;
+                arg0->unk15C = 0x20;
+                arg0->unk3C.unk0_b[2]--;
+            } else {
+                arg0->unk3C.unk0_b[3]--;
+            }
+        }
+    } else {
+        arg0->unk7C = -1;
+    }
+}
 
 void func_801C5F54(View801C6454 *arg0, s32 arg1) {
     Sub801C4C94 vec;
@@ -510,7 +556,58 @@ void func_801C6BEC(Obj801C4C94 *arg0) {
     func_8004E98C(&arg0->unk64, 0, 0, 0);
 }
 
-INCLUDE_ASM("asm/USA/fdat012/nonmatchings/fdat012", func_801C6C1C);
+s32 func_801C6C1C(Obj801C6C1C *arg0, s32 arg1, s32 arg2, ...) {
+    Sub801C4C94 pos;
+    Sub801C6C1CInfo info;
+    Sub801C6C1C *data;
+    s32 hp;
+
+    if (arg1 == 0x8000) {
+        data = arg0->unk38;
+        hp = data->unk0;
+        if (hp == 0xFFFF) {
+            return 0;
+        }
+        hp -= ((Sub801C6C1CArg **)&arg2)[1]->unk2;
+        if (hp <= 0) {
+            pos.unk0 = (arg0->unk18.unk0 + arg0->unk20.unk0) >> 1;
+            pos.unk2 = (arg0->unk18.unk2 + arg0->unk20.unk2) >> 1;
+            pos.unk4 = (arg0->unk18.unk4 + arg0->unk20.unk4) >> 1;
+            data->unk0 = 0xFFFF;
+            if (data->unk4 != 0) {
+                func_8004CE44(data->unk4, &arg0->unk10, data->unk5, 0);
+            }
+            if (data->unk3 != 0) {
+                D_801C7DC4.unk1 = D_801C7DC8.unk1 = data->unk3 * 100;
+                func_800869F0(0, &pos, D_801C7DC4.unk1, data->unk3 * 2 - 1, &D_801C7DC4);
+            }
+            if (data->unk2 != 0) {
+                func_800873F8((Obj801C7120 *)arg0, &arg0->unk10, 0x1E, 0x14, data->unk2, 0);
+            }
+            if (data->unkC != 0 && data->unkC != 0x63) {
+                info.unk0 = 0x17;
+                info.unk2 = data->unkE;
+                info.unk4 = data->unkD;
+                func_80087798(0, &pos, &info, data->unkC, 1);
+            }
+            if (func_8006D45C(arg0) != 0) {
+                if (data->unkC != 0x63) {
+                    func_8006D39C(arg0);
+                } else {
+                    arg0->unk2C = NULL;
+                }
+                func_8008A0B0(data->unk6, data->unk7, data->unk8, data->unkA, data->unkB);
+            } else if (data->unkC != 0x63) {
+                func_8006D39C(arg0);
+            } else {
+                arg0->unk2C = NULL;
+            }
+        } else {
+            data->unk0 = hp;
+        }
+    }
+    return 0;
+}
 
 void func_801C6E74(Obj801C5B1C *arg0) {
     arg0->unk2C = func_80072120(0);
