@@ -2231,6 +2231,7 @@ typedef struct Sub8005DAB0 {
     u8 _padE[0xA];
     s16 unk18;
     u8 unk1A;
+    u8 unk1B;
 } Sub8005DAB0;
 
 /* @externs */
@@ -3279,7 +3280,8 @@ void func_8009A7C4();
 void func_800ADD70(Obj8005D9E8 *arg0);
 extern u8 D_800BDD88[];
 extern u8 D_800BDD94[];
-void func_800ADE38();
+void func_800ADE38(Obj8005D9E8 *arg0);
+void func_800AE128(Obj8005DCDC *arg0);
 s32 CdSearchFile(Obj80051138 *arg0, s32 arg1);
 void func_800511A4(u8 *arg0, u32 *arg1, s32 arg2);
 Obj8008E70C *func_8008E70C(void);

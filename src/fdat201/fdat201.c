@@ -18362,7 +18362,58 @@ void func_800ADD70(Obj8005D9E8 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800ADE38);
+void func_800ADE38(Obj8005D9E8 *arg0) {
+    Sub8005DAB0 *work;
+    s32 bit1;
+    s32 bit2;
+
+    work = (Sub8005DAB0 *)&arg0->unk7C;
+    if (work->unk1B != 0) {
+        if ((D_801A2550.unk18 & 0x2000) && !(D_801A2550.unk1C & 0x2000) && work->unkC == 0) {
+            SsUtKeyOn(D_801A2318, 0, 1, 0x3C, 0, 0x7F, 0x7F);
+            work->unkC = 1;
+        } else if ((D_801A2550.unk18 & 0x8000) && !(D_801A2550.unk1C & 0x8000) && work->unkC == 1) {
+            SsUtKeyOn(D_801A2318, 0, 1, 0x3C, 0, 0x7F, 0x7F);
+            work->unkC = 0;
+        }
+    } else {
+        if ((D_801A2550.unk18 & 0x20000000) && !(D_801A2550.unk1C & 0x20000000) && work->unkC == 0) {
+            SsUtKeyOn(D_801A2318, 0, 1, 0x3C, 0, 0x7F, 0x7F);
+            work->unkC = 1;
+        } else if ((D_801A2550.unk18 & 0x80000000) && !(D_801A2550.unk1C & 0x80000000) && work->unkC == 1) {
+            SsUtKeyOn(D_801A2318, 0, 1, 0x3C, 0, 0x7F, 0x7F);
+            work->unkC = 0;
+        }
+    }
+    work->unk0->unk48 = work->unkC * 0x45 + 4;
+    if (work->unk1B != 0) {
+        bit1 = 0x40;
+        bit2 = 0x20;
+    } else {
+        bit1 = 0x400000;
+        bit2 = 0x200000;
+    }
+    if (D_801A2550.unk18 & (bit1 | bit2)) {
+        D_801A2550.unk0 |= D_801A2550.unk18;
+        if (D_801A2550.unk18 & bit2) {
+            SsUtKeyOn(D_801A2318, 0, 0, 0x3C, 0, 0x7F, 0x7F);
+            work->unk1A = 1;
+        } else if (work->unkC == 0) {
+            work->unk1A = 0;
+            SsUtKeyOn(D_801A2318, 0, 2, 0x3C, 0, 0x7F, 0x7F);
+        } else {
+            work->unk1A = 1;
+            SsUtKeyOn(D_801A2318, 0, 0, 0x3C, 0, 0x7F, 0x7F);
+        }
+        func_800506EC(work->unk18);
+        func_8005015C((s16)(work->unk18 - 1))->unk1 = 1;
+        work->unk0->unk1 = 1;
+        work->unk4->unk1 = 1;
+        work->unk8->unk1 = 1;
+        func_8005C2D0(0x58, 0x60, 0x90, 0x30, (s16)(work->unk18 - 1));
+        arg0->unk74 = func_800AE128;
+    }
+}
 
 void func_800AE128(Obj8005DCDC *arg0) {
     if (func_80050078(func_8005C2D0) == &D_801BC4F8) {
