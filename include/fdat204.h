@@ -4586,9 +4586,13 @@ typedef struct Elem80086E68 {
 } Elem80086E68;
 
 typedef struct Obj80086E68 {
-    u8 _pad0[0x10];
+    Obj8004F0B8 unk0;
+    s32 unk8;
+    u8 _padC[0x2];
+    s16 unkE;
     s8 unk10;
-    u8 _pad11[0x3];
+    u8 _pad11[0x1];
+    s16 unk12;
     void (*unk14)(struct Obj80086E68 *);
     Sub80082384 unk18;
     Obj8004F0B8 unk1E;
