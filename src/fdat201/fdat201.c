@@ -5110,7 +5110,58 @@ void func_8006DCEC(Obj8006DCEC *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8006DD54);
+void func_8006DD54(Obj80068A20 *arg0) {
+    Sub8006DCEC *cursor;
+    Obj8006FC84 *grid;
+    Sub80068A20 *sub;
+    u16 x;
+    s16 flag;
+
+    flag = 0;
+    cursor = arg0->unk98;
+    x = cursor->unk7E;
+    grid = arg0->unk9C;
+    sub = &arg0->unk7C;
+    if ((u32)(x - 0xAC) < 0x80 && (u32)(cursor->unk80 - 0x24) < 0x80) {
+        if ((D_801A2550.unk18 & 0x40) && !(D_801A2550.unk1C & 0x40)) {
+            if (arg0->unk7C.unk12 == 0) {
+                arg0->unk92 = grid->unk7C + ((s16)x - 0xAC) / arg0->unk7C.unk8;
+                arg0->unk94 = grid->unk7E + ((s16)cursor->unk80 - 0x24) / arg0->unk7C.unk8;
+                arg0->unk7C.unk12++;
+            } else {
+                func_8006F55C();
+                flag = 1;
+            }
+        }
+        if ((D_801A2550.unk18 & 0x20) && !(D_801A2550.unk1C & 0x20) && sub->unk12 != 0) {
+            sub->unk12 = 0;
+            D_801A2550.unk18 &= ~0x20;
+        }
+    }
+    if (D_801A2550.unk18 & 0x20) {
+        sub->unk12 = 0;
+        flag = 0;
+    }
+    if (sub->unk12 != 0) {
+        switch (sub->unk10) {
+            case 1:
+                func_8006E924(arg0, flag);
+                break;
+            case 4:
+                func_8006E490(arg0, flag);
+                break;
+            case 2:
+                func_8006EC38(arg0, flag);
+                break;
+            case 3:
+                func_8006EF54(arg0, flag);
+                break;
+        }
+    }
+    if (flag != 0) {
+        sub->unk12 = 0;
+    }
+}
 
 void func_8006DF7C(Obj80068A20 *arg0) {
     Sub8006DCEC *cursor;
@@ -5164,7 +5215,54 @@ INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8006E924);
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8006EC38);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8006EF54);
+void func_8006EF54(Obj80068A20 *arg0, s16 arg1) {
+    Sub8006DCEC *cursor;
+    Obj8006FC84 *grid;
+    Sub80068A20 *sub;
+    s16 dx;
+    s16 dy;
+    s16 x0;
+    s16 y0;
+    s16 x1;
+    s16 y1;
+    s16 i;
+
+    cursor = arg0->unk98;
+    dx = ((s16)cursor->unk7E - 0xAC) / arg0->unk7C.unk8;
+    dy = ((s16)cursor->unk80 - 0x24) / arg0->unk7C.unk8;
+    sub = &arg0->unk7C;
+    y0 = arg0->unk94;
+    grid = arg0->unk9C;
+    x0 = arg0->unk92;
+    x1 = grid->unk7C + dx;
+    y1 = grid->unk7E + dy;
+    if (x0 < x1) {
+        i = x1;
+        x1 = x0;
+        x0 = i;
+    }
+    if (y1 > y0) {
+        i = y1;
+        y1 = y0;
+        y0 = i;
+    }
+    if (arg1 != 0) {
+        for (; y1 <= y0; y1++) {
+            for (i = x1; i <= x0; i++) {
+                func_8006C408(sub, i, y1);
+            }
+        }
+    } else {
+        for (i = x1; i <= x0; i++) {
+            func_8007053C(sub, i, y1, 3, (s32 *)&D_800B7E58, 1);
+            func_8007053C(sub, i, y0, 3, (s32 *)&D_800B7E58, 1);
+        }
+        for (i = y1 + 1; i <= y0 - 1; i++) {
+            func_8007053C(sub, x1, i, 3, (s32 *)&D_800B7E58, 1);
+            func_8007053C(sub, x0, i, 3, (s32 *)&D_800B7E58, 1);
+        }
+    }
+}
 
 void func_8006F220(Obj80068A20 *arg0) {
     s16 x;
