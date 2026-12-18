@@ -348,7 +348,60 @@ void func_801C596C(Obj801C596C *arg0) {
     func_800131D0(&task->unk1A, task->unk12, arg0->unk38->unk2);
 }
 
-INCLUDE_ASM("asm/USA/fdat006/nonmatchings/fdat006", func_801C5A78);
+s32 func_801C5A78(Obj801C5A78 *arg0, s32 arg1, Sub801C5A78Hit *arg2, ...) {
+    Sub801C4C94 vec;
+    Sub801C5A78Sp20 info;
+    Sub801C5A78 *sub;
+    s32 hp;
+
+    if (arg1 == 0x8000) {
+        sub = arg0->unk38;
+        hp = sub->unk0;
+        if (hp == 0xFFFF) {
+            return 0;
+        }
+        hp -= (&arg2)[1]->unk2;
+        if (hp <= 0) {
+            vec.unk0 = (arg0->unk18.unk0 + arg0->unk20.unk0) >> 1;
+            vec.unk2 = (arg0->unk18.unk2 + arg0->unk20.unk2) >> 1;
+            vec.unk4 = (arg0->unk18.unk4 + arg0->unk20.unk4) >> 1;
+            sub->unk0 = 0xFFFF;
+            if (sub->unk4 != 0) {
+                func_8004CE44(sub->unk4, &arg0->unk10, sub->unk5, 0);
+            }
+            if (sub->unk3 != 0) {
+                D_801C61FC.unk17 = D_801C6200.unk17 = sub->unk3 * 100;
+                func_800869F0(0, &vec, D_801C61FC.unk17, sub->unk3 * 2 - 1, &D_801C61FC);
+            }
+            if (sub->unk2 != 0) {
+                func_800873F8(arg0, &arg0->unk10, 0x1E, 0x14, sub->unk2, 0);
+            }
+            if (sub->unkC != 0 && sub->unkC != 0x63) {
+                info.unk0 = 0x17;
+                info.unk2 = sub->unkE;
+                info.unk4 = sub->unkD;
+                func_80087798(0, &vec, &info, sub->unkC, 1);
+            }
+            if (func_8006D45C(arg0) != 0) {
+                if (sub->unkC != 0x63) {
+                    func_8006D39C(arg0);
+                } else {
+                    arg0->unk2C = NULL;
+                }
+                func_8008A0B0(sub->unk6, sub->unk7, sub->unk8, sub->unkA, sub->unkB);
+            } else {
+                if (sub->unkC != 0x63) {
+                    func_8006D39C(arg0);
+                } else {
+                    arg0->unk2C = NULL;
+                }
+            }
+        } else {
+            sub->unk0 = hp;
+        }
+    }
+    return 0;
+}
 
 void func_801C5CD0(Obj801C5CD0 *arg0) {
     Sub801C5CD0 *task;
