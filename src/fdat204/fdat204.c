@@ -4833,7 +4833,70 @@ void func_8005CE20(s32 arg0, u16 arg1, Sv80060B08 *arg2, Sub8004F1D4 *arg3, s32 
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8005D068);
+void func_8005D068(u16 arg0, Sub8004DE88 *arg1, Sub8004F1D4 *arg2, s32 arg3, u16 *arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10) {
+    Sub8004DE88 pos;
+    Sub8004DE88 rot;
+    s32 unused[4];
+    Mat8005BAA8 mat;
+    Obj80052658 *p;
+    Light8005BAA8 *l;
+    s32 ot;
+    s32 ret;
+    u32 fog;
+    s32 count;
+
+    ot = arg7;
+    pos.unk0 = arg1->unk0 - D_801ADCD0.unk72E0[0];
+    pos.unk2 = arg1->unk2 - D_801ADCD0.unk72E0[1];
+    pos.unk4 = arg1->unk4 - D_801ADCD0.unk72E0[2];
+    if (pos.unk2 <= 0) {
+        ot = arg8;
+    }
+    l = &D_801ADCD0.unk658C[D_801D4488[arg6].unk30_0];
+    p = D_801ADCD0.unkC[arg0];
+    D_801ADCD0.unk8 = (u8 *)p + p->unk8;
+    SetColorMatrix(l->unk50);
+    SetBackColor(l->unk62, l->unk63, l->unk64);
+    ApplyMatrix(&D_801ADCD0.unk72CC, &pos, D_800AD348.t);
+    if (*arg4 != 0) {
+        func_8005C294(arg4);
+    }
+    rot.unk0 = arg2->unk0;
+    rot.unk4 = arg2->unk4;
+    rot.unk2 = 0x800 - arg2->unk2;
+    RotMatrixYXZ(&rot, &D_800AD348);
+    MulMatrix0(&l->unk0[0], &D_800AD348, &mat);
+    SetLightMatrix((Rot8005BAA8 *)&mat);
+    if (pos.unk0 > 0x1000 || pos.unk2 > 0x1000 || pos.unk4 > 0x1000 ||
+        pos.unk0 < -0x1000 || pos.unk2 < -0x1000 || pos.unk4 < -0x1000) {
+        fog = l->unk66;
+        if (fog != 0) {
+            SetFogNearFar((fog * 2) >> 4, (fog * 2) >> 2, 0x50);
+        }
+        D_801ADCD0.unk728C = l->unk66;
+        MulMatrix2(&D_801ADCD0.unk72FC, &D_800AD348);
+        D_801A4964 = 0;
+    } else {
+        fog = l->unk66;
+        if (fog != 0) {
+            SetFogNearFar((fog * 2) >> 2, fog * 2, 0x50);
+        }
+        D_801ADCD0.unk728C = l->unk66;
+        MulMatrix2(&D_801ADCD0.unk72CC, &D_800AD348);
+        D_801A4964 = 2;
+        D_800AD348.t[0] <<= 2;
+        D_800AD348.t[1] <<= 2;
+        D_800AD348.t[2] <<= 2;
+    }
+    ret = func_80066D90(arg1, arg9, arg10);
+    count = *(s32 *)D_801ADCD0.unk8;
+    count <<= 1;
+    if (ret == 0) {
+        func_80057CA8((Obj80064CC8 *)arg3, (Mdl80064CC8 *)p, ot, *arg4, arg5, count);
+    } else {
+        func_80064CC8((Obj80064CC8 *)arg3, (Mdl80064CC8 *)p, ot, ret, *arg4, arg5, count);
+    }
+}
 
 void func_8005D3A8(u16 arg0, Sub8004F1D4 *arg1, Light8005BAA8 *arg2) {
     Mat8005BAA8 mat;
@@ -10428,7 +10491,88 @@ void func_80074700(Obj80073138 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_80074784);
+void func_80074784(Obj80073138 *arg0, Obj8004F0B8 *arg1) {
+    Obj8004F0B8 vec;
+    Obj80073138 *target;
+    s32 dy;
+
+    if (arg0->unkDC < 4) {
+        target = arg0->unkE0;
+        if (target == NULL || target->unk0 == 0) {
+            *arg1 = D_80039C78;
+            return;
+        }
+        vec.unk0 = target->unk8.unk0 + arg0->unkE4.unk0 - arg0->unk8.unk0;
+        vec.unk2 = target->unk8.unk2 + arg0->unkE4.unk2 - arg0->unk8.unk2;
+        vec.unk4 = target->unk8.unk4 + arg0->unkE4.unk4 - arg0->unk8.unk4;
+        switch (arg0->unkDC) {
+            case 0:
+                *arg1 = vec;
+                return;
+            case 1:
+                arg1->unk0 = -vec.unk0;
+                arg1->unk2 = -vec.unk2;
+                arg1->unk4 = -vec.unk4;
+                return;
+            case 2:
+                func_8001380C((Sub8004DE88 *)&vec, (Sub8004DE88 *)arg1, 1);
+                return;
+            case 3:
+                func_8001380C((Sub8004DE88 *)&vec, (Sub8004DE88 *)arg1, 3);
+                return;
+        }
+    } else if (arg0->unkDC < 6) {
+        switch (arg0->unkDC) {
+            case 4:
+                target = arg0->unkE0;
+                if (target == NULL || target->unk0 == 0) {
+                    *arg1 = D_80039C78;
+                    return;
+                }
+                arg1->unk0 = target->unk8.unk0 + arg0->unkE4.unk0 - arg0->unk8.unk0;
+                arg1->unk4 = target->unk8.unk4 + arg0->unkE4.unk4 - arg0->unk8.unk4;
+                dy = arg0->unkE4.unk2 - arg0->unk8.unk2;
+                if (dy > 0x7FFF) {
+                    arg1->unk2 = 0x7FFF;
+                } else if (dy < -0x8000) {
+                    arg1->unk2 = -0x8000;
+                } else {
+                    arg1->unk2 = dy;
+                }
+                return;
+            case 5:
+                target = arg0->unkE0;
+                if (target == NULL || target->unk0 == 0) {
+                    *arg1 = D_80039C78;
+                    return;
+                }
+                arg1->unk0 = arg0->unk8.unk0 - (target->unk8.unk0 + arg0->unkE4.unk0);
+                arg1->unk4 = arg0->unk8.unk4 - (target->unk8.unk4 + arg0->unkE4.unk4);
+                dy = arg0->unkE4.unk2 - arg0->unk8.unk2;
+                if (dy > 0x7FFF) {
+                    arg1->unk2 = 0x7FFF;
+                } else if (dy < -0x8000) {
+                    arg1->unk2 = -0x8000;
+                } else {
+                    arg1->unk2 = dy;
+                }
+                return;
+        }
+    } else if (arg0->unkDC == 6) {
+        arg1->unk0 = arg0->unkE4.unk0 - arg0->unk8.unk0;
+        arg1->unk4 = arg0->unkE4.unk4 - arg0->unk8.unk4;
+        dy = arg0->unkE4.unk2 - arg0->unk8.unk2;
+        if (dy > 0x7FFF) {
+            arg1->unk2 = 0x7FFF;
+        } else if (dy < -0x8000) {
+            arg1->unk2 = -0x8000;
+        } else {
+            arg1->unk2 = dy;
+        }
+        return;
+    }
+    *arg1 = D_80039C78;
+}
 
 s32 func_80074A78(Obj80073138 *arg0) {
     s32 ret;
