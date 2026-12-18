@@ -2754,7 +2754,12 @@ typedef struct Res8004BF3C {
 } Res8004BF3C;
 
 typedef struct Elem800602C8 {
-    u8 _pad0[0x8];
+    u16 unk0;
+    u16 unk2;
+    u8 unk4;
+    u8 unk5;
+    u8 unk6;
+    u8 unk7;
     Pair800602C8 unk8;
 } Elem800602C8;
 
@@ -4190,5 +4195,22 @@ void func_8005AF60(Spad80063960 *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_8005AF84(u8 *arg0, void *arg1, s32 arg2);
 void func_8005AFA8(void *arg0, s32 arg1);
 void func_8001380C(Sub8004DE88 *arg0, Sub8004DE88 *arg1, s32 arg2);
+
+extern s8 D_800894E0[];
+extern u8 D_8004ADB0[];
+s32 func_800125D0(u8 *arg0, s32 arg1);
+s32 func_8005145C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 *arg5);
+
+typedef struct Obj80051D14 {
+    s32 unk0;
+    s32 unk4;
+    u8 _pad8[0x4];
+    s16 unkC;
+    s16 unkE;
+    s16 unk10[3];
+    u16 unk16;
+    u8 _pad18[0xE];
+    s16 unk26;
+} Obj80051D14;
 
 #endif /* FDAT204_H */
