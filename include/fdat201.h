@@ -1535,6 +1535,7 @@ typedef struct Obj801A2550 {
     s32 unk14;
     s32 unk18;
     s32 unk1C;
+    u8 unk20;
 } Obj801A2550;
 
 typedef struct Elem800505F0 {
@@ -4527,5 +4528,7 @@ typedef struct Obj800AB584 {
 } Obj800AB584;
 
 void func_800AB8D8(void);
+void func_800AE184(void);
+extern Blk8005B2CC D_800419B8[];
 
 #endif /* FDAT201_H */
