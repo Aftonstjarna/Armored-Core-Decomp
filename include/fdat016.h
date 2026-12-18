@@ -6,7 +6,7 @@
 /* @types */
 typedef struct Half801C69BC {
     s16 unk0;
-    u16 unk2;
+    s16 unk2;
 } Half801C69BC;
 
 typedef union Un801C6A60 {
@@ -86,7 +86,7 @@ typedef struct Obj801C6A60 {
     u8 _padD4[0x28];
     u16 unkFC;
     u8 unkFE;
-    u8 _padFF[0x1];
+    u8 unkFF;
     u16 unk100;
     u8 _pad102[0x6];
     Un801C6A60 unk108;
@@ -181,7 +181,7 @@ typedef struct Obj801C52C0 {
 typedef struct Task801C6D58 {
     void (*unk0)();
     void (*unk4)();
-    u8 _pad8[0x8];
+    Sub801C52D0 unk8;
     s32 unk10;
 } Task801C6D58;
 
@@ -423,9 +423,13 @@ typedef struct Elem801CA2EC {
     s16 unk2;
     s16 unk4;
     s16 unk6;
-    u8 _pad8[0x6];
+    u8 _pad8[0x2];
+    s16 unkA;
+    u8 _padC[0x2];
     s16 unkE;
-    u8 _pad10[0x18];
+    u8 _pad10[0xC];
+    u16 unk1C;
+    u8 _pad1E[0xA];
     Un801C9BB8 unk28;
     u8 unk2A;
     u8 _pad2B[0x9];
@@ -548,7 +552,11 @@ typedef struct Part801C7DA8 {
 
 typedef struct Elem801C5F00 {
     s32 unk0;
-    u8 _pad4[0x3C];
+    u8 _pad4[0xC];
+    Sub801C52D0 unk10;
+    u8 _pad18[0x14];
+    Task801C6D58 *unk2C;
+    u8 _pad30[0x10];
 } Elem801C5F00;
 
 typedef struct Sub8006D4BC {
@@ -834,5 +842,8 @@ extern Bit801CE2DC D_801CE2DC;
 extern Bit801CE2DC D_801CE2E0;
 void func_800869F0(s32 arg0, Sub801C52D0 *arg1, s32 arg2, s32 arg3, Bit801CE2DC *arg4);
 void func_80087798(s32 arg0, Sub801C52D0 *arg1, Sub801C7390_20 *arg2, s32 arg3, s32 arg4);
+extern Bit801CE2DC D_801CDC6C;
+extern u8 D_801CDC70[];
+void func_80072548(Elem801C5F00 *arg0);
 
 #endif /* FDAT016_H */
