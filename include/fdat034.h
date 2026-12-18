@@ -208,7 +208,8 @@ typedef struct Obj801C52C0_fdat000 {
     s16 unk2E;
     u8 _pad30[0x6];
     u16 unk36;
-    u8 _pad38[0x4];
+    u16 unk38;
+    u8 _pad3A[0x2];
     u8 unk3C;
     u8 unk3D;
     u8 unk3E;
@@ -633,7 +634,9 @@ typedef struct Sub801C9ED0 {
     u8 unk10;
     u8 unk11;
     s16 unk12;
-    u8 _pad14[0xC];
+    u8 _pad14[0x8];
+    s16 unk1C;
+    u8 _pad1E[0x2];
     u8 unk20;
     u8 _pad21;
     u8 unk22;
@@ -689,6 +692,14 @@ typedef struct Tbl8008E530 {
     Color801C9ED0 unk18;
 } Tbl8008E530;
 
+typedef struct Tbl8008E610 {
+    u8 unk0;
+    u8 unk1;
+    u8 _pad2[0x2];
+    u16 unk4;
+    u16 unk6;
+} Tbl8008E610;
+
 /* @externs */
 extern Elem801C52C0 D_801CC4EC;
 void func_801CC4A0(Obj801C52C0 *arg0);
@@ -730,7 +741,7 @@ void func_801CB170(Obj801C95A8 *arg0, s32 arg1);
 u16 func_80073904(void);
 s32 rand(void);
 s32 func_800754D0(Obj801C52C0 *arg0, u8 *arg1);
-void func_80077B78(Obj801C52C0 *arg0, s32 arg1, u16 arg2, u8 arg3, u8 *arg4, s32 arg5, s32 arg6, s32 arg7);
+void func_80077B78(Obj801C52C0 *arg0, s32 arg1, u16 arg2, u8 arg3, u8 *arg4, s32 arg5, s32 arg6, s32 arg7, ...);
 void func_80078598(void);
 void func_80078E1C(Obj801C52C0 *arg0);
 s32 func_801C5738(Obj801C52C0 *arg0);
@@ -861,5 +872,6 @@ extern Tbl8008E530 D_8008E530[];
 extern Tbl8008FB58 D_8008FB58[];
 extern Tbl8008FC48 D_8008FC48[];
 extern Tbl8008FEE8 D_8008FEE8[];
+extern Tbl8008E610 D_8008E610[];
 
 #endif /* FDAT034_H */
