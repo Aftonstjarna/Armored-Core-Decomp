@@ -1030,7 +1030,10 @@ typedef struct Obj800ACCC0 {
 typedef struct Obj800B26C8 {
     u8 _pad0[0x74];
     void (*unk74)();
-    u8 _pad78[0x1C];
+    u8 _pad78[0x10];
+    Obj8004DEB0 *unk88;
+    Obj8004DEB0 *unk8C;
+    u8 _pad90[0x4];
     Obj80056FC4 *unk94;
     u8 unk98;
     u8 unk99;
@@ -3283,7 +3286,7 @@ extern u8 D_8004C4F0[];
 extern u8 D_8004D9A8[];
 extern u8 D_8004D9B8[];
 extern u8 D_8004D9C8[];
-void func_800B1C18();
+void func_800B1C18(Obj8004DEB0 *arg0);
 extern u32 D_800485A0[];
 extern u32 D_800485A8[];
 extern u32 D_800485B0[];
@@ -4375,5 +4378,15 @@ typedef struct Sub800A310C {
     u8 _pad20[0x3];
     u8 unk23;
 } Sub800A310C;
+
+typedef struct Obj8017F684 {
+    Obj80056EF4 *unk0[6];
+    Obj8004DEB0 *unk18[6];
+    Obj8004DEB0 *unk30[6];
+} Obj8017F684;
+
+extern u8 D_8017F538[][3];
+extern u8 D_8017F54C[][7];
+extern Obj8017F684 D_8017F684;
 
 #endif /* FDAT201_H */
