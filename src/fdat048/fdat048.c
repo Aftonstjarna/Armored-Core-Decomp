@@ -251,7 +251,47 @@ void func_801C5B54(Obj801C5B54 *arg0) {
     task->unk0 = func_801C5A74;
 }
 
-INCLUDE_ASM("asm/USA/fdat048/nonmatchings/fdat048", func_801C5B90);
+void func_801C5B90(Obj801C5B90 *arg0) {
+    Seg801C7DA8 sp10;
+    Obj801A26B8 *obj;
+    s32 i;
+
+    sp10.unk0.unk0 = arg0->unk0.unk0 + ((s8)arg0->unk22 << 8);
+    sp10.unk8.unk0 = arg0->unk0.unk0 + ((s8)arg0->unk25 << 8);
+    sp10.unk0.unk2 = arg0->unk0.unk2 + ((s8)arg0->unk23 << 8);
+    sp10.unk8.unk2 = arg0->unk0.unk2 + ((s8)arg0->unk26 << 8);
+    sp10.unk0.unk4 = arg0->unk0.unk4 + ((s8)arg0->unk24 << 8);
+    sp10.unk8.unk4 = arg0->unk0.unk4 + ((s8)arg0->unk27 << 8);
+    if (D_8019F52A != 0xFFFF) {
+        if (D_801A26C0.unk0 >= sp10.unk0.unk0 && D_801A26C0.unk0 <= sp10.unk8.unk0 &&
+            D_801A26C0.unk2 >= sp10.unk0.unk2 && D_801A26C0.unk2 <= sp10.unk8.unk2 &&
+            D_801A26C0.unk4 >= sp10.unk0.unk4 && D_801A26C0.unk4 <= sp10.unk8.unk4) {
+            D_80040FB0[0] |= 1 << arg0->unk28;
+        }
+        switch (arg0->unk28) {
+        case 1:
+            D_800411C6 = sp10;
+            break;
+        case 2:
+            D_800411D6 = sp10;
+            break;
+        }
+    }
+    if (arg0->unk28 == 1) {
+        obj = D_801A2828;
+        for (i = 15; i != 0; obj++, i--) {
+            if (obj->unk0 != 0 && (obj->unk36 & 0x100)) {
+                if (obj->unk8.unk0 < sp10.unk0.unk0 || obj->unk8.unk0 > sp10.unk8.unk0 ||
+                    obj->unk8.unk2 < sp10.unk0.unk2 || obj->unk8.unk2 > sp10.unk8.unk2 ||
+                    obj->unk8.unk4 < sp10.unk0.unk4 || obj->unk8.unk4 > sp10.unk8.unk4) {
+                    if (obj->unk54 != NULL) {
+                        obj->unk54(obj, 8, &sp10);
+                    }
+                }
+            }
+        }
+    }
+}
 
 void func_801C5EAC(Obj801C5B54 *arg0) {
     Sub801C5B54 *task;
@@ -387,7 +427,48 @@ INCLUDE_ASM("asm/USA/fdat048/nonmatchings/fdat048", func_801C6644);
 
 INCLUDE_ASM("asm/USA/fdat048/nonmatchings/fdat048", func_801C6930);
 
-INCLUDE_ASM("asm/USA/fdat048/nonmatchings/fdat048", func_801C6C34);
+void func_801C6C34(Obj801C5454 *arg0, Elem801C5454 *arg1, u8 *arg2) {
+    Seg801C7DA8 sp20;
+    Seg801C7DA8 sp30;
+    Sub8004DE88 sp40;
+    Sub8004DE88 sp48;
+    Sub8004DE88 sp50;
+    Sub801C6C34 sp58;
+    s32 len;
+    Obj801A26B8 *target;
+    s32 tmp;
+
+    if (arg1->unk42 & 0x8000) {
+        sp58.unk0 = 0xFA581C4A;
+        len = arg1->unk42 & 0xFFF;
+        func_80014728(arg0->unk12, &sp50);
+        sp40.unk0 = arg0->unk8.unk0 + ((sp50.unk0 * len) >> 12);
+        sp40.unk4 = arg0->unk8.unk4 + ((sp50.unk4 * len) >> 12);
+        sp40.unk2 = arg0->unk8.unk2;
+        target = func_8006D5BC(arg0, &arg0->unk8, len, arg0->unk64.unk8);
+        tmp = 0xA;
+        if (target != NULL && target >= &D_801A26B8[0] && target <= &D_801A26B8[15]) {
+            sp50.unk2 = (target->unk8.unk2 - (target->unk6C >> 1)) - (arg0->unk8.unk2 - (arg0->unk64.unk8 >> 1));
+            sp48.unk0 = target->unk8.unk0 - (sp50.unk0 >> 1);
+            sp48.unk4 = target->unk8.unk4 - (sp50.unk4 >> 1);
+            sp48.unk2 = target->unk8.unk2 - (arg0->unk64.unk8 >> 1);
+            func_800835E8(arg0, target, arg2, &sp50, &arg0->unk8);
+            func_800873F8((Obj801C572C *)target, &sp48, 0x14, 0x14, tmp, 1);
+            func_800869F0(0, &sp48, 0x1F4, 6, &sp58);
+        }
+    } else if (func_800745D0((Obj801C52C0 *)arg0, &sp20, arg1->unk2C, arg1->unk2D, 2, 0, 1) != 0) {
+        sp30.unk0.unk0 = (arg0->unk10C.unk0.unk0 + sp20.unk0.unk0) >> 1;
+        sp30.unk0.unk2 = (arg0->unk10C.unk0.unk2 + sp20.unk0.unk2) >> 1;
+        sp30.unk0.unk4 = (arg0->unk10C.unk0.unk4 + sp20.unk0.unk4) >> 1;
+        sp30.unk8.unk0 = (arg0->unk10C.unk8.unk0 + sp20.unk8.unk0) >> 1;
+        sp30.unk8.unk2 = (arg0->unk10C.unk8.unk2 + sp20.unk8.unk2) >> 1;
+        sp30.unk8.unk4 = (arg0->unk10C.unk8.unk4 + sp20.unk8.unk4) >> 1;
+        func_8007A334(arg0, &sp30, arg2);
+        func_8007A334(arg0, &sp20, arg2);
+        arg0->unk10C.unk0 = sp20.unk0;
+        arg0->unk10C.unk8 = sp20.unk8;
+    }
+}
 
 void func_801C6F24(Obj801C5454 *arg0) {
     Elem801C5454 *elem;
