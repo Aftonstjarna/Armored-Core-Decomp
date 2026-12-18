@@ -378,6 +378,56 @@ typedef struct Obj801C5E90 {
     u16 unk164;
 } Obj801C5E90;
 
+typedef struct Sub801C6D00 {
+    u16 unk0;
+    u8 unk2;
+    u8 unk3;
+    u8 unk4;
+    u8 unk5;
+    u8 unk6;
+    u8 unk7;
+    u16 unk8;
+    u8 unkA;
+    u8 unkB;
+    u8 unkC;
+    u8 unkD;
+    u16 unkE;
+} Sub801C6D00;
+
+typedef struct Obj801C6D00 {
+    u8 _pad0[0x10];
+    Sub8004DE88 unk10;
+    s16 unk18;
+    s16 unk1A;
+    s16 unk1C;
+    u8 _pad1E[0x2];
+    s16 unk20;
+    s16 unk22;
+    s16 unk24;
+    u8 _pad26[0x6];
+    Task801C6254 *unk2C;
+    u8 _pad30[0x8];
+    Sub801C6D00 *unk38;
+} Obj801C6D00;
+
+typedef struct Elem801C6D00 {
+    u8 _pad0[0x2];
+    u16 unk2;
+} Elem801C6D00;
+
+typedef struct Sub80087798 {
+    u8 unk0;
+    u8 _pad1;
+    u16 unk2;
+    u8 unk4;
+} Sub80087798;
+
+typedef struct Sub800869F0 {
+    u32 unk0_0 : 17;
+    u32 unk0_17 : 10;
+    u32 unk0_27 : 5;
+} Sub800869F0;
+
 /* @externs */
 s16 func_80073904(void);
 void func_801C4DBC();
@@ -399,7 +449,7 @@ void func_801C6594(Obj801C4C94 *arg0);
 s32 rand(void);
 void func_801C6258(Obj801C52C0 *arg0);
 Task801C6254 *func_80072120(s32 arg0);
-void func_801C6D00();
+s32 func_801C6D00(Obj801C6D00 *arg0, s32 arg1, Elem801C6D00 *arg2, ...);
 void func_80056C6C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 extern u8 D_801A26C0[];
 extern u16 D_801A26E0;
@@ -475,5 +525,12 @@ void func_80014728(s32 arg0, Sub8004DE88 *arg1);
 s32 SquareRoot0(s32 arg0);
 void func_800143B8(Sub8004DE88 *arg0, s32 arg1, s32 arg2, Sub8004DE88 *arg3);
 s32 func_8004F024(Sub801C5458 *arg0, Sub8004DE88 *arg1);
+extern Sub800869F0 D_801C7358;
+extern Sub800869F0 D_801C735C;
+void func_800869F0(s32 arg0, Sub8004DE88 *arg1, s32 arg2, s32 arg3, Sub800869F0 *arg4);
+void func_800873F8(Obj801C6D00 *arg0, Sub8004DE88 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+void func_80087798(s32 arg0, Sub8004DE88 *arg1, Sub80087798 *arg2, s32 arg3, s32 arg4);
+s32 func_8006D45C(Obj801C6D00 *arg0);
+void func_8006D39C(Obj801C6D00 *arg0);
 
 #endif /* FDAT036_H */
