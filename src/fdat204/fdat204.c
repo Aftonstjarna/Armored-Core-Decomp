@@ -508,7 +508,78 @@ set_vol:
     p->unk6 = arg4;
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8004D710);
+void func_8004D710(Obj8004F0B8 *arg0, Obj8004F0B8 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    s32 d[2][3];
+    s32 *p0;
+    s32 *p1;
+    s32 i;
+    s32 v0;
+    s32 v1;
+    s32 maxDist;
+    s32 ang;
+    s32 tmp;
+    s32 volL;
+    s32 volR;
+
+    if (arg4 == 0xFF) {
+        arg4 = 0;
+    } else {
+        arg4 += 0x4000;
+    }
+    d[0][0] = D_80041B90[0].unk0.unk0 - arg0->unk0;
+    d[0][1] = D_80041B90[0].unk0.unk2 - arg0->unk2;
+    d[0][2] = D_80041B90[0].unk0.unk4 - arg0->unk4;
+    d[1][0] = D_80041B90[0].unk0.unk0 - arg1->unk0;
+    d[1][1] = D_80041B90[0].unk0.unk2 - arg1->unk2;
+    d[1][2] = D_80041B90[0].unk0.unk4 - arg1->unk4;
+    if (d[0][0] < 0 || d[0][1] < 0 || d[0][2] < 0 || d[1][0] > 0 || d[1][1] > 0 || d[1][2] > 0) {
+        goto outside;
+    }
+    volL = arg5;
+    volR = volL;
+play:
+    if (arg7 == 1) {
+        arg6 += rsin((D_801ADA34[0] & 0x7F) << 5) >> 6;
+        arg6 += rsin((D_801ADA34[0] & 0xFF) << 4) >> 7;
+    }
+    func_8004D658(arg3 + 0x6E, arg4, volL, volR, arg6);
+    return;
+outside:
+    if (d[0][0] < -arg2 || d[0][1] < -arg2 || d[0][2] < -arg2 || d[1][0] > arg2 || d[1][1] > arg2 || d[1][2] > arg2) {
+        return;
+    }
+    maxDist = 0;
+    p0 = d[0];
+    p1 = d[1];
+    for (i = 3; i != 0; i--) {
+        v0 = *p0++;
+        v1 = *p1++;
+        if (v0 < 0) {
+            v1 = -v0;
+        } else if (v1 <= 0) {
+            continue;
+        }
+        if (maxDist < v1) {
+            maxDist = v1;
+        }
+    }
+    arg5 = ((arg2 - maxDist) * arg5) / arg2;
+    if (arg5 < 10) {
+        return;
+    }
+    ang = ratan2(((arg0->unk0 + arg1->unk0) >> 1) - D_80041B90[0].unk0.unk0,
+                 ((arg0->unk4 + arg1->unk4) >> 1) - D_80041B90[0].unk0.unk4);
+    tmp = 0x400 - D_80041B90[0].unk8.unk2;
+    tmp -= ang;
+    ang = tmp & 0xFFF;
+    if (ang >= 0x800) {
+        ang = 0x1000 - ang;
+    }
+    ang = (((ang >> 1) - 0x200) * maxDist) / arg2 + 0x200;
+    volL = (arg5 * rsin(ang)) >> 12;
+    volR = (arg5 * rcos(ang)) >> 12;
+    goto play;
+}
 
 void func_8004DA48(s16 arg0) {
     SsSetSerialVol(0, arg0, arg0);
@@ -1531,7 +1602,68 @@ void func_80052330(s32 arg0, s32 arg1, s16 arg2) {
     func_800516F8(arg0, arg1, 2, &D_800895B0[12]);
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_80052368);
+void func_80052368(Elem8007A240 *arg0) {
+    VECTOR vec;
+    s32 flag;
+    Obj80051D14 *p;
+    s32 sx;
+    s32 sy;
+    s32 diff;
+    s32 w;
+
+    p = (Obj80051D14 *)arg0;
+    if (p->unk0 == 0) {
+        return;
+    }
+    RotTrans(p->unk10, &vec, &flag);
+    if (vec.vz <= 0) {
+        return;
+    }
+    sx = (vec.vx * 160) / vec.vz;
+    sy = (vec.vy * 160) / vec.vz;
+    diff = (sx - p->unkC) >> 2;
+    if (diff == 0) {
+        p->unkC = sx;
+    } else {
+        sx = (p->unkC += diff);
+    }
+    diff = (sy - p->unkE) >> 2;
+    if (diff == 0) {
+        p->unkE = sy;
+    } else {
+        sy = (p->unkE += diff);
+    }
+    if (sx < -100 || sx > 100 || sy < -76 || sy > 76) {
+        return;
+    }
+    sx += 0x4F;
+    sy += 0x3C;
+    if (p->unk16 & 8) {
+        func_80052330(sx, sy, 0xC);
+        func_8005145C(sx - 8, sy - 0x12, 0x10, 0x38, 0, D_8004ADB0);
+        func_800517CC(0xE, sx, sy, 1, -8, -0xD, 8, -0xD);
+        func_800517CC(0xE, sx, sy, 1, 0, -0xA, 0, -0xC);
+    } else {
+        u8 buf[16];
+        s32 x;
+
+        func_80052330(sx, sy, 0xB);
+        w = (func_800125D0(buf, p->unk4) * 4) >> 1;
+        x = w - 1;
+        func_8005145C(sx - x, sy - 0x12, 0x10, 0x38, 0, buf);
+        func_800517CC(0xD, sx, sy, 1, -w, -0xD, w, -0xD);
+        func_800517CC(0xD, sx, sy, 1, 0, -0xA, 0, -0xC);
+        if (p->unk16 & 4) {
+            s32 x2;
+
+            w = (func_800125D0(buf, p->unk26) * 4) >> 1;
+            x2 = w - 1;
+            func_8005145C(sx - x2, sy + 0xE, 0x10, 0x38, 0, buf);
+            func_800517CC(0xD, sx, sy, 1, -w, 0xD, w, 0xD);
+            func_800517CC(0xD, sx, sy, 1, 0, 0xA, 0, 0xC);
+        }
+    }
+}
 
 s32 func_80052658(Obj80052658 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 ret;
