@@ -616,7 +616,79 @@ set:
     p->unk6 = arg4;
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8004D82C);
+void func_8004D82C(Sub8004F1D4 *arg0, Sub8004F1D4 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    s32 diff[2][3];
+    s32 *p1;
+    s32 *p2;
+    s32 *cnt;
+    s32 dist;
+    s32 ang;
+    s32 tmp;
+    s32 base;
+    s32 a;
+    s32 b;
+    s32 i;
+
+    if (arg4 == 0xFF) {
+        arg4 = 0;
+    } else {
+        arg4 += 0x4000;
+    }
+    diff[0][0] = D_80041B90 - arg0->unk0;
+    diff[0][1] = D_80041B92 - arg0->unk2;
+    diff[0][2] = D_80041B94 - arg0->unk4;
+    diff[1][0] = D_80041B90 - arg1->unk0;
+    diff[1][1] = D_80041B92 - arg1->unk2;
+    diff[1][2] = D_80041B94 - arg1->unk4;
+    if (diff[0][0] >= 0 && diff[0][1] >= 0 && diff[0][2] >= 0 &&
+        diff[1][0] <= 0 && diff[1][1] <= 0 && diff[1][2] <= 0) {
+        dist = arg5;
+        arg2 = dist;
+play:
+        if (arg7 == 1) {
+            cnt = &D_8019D83C;
+            arg6 += rsin((*cnt & 0x7F) << 5) >> 6;
+            arg6 += rsin((*cnt & 0xFF) << 4) >> 7;
+        }
+        func_8004D774(arg3 + 0x6E, arg4, dist, arg2, arg6);
+        return;
+    }
+    if (diff[0][0] < -arg2 || diff[0][1] < -arg2 || diff[0][2] < -arg2 ||
+        diff[1][0] > arg2 || diff[1][1] > arg2 || diff[1][2] > arg2) {
+        return;
+    }
+    dist = 0;
+    p1 = diff[0];
+    p2 = diff[1];
+    for (i = 3; i != 0; i--) {
+        a = *p1++;
+        b = *p2++;
+        if (a < 0) {
+            b = -a;
+        } else if (b <= 0) {
+            continue;
+        }
+        if (dist < b) {
+            dist = b;
+        }
+    }
+    arg5 = ((arg2 - dist) * arg5) / arg2;
+    if (arg5 < 10) {
+        return;
+    }
+    tmp = ratan2(((arg0->unk0 + arg1->unk0) >> 1) - D_80041B90,
+                 ((arg0->unk4 + arg1->unk4) >> 1) - D_80041B94);
+    base = 0x400 - D_80041B9A;
+    base -= tmp;
+    ang = base & 0xFFF;
+    if (ang >= 0x800) {
+        ang = 0x1000 - ang;
+    }
+    ang = (((ang >> 1) - 0x200) * dist) / arg2 + 0x200;
+    dist = (arg5 * rsin(ang)) >> 12;
+    arg2 = (arg5 * rcos(ang)) >> 12;
+    goto play;
+}
 
 void func_8004DB64(s16 arg0) {
     SsSetSerialVol(0, arg0, arg0);
@@ -1159,7 +1231,48 @@ void func_8004F3C4(u16 *arg0, u16 *arg1, s32 arg2) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8004F4E0);
+void func_8004F4E0(void) {
+retry:
+    D_8004A288.unk4.b[1] = 0;
+    D_8004A288.unk4.b[0] = D_8004A288.unk4.b[7] = 0;
+    D_8004A288.unk10.b[1] = 0x53;
+    D_8004A288.unk10.b[0] = 0x52;
+    D_8004A288.unk10.b[7] = 0x43;
+    func_80029B70(D_8004A284, &D_8004A288.unk4, 8);
+    D_800895C4 = func_8001628C();
+    while (func_800309A8(3, 1, NULL) == 0) {
+        if (func_80016278(D_800895C4) >= 1800) {
+            D_800895C8 = 1;
+            return;
+        }
+        D_8004A288.unk10.b[1] = 0x4D;
+    }
+    D_800895C4 = func_8001628C();
+    func_80029B80(D_8004A288.unk0, &D_8004A288.unk10, 8);
+    if (D_800895C8 != 0 || func_8004BEB0() == 0) {
+        return;
+    }
+    if ((D_8004A288.unk4.b[1] != 0x4D && D_8004A288.unk4.b[1] != 0x53) ||
+        D_8004A288.unk4.b[1] == D_8004A288.unk10.b[1]) {
+        VSync((rand() & 0xF) + 3);
+        goto retry;
+    }
+    if (D_8004A288.unk10.b[1] == 0x4D) {
+        D_80039D30 = &D_80040FA0[0];
+        D_80039D34 = &D_80040FA0[1];
+        D_8019B481 = 1;
+    } else {
+        D_80039D30 = &D_80040FA0[1];
+        D_80039D34 = &D_80040FA0[0];
+        *D_80039D30 = *D_80039D34;
+        D_8019B481 = 0;
+    }
+    func_8004F3C4((u16 *)&D_80039D30->unk254, (u16 *)&D_80039D34->unk254, 0x4F);
+    D_8004A288.unk4.w[0] = D_8004A288.unk4.w[1] = D_8004A288.unkC = D_8004A288.unk10.w[0] =
+        D_8004A288.unk10.w[1] = D_8004A288.unk18 = 0;
+    D_8004A288.unk4.b[0] = 0x52;
+    D_8004A288.unk4.b[7] = 0x43;
+}
 
 INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8004F7C8);
 
