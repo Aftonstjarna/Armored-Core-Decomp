@@ -4213,4 +4213,63 @@ typedef struct Obj80051D14 {
     s16 unk26;
 } Obj80051D14;
 
+typedef struct Sub80055140 {
+    s32 unk0;
+    u32 unk4;
+    u32 unk8;
+    u16 unkC;
+    u16 unkE;
+    u16 unk10;
+    u16 unk12;
+} Sub80055140;
+
+typedef struct Elem80055140 {
+    void *unk0;
+    Sub80054F04 unk4;
+    Sub80055140 unkC;
+} Elem80055140;
+
+typedef struct Pkt80055140 {
+    u32 unk0;
+    u32 unk4;
+    u32 unk8;
+    u16 unkC;
+    u16 unkE;
+    u16 unk10;
+    u16 unk12;
+    u16 unk14;
+    u16 unk16;
+    u16 unk18;
+    u16 unk1A;
+    u16 unk1C;
+    u16 unk1E;
+    u16 unk20;
+    u16 unk22;
+} Pkt80055140;
+
+typedef struct Part80055140 {
+    u8 *unk0;
+    u8 _pad4[0xC];
+    u8 *unk10;
+    u16 unk14;
+    u8 _pad16[0x6];
+} Part80055140;
+
+typedef struct Scr80055140 {
+    u8 _pad0[0x54];
+    Part80055140 *unk54;
+    Hdr80056688 unk58;
+    u8 *unk5C;
+    Sub80054F04 unk60[4];
+    s32 unk80;
+    s32 unk84;
+    Elem80055140 *unk88;
+} Scr80055140;
+
+typedef struct Scr8005B8B4 {
+    Sub80054F04 unk0[8];
+} Scr8005B8B4;
+
+s32 func_8005B8B4(Sub8004F1D4 *arg0, Sub8004F1D4 *arg1);
+
 #endif /* FDAT204_H */
