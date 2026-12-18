@@ -1933,7 +1933,12 @@ typedef struct Rec8005C2F4 {
 } Rec8005C2F4;
 
 typedef struct Elem8008AA58 {
-    u8 _pad0[0x8];
+    u16 unk0;
+    u16 unk2;
+    u8 unk4;
+    u8 unk5;
+    u8 unk6;
+    u8 unk7;
     Pair80060B3C unk8;
 } Elem8008AA58;
 
@@ -4403,5 +4408,22 @@ Elem8004D6E4 *func_8004D260(s32 arg0, s32 arg1, s32 arg2);
 s16 SsUtSetVVol(s16 voice, s16 voll, s16 volr);
 s16 SsUtChangePitch(s16 voice, s16 vabId, s16 prog, s16 oldNote, s16 oldFine, s16 newNote, s16 newFine);
 void DrawPrim(void *arg0);
+
+typedef struct Obj800526C4 {
+    s32 unk0;
+    s32 unk4;
+    u8 _pad8[0x4];
+    s16 unkC;
+    s16 unkE;
+    Sub8004F1D4 unk10;
+    u16 unk16;
+    u8 _pad18[0xE];
+    s16 unk26;
+} Obj800526C4;
+
+extern s8 D_80089764[];
+extern u8 D_8004AE08[];
+s32 func_800125D0(u8 *arg0, s32 arg1);
+s32 func_80051E1C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 *arg5);
 
 #endif /* FDAT203_H */
