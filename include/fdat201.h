@@ -1590,6 +1590,25 @@ typedef struct Sub800AEF2C {
     u8 unkC;
 } Sub800AEF2C;
 
+typedef struct Sub800AF740 {
+    u8 _pad0[0xD];
+    u8 unkD;
+} Sub800AF740;
+
+typedef union Sub800A86D0 {
+    u8 b[8];
+    u16 h[4];
+} Sub800A86D0;
+
+typedef struct Obj80049F90 {
+    u8 _pad0[0x2F4];
+    s32 unk2F4;
+    s32 unk2F8;
+    volatile Sub800A86D0 unk2FC;
+    u8 _pad304[0x4];
+    volatile Sub800A86D0 unk308;
+} Obj80049F90;
+
 typedef struct Elem800B597C {
     u32 unk0;
     u32 unk4;
@@ -3021,7 +3040,8 @@ void func_800AF658(Obj8004DEB0 *arg0);
 void func_800AEA64(u8 *arg0, s16 arg1);
 extern u8 D_8004D8B8[];
 extern u8 D_8004D8C0[];
-void func_800AF740();
+void func_800AF740(Obj8004DEB0 *arg0);
+void func_800AFA00(Obj8004DEB0 *arg0);
 extern u8 D_80048663[];
 void func_800AFAD8(Obj8004DEB0 *arg0);
 extern u8 D_8004D8C8[];
@@ -3291,8 +3311,8 @@ extern u8 D_800BDBCC[];
 extern u8 D_800BDBD8[];
 extern u8 D_800BDBE4[];
 s32 func_800162A0(s32 arg0);
-extern s32 D_800BDCD0;
-extern u8 D_800BDCD4;
+extern volatile s32 D_800BDCD0;
+extern volatile u8 D_800BDCD4;
 void func_8006E148(s32 arg0, s32 arg1);
 extern Tbl8007C240 D_800BCAC0[];
 extern u32 D_800BE214[];
@@ -4332,6 +4352,8 @@ extern u8 D_800BDBFC[];
 extern u8 D_800BDC08[];
 extern u8 D_800BDC14[];
 extern u8 D_800BDC38[];
+extern Obj80049F90 D_80049F90;
+s32 GetRCnt(s32 arg0);
 
 typedef struct Sub800A310C {
     Obj8004DEB0 *unk0;
