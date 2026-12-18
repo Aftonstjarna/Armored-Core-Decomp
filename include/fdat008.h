@@ -75,7 +75,8 @@ typedef struct Obj801C4C94 {
     s16 unk2E;
     u8 _pad30[0x6];
     u16 unk36;
-    u8 _pad38[0x4];
+    u16 unk38;
+    u8 _pad3A[0x2];
     u8 unk3C;
     u8 unk3D;
     u8 unk3E;
@@ -662,6 +663,14 @@ typedef struct Tbl8008FEE8 {
     u8 _pad2[0x22];
 } Tbl8008FEE8;
 
+typedef struct Tbl8008E610 {
+    u8 unk0;
+    u8 unk1;
+    u8 _pad2[0x2];
+    u16 unk4;
+    u16 unk6;
+} Tbl8008E610;
+
 /* @externs */
 extern Sub801C5418 D_801CBEAC;
 void func_801CBE60(Obj801C4C94 *arg0);
@@ -807,5 +816,6 @@ extern Tbl8008E530 D_8008E530[];
 extern Tbl8008FB58 D_8008FB58[];
 extern Tbl8008FC48 D_8008FC48[];
 extern Tbl8008FEE8 D_8008FEE8[];
+extern Tbl8008E610 D_8008E610[];
 
 #endif /* FDAT008_H */

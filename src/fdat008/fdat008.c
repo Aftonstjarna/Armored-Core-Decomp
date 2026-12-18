@@ -1269,7 +1269,96 @@ void func_801C9F7C(Obj801C4C94 *arg0, Sub801C97A8 *arg1) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat008/nonmatchings/fdat008", func_801CA2EC);
+void func_801CA2EC(Obj801C4C94 *arg0, Sub801C97A8 *arg1) {
+    Buf801C9F7C buf;
+    Tbl8008E610 *tbl;
+    Sub801C9F7C_22 *info;
+    s32 count;
+    s32 type;
+    s32 delay;
+    s32 r1;
+    s32 r2;
+
+    arg0->unk64.unk12 = arg0->unk64.unk14 = arg0->unk64.unk16 = 0;
+    arg0->unk64.unk18 = arg1->unkB;
+    if (arg0->unk3F == 0) {
+        if (arg0->unk3E == 0) {
+            func_801C951C(arg0, arg1, 0, 0);
+            if (arg0->unk134 == 0) {
+                return;
+            }
+            if (arg1->unkF < (rand() & 0xFF)) {
+                return;
+            }
+            if ((arg1->unk2 & 0x20) && arg0->unk134 < arg1->unk1C) {
+                return;
+            }
+            arg0->unk3E = arg0->unk134;
+            arg0->unk133 = 0;
+            arg0->unk134 = 0;
+        }
+        if (arg1->unk2 & 0x10) {
+            count = arg0->unk3E;
+        } else {
+            count = 1;
+        }
+        type = arg1->unk2 & 0xF;
+        while (--count != -1) {
+            arg0->unk3E--;
+            if ((arg0->unk48->unk38 & 8) && rand() < 0x4000) {
+                break;
+            }
+            if (!(arg1->unk2 & 0x40)) {
+                if (type < 10) {
+                    buf.unk0 = arg1->unk5 | 0x800;
+                } else {
+                    buf.unk0 = arg1->unk5 | 0x900;
+                }
+                buf.unk2 = arg1->unk6;
+            } else if (arg0->unk3E & 1) {
+                if (type < 10) {
+                    buf.unk0 = arg1->unk5 | 0x800;
+                } else {
+                    buf.unk0 = arg1->unk5 | 0x900;
+                }
+                buf.unk2 = arg1->unk6;
+            } else {
+                if (type < 10) {
+                    buf.unk0 = arg1->unk7 | 0x800;
+                } else {
+                    buf.unk0 = arg1->unk7 | 0x900;
+                }
+                buf.unk2 = arg1->unk8;
+            }
+            if (!(arg1->unk2 & 0x80)) {
+                delay = 0;
+            } else if (!(arg1->unk2 & 0x40)) {
+                delay = arg0->unk3E << 1;
+            } else {
+                delay = arg0->unk3E & 0xFFFE;
+            }
+            if (type < 10) {
+                tbl = &D_8008E610[arg1->unk2 & 0xF];
+                buf.unkA = tbl->unk0;
+                buf.unkC = 0x30;
+                buf.unkE = tbl->unk1;
+                r1 = func_80014D78(tbl->unk4) - (tbl->unk4 >> 1);
+                r2 = func_80014D78(tbl->unk6) - (tbl->unk6 >> 1);
+                info = (Sub801C9F7C_22 *)&arg1->unk22;
+                func_80077B78(arg0, info->unk0, info->unk2, info->unk4, (u8 *)&buf, 1, delay, delay + 1, r1, r2, arg0->unk48);
+            } else {
+                buf.unkA = arg1->unk2 - 10;
+                info = (Sub801C9F7C_22 *)&arg1->unk22;
+                func_80077B78(arg0, info->unk0, info->unk2, info->unk4, (u8 *)&buf, 1, delay, delay + 1);
+            }
+        }
+        if (arg0->unk3E == 0) {
+            arg0->unk3F = arg1->unk20;
+        }
+    } else {
+        arg0->unk3F--;
+    }
+}
 
 s32 func_801CA668(Obj801C4C94 *arg0, Sub801C4C94 *arg1) {
     s32 dx;
