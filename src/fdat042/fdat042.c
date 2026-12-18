@@ -879,7 +879,56 @@ void func_801C96D8(Obj801C96D8 *arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/USA/fdat042/nonmatchings/fdat042", func_801C9918);
 
-INCLUDE_ASM("asm/USA/fdat042/nonmatchings/fdat042", func_801C9E78);
+s32 func_801C9E78(Obj801C6554 *arg0, Sub801C7DA8 *arg1, s32 arg2, s32 arg3) {
+    Buf801C9E78 buf;
+    Sub801C7910 vec1;
+    Sub801C7910 vec2;
+    Sub801C7910 vec3;
+    Sub801C7910 vec4;
+
+    if (func_800745D0((Obj801C5D08 *)arg0, &vec1, arg1->unk5, arg1->unk6, 1, 1) != 0) {
+        if (func_80073C2C((s32)arg0->unk48, &vec1, arg0->unk10.unk2, 0, (u16)arg2, arg0->unk36,
+                arg1->unk12, (s16)-arg1->unk14, arg1->unk16, (s16)-arg1->unk18, arg1->unk1A,
+                (Buf801C5D08 *)&buf) != 0 &&
+            (buf.unk10.unk6 & 2)) {
+            if (arg0->unk133 >= arg1->unk1E) {
+                if (arg1->unk0 == 1) {
+                    if (arg0->unk134 < arg1->unk1C) {
+                        arg0->unk134++;
+                    }
+                    arg0->unk133 = 0;
+                }
+            } else {
+                arg0->unk133++;
+            }
+            if (arg1->unk11 != 0) {
+                vec2.unk0 = buf.unk10.unk0 - arg0->unk10C.unk0;
+                vec2.unk2 = buf.unk10.unk2 - arg0->unk10C.unk2;
+                vec2.unk4 = buf.unk10.unk4 - arg0->unk10C.unk4;
+                arg0->unk10C = buf.unk10;
+                func_80015258(&vec1, &arg0->unk10, arg3, &buf.unk10, &vec2, &vec3, &vec4, arg1->unk11);
+            } else {
+                vec4 = buf.unk18;
+            }
+            if (arg1->unk0 != 0) {
+                arg0->unk64.unk12 = vec4.unk0;
+                arg0->unk64.unk14 = -vec4.unk2;
+                arg0->unk64.unk16 = 0;
+            } else {
+                arg0->unk64.unk12 = vec4.unk0;
+                arg0->unk64.unk16 = -vec4.unk2;
+                arg0->unk64.unk14 = 0;
+            }
+            return 1;
+        }
+        arg0->unk133 = 0;
+        arg0->unk134 = 0;
+    }
+    arg0->unk64.unk16 = 0;
+    arg0->unk64.unk14 = 0;
+    arg0->unk64.unk12 = 0;
+    return 0;
+}
 
 void func_801CA104(Obj801C6554 *arg0, Sub801C7DA8 *arg1) {
     Seg801C7DA8 seg;
