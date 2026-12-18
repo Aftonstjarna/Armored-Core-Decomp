@@ -1042,7 +1042,76 @@ void func_801C8664(Obj801C52C0_fdat000 *arg0, s32 arg1, u32 *arg2) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat034/nonmatchings/fdat034", func_801C882C);
+s32 func_801C882C(Obj801C52C0_fdat000 *arg0) {
+    u32 sp10[16];
+    Elem801C8BB8 *e;
+    Elem801C8BB8 *best;
+    s32 maxScore;
+    s32 score;
+    s32 i;
+    s16 oldIdx;
+    u8 zone;
+
+    best = NULL;
+    maxScore = -1;
+    e = D_80198B08;
+    oldIdx = arg0->unk124;
+    zone = arg0->unkFE;
+    if (oldIdx != -1 && arg0->unk126 != -1 && D_80198B08[oldIdx].unk2D == 1) {
+        best = &e[oldIdx];
+        goto check_box;
+    }
+    for (i = 0; i < 0x200; i++, e++) {
+        if (e->unk6 != -1 && e->unk2A == zone && e->unk2C != 0 && D_8019880E[e->unk6].unk0 == 0xF8) {
+            switch (e->unk2C) {
+            case 1:
+                score = (arg0->unk160 << 8) / arg0->unk162 - e->unk2E;
+                score = 0x100 - abs(score);
+                break;
+            case 3:
+                score = e->unk2E;
+                if (i == oldIdx) {
+                    score += e->unk2F;
+                }
+                score = func_80014D78(score);
+                break;
+            }
+            if (score > maxScore) {
+                best = e;
+                maxScore = score;
+            }
+        }
+    }
+    if (best != NULL) {
+        arg0->unk124 = best - D_80198B08;
+check_box:
+        if (arg0->unk8.unk0 >= best->unk0 + (best->unk22 << 8)
+            && arg0->unk8.unk0 <= best->unk0 + (best->unk25 << 8)
+            && arg0->unk8.unk2 >= best->unk2 + (best->unk23 << 8) - 8
+            && arg0->unk8.unk2 <= best->unk2 + (best->unk26 << 8)
+            && arg0->unk8.unk4 >= best->unk4 + (best->unk24 << 8)
+            && arg0->unk8.unk4 <= best->unk4 + (best->unk27 << 8)) {
+            arg0->unk126 = -1;
+        } else {
+            func_8006E780(sp10, &D_801D0B68[arg0->unk10.unk6]);
+            if (oldIdx != arg0->unk124) {
+recalc:
+                func_801C8664(arg0, arg0->unk124, sp10);
+                if (arg0->unk126 != -1) {
+                    arg0->unk42 = D_80198B08[arg0->unk126].unk2B;
+                    arg0->unk44 = func_80073904();
+                }
+            } else if (arg0->unk126 == -1
+                || !(sp10[D_80198B08[arg0->unk126].unkE >> 5] & (1 << (D_80198B08[arg0->unk126].unkE & 0x1F)))) {
+                goto recalc;
+            }
+            return 1;
+        }
+    } else {
+        arg0->unk124 = -1;
+    }
+    return 0;
+}
 
 void func_801C8BB8(Obj801C52C0_fdat000 *arg0, s32 arg1) {
     if (arg0->unk126 == -1) {
