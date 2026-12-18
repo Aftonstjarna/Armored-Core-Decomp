@@ -200,7 +200,48 @@ INCLUDE_ASM("asm/USA/fdat026/nonmatchings/fdat026", func_801C5CA8);
 
 INCLUDE_ASM("asm/USA/fdat026/nonmatchings/fdat026", func_801C5F94);
 
-INCLUDE_ASM("asm/USA/fdat026/nonmatchings/fdat026", func_801C6298);
+void func_801C6298(Obj8007618C *arg0, Sub801C5634 *arg1, Sub801C6298 *arg2) {
+    Seg801C7D98 sp20;
+    Seg801C7D98 sp30;
+    Sub8004DE88 sp40;
+    Sub8004DE88 sp48;
+    Sub8004DE88 sp50;
+    Sub801C6298Color sp58;
+    s32 len;
+    Obj8007618C *hit;
+    s32 spVar;
+
+    if (arg1->unk42 & 0x8000) {
+        sp58.unk0 = 0xFA581C4A;
+        len = arg1->unk42 & 0xFFF;
+        func_80014728(arg0->unk10.unk2, &sp50);
+        sp40.unk0 = arg0->unk8.unk0 + ((sp50.unk0 * len) >> 12);
+        sp40.unk4 = arg0->unk8.unk4 + ((sp50.unk4 * len) >> 12);
+        sp40.unk2 = arg0->unk8.unk2;
+        hit = func_8006D5BC(arg0, &arg0->unk8, len, arg0->unk64.unk8);
+        spVar = 10;
+        if (hit != NULL && hit >= (Obj8007618C *)&D_801A26B8[0] && hit <= (Obj8007618C *)&D_801A26B8[15]) {
+            sp50.unk2 = (hit->unk8.unk2 - (hit->unk64.unk8 >> 1)) - (arg0->unk8.unk2 - (arg0->unk64.unk8 >> 1));
+            sp48.unk0 = hit->unk8.unk0 - (sp50.unk0 >> 1);
+            sp48.unk4 = hit->unk8.unk4 - (sp50.unk4 >> 1);
+            sp48.unk2 = hit->unk8.unk2 - (arg0->unk64.unk8 >> 1);
+            func_800835E8(arg0, hit, arg2, &sp50, &arg0->unk8);
+            func_800873F8(hit, &sp48, 20, 20, spVar, 1);
+            func_800869F0(NULL, &sp48, 500, 6, &sp58);
+        }
+    } else if (func_800745D0(arg0, &sp20, arg1->unk2C, arg1->unk2D, 2, 0, 1) != 0) {
+        sp30.unk0.unk0 = (arg0->unk10C.unk0.unk0 + sp20.unk0.unk0) >> 1;
+        sp30.unk0.unk2 = (arg0->unk10C.unk0.unk2 + sp20.unk0.unk2) >> 1;
+        sp30.unk0.unk4 = (arg0->unk10C.unk0.unk4 + sp20.unk0.unk4) >> 1;
+        sp30.unk8.unk0 = (arg0->unk10C.unk8.unk0 + sp20.unk8.unk0) >> 1;
+        sp30.unk8.unk2 = (arg0->unk10C.unk8.unk2 + sp20.unk8.unk2) >> 1;
+        sp30.unk8.unk4 = (arg0->unk10C.unk8.unk4 + sp20.unk8.unk4) >> 1;
+        func_8007A334(arg0, &sp30, arg2);
+        func_8007A334(arg0, &sp20, arg2);
+        arg0->unk10C.unk0 = sp20.unk0;
+        arg0->unk10C.unk8 = sp20.unk8;
+    }
+}
 
 void func_801C6588(Obj8007618C *arg0) {
     Sub801C5634 *sub;
@@ -239,7 +280,64 @@ void func_801C6588(Obj8007618C *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat026/nonmatchings/fdat026", func_801C673C);
+void func_801C673C(Obj8007618C *arg0) {
+    Sub8004DE88 sp20;
+    Sub801C6298 sp28;
+    Sub801C5634 *sub;
+    s32 accel;
+    s32 maxSpeed;
+    s32 speed;
+    s32 minY;
+
+    sub = (Sub801C5634 *)arg0->unk108;
+    func_80075FC0((Obj801C95A8 *)arg0);
+    func_800784F8(arg0, 400, 160, 500);
+    func_80075BC0(arg0, &sp20);
+    if (sp20.unk2 < 0) {
+        arg0->unkCC.unk2 -= sub->unk16 << 2;
+        func_801C564C(arg0, sub);
+    } else {
+        arg0->unkCC.unk2 += 0x100;
+        if (arg0->unkCC.unk2 > 0x2580) {
+            arg0->unkCC.unk2 = 0x2580;
+        }
+        func_801C5624(arg0, sub);
+    }
+    minY = -sub->unk18;
+    if (arg0->unkCC.unk2 < minY) {
+        arg0->unkCC.unk2 = minY;
+    }
+    if (arg0->unk64.unkA >= 0 && arg0->unk64.unkA < 0xB) {
+        if (arg0->unk64.unkA == 5) {
+            func_8004CE44(sub->unk4A, &arg0->unk8, 0x78, 0);
+        }
+        func_801C56B8(arg0, sub);
+    } else {
+        func_8007A0E4(arg0, sub);
+    }
+    if (arg0->unk64.unkA > sub->unk48 && arg0->unk64.unkA < sub->unk49) {
+        sp28 = sub->unk3C[0];
+        sp28.unk2 <<= 2;
+        func_801C6298(arg0, sub, &sp28);
+    } else if (arg0->unk64.unkA == sub->unk48) {
+        func_800745D0(arg0, &arg0->unk10C, sub->unk2C, sub->unk2D, 2, 0, 1);
+    }
+    accel = sub->unk1A;
+    maxSpeed = sub->unk1C;
+    func_80014728(arg0->unk10.unk2, &sp20);
+    arg0->unkCC.unk0 += (sp20.unk0 * accel) >> 12;
+    arg0->unkCC.unk4 += (sp20.unk4 * accel) >> 12;
+    speed = SquareRoot0(arg0->unkCC.unk0 * arg0->unkCC.unk0 + arg0->unkCC.unk4 * arg0->unkCC.unk4);
+    if (maxSpeed < speed) {
+        arg0->unkCC.unk0 = (arg0->unkCC.unk0 * maxSpeed) / speed;
+        arg0->unkCC.unk4 = (arg0->unkCC.unk4 * maxSpeed) / speed;
+    }
+    if (func_8004F080(&arg0->unk64, &arg0->unk8) == 0) {
+        if (arg0->unk50 != NULL) {
+            arg0->unk50(arg0, arg0->unk41);
+        }
+    }
+}
 
 void func_801C6A18(Obj801C95A8 *arg0) {
     s32 angle;
