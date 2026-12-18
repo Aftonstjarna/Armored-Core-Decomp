@@ -141,7 +141,11 @@ typedef struct Obj801C52C0 {
     u8 unk14A;
     u8 unk14B;
     u8 unk14C;
-    u8 _pad14D[0xF];
+    u8 _pad14D[0x1];
+    u8 unk14E;
+    u8 unk14F;
+    u8 unk150;
+    u8 _pad151[0xB];
     s32 unk15C;
     u16 unk160;
     u16 unk162;
@@ -254,6 +258,14 @@ typedef struct Elem801C53D4 {
     u8 _pad30[0x10];
 } Elem801C53D4;
 
+typedef struct Dmg801C857C {
+    u8 unk0;
+    u8 _pad1[0x1];
+    u16 unk2;
+    u8 unk4;
+    u8 _pad5[0x3];
+} Dmg801C857C;
+
 typedef struct Sub801C7DA8 {
     u16 unk0;
     u16 unk2;
@@ -276,9 +288,60 @@ typedef struct Sub801C7DA8 {
     s16 unk1A;
     s16 unk1C;
     s16 unk1E;
-    u8 _pad20[0x2];
-    Sub801C55B4 unk22;
+    u8 unk20;
+    u8 _pad21[0x1];
+    Dmg801C857C unk22;
 } Sub801C7DA8;
+
+typedef struct Color801C857C {
+    u8 unk0;
+    u8 unk1;
+    u8 unk2;
+    u8 unk3;
+} Color801C857C;
+
+typedef struct Shot801C857C {
+    u16 unk0;
+    u16 unk2;
+    s16 unk4;
+    u16 unk6;
+    u16 unk8;
+    u16 unkA;
+    u16 unkC;
+    u16 unkE;
+    u16 unk10;
+    Color801C857C unk12;
+    u32 unk18;
+    u32 unk1C;
+} Shot801C857C;
+
+typedef struct Elem8008FC48 {
+    s16 unk0;
+    u8 _pad2[0x26];
+} Elem8008FC48;
+
+typedef struct Elem8008FEE8 {
+    s16 unk0;
+    u8 _pad2[0x22];
+} Elem8008FEE8;
+
+typedef struct Elem8008FB58 {
+    s16 unk0;
+    u8 _pad2[0x16];
+} Elem8008FB58;
+
+typedef struct Elem8008E530 {
+    u32 unk0;
+    u32 unk4;
+    s16 unk8;
+    u8 _padA[0x2];
+    u16 unkC;
+    u16 unkE;
+    u16 unk10;
+    u16 unk12;
+    u8 _pad14[0x4];
+    Color801C857C unk18;
+} Elem8008E530;
 
 typedef struct Buf801C7B1C {
     u8 _pad0[0x10];
@@ -409,13 +472,13 @@ s32 func_8004EBF8(Sub801C5798 *arg0);
 s32 func_800745D0(Obj801C52C0 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, ...);
 void VectorNormalSS(Sub801C55B4 *arg0, Sub801C55B4 *arg1);
 void func_801C5834(Obj801C52C0 *arg0, s32 arg1, s32 arg2, s32 arg3, Sub801C55B4 *arg4);
-void func_80085E98(Obj801C52C0 *arg0, Sub801C55B4 *arg1, Sub801C55B4 *arg2, Sub801C55B4 *arg3, s32 arg4, s32 arg5, s32 arg6, s32 *arg7, s32 arg8, s32 arg9, s32 arg10, s32 *arg11, s32 *arg12, s32 arg13, s32 arg14);
-void func_800889B4(Obj801C52C0 *arg0, Sub801C55B4 *arg1, Sub801C55B4 *arg2, Sub801C55B4 *arg3, s32 arg4, s32 arg5);
+void func_80085E98(Obj801C52C0 *arg0, Dmg801C857C *arg1, Sub801C55B4 *arg2, Sub801C55B4 *arg3, s32 arg4, s32 arg5, s32 arg6, s32 *arg7, s32 arg8, s32 arg9, s32 arg10, s32 *arg11, s32 *arg12, s32 arg13, s32 arg14);
+void func_800889B4(Obj801C52C0 *arg0, Sub801C55B4 *arg1, Sub801C55B4 *arg2, Dmg801C857C *arg3, s32 arg4, s32 arg5);
 s32 func_800781E8(Obj801C52C0 *arg0);
 void func_80014AE4(s32 arg0, s32 arg1, s32 arg2, Sub801C55B4 *arg3);
-void func_80086448(Obj801C52C0 *arg0, Sub801C55B4 *arg1, Sub801C55B4 *arg2, Sub801C55B4 *arg3, Sub801C55B4 *arg4, s32 arg5, s32 arg6, s32 arg7);
-void func_8008840C(Obj801C52C0 *arg0, Sub801C55B4 *arg1, Sub801C55B4 *arg2, Sub801C55B4 *arg3, s32 arg4, s32 arg5);
-void func_8008915C(Obj801C52C0 *arg0, Sub801C55B4 *arg1, Sub801C55B4 *arg2, Sub801C55B4 *arg3, s32 arg4, s32 arg5, s32 arg6, Sub801C55B4 *arg7);
+void func_80086448(Obj801C52C0 *arg0, Dmg801C857C *arg1, Sub801C55B4 *arg2, Sub801C55B4 *arg3, Sub801C55B4 *arg4, s32 arg5, s32 arg6, s32 arg7);
+void func_8008840C(Obj801C52C0 *arg0, Sub801C55B4 *arg1, Sub801C55B4 *arg2, Dmg801C857C *arg3, s32 arg4, s32 arg5);
+void func_8008915C(Obj801C52C0 *arg0, Sub801C55B4 *arg1, Sub801C55B4 *arg2, Dmg801C857C *arg3, s32 arg4, s32 arg5, s32 arg6, Sub801C55B4 *arg7);
 extern s32 D_801A5DC8;
 void D_80076014();
 void D_80076078();
@@ -467,5 +530,10 @@ void func_8007A334(Obj801C52C0 *arg0, Seg801C7DA8 *arg1, u8 *arg2);
 void func_800784F8(Obj801C52C0 *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_80075BC0(Obj801C52C0 *arg0, Sub801C55B4 *arg1);
 void func_8006E780(u32 *arg0, Elem801C53D4 *arg1);
+extern Elem8008FC48 D_8008FC48[];
+extern Elem8008FEE8 D_8008FEE8[];
+extern Elem8008FB58 D_8008FB58[];
+extern Elem8008E530 D_8008E530[];
+void func_80077B78(Obj801C52C0 *arg0, s32 arg1, u16 arg2, u8 arg3, Shot801C857C *arg4, s32 arg5, s32 arg6, s32 arg7);
 
 #endif /* FDAT000_H */
