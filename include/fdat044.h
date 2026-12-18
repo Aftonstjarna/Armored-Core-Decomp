@@ -574,6 +574,14 @@ typedef struct Elem8008FB58 {
     u8 _pad2[0x16];
 } Elem8008FB58;
 
+typedef struct Elem8008E610 {
+    u8 unk0;
+    u8 unk1;
+    u8 _pad2[0x2];
+    u16 unk4;
+    u16 unk6;
+} Elem8008E610;
+
 /* @externs */
 extern Elem801C52C0 D_801CC4B0;
 void func_801CC464(Obj801C52C0 *arg0);
@@ -726,5 +734,6 @@ extern Elem8008E530 D_8008E530[];
 extern Elem8008FC48 D_8008FC48[];
 extern Elem8008FEE8 D_8008FEE8[];
 extern Elem8008FB58 D_8008FB58[];
+extern Elem8008E610 D_8008E610[];
 
 #endif /* FDAT044_H */
