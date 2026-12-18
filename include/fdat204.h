@@ -289,7 +289,7 @@ typedef struct Sub8008166C {
     Sub80077EAC *unk4;
     u16 unk8;
     u16 unkA;
-    u16 unkC;
+    s16 unkC;
     u16 unkE;
     u16 unk10;
     u8 _pad12[0x2];
@@ -3324,7 +3324,7 @@ void func_8007F0C0();
 void func_8007C3F0();
 void func_8007F5E4();
 void func_8007FCC8(Obj80073138 *arg0, s32 arg1);
-void func_80080C90();
+s32 func_80080C90(Obj80073138 *arg0, s32 arg1, ...);
 void func_80081004();
 extern u16 D_8008AA66;
 extern u16 D_8008C1E8[];
@@ -4353,5 +4353,16 @@ void func_8007A7FC(Obj80073138 *arg0, Obj8007A108 *arg1, Tbl8007B874 *arg2);
 Elem8007B874 *func_8007B57C(Obj80073138 *arg0, Obj8007A108 *arg1, Tbl8007B874 *arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_8007B874(Obj80073138 *arg0, Obj8007A108 *arg1);
 void func_8007F684();
+
+typedef struct Obj8008181C {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+} Obj8008181C;
+
+void func_80014774(Obj8004F0B8 *arg0, Obj8004F0B8 *arg1);
 
 #endif /* FDAT204_H */
