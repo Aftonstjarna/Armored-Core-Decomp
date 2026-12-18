@@ -5861,7 +5861,57 @@ void func_8006E924(Obj80068A20 *arg0, s16 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8006EC38);
+void func_8006EC38(Obj80068A20 *arg0, s16 arg1) {
+    Sub8006DCEC *cursor;
+    Obj8006FC84 *grid;
+    Sub80068A20 *sub;
+    s16 dx;
+    s16 dy;
+    s16 x0;
+    s16 y0;
+    s16 x1;
+    s16 y1;
+    s16 i;
+
+    cursor = arg0->unk98;
+    dx = ((s16)cursor->unk7E - 0xAC) / arg0->unk7C.unk8;
+    dy = ((s16)cursor->unk80 - 0x24) / arg0->unk7C.unk8;
+    sub = &arg0->unk7C;
+    y0 = arg0->unk94;
+    grid = arg0->unk9C;
+    x0 = arg0->unk92;
+    x1 = grid->unk7C + dx;
+    y1 = grid->unk7E + dy;
+    if (x0 < x1) {
+        i = x1;
+        x1 = x0;
+        x0 = i;
+    }
+    if (y1 > y0) {
+        i = y1;
+        y1 = y0;
+        y0 = i;
+    }
+    if (arg1 != 0) {
+        for (i = x1; i <= x0; i++) {
+            func_8006C408(sub, i, y1);
+            func_8006C408(sub, i, y0);
+        }
+        for (i = y1 + 1; i <= y0 - 1; i++) {
+            func_8006C408(sub, x1, i);
+            func_8006C408(sub, x0, i);
+        }
+    } else {
+        for (i = x1; i <= x0; i++) {
+            func_8007053C(sub, i, y1, 3, (s32 *)&D_800B7E58, 1);
+            func_8007053C(sub, i, y0, 3, (s32 *)&D_800B7E58, 1);
+        }
+        for (i = y1 + 1; i <= y0 - 1; i++) {
+            func_8007053C(sub, x1, i, 3, (s32 *)&D_800B7E58, 1);
+            func_8007053C(sub, x0, i, 3, (s32 *)&D_800B7E58, 1);
+        }
+    }
+}
 
 void func_8006EF54(Obj80068A20 *arg0, s16 arg1) {
     Sub8006DCEC *cursor;
