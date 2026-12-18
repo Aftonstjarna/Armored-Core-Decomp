@@ -4489,18 +4489,23 @@ s32 func_8006C898(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_800829FC(Obj80083808 *arg0, s32 arg1, s32 arg2, Obj8004F0B8 *arg3, Obj8004F0B8 *arg4, Obj8004F0B8 *arg5);
 
 typedef struct Obj800848F4 {
-    u8 _pad0[0x6];
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
     s16 unk6;
-    u8 _pad8[0x8];
+    s32 unk8;
+    u8 _padC[0x2];
+    s16 unkE;
     s8 unk10;
-    u8 _pad11[0x3];
+    u8 _pad11[0x1];
+    s16 unk12;
     void (*unk14)(struct Obj800848F4 *);
     Sub80082384 unk18;
     s16 unk1E;
     Obj8004F0B8 unk20;
     Obj8004F0B8 unk28;
-    s32 unk30;
-    s32 unk34;
+    u32 unk30;
+    u32 unk34;
     s32 unk38;
     u8 _pad3C[0x7C];
     Obj8004F0B8 unkB8;

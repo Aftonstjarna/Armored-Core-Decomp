@@ -14321,7 +14321,66 @@ void func_800823F8(Obj80082384 *arg0, Sub80082384 *arg1, s32 arg2, s32 arg3, s32
     func_80082384(arg0);
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8008246C);
+void func_8008246C(Obj800848F4 *arg0) {
+    Sub8004DE88 sp30;
+    s32 ret;
+    s32 s;
+
+    if (arg0->unk20.unk6 < 0x100) {
+        if (arg0->unk12 < 2) {
+            if (arg0->unk28.unk6 != 0) {
+                sp30.unk0 = arg0->unk28.unk0 - arg0->unk0;
+                sp30.unk2 = arg0->unk28.unk2 - arg0->unk2;
+                sp30.unk4 = arg0->unk28.unk4 - arg0->unk4;
+                ret = func_8006C810(arg0->unk8, (s32)arg0, (s32)&sp30, (Obj8006C810 *)&arg0->unk28);
+                if (ret != 0) {
+                    goto hit;
+                }
+            end_hit:
+                if (arg0->unk28.unk6 != 0) {
+                    if (arg0->unk28.unk6 == 2) {
+                        s = (arg0->unk30 >> 17) & 0x3FF;
+                        func_800856F8(0, &arg0->unk28, 0x28, s, s << 2, s >> 4, s >> 2, -s >> 8, -s >> 3, s >> 2, 0x41, 0);
+                    } else {
+                        func_800852B0(0, (Obj8008800C *)&arg0->unk28, &arg0->unk30);
+                    }
+                    *(Obj8004F0B8 *)&arg0->unk0 = arg0->unk28;
+                    arg0->unkE = func_8006D990(arg0->unkE, (Obj8008800C *)arg0);
+                    func_80085E54(arg0->unk38, (u16 *)&arg0->unk28, arg0->unk34 & 0x3FF, (arg0->unk34 >> 10) & 0xFF, (arg0->unk34 >> 18) & 0x1F, 1);
+                    func_80082018(arg0->unk8, arg0->unk38, (s16 *)&arg0->unk18, (s16 *)&arg0->unk20, (u16 *)&arg0->unk28);
+                }
+            }
+            arg0->unk12 = arg0->unk1E - arg0->unk20.unk6;
+            arg0->unk20.unk6 = arg0->unk12 + 0x100;
+        } else {
+            ret = func_8006C810(arg0->unk8, (s32)arg0, (s32)&arg0->unk20, (Obj8006C810 *)&arg0->unk28);
+            if (ret != 0) {
+            hit:
+                func_80085E54(ret, (u16 *)&arg0->unk28, arg0->unk34 & 0x3FF, (arg0->unk34 >> 10) & 0xFF, (arg0->unk34 >> 18) & 0x1F, 1);
+                func_80082018(arg0->unk8, ret, (s16 *)&arg0->unk18, (s16 *)&arg0->unk20, (u16 *)&arg0->unk28);
+                goto end_hit;
+            }
+            if (arg0->unk20.unk6 == 0) {
+                arg0->unkB8.unk0 += arg0->unk20.unk0;
+                arg0->unkB8.unk2 += arg0->unk20.unk2;
+                arg0->unkB8.unk4 += arg0->unk20.unk4;
+            } else {
+                arg0->unk20.unk6--;
+            }
+            arg0->unk0 += arg0->unk20.unk0;
+            arg0->unk2 += arg0->unk20.unk2;
+            arg0->unk4 += arg0->unk20.unk4;
+            arg0->unkE = func_8006D990(arg0->unkE, (Obj8008800C *)arg0);
+            return;
+        }
+    }
+    if (arg0->unk20.unk6 > 0x100) {
+        arg0->unkB8.unk0 += arg0->unk20.unk0;
+        arg0->unkB8.unk2 += arg0->unk20.unk2;
+        arg0->unkB8.unk4 += arg0->unk20.unk4;
+        arg0->unk20.unk6--;
+    }
+}
 
 void func_80082794(Obj80082794 *arg0) {
     Sub8004DE88 sp30;
