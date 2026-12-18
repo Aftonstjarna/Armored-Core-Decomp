@@ -1,9 +1,94 @@
 #include "common.h"
 #include "fdat016.h"
 
-INCLUDE_ASM("asm/USA/fdat016/nonmatchings/fdat016", func_801C5384);
+void func_801C5384(Obj801C52C0 *arg0, s32 arg1, s32 arg2, s32 arg3, Sub801C52D0 *arg4, void (*arg5)()) {
+    Sub801C52D0 sp18;
+    Sub801C52D0 sp20;
+    Sub801C52D0 sp28;
+    s32 step;
+    s32 unk6;
+    s32 unk8;
 
-INCLUDE_ASM("asm/USA/fdat016/nonmatchings/fdat016", func_801C55C0);
+    func_80076548(arg0, 0xC0, arg5);
+    if (arg1 != -1) {
+        func_8004E98C(&arg0->unk64, arg1, arg2, arg3);
+    } else {
+        arg0->unk64.unkC = arg2;
+    }
+    unk6 = arg0->unk64.unk6;
+    unk8 = arg0->unk64.unk8;
+    sp18.unk0 = arg4->unk0 >> 6;
+    sp18.unk2 = arg4->unk2 >> 6;
+    sp18.unk4 = arg4->unk4 >> 6;
+    step = func_8004E06C(&sp18, &sp20, unk6, unk8, arg0->unk64.unk4);
+    sp18 = sp20;
+    if (func_80074CA0(arg0, &arg0->unk8, &sp28, &sp20) != 0) {
+        if (arg0->unk54 != NULL) {
+            arg0->unk54(arg0, 4);
+        }
+        if (((sp18.unk0 - sp20.unk0) >= 0 ? (sp18.unk0 - sp20.unk0) : -(sp18.unk0 - sp20.unk0)) > 6) {
+            arg4->unk0 = (sp20.unk0 << 6) / step;
+        }
+        if (((sp18.unk4 - sp20.unk4) >= 0 ? (sp18.unk4 - sp20.unk4) : -(sp18.unk4 - sp20.unk4)) > 6) {
+            arg4->unk4 = (sp20.unk4 << 6) / step;
+        }
+        if (abs(sp20.unk2) > 0x20 || arg0->unk2C >= arg0->unk8.unk2 + (arg0->unk2A >> 1)) {
+            arg4->unk2 = (sp20.unk2 << 6) / step;
+        }
+    }
+    func_8004DFF8(&arg0->unk64, step, &sp20);
+}
+
+void func_801C55C0(Obj801C52C0 *arg0) {
+    Sub801C52D0 sp28;
+    s32 dist;
+
+    func_800784F8(arg0, 0x190, 0x12C, 0x1F4);
+    if (arg0->unk3C == 0x81) {
+        if (arg0->unkCC.unk6 != 0) {
+            arg0->unkCC.unk6--;
+            goto gravity;
+        }
+        arg0->unk36 &= ~0x10;
+    }
+    if (arg0->unk40 == 0xFF) {
+        func_80075FC0((Obj801CC640 *)arg0);
+        func_80075BC0(arg0, &sp28);
+        if (sp28.unk2 <= 0 || arg0->unkCC.unk2 > 0x4B0) {
+            arg0->unkCC.unk2 -= 0x80;
+            if (arg0->unkCC.unk2 < -0xA00) {
+                arg0->unkCC.unk2 = -0xA00;
+            }
+            goto after_gravity;
+        }
+    }
+gravity:
+    arg0->unkCC.unk2 += 0x100;
+    if (arg0->unkCC.unk2 > 0x2580) {
+        arg0->unkCC.unk2 = 0x2580;
+    }
+after_gravity:
+    if (arg0->unk3C == 0) {
+        arg0->unk15C ^= 4;
+        func_80014728(arg0->unk10.unk2, &sp28);
+        sp28.unk0 = sp28.unk0;
+        sp28.unk4 = sp28.unk4;
+        arg0->unkCC.unk0 += sp28.unk0;
+        arg0->unkCC.unk4 += sp28.unk4;
+        dist = arg0->unkCC.unk0 * arg0->unkCC.unk0 + arg0->unkCC.unk4 * arg0->unkCC.unk4;
+        if (dist > 9600 * 9600) {
+            dist = SquareRoot0(dist);
+            arg0->unkCC.unk0 = (arg0->unkCC.unk0 * 9600) / dist;
+            arg0->unkCC.unk4 = (arg0->unkCC.unk4 * 9600) / dist;
+        }
+    } else {
+        arg0->unk15C &= ~4;
+    }
+    func_8004C98C(0x88, D_801A5DC0->unk1000, &arg0->unk8, &arg0->unkCC, 0x64, 0x2AF8, 0x2EE0, 0, 0x32);
+    if (func_8004F080((Sub801C5798 *)&arg0->unk64, &arg0->unk8) == 0 && arg0->unk50 != NULL) {
+        arg0->unk50(arg0, arg0->unk41);
+    }
+}
 
 void func_801C5844(Obj801C52C0 *arg0, s32 arg1) {
     Sub801C52D0 vec;
