@@ -99,6 +99,29 @@ typedef struct Obj8004EC24 {
     s8 unkAE;
 } Obj8004EC24;
 
+typedef struct Elem8004E894 {
+    u8 _pad0[0x40];
+    s16 unk40;
+} Elem8004E894;
+
+typedef struct Sub8004E894 {
+    u8 _pad0[0x42];
+    u16 unk42;
+    u8 _pad44[0x3C];
+    Elem8004E894 *unk80;
+} Sub8004E894;
+
+typedef struct Obj8004E894 {
+    u8 _pad0[0x74];
+    void (*unk74)();
+    u8 _pad78[0x8];
+    Sub8004E894 *unk80[6];
+    u8 _pad98[0x16];
+    s8 unkAE;
+    s8 unkAF;
+    u8 unkB0;
+} Obj8004E894;
+
 typedef struct Obj8004F9D8 {
     u8 _pad0[0x1];
     u8 unk1;
@@ -2589,6 +2612,8 @@ u8 func_80096550(void);
 Obj8005E23C *func_8005E23C(Obj8004DEB0 *arg0, void (*arg1)(), u8 *arg2, s16 arg3);
 void func_8004E13C();
 extern u8 D_800B6EA0[];
+extern u16 D_800B6EAC[];
+void func_8004F024(Obj8004EC24 *arg0);
 void func_8004E18C(Obj8004F9D8 *arg0);
 extern s16 D_800B8E64[];
 extern s16 D_800B8E66;
