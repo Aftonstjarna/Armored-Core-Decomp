@@ -223,6 +223,7 @@ typedef struct Sub801C5634 {
     u8 unk48;
     u8 unk49;
     u8 unk4A;
+    u8 unk4B;
 } Sub801C5634;
 
 typedef struct Sub801C814C {
@@ -788,6 +789,7 @@ s32 abs(s32 arg0);
 void func_80075418(Obj801C4C94 *arg0, Sub801C626C *arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_80075798(Obj801C4C94 *arg0, Sub801C626C *arg1, s32 arg2, s32 arg3, s32 arg4, Sub801C4C94 *arg5);
 s32 func_80075750(Obj801C4C94 *arg0, s32 arg1);
+void func_80077170(Obj801C4C94 *arg0, s32 arg1, s32 arg2, Sub801C4C94 *arg3, void (*arg4)());
 void func_80073170(void);
 extern s32 D_801CC4D8;
 void func_800873F8(Obj801C6D74 *arg0, Sub801C4C94 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
