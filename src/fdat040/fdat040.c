@@ -1019,7 +1019,96 @@ void func_801C81FC(Obj801C52F0 *arg0, s32 arg1, s32 *arg2) {
     arg0->unk126 = (best != NULL) ? (best - D_80198B08) : -1;
 }
 
-INCLUDE_ASM("asm/USA/fdat040/nonmatchings/fdat040", func_801C83C4);
+s32 func_801C83C4(Obj801C52F0 *arg0) {
+    s32 buf[16];
+    Elem801C8750 *elem;
+    Elem801C8750 *best;
+    s32 bestScore;
+    s32 score;
+    s32 i;
+    s32 hit;
+    s16 prev;
+    u8 team;
+
+    best = NULL;
+    bestScore = -1;
+    elem = D_80198B08;
+    prev = arg0->unk124;
+    team = arg0->unkFE;
+    if (prev != -1 && arg0->unk126 != -1 && D_80198B08[prev].unk2D == 1) {
+        best = &elem[prev];
+    } else {
+        for (i = 0; i < 0x200; elem++, i++) {
+            if (elem->unk6 == -1) {
+                continue;
+            }
+            if (elem->unk2A != team) {
+                continue;
+            }
+            if (elem->unk2C == 0) {
+                continue;
+            }
+            if (D_8019880E[elem->unk6].unk0 != 0xF8) {
+                continue;
+            }
+            switch (elem->unk2C) {
+                case 1:
+                    score = ((arg0->unk160 << 8) / arg0->unk162) - elem->unk2E;
+                    score = 0x100 - abs(score);
+                    break;
+                case 3:
+                    score = elem->unk2E;
+                    if (i == prev) {
+                        score += elem->unk2F;
+                    }
+                    score = func_80014D78(score);
+                    break;
+            }
+            if (score > bestScore) {
+                best = elem;
+                bestScore = score;
+            }
+        }
+        if (best == NULL) {
+            goto not_found;
+        }
+        arg0->unk124 = best - D_80198B08;
+    }
+
+    if (arg0->unk8.unk0 >= best->unk0 + (best->unk22 << 8) &&
+        arg0->unk8.unk0 <= best->unk0 + (best->unk25 << 8) &&
+        arg0->unk8.unk2 >= best->unk2 + (best->unk23 << 8) - 8 &&
+        arg0->unk8.unk2 <= best->unk2 + (best->unk26 << 8) &&
+        arg0->unk8.unk4 >= best->unk4 + (best->unk24 << 8) &&
+        arg0->unk8.unk4 <= best->unk4 + (best->unk27 << 8)) {
+        arg0->unk126 = -1;
+        goto ret_zero;
+    }
+
+    func_8006E780(buf, &D_801D0B68[arg0->unk10.unk6]);
+    if (prev != arg0->unk124) {
+    search:
+        func_801C81FC(arg0, arg0->unk124, buf);
+        if (arg0->unk126 != -1) {
+            arg0->unk42 = D_80198B08[arg0->unk126].unk2B;
+            arg0->unk44 = func_80073904();
+        }
+    } else {
+        if (arg0->unk126 == -1) {
+            goto search;
+        }
+        hit = buf[(s16)D_80198B08[arg0->unk126].unkE >> 5] & (1 << (D_80198B08[arg0->unk126].unkE & 0x1F));
+        if (hit == 0) {
+            goto search;
+        }
+    }
+    return 1;
+
+not_found:
+    arg0->unk124 = -1;
+ret_zero:
+    return 0;
+}
 
 void func_801C8750(Obj801C52F0 *arg0, s32 arg1) {
     if (arg0->unk126 == -1) {

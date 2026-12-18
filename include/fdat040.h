@@ -157,7 +157,7 @@ typedef struct Obj801C52F0 {
     u8 _pad14E[0xE];
     s32 unk15C;
     u16 unk160;
-    u8 _pad162[0x2];
+    u16 unk162;
     u16 unk164;
 } Obj801C52F0;
 
@@ -404,13 +404,24 @@ typedef struct Elem801C8750 {
     s16 unk6;
     u8 _pad8[0x6];
     u16 unkE;
-    u8 _pad10[0x18];
+    u8 _pad10[0x12];
+    s8 unk22;
+    s8 unk23;
+    s8 unk24;
+    s8 unk25;
+    s8 unk26;
+    s8 unk27;
     union {
         u16 half;
         u8 bytes[2];
     } unk28;
     u8 unk2A;
-    u8 _pad2B[0x9];
+    u8 unk2B;
+    u8 unk2C;
+    u8 unk2D;
+    u8 unk2E;
+    u8 unk2F;
+    u8 _pad30[0x4];
 } Elem801C8750;
 
 typedef struct Ent801C81FC {
@@ -927,5 +938,6 @@ void func_800835E8(Obj801C52F0 *arg0, Obj801C52F0 *arg1, u8 *arg2, Sub801C6AA0 *
 void func_8007A334(Obj801C52F0 *arg0, Seg801C7DA8 *arg1, u8 *arg2);
 void func_800784F8(Obj801C52F0 *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_80075BC0(Obj801C52F0 *arg0, Sub801C6AA0 *arg1);
+void func_8006E780(s32 *arg0, Elem801C5F00 *arg1);
 
 #endif /* FDAT040_H */
