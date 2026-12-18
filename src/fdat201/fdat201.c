@@ -12238,9 +12238,135 @@ s16 func_8008CFD4(s8 arg0, s8 arg1) {
     return tbl.h[arg0] + arg1;
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8008D060);
+void func_8008D060(void) {
+    s32 i;
+    s32 count;
+    s16 sum;
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8008D2E0);
+    for (i = 9; i != -1; i--) {
+        D_8019C11C.unk0[i] = 0;
+    }
+
+    count = 0;
+    for (i = 0; i < 0xA0; i++) {
+        if (D_80031B34.unk0[i] != 0) {
+            if (i < 0xA) {
+                D_8019C11C.unk90[count] = 0;
+                D_8019C11C.unk130[count] = i;
+                D_8019C11C.unk0[0]++;
+            } else if (i < 0xD) {
+                D_8019C11C.unk90[count] = 1;
+                D_8019C11C.unk130[count] = i - 0xA;
+                D_8019C11C.unk0[1]++;
+            } else if (i < 0x1D) {
+                D_8019C11C.unk90[count] = 2;
+                D_8019C11C.unk130[count] = i - 0xD;
+                D_8019C11C.unk0[2]++;
+            } else if (i < 0x3D) {
+                D_8019C11C.unk90[count] = 3;
+                D_8019C11C.unk130[count] = i - 0x1D;
+                D_8019C11C.unk0[3]++;
+            } else if (i < 0x44) {
+                D_8019C11C.unk90[count] = 4;
+                D_8019C11C.unk130[count] = i - 0x3D;
+                D_8019C11C.unk0[4]++;
+            } else if (i < 0x4C) {
+                D_8019C11C.unk90[count] = 5;
+                D_8019C11C.unk130[count] = i - 0x44;
+                D_8019C11C.unk0[5]++;
+            } else if (i < 0x57) {
+                D_8019C11C.unk90[count] = 6;
+                D_8019C11C.unk130[count] = i - 0x4C;
+                D_8019C11C.unk0[6]++;
+            } else if (i < 0x5D) {
+                D_8019C11C.unk90[count] = 7;
+                D_8019C11C.unk130[count] = i - 0x57;
+                D_8019C11C.unk0[7]++;
+            } else if (i < 0x7F) {
+                D_8019C11C.unk90[count] = 8;
+                D_8019C11C.unk130[count] = i - 0x5D;
+                D_8019C11C.unk0[8]++;
+            } else if (i < 0x93) {
+                D_8019C11C.unk90[count] = 9;
+                D_8019C11C.unk130[count] = i - 0x7F;
+                D_8019C11C.unk0[9]++;
+            }
+            count++;
+        }
+    }
+
+    D_8019C0EC.unk0 = count;
+    sum = 0;
+    for (i = 0; i < 0xA; i++) {
+        D_8019C0EC.unk3A[i] = sum;
+        sum += (s8)D_8019C11C.unk0[i];
+    }
+}
+
+void func_8008D2E0(void) {
+    s32 i;
+    s32 count;
+    s16 sum;
+
+    for (i = 9; i != -1; i--) {
+        D_8019C11C.unk0[i] = 0;
+    }
+
+    count = 0;
+    for (i = 0; i < 0xA0; i++) {
+        if (D_80031A94.unk0[i] != 0) {
+            if (i < 0xA) {
+                D_8019C11C.unk90[count] = 0;
+                D_8019C11C.unk130[count] = i;
+                D_8019C11C.unk0[0]++;
+            } else if (i < 0xD) {
+                D_8019C11C.unk90[count] = 1;
+                D_8019C11C.unk130[count] = i - 0xA;
+                D_8019C11C.unk0[1]++;
+            } else if (i < 0x1D) {
+                D_8019C11C.unk90[count] = 2;
+                D_8019C11C.unk130[count] = i - 0xD;
+                D_8019C11C.unk0[2]++;
+            } else if (i < 0x3D) {
+                D_8019C11C.unk90[count] = 3;
+                D_8019C11C.unk130[count] = i - 0x1D;
+                D_8019C11C.unk0[3]++;
+            } else if (i < 0x44) {
+                D_8019C11C.unk90[count] = 4;
+                D_8019C11C.unk130[count] = i - 0x3D;
+                D_8019C11C.unk0[4]++;
+            } else if (i < 0x4C) {
+                D_8019C11C.unk90[count] = 5;
+                D_8019C11C.unk130[count] = i - 0x44;
+                D_8019C11C.unk0[5]++;
+            } else if (i < 0x57) {
+                D_8019C11C.unk90[count] = 6;
+                D_8019C11C.unk130[count] = i - 0x4C;
+                D_8019C11C.unk0[6]++;
+            } else if (i < 0x5D) {
+                D_8019C11C.unk90[count] = 7;
+                D_8019C11C.unk130[count] = i - 0x57;
+                D_8019C11C.unk0[7]++;
+            } else if (i < 0x7F) {
+                D_8019C11C.unk90[count] = 8;
+                D_8019C11C.unk130[count] = i - 0x5D;
+                D_8019C11C.unk0[8]++;
+            } else if (i < 0x93) {
+                D_8019C11C.unk90[count] = 9;
+                D_8019C11C.unk130[count] = i - 0x7F;
+                D_8019C11C.unk0[9]++;
+            }
+            count++;
+        }
+    }
+
+    D_8019C0EC.unk0 = count;
+    sum = 0;
+    for (i = 0; i < 0xA; i++) {
+        D_8019C0EC.unk3A[i] = sum;
+        sum += (s8)D_8019C11C.unk0[i];
+    }
+}
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8008D560);
 

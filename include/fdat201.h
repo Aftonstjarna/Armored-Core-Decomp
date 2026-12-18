@@ -4265,4 +4265,23 @@ void func_8006EF54(Obj80068A20 *arg0, s16 arg1);
 
 s32 func_8008935C(void);
 
+typedef struct Obj8008D060 {
+    u8 unk0[0xA];
+    u8 _padA[0x86];
+    u8 unk90[0xA0];
+    u8 unk130[0xA0];
+} Obj8008D060;
+
+typedef struct Obj8008D060_B {
+    s16 unk0;
+    u8 _pad2[0x38];
+    s16 unk3A[0xA];
+} Obj8008D060_B;
+
+extern Obj8008D060_B D_8019C0EC;
+extern Obj8008D060 D_8019C11C;
+
+void func_8008D060(void);
+void func_8008D2E0(void);
+
 #endif /* FDAT201_H */
