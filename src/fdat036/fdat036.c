@@ -182,7 +182,48 @@ s32 func_801C57F0(Obj801C52C0 *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("asm/USA/fdat036/nonmatchings/fdat036", func_801C58D4);
+void func_801C58D4(Obj801C52C0 *arg0) {
+    Sub801C4FAC buf;
+    Sub8004DE88 vec;
+
+    arg0->unk148 = 0;
+    arg0->unk15C = 0;
+    if (arg0->unk40 != 0xFF) {
+        if (func_800754D0(arg0, D_801C72E4) != 0) {
+            func_80078E1C(arg0);
+        }
+        return;
+    }
+    if (rand() < 0x148 &&
+        func_800745D0(arg0, &vec, 0, 7, 1, 1) != 0 &&
+        func_80073C2C(arg0->unk48, &vec, arg0->unk12, 0, 8, arg0->unk36, 10000, -800, 800, -500, 500, &buf) != 0 &&
+        (buf.unk16 & 2)) {
+        func_80077B78(arg0, 0x17, arg0->unk0->unk1E, arg0->unk0->unk21, D_801C7308, 1, 2, 3, 0, -0x100, arg0->unk48);
+        func_80077B78(arg0, 0x17, arg0->unk0->unk1E, arg0->unk0->unk21, D_801C7308, 1, 4, 5, 0, 0x100, arg0->unk48);
+        arg0->unk15C = 0x80;
+    }
+    if (arg0->unk3F == 0) {
+        if (func_801C57F0(arg0) != 0) {
+            if (arg0->unk3E == 0) {
+                if (rand() < 0x290) {
+                    arg0->unk3E = 6;
+                }
+            } else {
+                func_80077B78(arg0, 0x27, arg0->unk0->unk1C, arg0->unk0->unk20, D_801C7328, 1, 0);
+                arg0->unk148 = 0xF;
+                arg0->unk14A[0] = 0xB4;
+                arg0->unk14A[1] = 0xA0;
+                arg0->unk14A[2] = 0x8C;
+                arg0->unk15C = 0x40;
+                if (arg0->unk3E-- == 0) {
+                    arg0->unk3F = 0xA;
+                }
+            }
+        }
+    } else {
+        arg0->unk3F--;
+    }
+}
 
 void func_801C5B38(s32 arg0, s32 arg1) {
     Sub8004DE88 vec;
@@ -237,7 +278,59 @@ void func_801C5F68(Obj801C4C94 *arg0) {
     func_8004E98C(&arg0->unk64, 0, 0, 0);
 }
 
-INCLUDE_ASM("asm/USA/fdat036/nonmatchings/fdat036", func_801C5F98);
+void func_801C5F98(Obj801C52C0 *arg0) {
+    Sub8004DE88 vec;
+    s16 angle;
+    s32 lenSq;
+
+    func_80075BC0(arg0, &vec);
+    if (vec.unk2 <= 0) {
+        arg0->unkCC.unk2 -= 12;
+        if (arg0->unkCC.unk2 < -128) {
+            arg0->unkCC.unk2 = -128;
+        }
+    } else {
+        arg0->unkCC.unk2 += 12;
+        if (arg0->unkCC.unk2 > 128) {
+            arg0->unkCC.unk2 = 128;
+        }
+    }
+    angle = func_80075EB4(arg0);
+    switch (arg0->unk3C) {
+    case 2:
+    move:
+        arg0->unk12 = func_800132CC(arg0->unk12, angle, arg0->unk4->unk8);
+        func_80014728(arg0->unk12, &vec);
+        vec.unk0 >>= 1;
+        vec.unk4 >>= 1;
+        arg0->unkCC.unk0 += vec.unk0;
+        arg0->unkCC.unk4 += vec.unk4;
+        lenSq = arg0->unkCC.unk0 * arg0->unkCC.unk0 + arg0->unkCC.unk4 * arg0->unkCC.unk4;
+        if (lenSq > 0x10000) {
+            lenSq = SquareRoot0(lenSq);
+            arg0->unkCC.unk0 = (arg0->unkCC.unk0 << 8) / lenSq;
+            arg0->unkCC.unk4 = (arg0->unkCC.unk4 << 8) / lenSq;
+        }
+        break;
+    case 3:
+        angle += 0x800;
+        goto move;
+    case 4:
+        angle += 0x400;
+        goto move;
+    case 5:
+        angle -= 0x400;
+        goto move;
+    default:
+        func_800143B8(&arg0->unkCC, 25, 256, &arg0->unkCC);
+        break;
+    }
+    if (func_8004F024(&arg0->unk64, &arg0->unk8) == 0) {
+        if (arg0->unk50 != NULL) {
+            arg0->unk50(arg0, arg0->unk41);
+        }
+    }
+}
 
 void func_801C61AC(Obj801C52C0 *arg0, u8 arg1) {
     u8 saved;
