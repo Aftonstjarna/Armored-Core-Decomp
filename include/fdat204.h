@@ -1721,13 +1721,19 @@ typedef struct Obj8006E698 {
             s32 unk8;
             Sub800707D0 unkC[4];
         } f;
+        struct {
+            u16 unk0;
+            s16 unk2;
+            s16 unk4;
+            s16 unk6;
+        } n;
     } unk9C;
     Elem8006E698 *unkB0;
     Elem8006E698 *unkB4;
     Elem8006E698 *unkB8;
     u32 unkBC;
     Sub8004DE88 *unkC0[4];
-    u8 _padD0[0x4];
+    s32 unkD0;
     s32 unkD4[4];
     Sub8004DE88 unkE4;
     s32 unkEC[4];
