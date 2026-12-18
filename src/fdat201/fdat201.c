@@ -9281,7 +9281,86 @@ Obj8007BCE8 *func_8007BCE8(u8 arg0) {
     return obj;
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8007BE0C);
+Task80078AAC *func_8007BE0C(u16 arg0, Obj80078AAC *arg1, u8 arg2) {
+    Task80078AAC *task;
+    Sub80078AAC *sub;
+    Sub8007BE0C *taskSub;
+    s16 x;
+
+    sub = &arg1->unk7C;
+    task = func_800501BC(4);
+    task->unk70 = (void (*)())func_8007BE0C;
+    task->unk74 = func_8007C15C;
+    task->unk78 = func_800507F4;
+    task->unkA = 0;
+    task->unkC = 0;
+    if (sub->unk2A != 0xFF) {
+        switch (sub->unk16) {
+        case 1:
+            task->unkC = 1;
+            break;
+        case 7:
+            if (sub->unk2A < 0x1F) {
+                task->unkC = 1;
+            }
+            break;
+        }
+    }
+    task->unkE = arg0;
+    task->unk16 = 0x12;
+    task->unk4 = 1;
+    task->unk40 = 0;
+    task->unk42 = 0;
+    task->unk44 = 0;
+    task->unk80 = sub->unk14;
+    task->unk84 = arg1;
+    task->unk88 = sub->unk2A;
+    taskSub = (Sub8007BE0C *)&task->unk7C;
+    if (sub->unk2A == 0xFF) {
+        switch (arg2) {
+        case 'C':
+            task->unk7E = 0;
+            x = 0;
+            break;
+        case 'L':
+            x = D_800BCAC0[0].unk0[0].unk0 * -1;
+            task->unk7E = task->unk7C;
+            break;
+        case 'R':
+            x = D_800BCAC0[0].unk0[0].unk0;
+            task->unk7E = task->unk7C;
+            break;
+        }
+        task->unk58 = 0xE00;
+        task->unk5C = 0xE00;
+        task->unk60 = 0xE00;
+        task->unk48 = x;
+        task->unk4C = -0x82;
+        task->unk50 = D_800BCAC0[0].unk0[0].unk4;
+    } else {
+        switch (arg2) {
+        case 'C':
+            task->unk7E = 0;
+            x = 0;
+            break;
+        case 'L':
+            x = D_800BCAC0[task->unk80].unk0[sub->unk2A].unk0 * -1;
+            task->unk7E = task->unk7C;
+            break;
+        case 'R':
+            x = D_800BCAC0[task->unk80].unk0[sub->unk2A].unk0;
+            task->unk7E = task->unk7C;
+            break;
+        }
+        task->unk58 = D_800BCAC0[taskSub->unk4].unk0[sub->unk2A].unkC;
+        task->unk5C = D_800BCAC0[taskSub->unk4].unk0[sub->unk2A].unkC;
+        task->unk60 = D_800BCAC0[taskSub->unk4].unk0[sub->unk2A].unkC;
+        task->unk48 = x;
+        task->unk4C = D_800BCAC0[taskSub->unk4].unk0[sub->unk2A].unk2;
+        task->unk50 = D_800BCAC0[taskSub->unk4].unk0[sub->unk2A].unk4;
+    }
+    return task;
+}
 
 void func_8007C15C(Obj8007C15C *arg0) {
     arg0->unk42 -= 0x20;
