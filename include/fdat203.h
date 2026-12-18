@@ -901,7 +901,8 @@ typedef struct Elem8006DC20 {
     Sub80072488 *unk2C;
     u32 unk30_0 : 8;
     u32 unk30_8 : 1;
-    u32 unk30_9 : 3;
+    u32 unk30_9 : 1;
+    u32 unk30_10 : 2;
     u32 unk30_12 : 1;
     u32 unk30_13 : 1;
     u32 unk30_14 : 1;
