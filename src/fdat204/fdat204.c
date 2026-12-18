@@ -8001,10 +8001,14 @@ s32 func_8006C810(s32 arg0, s32 arg1, s32 arg2, Obj8006C810 *arg3) {
     return ret;
 }
 
-void func_8006C898(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (func_80072598(arg0, arg1, arg2, arg3, 0) == 0) {
-        func_80073188(arg0, arg1, arg2, arg3, 0);
+s32 func_8006C898(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 ret;
+
+    ret = func_80072598(arg0, arg1, arg2, arg3, 0);
+    if (ret == 0) {
+        ret = (s32)func_80073188((Elem80073290 *)arg0, arg1, arg2, arg3, 0);
     }
+    return ret;
 }
 
 void *func_8006C904(void *arg0) {
@@ -13209,7 +13213,57 @@ void func_80082794(Obj80082794 *arg0) {
     arg0->unkE = func_8006D990(arg0->unkE, (Obj8008800C *)arg0);
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_800829FC);
+s32 func_800829FC(Obj80083808 *arg0, s32 arg1, s32 arg2, Obj8004F0B8 *arg3, Obj8004F0B8 *arg4, Obj8004F0B8 *arg5) {
+    Obj8004F0B8 oldPos;
+    Obj8004F0B8 accel;
+    Obj8004F0B8 unused;
+    Seg80086624 seg;
+    s32 len;
+    s32 x;
+    s32 y;
+    s32 z;
+    s32 *hit;
+    s32 ret;
+
+    if (arg1 == 0) {
+        accel = D_80039C78;
+    } else {
+        func_80014338(arg4, arg1, &accel);
+    }
+    *arg4 = accel;
+    arg3->unk0 += accel.unk0;
+    arg3->unk2 += accel.unk2;
+    arg3->unk4 += accel.unk4;
+    len = func_80014988(arg3->unk0, arg3->unk2, arg3->unk4);
+    if (arg2 < len) {
+        x = (arg3->unk0 * arg2) / len;
+        y = (arg3->unk2 * arg2) / len;
+        z = (arg3->unk4 * arg2) / len;
+        arg3->unk0 = x;
+        arg3->unk2 = y;
+        arg3->unk4 = z;
+    }
+    oldPos = arg0->unk0;
+    arg0->unk0.unk0 += arg3->unk0;
+    arg0->unk0.unk2 += arg3->unk2;
+    arg0->unk0.unk4 += arg3->unk4;
+    seg.unk0 = oldPos.unk0;
+    seg.unk4 = oldPos.unk2;
+    seg.unk8 = oldPos.unk4;
+    seg.unkC = arg0->unk0.unk0;
+    seg.unk10 = arg0->unk0.unk2;
+    seg.unk14 = arg0->unk0.unk4;
+    hit = func_8006F798((Sub8004DE88 *)&seg, (Sub8004DE88 *)arg5, 6);
+    if (hit != NULL) {
+        return hit[1];
+    }
+    ret = func_8006C810(arg0->unk8, (s32)&oldPos, (s32)arg3, (Obj8006C810 *)arg5);
+    if (ret != 0) {
+        return ret;
+    }
+    arg0->unkE = func_8006D990(arg0->unkE, (Obj8008800C *)arg0);
+    return 0;
+}
 
 void func_80082C54(Obj80082C54 *arg0, Sub80082C54 *arg1, Obj8004F0B8 *arg2, void *arg3, Obj8004F0B8 *arg4) {
     Obj80082C54 *p;
@@ -13259,7 +13313,49 @@ void func_800834F4(Obj8004F0B8 *arg0, s32 arg1, s32 arg2, Obj8004F0B8 *arg3) {
     arg3->unk4 = arg0->unk4 / arg1;
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_800835B4);
+s32 func_800835B4(Obj80083808 *arg0, Obj8004F0B8 *arg1, Obj8004F0B8 *arg2, s32 arg3, s32 arg4) {
+    Sub8004DE88 sp18[2];
+    Obj8004F0B8 sp28;
+    s32 count;
+    s32 ret;
+
+    sp18[0].unk0 = arg0->unk0.unk0 - arg3;
+    sp18[0].unk4 = arg0->unk0.unk4 - arg3;
+    sp18[0].unk2 = arg0->unk0.unk2 - (arg4 >> 1);
+    sp18[1].unk0 = arg0->unk0.unk0 + arg3;
+    sp18[1].unk4 = arg0->unk0.unk4 + arg3;
+    sp18[1].unk2 = arg0->unk0.unk2 + (arg4 >> 1);
+    sp28 = arg0->unk0;
+    sp28.unk2 += arg4 >> 1;
+    count = arg2->unk6;
+    do {
+        sp18[0].unk0 += arg2->unk0;
+        sp18[1].unk0 += arg2->unk0;
+        sp28.unk0 += arg2->unk0;
+        sp18[0].unk2 += arg2->unk2;
+        sp18[1].unk2 += arg2->unk2;
+        sp28.unk2 += arg2->unk2;
+        sp18[0].unk4 += arg2->unk4;
+        sp18[1].unk4 += arg2->unk4;
+        sp28.unk4 += arg2->unk4;
+        if (func_800700F0(sp18, (s32)arg2, NULL, -1, 6) != NULL) {
+            ret = -1;
+            goto hit;
+        }
+        ret = func_8006C898(arg0->unk8, (s32)&sp28, arg3, arg4);
+        if (ret != 0) {
+        hit:
+            arg0->unk0 = sp28;
+            arg0->unk0.unk2 -= arg4 >> 1;
+            return ret;
+        }
+    } while (--count != 0);
+    arg0->unk0.unk0 += arg1->unk0;
+    arg0->unk0.unk2 += arg1->unk2;
+    arg0->unk0.unk4 += arg1->unk4;
+    arg0->unkE = func_8006D990(arg0->unkE, (Obj8008800C *)arg0);
+    return 0;
+}
 
 void func_80083808(Obj80083808 *arg0) {
     u8 unused[0x28];

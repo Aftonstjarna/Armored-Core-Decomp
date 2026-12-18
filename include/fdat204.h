@@ -4403,5 +4403,7 @@ typedef struct Obj80082794 {
 
 Obj80085394 *func_80085620(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 void func_80082794(Obj80082794 *arg0);
+s32 func_8006C898(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 func_800829FC(Obj80083808 *arg0, s32 arg1, s32 arg2, Obj8004F0B8 *arg3, Obj8004F0B8 *arg4, Obj8004F0B8 *arg5);
 
 #endif /* FDAT204_H */
