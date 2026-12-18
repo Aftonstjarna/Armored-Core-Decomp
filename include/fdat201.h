@@ -2760,6 +2760,7 @@ extern u8 D_800B846C[];
 void func_8007FF64(Obj8007FED0 *arg0);
 void func_80080080();
 void func_800800A4(s16 arg0, s16 arg1, s16 arg2);
+Obj8004DEB0 *func_80080224(u16 arg0, Obj8004DEB0 *arg1, s16 arg2);
 void func_800804DC(Obj8004DEB0 *arg0);
 void func_80081010(Sub80080080 *arg0);
 extern u8 D_800B84F0[];

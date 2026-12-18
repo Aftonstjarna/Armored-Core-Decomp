@@ -6816,7 +6816,57 @@ void func_80073740(void) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80073904);
+void func_80073904(void) {
+    if (D_80039CAB == 0 && D_80039CAD == 0) {
+        if (D_80031A5A != 0xFF) {
+            func_80051450(0xA, D_80031A5A + D_80039CA2 * 10);
+        }
+        if (D_80031A58[0] != 0xFF) {
+            func_80051450(7, D_80031A58[0] + D_80039CA2 * 3);
+        }
+        if (D_80031A5B != 0xFF) {
+            func_80051450(9, D_80031A5B + D_80039CA2 * 16);
+        }
+        if (D_80031A63 != 0xFF) {
+            func_80051450(8, D_80031A63 + D_80039CA2 * 32);
+        }
+    }
+    if (D_80031A5C != 0xFF) {
+        func_80051450(0xE, D_80031A5C);
+    }
+    if (D_80039CAB == 0 && D_80039CAD == 0) {
+        if (D_80031A5D != 0xFF) {
+            func_80051450(0xF, D_80031A5D);
+        }
+        if (D_80031A5E != 0xFF) {
+            func_80051450(0xC, D_80031A5E);
+        }
+        if (D_80031A5F != 0xFF) {
+            func_80051450(0xD, D_80031A5F);
+        }
+        if (D_80031A59 != 0xFF) {
+            func_80051450(0xB, D_80031A59);
+        }
+    } else {
+        if (D_80031A5E >= 0x1F && D_80031A5E != 0xFF) {
+            func_80051450(0xC, D_80031A5E);
+        }
+        if (D_80031A5F >= 0x1F && D_80031A5F != 0xFF) {
+            func_80051450(0xD, D_80031A5F);
+        }
+    }
+    if (D_80031A60 != 0xFF) {
+        func_80051450(0x12, D_80031A60);
+    }
+    if (D_80031A61 != 0xFF) {
+        func_80051450(0x10, D_80031A61);
+    }
+    if (D_80039CA2 == 0) {
+        func_80073DDC();
+    } else {
+        func_80051450(4, (D_80039CA2 * 4 + 0x3A) + D_80039CA3);
+    }
+}
 
 void func_80073B7C(void) {
     if (D_80031A5A != 0xFF) {
@@ -9119,7 +9169,73 @@ void func_800800A4(s16 arg0, s16 arg1, s16 arg2) {
     obj->unk50 = D_800BCAC0[arg2].unk0[D_80031A58[arg1]].unk4;
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80080224);
+Obj8004DEB0 *func_80080224(u16 arg0, Obj8004DEB0 *arg1, s16 arg2) {
+    Obj8004DEB0 *obj;
+    s16 x;
+    s16 y;
+    s16 z;
+    s16 kind;
+    s16 tbl;
+    u8 i;
+
+    obj = func_800501BC(4);
+    obj->unk70 = func_800800A4;
+    obj->unk74 = func_800804DC;
+    obj->unk78 = func_800507F4;
+    obj->unkE = arg0;
+    obj->unkA = 0;
+    obj->unkC = arg2;
+    obj->unk16 = 0x12;
+    obj->unk40 = 0;
+    obj->unk42 = 0;
+    obj->unk44 = 0;
+    if (arg0 != 6) {
+        obj->unk6C = (s32)arg1;
+        obj->unk74 = func_800507FC;
+    }
+    switch (arg0) {
+    case 3:
+        kind = 2;
+        i = D_80031A58[0];
+        x = D_800BC428[i].unk0 + D_800BC440[i][0].unk0;
+        y = D_800BC428[i].unk2 + D_800BC440[i][0].unk2;
+        z = D_800BC428[i].unk4 + D_800BC440[i][0].unk4;
+        tbl = 4;
+        break;
+    case 4:
+        kind = 0;
+        tbl = 0;
+        z = 0;
+        y = 0;
+        x = 0;
+        break;
+    case 5:
+        kind = 3;
+        i = D_80031A58[0];
+        x = D_800BC428[i].unk0 + D_800BC440[i][1].unk0;
+        tbl = 2;
+        y = D_800BC428[i].unk2 + D_800BC440[i][1].unk2;
+        z = D_800BC428[i].unk4 + D_800BC440[i][1].unk4;
+        break;
+    case 6:
+        kind = 0xB;
+        tbl = 1;
+        x = 0;
+        y = 0xB4;
+        z = 0x3E8;
+        break;
+    }
+    x += D_800BCAC0[tbl].unk4[D_80031A58[kind]].unk0;
+    y += D_800BCAC0[tbl].unk4[D_80031A58[kind]].unk2;
+    z += D_800BCAC0[tbl].unk4[D_80031A58[kind]].unk4;
+    if (arg2 & 1) {
+        x *= -1;
+    }
+    obj->unk48 = x;
+    obj->unk4C = y;
+    obj->unk50 = z;
+    return obj;
+}
 
 void func_800804DC(Obj8004DEB0 *arg0) {
     arg0->unk42 -= 0x20;
