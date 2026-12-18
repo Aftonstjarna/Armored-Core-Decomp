@@ -221,7 +221,9 @@ typedef struct Obj801C60B0 {
 typedef struct Elem801C60B0 {
     u8 unk0;
     u8 unk1;
-    u8 _pad2[0x2A];
+    u8 _pad2[0x8];
+    s16 unkA;
+    u8 _padC[0x20];
 } Elem801C60B0;
 
 typedef struct Sub801C60B0 {
@@ -390,6 +392,36 @@ typedef struct Sub801C7614 {
     u32 unk27 : 5;
 } Sub801C7614;
 
+typedef struct Box801C6CFC {
+    Sub801C6C1C unk0;
+    Sub801C6C1C unk8;
+} Box801C6CFC;
+
+typedef struct Obj801C6CFC {
+    Sub801C6C1C unk0;
+    u8 _pad8[0x1A];
+    s8 unk22;
+    s8 unk23;
+    s8 unk24;
+    s8 unk25;
+    s8 unk26;
+    s8 unk27;
+    u8 unk28;
+} Obj801C6CFC;
+
+typedef struct Elem801C6CFC {
+    void *unk0;
+    u8 _pad4[0x4];
+    s16 unk8;
+    s16 unkA;
+    s16 unkC;
+    u8 _padE[0x28];
+    u16 unk36;
+    u8 _pad38[0x1C];
+    void (*unk54)(struct Elem801C6CFC *, s32, Box801C6CFC *);
+    u8 _pad58[0x118];
+} Elem801C6CFC;
+
 /* @externs */
 extern Elem801C5FD0 D_801D0B94[];
 void func_80078E1C(Obj801C53A0 *arg0);
@@ -409,7 +441,7 @@ s32 func_801C6AF8(Obj801C730C *arg0, s32 arg1, s32 arg2, ...);
 Sub801C6360 *func_80073674(s32 arg0);
 void func_801C6B90(Obj801C6720 *arg0);
 void func_801C6BE0(Obj801C6BE0 *arg0);
-void func_801C6CFC();
+void func_801C6CFC(Obj801C6CFC *arg0);
 extern s32 D_801C761C;
 void func_800529F0(s32 arg0, s32 arg1, s32 arg2);
 extern u16 D_8019F528;
@@ -482,5 +514,20 @@ void func_8004CE44(s32 arg0, Sub801C6C1C *arg1, s32 arg2, s32 arg3);
 void func_800869F0(s32 arg0, Sub801C6C1C *arg1, s32 arg2, s32 arg3, Sub801C7614 *arg4);
 void func_800873F8(Obj801C67C8 *arg0, Sub801C6C1C *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_80087798(s32 arg0, Sub801C6C1C *arg1, Sub801C67C8Info *arg2, s32 arg3, s32 arg4);
+extern u16 D_8019F52A;
+extern Sub801C6C1C D_801A26C0;
+extern u16 D_80040FB0[];
+extern Box801C6CFC D_800411C6;
+extern Box801C6CFC D_800411D6;
+extern Elem801C6CFC D_801A2828[];
+void func_8008A80C(void);
+void func_80078CFC(Elem801C60B0 *arg0);
+s32 func_80052338(void);
+void func_8004C318(s32 arg0);
+extern Obj801C67C8 D_801D5868;
+extern Sub801C6C1C D_801D5880;
+extern Sub801C6C1C D_801D5888;
+extern u16 D_801A2818;
+extern s32 D_801C7620;
 
 #endif /* FDAT022_H */
