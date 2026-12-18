@@ -1595,6 +1595,12 @@ typedef struct Sub800AF740 {
     u8 unkD;
 } Sub800AF740;
 
+typedef struct Sub800B0048 {
+    u8 _pad0[0x8];
+    u8 unk8;
+    u8 unk9;
+} Sub800B0048;
+
 typedef union Sub800A86D0 {
     u8 b[8];
     u16 h[4];
@@ -2557,7 +2563,8 @@ void func_800AEC84(Obj8004DEB0 *arg0);
 void func_800AEF2C(Obj8004DEB0 *arg0);
 extern u8 D_800BDE00;
 void func_800B0400(u8 *arg0);
-void func_800B0048();
+void func_800B0048(Obj8004DEB0 *arg0);
+void func_800B02D0(Obj8004DEB0 *arg0);
 void func_800AE838(void);
 void func_800B2584(Obj800B2584 *arg0);
 void func_800B26C8(Obj800B26C8 *arg0);
@@ -3047,7 +3054,7 @@ void func_800AFAD8(Obj8004DEB0 *arg0);
 extern u8 D_8004D8C8[];
 extern u8 D_8004D8D4[];
 extern u8 D_8004D8E0[];
-void func_800AFBFC();
+void func_800AFBFC(Obj8004DEB0 *arg0);
 void SsSeqSetVol(s16 arg0, s32 arg1, s32 arg2);
 extern u8 D_80048662;
 void func_800B03A4(Obj8004DEB0 *arg0);
