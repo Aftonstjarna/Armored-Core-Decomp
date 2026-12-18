@@ -9170,7 +9170,109 @@ check:
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8006DE94);
+s32 func_8006DE94(s32 arg0, Obj8006E85C *arg1) {
+    s16 u0;
+    s16 u1;
+    s16 v0;
+    s16 v1;
+    s32 base;
+    s32 ret;
+
+    if (arg1->unk60 != NULL) {
+        func_8006E3D0(arg1->unk58, (Sub8004F1D4 *)&arg1->unk9C.s.unk2, &arg1->unkD0);
+        if (arg1->unkD0 < 0) {
+            return 0;
+        }
+    }
+    switch ((s32)((arg1->unk9C.raw.unk0 >> 2) & 3)) {
+        case 0:
+            ((Sub8006DE94 *)&arg1->unkEC)->unk0 = arg1->unkC0[0]->unk4;
+            ((Sub8006DE94 *)&arg1->unkEC)->unk2 = arg1->unkC0[0]->unk2;
+            ((Sub8006DE94 *)&arg1->unkEC)->unk4 = arg1->unkC0[1]->unk4;
+            ((Sub8006DE94 *)&arg1->unkEC)->unk6 = arg1->unkC0[1]->unk2;
+            ((Sub8006DE94 *)&arg1->unkEC)->unk8 = arg1->unkC0[2]->unk4;
+            ((Sub8006DE94 *)&arg1->unkEC)->unkA = arg1->unkC0[2]->unk2;
+            if ((arg1->unk9C.raw.unk10 & 0x7FF80000) != 0x7FF80000) {
+                ((Sub8006DE94 *)&arg1->unkEC)->unkC = arg1->unkC0[3]->unk4;
+                ((Sub8006DE94 *)&arg1->unkEC)->unkE = arg1->unkC0[3]->unk2;
+            }
+            u0 = arg1->unk64.unk2;
+            u1 = arg1->unk6C.unk2;
+            v0 = arg1->unk64.unk4;
+            v1 = arg1->unk6C.unk4;
+            arg1->unkFC = arg1->unk9C.s.unk2;
+            arg1->unkFE = arg1->unk9C.s.unk4;
+            arg1->unk100 = arg1->unk9C.s.unk6;
+            arg1->unk102 = arg1->unk64.unk0;
+            arg1->unk104 = arg1->unk6C.unk0;
+            base = 0;
+        check:
+            ret = func_8006DC58(arg1, u0, v0);
+            if (ret != 0) {
+                return ret + base;
+            }
+            ret = func_8006DC58(arg1, u1, v0);
+            if (ret != 0) {
+                return ret + base + 4;
+            }
+            ret = func_8006DC58(arg1, u0, v1);
+            if (ret != 0) {
+                return ret + base + 8;
+            }
+            ret = func_8006DC58(arg1, u1, v1);
+            if (ret != 0) {
+                return ret + base + 12;
+            }
+            break;
+        case 1:
+            ((Sub8006DE94 *)&arg1->unkEC)->unk0 = arg1->unkC0[0]->unk4;
+            ((Sub8006DE94 *)&arg1->unkEC)->unk2 = arg1->unkC0[0]->unk0;
+            ((Sub8006DE94 *)&arg1->unkEC)->unk4 = arg1->unkC0[1]->unk4;
+            ((Sub8006DE94 *)&arg1->unkEC)->unk6 = arg1->unkC0[1]->unk0;
+            ((Sub8006DE94 *)&arg1->unkEC)->unk8 = arg1->unkC0[2]->unk4;
+            ((Sub8006DE94 *)&arg1->unkEC)->unkA = arg1->unkC0[2]->unk0;
+            if ((arg1->unk9C.raw.unk10 & 0x7FF80000) != 0x7FF80000) {
+                ((Sub8006DE94 *)&arg1->unkEC)->unkC = arg1->unkC0[3]->unk4;
+                ((Sub8006DE94 *)&arg1->unkEC)->unkE = arg1->unkC0[3]->unk0;
+            }
+            u0 = arg1->unk64.unk0;
+            u1 = arg1->unk6C.unk0;
+            v0 = arg1->unk64.unk4;
+            v1 = arg1->unk6C.unk4;
+            arg1->unkFC = arg1->unk9C.s.unk4;
+            arg1->unkFE = arg1->unk9C.s.unk2;
+            arg1->unk100 = arg1->unk9C.s.unk6;
+            arg1->unk102 = arg1->unk64.unk2;
+            arg1->unk104 = arg1->unk6C.unk2;
+            base = 0x10;
+            goto check;
+        case 2:
+            ((Sub8006DE94 *)&arg1->unkEC)->unk0 = arg1->unkC0[0]->unk2;
+            ((Sub8006DE94 *)&arg1->unkEC)->unk2 = arg1->unkC0[0]->unk0;
+            ((Sub8006DE94 *)&arg1->unkEC)->unk4 = arg1->unkC0[1]->unk2;
+            ((Sub8006DE94 *)&arg1->unkEC)->unk6 = arg1->unkC0[1]->unk0;
+            ((Sub8006DE94 *)&arg1->unkEC)->unk8 = arg1->unkC0[2]->unk2;
+            ((Sub8006DE94 *)&arg1->unkEC)->unkA = arg1->unkC0[2]->unk0;
+            if ((arg1->unk9C.raw.unk10 & 0x7FF80000) != 0x7FF80000) {
+                ((Sub8006DE94 *)&arg1->unkEC)->unkC = arg1->unkC0[3]->unk2;
+                ((Sub8006DE94 *)&arg1->unkEC)->unkE = arg1->unkC0[3]->unk0;
+            }
+            u0 = arg1->unk64.unk0;
+            u1 = arg1->unk6C.unk0;
+            v0 = arg1->unk64.unk2;
+            v1 = arg1->unk6C.unk2;
+            arg1->unkFC = arg1->unk9C.s.unk6;
+            arg1->unkFE = arg1->unk9C.s.unk2;
+            arg1->unk100 = arg1->unk9C.s.unk4;
+            arg1->unk102 = arg1->unk64.unk4;
+            arg1->unk104 = arg1->unk6C.unk4;
+            base = 0x20;
+            goto check;
+        default:
+            return -1;
+    }
+    return -1;
+}
 
 s32 func_8006E210(Obj8006E85C *arg0) {
     s32 base;

@@ -1799,6 +1799,17 @@ typedef struct Sub8006E410 {
     u8 _pad14[0x8];
 } Sub8006E410;
 
+typedef struct Sub8006DE94 {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+    s16 unk8;
+    s16 unkA;
+    s16 unkC;
+    s16 unkE;
+} Sub8006DE94;
+
 typedef struct Obj8006E85C {
     s32 unk0[16];
     u8 _pad40[0x8];
@@ -1820,6 +1831,7 @@ typedef struct Obj8006E85C {
     union {
         Elem8006E85C elem;
         Sub8006E210 raw;
+        Sub80070848 s;
     } unk9C;
     Elem8006E85C *unkB0;
     Elem8006E85C *unkB4;
