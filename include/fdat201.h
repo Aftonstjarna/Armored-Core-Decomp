@@ -2958,7 +2958,7 @@ void func_8008C074();
 Obj8004DEB0 *func_8008C3EC(void);
 void func_8008CCA8(Obj8004DEB0 *arg0);
 void func_8008DD48(void);
-void func_8008D560();
+void func_8008D560(Obj8004DEB0 *arg0);
 void func_80095130(void);
 void func_800951B0(Obj80095094 *arg0);
 extern Obj8004DEB0 *D_8019C14C[];
@@ -3251,7 +3251,6 @@ extern u32 *D_800BE354;
 extern s8 D_800B91A8;
 Obj8004DEB0 *func_8008729C(void);
 Obj8004DEB0 *func_80096944(void);
-void func_800B20A4();
 extern u8 D_80039CA9;
 s32 func_80015D80(s32 arg0, s32 arg1);
 extern u8 D_800B6F40[];
@@ -4138,9 +4137,11 @@ typedef struct Obj8008F3B4 {
     s16 unk58;
     s16 unk5A;
     s16 unk5C;
-    u8 _pad5E[0x16];
+    s16 unk5E;
+    u8 _pad60[0x14];
     s16 unk74;
-    u8 _pad76[0x16];
+    s16 unk76;
+    u8 _pad78[0x14];
     u8 unk8C[10];
     u16 unk96[10];
     u8 _padAA[0x2A];
@@ -4471,5 +4472,32 @@ extern Obj8017F684 D_8017F684;
 void func_8006035C(Obj80064EB0 *arg0, SVECTOR *arg1);
 void func_800646AC(Obj80064EB0 *arg0, SVECTOR *arg1, Rect8004FDF4 *arg2);
 Obj8004DEB0 *func_8009A218(void);
+
+typedef struct Obj800B20A4 {
+    u8 _pad0[0x2];
+    u8 unk2;
+    u8 unk3;
+    u8 _pad4[0x1];
+    u8 unk5;
+    u8 _pad6[0x66];
+    s32 unk6C;
+    void (*unk70)();
+    void (*unk74)();
+    void (*unk78)();
+    u8 _pad7C[0x14];
+    Obj80056EF4 *unk90;
+    u8 _pad94[0x4];
+    u8 unk98;
+    u8 unk99;
+    u8 _pad9A[0x2];
+} Obj800B20A4;
+
+extern u8 D_800BDED8[];
+void func_8008DCB0(Obj8004DEB0 *arg0);
+void func_800902EC(void);
+void func_80090B90(void);
+void func_8009504C(Obj8004DEB0 *arg0);
+void func_800953A0(Obj8004DEB0 *arg0);
+Obj800B20A4 *func_800B20A4(void);
 
 #endif /* FDAT201_H */
