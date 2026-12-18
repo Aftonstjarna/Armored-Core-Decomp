@@ -4834,5 +4834,9 @@ extern u8 *D_8019B488;
 void func_80016678(s32 arg0, u8 *arg1);
 s32 func_80053008(Sub80053304 *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_800531F8(Sub80053304 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+Obj80013A88 *MulMatrix0(Obj80013A88 *arg0, Obj80013A88 *arg1, Obj80013A88 *arg2);
+void func_8005CAE0(u16 *arg0);
+u32 func_80066F54(Sub8004F1D4 *arg0, s32 arg1, s32 arg2);
+void func_80064E8C(Obj80055420 *arg0, Cnt800584F4 *arg1, s32 arg2, u32 arg3, u16 arg4, s32 arg5, s32 arg6);
 
 #endif /* FDAT203_H */

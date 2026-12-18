@@ -5038,7 +5038,75 @@ void func_8005D66C(s32 arg0, u16 arg1, Sub8004F1D4 *arg2, Sub8004F1D4 *arg3, s32
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8005D8B4);
+void func_8005D8B4(u16 arg0, Sub8004F1D4 *arg1, Sub8004F1D4 *arg2, s32 arg3, u16 *arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10) {
+    Sub8004DE88 pos;
+    Sub8004DE88 rot;
+    u8 unused[0x10];
+    Obj80013A88 mat;
+    s32 ot;
+    Light8005C2F4 *light;
+    Sub80053304 *mdl;
+    s32 lod;
+    u32 mask;
+
+    ot = arg7;
+    pos.unk0 = arg1->unk0 - D_8019D960.unk72A4.unk14;
+    pos.unk2 = arg1->unk2 - D_8019D960.unk72A4.unk18;
+    pos.unk4 = arg1->unk4 - D_8019D960.unk72A4.unk1C;
+    if (pos.unk2 <= 0) {
+        ot = arg8;
+    }
+    light = &D_8019D960.unk658C[D_801C4120[arg6].unk0];
+    mdl = D_8019D960.unkC[arg0];
+    D_8019D960.unk8 = (Lod800584F4 *)((u8 *)mdl + mdl->unk8);
+    SetColorMatrix((Obj80013A88 *)light->unk50);
+    SetBackColor(light->unk62, light->unk63, light->unk64);
+    ApplyMatrix(&D_8019D960.unk72A4, &pos, D_800AD190.t);
+    if (*arg4 != 0) {
+        func_8005CAE0(arg4);
+    }
+    rot.unk0 = arg2->unk0;
+    rot.unk4 = arg2->unk4;
+    rot.unk2 = 0x800 - arg2->unk2;
+    RotMatrixYXZ(&rot, (Obj80013A88 *)&D_800AD190);
+    MulMatrix0((Obj80013A88 *)light->unk0, (Obj80013A88 *)&D_800AD190, &mat);
+    SetLightMatrix((Rot8005C2F4 *)&mat);
+    if (pos.unk0 > 0x1000 || pos.unk2 > 0x1000 || pos.unk4 > 0x1000
+        || pos.unk0 < -0x1000 || pos.unk2 < -0x1000 || pos.unk4 < -0x1000) {
+        if (light->unk66 != 0) {
+            SetFogNearFar((light->unk66 * 2U) >> 4, (light->unk66 * 2U) >> 2, 0xA0);
+        }
+        D_8019D960.unk728C = light->unk66;
+        MulMatrix2(&D_8019D960.unk72D4, (Obj80013A88 *)&D_800AD190);
+        D_80194734 = 0;
+        if (D_8019D960.unk8->unk4 & 2) {
+            if (D_8019D960.unk8->unk4 & 1) {
+                lod = D_8019D960.unk8->unk0 * 2;
+            } else {
+                lod = D_8019D960.unk8->unk0;
+            }
+        } else {
+            lod = 0;
+        }
+    } else {
+        if (light->unk66 != 0) {
+            SetFogNearFar((light->unk66 * 2U) >> 2, light->unk66 * 2U, 0xA0);
+        }
+        D_8019D960.unk728C = light->unk66;
+        MulMatrix2(&D_8019D960.unk72A4, (Obj80013A88 *)&D_800AD190);
+        D_80194734 = 2;
+        D_800AD190.t[0] <<= 2;
+        D_800AD190.t[1] <<= 2;
+        D_800AD190.t[2] <<= 2;
+        lod = 0;
+    }
+    mask = func_80066F54(arg1, arg9, arg10);
+    if (mask == 0) {
+        func_800584F4((Obj80055420 *)arg3, (Cnt800584F4 *)mdl, ot, *arg4, arg5, lod);
+    } else {
+        func_80064E8C((Obj80055420 *)arg3, (Cnt800584F4 *)mdl, ot, mask, *arg4, arg5, lod);
+    }
+}
 
 void func_8005DC1C(u16 arg0, Sub8004F1D4 *arg1, Light8005C2F4 *arg2) {
     Obj80013A88 mat;
