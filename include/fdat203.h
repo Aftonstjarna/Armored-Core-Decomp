@@ -3627,7 +3627,7 @@ Obj80085948 *func_80085948(s32 arg0, Sub8004F1D4 *arg1, s32 arg2, s32 arg3, s32 
 void func_80085A88(s32, Sub800771CC *, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_8007C740();
 void func_8008001C(Obj800732FC *arg0, s32 arg1);
-void func_80080FE4();
+s32 func_80080FE4(Obj800732FC *arg0, s32 arg1, ...);
 void func_80081358();
 extern u16 D_8008AC3A;
 extern u16 D_8008C3BC[];
@@ -3672,6 +3672,7 @@ void func_8007DB6C(Obj80073138 *arg0, s32 arg1);
 void func_8007F414();
 void func_8007F938();
 void func_80084040(Obj80085394 *arg0);
+void func_8007F9D8();
 void func_8007FCCC(Obj800732FC *arg0, s32 arg1, s32 arg2, s32 arg3, Sub8004DE88 *arg4);
 extern volatile s32 D_800895C4;
 s32 func_80016278(s32);
