@@ -3685,7 +3685,7 @@ typedef struct Obj8005CC48 {
     void (*unk78)();
     s16 unk7C;
 } Obj8005CC48;
-void func_8005CDEC();
+void func_8005CDEC(Obj8005CC48 *arg0);
 extern MATRIX D_800B8FA4;
 typedef struct Sub8005D544 {
     u8 unk0;

@@ -2852,7 +2852,73 @@ Obj8005CC48 *func_8005CC48(void) {
     return obj;
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8005CDEC);
+void func_8005CDEC(Obj8005CC48 *arg0) {
+    s16 *dir;
+    s32 step;
+
+    dir = &arg0->unk7C;
+    if (D_801A2574 == 0) {
+        step = 8;
+    } else {
+        step = 0x10;
+    }
+    if (*dir == 1) {
+        D_800B8F24.m[0][2] += step;
+        D_800B8F24.m[1][2] += step;
+        D_800B8F24.m[2][2] += step;
+        if (D_800B8F24.m[0][2] >= 0x180) {
+            *dir = -1;
+        }
+    } else {
+        D_800B8F24.m[0][2] -= step;
+        D_800B8F24.m[1][2] -= step;
+        D_800B8F24.m[2][2] -= step;
+        if (D_800B8F24.m[0][2] <= 0x80) {
+            *dir = 1;
+        }
+    }
+    if (*dir == 1) {
+        D_800B8F8E[0] += step;
+    } else {
+        D_800B8F8E[0] -= step;
+    }
+    if (func_80050078(func_8008729C) != &D_801BC4F8) {
+        if (*dir == 1) {
+            D_800B8FA4.m[0][0] += step;
+            D_800B8FA4.m[0][1] += step;
+            D_800B8FA4.m[0][2] += step;
+            D_800B8FA4.m[1][0] += step;
+            D_800B8FA4.m[1][1] += step;
+            D_800B8FA4.m[1][2] += step;
+            D_800B8FA4.m[2][0] += step;
+            D_800B8FA4.m[2][1] += step;
+            D_800B8FA4.m[2][2] += step;
+        } else {
+            D_800B8FA4.m[0][0] -= step;
+            D_800B8FA4.m[0][1] -= step;
+            D_800B8FA4.m[0][2] -= step;
+            D_800B8FA4.m[1][0] -= step;
+            D_800B8FA4.m[1][1] -= step;
+            D_800B8FA4.m[1][2] -= step;
+            D_800B8FA4.m[2][0] -= step;
+            D_800B8FA4.m[2][1] -= step;
+            D_800B8FA4.m[2][2] -= step;
+        }
+    } else {
+        if (*dir == 1) {
+            D_800B8FA4.m[0][2] += step;
+        } else {
+            D_800B8FA4.m[0][2] -= step;
+        }
+    }
+    if (*dir == 1) {
+        D_800B9024[2] += step;
+        D_800B9024[5] += step;
+    } else {
+        D_800B9024[2] -= step;
+        D_800B9024[5] -= step;
+    }
+}
 
 void func_8005D15C(u8 *arg0, s32 arg1, s32 arg2) {
     while (*arg0 != 0) {
