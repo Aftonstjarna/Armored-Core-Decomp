@@ -1108,7 +1108,50 @@ s32 func_8004F1D4(Obj8004EDA8 *arg0, Obj8004F0B8 *arg1, Obj8004F0B8 *arg2) {
 void func_8004F2A0(void) {
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8004F2A8);
+void func_8004F2A8(s32 arg0) {
+    s32 saved;
+    s32 slot;
+    s32 base;
+    Obj80052658 *obj;
+
+    D_800893D5[0] = (D_80039D18->unk27B / 20) + 0x30;
+    D_800893D9 = (D_80039D18->unk27B / 10) + 0x30;
+    D_800893DA = (D_80039D18->unk27B % 10) + 0x30;
+    saved = D_8004A394.unk0;
+    func_80016678(0, D_800893D5 - 1);
+    func_800165E4(0, 1, (u32 *)D_801AB680.unk0);
+    func_8007297C((Obj8007297C *)&D_801AB698.unk0[arg0], (s32 *)D_801AB680.unk0, arg0);
+    slot = arg0 + 0x80;
+    D_801AB680.unk0 += func_80052658((Obj80052658 *)D_801AB680.unk0, 0, 0, slot);
+    base = arg0 << 4;
+    if (D_80039D18->unk27D != 0xFF) {
+        D_801AB680.unk0 += func_80052848((Obj80052658 *)D_801AB680.unk0, 0, D_80039D18->unk27D + 0x2, slot, base + 0xE0);
+    }
+    if (D_80039D18->unk27E != 0xFF) {
+        D_801AB680.unk0 += func_80052848((Obj80052658 *)D_801AB680.unk0, 0, D_80039D18->unk27E + 0xA, slot, base + 0xE1);
+    }
+    if (D_80039D18->unk27F != 0xFF) {
+        D_801AB680.unk0 += func_80052848((Obj80052658 *)D_801AB680.unk0, 0, D_80039D18->unk27F + 0x2C, slot, base + 0xE2);
+    }
+    if (D_80039D18->unk280 != 0xFF) {
+        D_801AB680.unk0 += func_80052848((Obj80052658 *)D_801AB680.unk0, 0, D_80039D18->unk280 + 0x58, slot, base + 0xE3);
+    }
+    if (D_80039D18->unk281 != 0xFF) {
+        D_801AB680.unk0 += func_80052848((Obj80052658 *)D_801AB680.unk0, 0, D_80039D18->unk281 + 0x3C, slot, base + 0xE4);
+    }
+    if ((u32)(D_80039D18->unk280 - 8) >= 8 && D_80039D18->unk282 != 0xFF) {
+        D_801AB680.unk0 += func_80052848((Obj80052658 *)D_801AB680.unk0, 0, D_80039D18->unk282 + 0x46, slot, base + 0xE5);
+    }
+    if (D_80039D18->unk283 != 0xFF) {
+        D_801AB680.unk0 += func_80052848((Obj80052658 *)D_801AB680.unk0, 0, D_80039D18->unk283 + 0x6C, slot, base + 0xE6);
+    }
+    if (D_80039D18->unk284 != 0xFF) {
+        D_801AB680.unk0 += func_80052848((Obj80052658 *)D_801AB680.unk0, 0, D_80039D18->unk284 + 0x8E, slot, base + 0xE7);
+    }
+    obj = D_801ADCDC[slot];
+    ((Tmd8005C910 *)((u8 *)obj + obj->unk8))->unk4 |= 1;
+    D_8004A394.unk0 = saved;
+}
 
 void func_8004F66C(u16 *arg0, u16 *arg1) {
     u16 a;
@@ -9574,7 +9617,7 @@ void func_8007296C(s32 arg0) {
     D_801ADA40 = arg0;
 }
 
-void func_8007297C(Obj8007297C *arg0, s32 *arg1, u16 arg2) {
+void func_8007297C(Obj8007297C *arg0, s32 *arg1, s32 arg2) {
     Sub8007297C_Ptr *ptr;
     s32 size;
 
