@@ -1548,7 +1548,55 @@ void func_800529A8(s32 arg0, s32 arg1, s32 arg2) {
     func_800520B8(arg0, arg1, arg2 * 2, D_80089834);
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_800529D0);
+void func_800529D0(Obj800526C4 *arg0) {
+    s32 vec[4];
+    s32 flag;
+    s32 x;
+    s32 y;
+    s32 d;
+
+    if (arg0->unk0 == 0) {
+        return;
+    }
+    RotTrans((Sub8004DE88 *)&arg0->unk10, vec, &flag);
+    if (vec[2] <= 0) {
+        return;
+    }
+    x = (vec[0] * 320) / vec[2];
+    y = (vec[1] * 320) / vec[2];
+    d = (x - arg0->unkC) >> 2;
+    if (d == 0) {
+        arg0->unkC = x;
+    } else {
+        arg0->unkC += d;
+        x = arg0->unkC;
+    }
+    d = (y - arg0->unkE) >> 2;
+    if (d == 0) {
+        arg0->unkE = y;
+    } else {
+        arg0->unkE += d;
+        y = arg0->unkE;
+    }
+    if (x >= -0xBC && x <= 0xBC && y >= -0x86 && y <= 0x86) {
+        x += 0xA0;
+        y += 0x78;
+        if (arg0->unk16 & 8) {
+            func_80052960(x, y, 0xC);
+            func_80051E1C(x + 0x16, y + 7, 0x10, 0x38, 0, D_8004AE08);
+            func_8005218C(0xE, x, y, 2, 0x10, 4, 0x16, 0xC, 0x26, 0xC);
+            func_800529A8(x, y, arg0->unk26);
+        } else {
+            u8 buf[16];
+            s32 w;
+
+            func_80052960(x, y, 0xB);
+            func_800125D0(buf, arg0->unk4);
+            w = func_80051E1C(x + 0x17, y + 7, 0x10, 0x38, 0, buf);
+            func_8005218C(0xD, x, y, 2, 0x10, 4, 0x16, 0xC, w + 0x16, 0xC);
+        }
+    }
+}
 
 void func_80052BF4(s32 *arg0) {
     Sub8004DE88 unused;
@@ -2394,7 +2442,67 @@ void func_800559D4(Obj800558B4 *arg0, Sub800558B4 *arg1, s32 arg2, s32 arg3, s32
     arg1->unk4 = (arg0->unk60.unk4 + arg0->unk68.unk4 + arg0->unk70.unk4 + arg0->unk78.unk4) >> 2;
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_80055AF0);
+void func_80055AF0(s32 arg0) {
+    Scr80055AF0 *s;
+    Elem80055AF0 *p;
+    Part80055420 *part;
+    Pk80055AF0 *pk;
+    s32 n;
+
+    s = (Scr80055AF0 *)0x1F800000;
+    p = s->unk88;
+    part = &s->unk54[arg0];
+    s->unk5C = part->unk0;
+    n = part->unk14;
+    pk = (Pk80055AF0 *)part->unk10;
+    for (n--; n != -1; n--) {
+    loop:
+        s->unk58.w = pk->unk0;
+        if (p->unkC.unk0 == s->unk84) {
+            p->unk0 = pk;
+            switch (s->unk58.b.mode & 0xBC) {
+            case 0x24:
+                func_800558B4((Obj800558B4 *)s, &p->unk4, pk->unk12, pk->unk14, pk->unk16);
+                p->unkC.unk4 = pk->unk4;
+                p->unkC.unk8 = pk->unk8;
+                p->unkC.unkC = pk->unkC;
+                p->unkC.unkE = 1;
+                break;
+            case 0x2C:
+                func_800559D4((Obj800558B4 *)s, &p->unk4, pk->unk16, pk->unk18, pk->unk1A, pk->unk1C);
+                p->unkC.unk4 = pk->unk4;
+                p->unkC.unk8 = pk->unk8;
+                p->unkC.unkC = pk->unkC;
+                p->unkC.unk10 = pk->unk10;
+                p->unkC.unkE = 0;
+                break;
+            case 0x34:
+                func_800558B4((Obj800558B4 *)s, &p->unk4, pk->unk12, pk->unk16, pk->unk1A);
+                p->unkC.unk4 = pk->unk4;
+                p->unkC.unk8 = pk->unk8;
+                p->unkC.unkC = pk->unkC;
+                p->unkC.unkE = 1;
+                break;
+            case 0x3C:
+                func_800559D4((Obj800558B4 *)s, &p->unk4, pk->unk16, pk->unk1A, pk->unk1E, pk->unk22);
+                p->unkC.unk4 = pk->unk4;
+                p->unkC.unk8 = pk->unk8;
+                p->unkC.unkC = pk->unkC;
+                p->unkC.unk10 = pk->unk10;
+                p->unkC.unkE = 0;
+                break;
+            default:
+                p->unkC.unk0 = -1;
+                break;
+            }
+            p++;
+            goto loop;
+        }
+        pk = (Pk80055AF0 *)((u8 *)pk + ((s->unk58.b.len << 2) + 4));
+        s->unk84++;
+    }
+    s->unk88 = p;
+}
 
 void func_80055D00(Scr80055EA8 *arg0, s32 arg1) {
     s32 n;
@@ -4179,7 +4287,92 @@ void func_8005B810(u16 arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8005C020);
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8005C100);
+s32 func_8005C100(s16 *arg0, s16 *arg1) {
+    Scr8005C100 *sp;
+    s32 mask;
+    s32 ret;
+
+    sp = (Scr8005C100 *)0x1F800000;
+    sp->v[0].unk4 = sp->v[1].unk4 = sp->v[2].unk4 = sp->v[3].unk4 = arg0[2];
+    sp->v[4].unk0 = sp->v[0].unk0 = arg0[0];
+    sp->v[4].unk2 = sp->v[0].unk2 = arg0[1];
+    ret = func_8005C020((Sub8004F1D4 *)&sp->v[0]);
+    if (ret < 0) {
+        return 0;
+    }
+    mask = ret;
+    if (mask == 0) {
+        return 1;
+    }
+
+    sp->v[5].unk0 = sp->v[1].unk0 = arg1[0];
+    sp->v[5].unk2 = sp->v[1].unk2 = arg1[1];
+    ret = func_8005C020((Sub8004F1D4 *)&sp->v[1]);
+    if (ret < 0) {
+        return 0;
+    }
+    mask &= ret;
+    if (mask == 0) {
+        return 1;
+    }
+
+    sp->v[6].unk0 = sp->v[2].unk0 = arg0[0];
+    sp->v[6].unk2 = sp->v[2].unk2 = arg1[1];
+    ret = func_8005C020((Sub8004F1D4 *)&sp->v[2]);
+    if (ret < 0) {
+        return 0;
+    }
+    mask &= ret;
+    if (mask == 0) {
+        return 1;
+    }
+
+    sp->v[7].unk0 = sp->v[3].unk0 = arg1[0];
+    sp->v[7].unk2 = sp->v[3].unk2 = arg0[1];
+    ret = func_8005C020((Sub8004F1D4 *)&sp->v[3]);
+    if (ret < 0) {
+        return 0;
+    }
+    mask &= ret;
+    if (mask == 0) {
+        return 1;
+    }
+
+    sp->v[4].unk4 = sp->v[5].unk4 = sp->v[6].unk4 = sp->v[7].unk4 = arg1[2];
+    ret = func_8005C020((Sub8004F1D4 *)&sp->v[4]);
+    if (ret < 0) {
+        return 0;
+    }
+    mask &= ret;
+    if (mask == 0) {
+        return 1;
+    }
+
+    ret = func_8005C020((Sub8004F1D4 *)&sp->v[5]);
+    if (ret < 0) {
+        return 0;
+    }
+    mask &= ret;
+    if (mask == 0) {
+        return 1;
+    }
+
+    ret = func_8005C020((Sub8004F1D4 *)&sp->v[6]);
+    if (ret < 0) {
+        return 0;
+    }
+    mask &= ret;
+    if (mask == 0) {
+        return 1;
+    }
+
+    ret = func_8005C020((Sub8004F1D4 *)&sp->v[7]);
+    if (ret < 0) {
+        return 0;
+    }
+    mask &= ret;
+    return mask == 0;
+}
 
 void func_8005C2F4(Elem8006DC20 *arg0, s32 arg1, Rec8005C2F4 **arg2, Rec8005C2F4 **arg3, Sv8005C2F4 *arg4) {
     Vec8004CE38 out;

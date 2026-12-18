@@ -1652,7 +1652,9 @@ typedef struct Pair80055420 {
 } Pair80055420;
 
 typedef struct Part80055420 {
-    u8 _pad0[0x14];
+    u8 *unk0;
+    u8 _pad4[0xC];
+    u32 *unk10;
     u16 unk14;
     u8 _pad16[0x2];
     Pair80055420 *unk18;
@@ -4425,5 +4427,53 @@ extern s8 D_80089764[];
 extern u8 D_8004AE08[];
 s32 func_800125D0(u8 *arg0, s32 arg1);
 s32 func_80051E1C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 *arg5);
+
+typedef struct Sub80055AF0 {
+    s32 unk0;
+    u32 unk4;
+    u32 unk8;
+    u16 unkC;
+    u16 unkE;
+    u16 unk10;
+    u8 _pad12[0x2];
+} Sub80055AF0;
+
+typedef struct Elem80055AF0 {
+    void *unk0;
+    Sub800558B4 unk4;
+    Sub80055AF0 unkC;
+} Elem80055AF0;
+
+typedef struct Pk80055AF0 {
+    u32 unk0;
+    u32 unk4;
+    u32 unk8;
+    u16 unkC;
+    u16 unkE;
+    u16 unk10;
+    u16 unk12;
+    u16 unk14;
+    u16 unk16;
+    u16 unk18;
+    u16 unk1A;
+    u16 unk1C;
+    u16 unk1E;
+    u16 unk20;
+    u16 unk22;
+} Pk80055AF0;
+
+typedef struct Scr80055AF0 {
+    u8 _pad0[0x54];
+    Part80055420 *unk54;
+    PkWord80063B24 unk58;
+    u8 *unk5C;
+    u8 _pad60[0x24];
+    s32 unk84;
+    Elem80055AF0 *unk88;
+} Scr80055AF0;
+
+typedef struct Scr8005C100 {
+    Sub8004DE88 v[8];
+} Scr8005C100;
 
 #endif /* FDAT203_H */
