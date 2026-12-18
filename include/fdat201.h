@@ -4414,4 +4414,8 @@ extern u8 D_8017F538[][3];
 extern u8 D_8017F54C[][7];
 extern Obj8017F684 D_8017F684;
 
+void func_8006035C(Obj80064EB0 *arg0, SVECTOR *arg1);
+void func_800646AC(Obj80064EB0 *arg0, SVECTOR *arg1, Rect8004FDF4 *arg2);
+Obj8004DEB0 *func_8009A218(void);
+
 #endif /* FDAT201_H */

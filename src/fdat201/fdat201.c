@@ -3777,7 +3777,64 @@ INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80060168);
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8006035C);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80060ABC);
+void func_80060ABC(Obj80064EB0 *arg0, SVECTOR *arg1) {
+    SVECTOR vec[4];
+    Rect8004FDF4 rect;
+
+    vec[0] = arg1[0];
+    vec[0].vx += 8;
+    vec[0].vy += 0x88;
+    vec[1] = arg1[1];
+    vec[1].vx -= 8;
+    vec[1].vy += 0x88;
+    vec[2] = arg1[2];
+    vec[2].vy = vec[0].vy + 8;
+    vec[2].vx += 8;
+    vec[3] = arg1[3];
+    vec[3].vy = vec[1].vy + 8;
+    vec[3].vx -= 8;
+    rect.x = 0xC8;
+    rect.y = 0xD0;
+    rect.w = 8;
+    rect.h = 8;
+    func_800646AC(arg0, vec, &rect);
+
+    vec[0] = arg1[0];
+    vec[0].vy += 0x88;
+    vec[1] = arg1[1];
+    vec[1].vx = arg1[0].vx + 8;
+    vec[1].vy += 0x88;
+    vec[2] = arg1[2];
+    vec[2].vy = vec[0].vy + 8;
+    vec[3] = arg1[3];
+    vec[3].vx = arg1[0].vx + 8;
+    vec[3].vy = vec[1].vy + 8;
+    rect.x = 0xC0;
+    rect.y = 0xD0;
+    rect.w = 8;
+    rect.h = 8;
+    func_800646AC(arg0, vec, &rect);
+
+    vec[0] = arg1[0];
+    vec[0].vx = arg1[1].vx - 8;
+    vec[0].vy += 0x88;
+    vec[1] = arg1[1];
+    vec[1].vx = arg1[1].vx;
+    vec[1].vy += 0x88;
+    vec[2] = arg1[2];
+    vec[2].vx = vec[0].vx;
+    vec[2].vy = vec[0].vy + 8;
+    vec[3] = arg1[3];
+    vec[3].vx = vec[1].vx;
+    vec[3].vy = vec[1].vy + 8;
+    rect.x = 0xD8;
+    rect.y = 0xD0;
+    rect.w = 8;
+    rect.h = 8;
+    func_800646AC(arg0, vec, &rect);
+
+    func_8006035C(arg0, arg1);
+}
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80060E10);
 
@@ -14225,7 +14282,87 @@ void func_800981BC(s32 arg0) {
     D_80180860[0]->unk264[arg0].unk5C = 0;
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80098268);
+void func_80098268(Elem8009795C *arg0, u8 *arg1, s32 arg2) {
+    u8 *src;
+    u8 *dst;
+    s32 pos;
+    s32 idx;
+    s32 val;
+    s32 rowOff;
+    s32 colOff;
+    u8 *tbl;
+
+    do {
+        pos = arg0->unk50;
+        src = arg1 + pos;
+        dst = arg0->unk0 + arg0->unk58;
+        if (*src == '/') {
+            s32 i;
+
+            for (i = 4; i != -1; i--) {
+                D_80180860[0]->unk264[i].unk50 = 0xFFFF;
+            }
+            D_80180860[0]->unk2 = 1;
+            D_80180860[0]->unk3 = 1;
+            return;
+        } else if (*src == '>') {
+            s32 i;
+
+            for (i = 4; i != -1; i--) {
+                D_80180860[0]->unk264[i].unk50 = 0xFFFF;
+            }
+            D_80180860[0]->unk2 = 1;
+            return;
+        } else if (*src == '%') {
+            idx = src[1] - '0';
+            arg0->unk50 = pos + 2;
+            if (D_80180860[0]->unk9 < idx) {
+                idx %= 3;
+                if (idx >= 0 && idx < 3) {
+                    D_80180860[0]->unk9++;
+                    D_80180860[0]->unk8 = D_80180860[0]->unk9;
+                    rowOff = D_8017F7A0[D_8017F795[0]] << 5;
+                    tbl = (u8 *)D_8017F795 + 0x8CB;
+                    colOff = D_80180860[0]->unk9 << 1;
+                    val = *(s16 *)((u32)colOff + (u32)(tbl + rowOff));
+                    if (val >= 0) {
+                        while (D_80180860[0]->unkB != 0) {
+                        }
+                        D_80180860[0]->unkB = 3;
+                        func_800513F0(0x13, val + 0x333, func_800980E4);
+                    }
+                    if (D_80180860[0]->unk444[idx] == 0) {
+                        D_80180860[0]->unk444[idx] = 1;
+                        switch (idx) {
+                            case 0:
+                            case 1:
+                            case 2:
+                                D_80180860[0]->unk78[2] = (s32)func_8009A218();
+                                break;
+                        }
+                    }
+                }
+            }
+            return;
+        } else if (*src == '\r') {
+            arg2 = 0;
+            arg0->unk54 = pos + 2;
+            arg0->unk50 = 0xFFFF;
+            arg0->unk5C = 1;
+        } else {
+            if (*src == 0x40 || *src == 0x5E || *src == 0x7B) {
+                arg0->unk50 = pos + 1;
+                *dst++ = *src++;
+            }
+            arg0->unk50++;
+            *dst++ = *src;
+        }
+        arg0->unk58 = dst - arg0->unk0;
+        *dst = '>';
+        dst[1] = 0;
+    } while (arg2 != 0);
+    SsUtKeyOn(D_801A2318, 0, 9, 0x3C, 0, 0x7F, 0x7F);
+}
 
 const Rect8004FDF4 D_8004CE68 = { 0, 0, 0x32, 0x64 };
 
@@ -14529,7 +14666,7 @@ void func_8009A1D0(Obj8004DEB0 *arg0) {
     }
 }
 
-void func_8009A218(void) {
+Obj8004DEB0 *func_8009A218(void) {
     Obj8004DEB0 *task;
 
     task = func_800501BC(8);
@@ -14540,6 +14677,7 @@ void func_8009A218(void) {
     task->unk3 = 0;
     task->unk6C = 0;
     task->unk5 = 0;
+    return task;
 }
 
 void func_8009A268(Obj8004DEB0 *arg0) {
