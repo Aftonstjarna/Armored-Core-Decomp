@@ -289,7 +289,60 @@ void func_801C57B8(Obj801C57B8 *arg0) {
     func_800131D0(&sub->unk1A, sub->unk12, arg0->unk38->unk2);
 }
 
-INCLUDE_ASM("asm/USA/fdat010/nonmatchings/fdat010", func_801C58C4);
+s32 func_801C58C4(Obj801C58C4 *arg0, s32 arg1, s32 arg2, ...) {
+    Sub801C4C94 pos;
+    Sub801C6568 info;
+    Sub801C58C4 *data;
+    s32 hp;
+
+    if (arg1 == 0x8000) {
+        data = arg0->unk38;
+        hp = data->unk0;
+        if (hp == 0xFFFF) {
+            return 0;
+        }
+        hp -= ((Sub801C58C4Hit *)(&arg2)[1])->unk2;
+        if (hp <= 0) {
+            pos.unk0 = (arg0->unk18 + arg0->unk20) >> 1;
+            pos.unk2 = (arg0->unk1A + arg0->unk22) >> 1;
+            pos.unk4 = (arg0->unk1C + arg0->unk24) >> 1;
+            data->unk0 = 0xFFFF;
+            if (data->unk4 != 0) {
+                func_8004CE44(data->unk4, &arg0->unk10, data->unk5, 0);
+            }
+            if (data->unk3 != 0) {
+                D_801C6608.unk17 = D_801C660C.unk17 = data->unk3 * 100;
+                func_800869F0(0, &pos, D_801C6608.unk17, data->unk3 * 2 - 1, &D_801C6608);
+            }
+            if (data->unk2 != 0) {
+                func_800873F8(arg0, &arg0->unk10, 0x1E, 0x14, data->unk2, 0);
+            }
+            if (data->unkC != 0 && data->unkC != 0x63) {
+                info.unk0 = 0x17;
+                info.unk2 = data->unkE;
+                info.unk4 = data->unkD;
+                func_80087798(0, &pos, &info, data->unkC, 1);
+            }
+            if (func_8006D45C((Obj801C5D40 *)arg0) != 0) {
+                if (data->unkC != 0x63) {
+                    func_8006D39C(arg0);
+                } else {
+                    arg0->unk2C = NULL;
+                }
+                func_8008A0B0(data->unk6, data->unk7, data->unk8, data->unkA, data->unkB);
+            } else {
+                if (data->unkC != 0x63) {
+                    func_8006D39C(arg0);
+                } else {
+                    arg0->unk2C = NULL;
+                }
+            }
+        } else {
+            data->unk0 = hp;
+        }
+    }
+    return 0;
+}
 
 void func_801C5B1C(Obj801C5B1C *arg0) {
     arg0->unk2C = func_80072120(0);
