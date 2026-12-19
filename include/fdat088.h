@@ -230,7 +230,11 @@ typedef struct Obj801C52DC {
     u8 unk14A;
     u8 unk14B;
     u8 unk14C;
-    u8 _pad14D[0xF];
+    u8 _pad14D;
+    u8 unk14E;
+    u8 unk14F;
+    u8 unk150;
+    u8 _pad151[0xB];
     s32 unk15C;
     u16 unk160;
     u16 unk162;
@@ -482,7 +486,8 @@ typedef struct Sub801C7DA8 {
     s16 unk1A;
     s16 unk1C;
     s16 unk1E;
-    u8 _pad20[0x2];
+    u8 unk20;
+    u8 _pad21;
     Sub8004DE88 unk22;
 } Sub801C7DA8;
 
@@ -527,6 +532,58 @@ typedef struct Part801C7DA8 {
     u8 _pad0[0x14];
     Slot801C7DA8 unk14[1];
 } Part801C7DA8;
+
+typedef struct Ent8008FC48 {
+    s16 unk0;
+    u8 _pad2[0x26];
+} Ent8008FC48;
+
+typedef struct Ent8008FEE8 {
+    s16 unk0;
+    u8 _pad2[0x22];
+} Ent8008FEE8;
+
+typedef struct Ent8008FB58 {
+    s16 unk0;
+    u8 _pad2[0x16];
+} Ent8008FB58;
+
+typedef struct Color801C9900 {
+    u8 unk0;
+    u8 unk1;
+    u8 unk2;
+    u8 unk3;
+} Color801C9900;
+
+typedef struct Ent8008E530 {
+    s32 unk0;
+    s32 unk4;
+    s16 unk8;
+    u8 _padA[0x2];
+    u16 unkC;
+    u16 unkE;
+    u16 unk10;
+    u16 unk12;
+    u8 _pad14[0x4];
+    Color801C9900 unk18;
+} Ent8008E530;
+
+typedef struct Buf801C9900 {
+    u16 unk0;
+    u16 unk2;
+    s16 unk4;
+    u16 unk6;
+    u16 unk8;
+    u16 unkA;
+    u16 unkC;
+    u16 unkE;
+    u16 unk10;
+    Color801C9900 unk12;
+    u8 _pad16[0x2];
+    s32 unk18;
+    s32 unk1C;
+    u8 _pad20[0x8];
+} Buf801C9900;
 
 /* @externs */
 extern s32 D_801CC9D0;
@@ -683,5 +740,10 @@ void func_800835E8(Obj801C52DC *arg0, Unit801C55D0 *arg1, Sub801C7AD0 *arg2, Sub
 void func_8007A334(Obj801C52DC *arg0, Seg801C7DA8 *arg1, Sub801C7AD0 *arg2);
 extern Elem801C825C D_801D0B68[];
 void func_8006E780(u32 *arg0, Elem801C825C *arg1);
+extern Ent8008FC48 D_8008FC48[];
+extern Ent8008FEE8 D_8008FEE8[];
+extern Ent8008FB58 D_8008FB58[];
+extern Ent8008E530 D_8008E530[];
+void func_80077B78(Obj801C52DC *arg0, s32 arg1, u16 arg2, u8 arg3, Buf801C9900 *arg4, s32 arg5, s32 arg6, s32 arg7, ...);
 
 #endif /* FDAT088_H */
