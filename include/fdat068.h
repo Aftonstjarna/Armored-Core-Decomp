@@ -564,6 +564,19 @@ typedef struct Elem8008E530 {
     Sub801C93C4Color unk18;
 } Elem8008E530;
 
+typedef struct Elem8008E610 {
+    u8 unk0;
+    u8 unk1;
+    u8 _pad2[0x2];
+    u16 unk4;
+    u16 unk6;
+} Elem8008E610;
+
+typedef struct Obj801C9734Target {
+    u8 _pad0[0x38];
+    u16 unk38;
+} Obj801C9734Target;
+
 /* @externs */
 extern Sub801C58D4 D_801CBA34;
 void func_801CB994(Obj801CB994 *arg0);
@@ -590,7 +603,7 @@ void func_801CA664(Obj801C95B8 *arg0, s32 arg1);
 void func_8008A80C();
 u16 func_80073904(void);
 s32 func_800754D0(Obj801CB994 *arg0, u8 *arg1);
-void func_80077B78(Obj801CB994 *arg0, s32 arg1, u16 arg2, u8 arg3, u8 *arg4, s32 arg5, s32 arg6, s32 arg7);
+void func_80077B78(Obj801CB994 *arg0, s32 arg1, u16 arg2, u8 arg3, u8 *arg4, s32 arg5, s32 arg6, s32 arg7, ...);
 void func_80078E1C(Obj801CB994 *arg0);
 s32 func_801C5494(Obj801CB994 *arg0);
 s32 rand(void);
@@ -724,5 +737,6 @@ extern Elem8008FC48 D_8008FC48[];
 extern Elem8008FEE8 D_8008FEE8[];
 extern Elem8008FB58 D_8008FB58[];
 extern Elem8008E530 D_8008E530[];
+extern Elem8008E610 D_8008E610[];
 
 #endif /* FDAT068_H */
