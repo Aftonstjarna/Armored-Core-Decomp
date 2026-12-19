@@ -3695,6 +3695,27 @@ typedef struct Elem8004D558 {
     u8 _pad7[0x1];
 } Elem8004D558;
 
+typedef struct Key8004E22C {
+    u16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+} Key8004E22C;
+
+typedef struct RotKey8004E22C {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+} RotKey8004E22C;
+
+typedef struct Entry8004E22C {
+    u16 unk0;
+    u16 unk2;
+    s16 unk4;
+    u16 unk6;
+    Key8004E22C unk8[1];
+} Entry8004E22C;
+
 typedef struct Key8004EADC {
     u16 unk0;
     u8 _pad2[0x6];
@@ -4033,6 +4054,7 @@ typedef struct Poly8005E9A8 {
 } Poly8005E9A8;
 
 void ApplyMatrix(Sub8006F234 *m, Sub8004DE88 *v0, s32 *v1);
+void ApplyMatrixSV(Sub8006F234 *m, Sub8004DE88 *v0, Sub8004DE88 *v1);
 void RotMatrixYXZ(Sub8004DE88 *r, Sub8006F234 *m);
 void func_8001462C(Sub8006F234 *arg0, Sub8004DE88 *arg1);
 void func_8005E604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, Word80057A00 *arg4, Word80057A00 *arg5, Word80057A00 *arg6, Word80057A00 *arg7, s32 arg8, s32 arg9);

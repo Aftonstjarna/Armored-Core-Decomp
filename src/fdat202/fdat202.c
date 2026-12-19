@@ -814,7 +814,219 @@ s32 func_8004E06C(Sub8004DE88 *arg0, Sub8004DE88 *arg1, s32 arg2, s32 arg3, s32 
     return minStep;
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8004E22C);
+s32 func_8004E22C(Sub8007618C *arg0, Sub8004DE88 *arg1, Sub8004DE88 *arg2, Sub8004DE88 *arg3, Sub8004DE88 *arg4) {
+    Sub8004DE88 sp10;
+    Sub8004DE88 sp18;
+    Sub8004DE88 sp20;
+    Sub8006F234 mat;
+    Sub8004DE88 sp48;
+    Sub8004ECA8 *tbl;
+    Entry8004E22C *entry;
+    Key8004E22C *keys;
+    Key8004E22C *key;
+    u8 *rotKeys;
+    RotKey8004E22C *rk;
+    s32 off;
+    s32 hasRot;
+    s32 count;
+    s32 i;
+    s32 ret;
+
+    tbl = arg0->unk1C;
+    off = tbl->unkC[arg0->unk0] + 0xC;
+    entry = (Entry8004E22C *)((s32)tbl + off);
+    count = entry->unk6;
+    keys = entry->unk8;
+    hasRot = count & 0x8000;
+    count &= 0x7FFF;
+    rotKeys = (u8 *)&keys[count];
+
+    if (arg0->unkC >= 0) {
+        if (arg0->unkA == 0) {
+            sp10.unk0 = keys[0].unk2;
+            sp10.unk2 = keys[0].unk4;
+            sp10.unk4 = keys[0].unk6;
+            if (hasRot != 0) {
+                *arg1 = *arg2;
+                sp18.unk0 = ((RotKey8004E22C *)rotKeys)->unk0;
+                sp18.unk2 = ((RotKey8004E22C *)rotKeys)->unk2;
+                sp18.unk4 = ((RotKey8004E22C *)rotKeys)->unk4;
+            }
+            ret = keys[0].unk0;
+            goto apply_mat;
+        }
+    } else {
+        if (arg0->unkA == 0) {
+            sp10.unk0 = ((Key8004E22C *)rotKeys)[-1].unk2;
+            sp10.unk2 = ((Key8004E22C *)rotKeys)[-1].unk4;
+            sp10.unk4 = ((Key8004E22C *)rotKeys)[-1].unk6;
+            if (hasRot != 0) {
+                RotKey8004E22C *rkEnd;
+
+                *arg1 = *arg2;
+                rkEnd = (RotKey8004E22C *)(rotKeys + count * 6);
+                sp18.unk0 = rkEnd[-1].unk0;
+                sp18.unk2 = rkEnd[-1].unk2;
+                sp18.unk4 = rkEnd[-1].unk4;
+            }
+            key = (Key8004E22C *)rotKeys - 2;
+            goto diff_key;
+        }
+        if (keys[0].unk0 >= arg0->unkA) {
+            sp10.unk0 = -keys[0].unk2;
+            sp10.unk2 = -keys[0].unk4;
+            sp10.unk4 = -keys[0].unk6;
+            if (hasRot != 0) {
+                sp18.unk0 = -((RotKey8004E22C *)rotKeys)->unk0;
+                sp18.unk2 = -((RotKey8004E22C *)rotKeys)->unk2;
+                sp18.unk4 = -((RotKey8004E22C *)rotKeys)->unk4;
+            }
+            ret = -keys[0].unk0;
+            goto apply_mat;
+        }
+    }
+
+    key = keys;
+    for (i = 0; i < count; key++, i++) {
+        s32 keyFrame;
+        s32 curFrame;
+
+        keyFrame = key->unk0;
+        curFrame = arg0->unkA;
+        if (keyFrame >= curFrame) {
+            if (curFrame == keyFrame) {
+                sp10.unk0 = key->unk2;
+                sp10.unk2 = key->unk4;
+                sp10.unk4 = key->unk6;
+                ret = curFrame;
+                if (hasRot != 0) {
+                    rk = (RotKey8004E22C *)(rotKeys + i * 6);
+                    sp18.unk0 = rk->unk0;
+                    sp18.unk2 = rk->unk2;
+                    sp18.unk4 = rk->unk4;
+                }
+                break;
+            } else {
+                s32 denom;
+                s32 limitXZ;
+                s32 limitY;
+                s32 clamped;
+                s32 tmp0;
+                s32 tmp1;
+                s32 tmp2;
+
+                if (i >= count - 1) {
+                    key--;
+                }
+                denom = key->unk0;
+                sp10.unk0 = key->unk2;
+                sp10.unk2 = key->unk4;
+                sp10.unk4 = key->unk6;
+                ret = curFrame;
+                if (hasRot != 0) {
+                    rk = (RotKey8004E22C *)(rotKeys + i * 6);
+                    sp18.unk0 = rk->unk0;
+                    sp18.unk2 = rk->unk2;
+                    sp18.unk4 = rk->unk4;
+                }
+                if (arg0->unkC >= 0) {
+                    key++;
+                } else {
+                    key--;
+                }
+                ret = key->unk0 - ret;
+                denom = key->unk0 - denom;
+                sp10.unk0 = key->unk2 - sp10.unk0;
+                tmp0 = (sp10.unk0 * ret) / denom;
+                sp10.unk2 = key->unk4 - sp10.unk2;
+                tmp1 = (sp10.unk2 * ret) / denom;
+                sp10.unk4 = key->unk6 - sp10.unk4;
+                tmp2 = (sp10.unk4 * ret) / denom;
+                sp10.unk0 = tmp0;
+                sp10.unk2 = tmp1;
+                sp10.unk4 = tmp2;
+                if (hasRot != 0) {
+                    rk = (RotKey8004E22C *)(rotKeys + i * 6);
+                    sp18.unk0 = rk->unk0 - sp18.unk0;
+                    tmp0 = (sp18.unk0 * ret) / denom;
+                    sp18.unk2 = rk->unk2 - sp18.unk2;
+                    tmp1 = (sp18.unk2 * ret) / denom;
+                    sp18.unk4 = rk->unk4 - sp18.unk4;
+                    tmp2 = (sp18.unk4 * ret) / denom;
+                    sp18.unk0 = tmp0;
+                    sp18.unk2 = tmp1;
+                    sp18.unk4 = tmp2;
+                }
+                sp48 = sp10;
+                limitXZ = arg0->unk6 * 4;
+                limitY = arg0->unk8 * 2;
+                clamped = 0;
+                if (sp10.unk0 > limitXZ) {
+                    sp10.unk0 = limitXZ;
+                    clamped = 1;
+                } else if (sp10.unk0 < -limitXZ) {
+                    sp10.unk0 = -limitXZ;
+                    clamped = 1;
+                }
+                if (sp10.unk4 > limitXZ) {
+                    sp10.unk4 = limitXZ;
+                    clamped = 1;
+                } else if (sp10.unk4 < -limitXZ) {
+                    sp10.unk4 = -limitXZ;
+                    clamped = 1;
+                }
+                if (sp10.unk2 > limitY) {
+                    sp10.unk2 = limitY;
+                    clamped = 1;
+                } else if (sp10.unk2 < -limitY) {
+                    sp10.unk2 = -limitY;
+                    clamped = 1;
+                }
+                if (clamped != 0) {
+                    s32 len1;
+                    s32 len2;
+
+                    len1 = SquareRoot0(sp48.unk0 * sp48.unk0 + sp48.unk2 * sp48.unk2 + sp48.unk4 * sp48.unk4);
+                    len2 = SquareRoot0(sp10.unk0 * sp10.unk0 + sp10.unk2 * sp10.unk2 + sp10.unk4 * sp10.unk4);
+                    ret = (ret * len2) / len1;
+                }
+                goto apply_mat;
+            }
+        }
+    }
+
+    if (arg0->unkC >= 0) {
+        key++;
+    } else {
+        key--;
+    }
+diff_key:
+    sp10.unk0 = key->unk2 - sp10.unk0;
+    sp10.unk2 = key->unk4 - sp10.unk2;
+    sp10.unk4 = key->unk6 - sp10.unk4;
+    if (hasRot != 0) {
+        rk = (RotKey8004E22C *)(rotKeys + i * 6);
+        sp18.unk0 = rk->unk0 - sp18.unk0;
+        sp18.unk2 = rk->unk2 - sp18.unk2;
+        sp18.unk4 = rk->unk4 - sp18.unk4;
+    }
+    ret = key->unk0 - ret;
+
+apply_mat:
+    sp20.unk0 = arg1->unk0;
+    sp20.unk2 = 0x800 - arg1->unk2;
+    sp20.unk4 = arg1->unk4;
+    RotMatrixYXZ(&sp20, &mat);
+    ApplyMatrixSV(&mat, &sp10, arg3);
+    arg3->unk0 >>= 2;
+    arg3->unk2 >>= 2;
+    arg3->unk4 >>= 2;
+    *arg4 = sp18;
+    if (ret == 0) {
+        ret = 1;
+    }
+    return ret;
+}
 
 void func_8004E98C(Sub8007618C *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg0->unk0 != arg1) {
