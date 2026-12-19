@@ -148,7 +148,11 @@ typedef struct Obj801C4E64 {
     u8 unk14A;
     u8 unk14B;
     u8 unk14C;
-    u8 _pad14D[0xF];
+    u8 _pad14D[0x1];
+    u8 unk14E;
+    u8 unk14F;
+    u8 unk150;
+    u8 _pad151[0xB];
     s32 unk15C;
     u16 unk160;
     u16 unk162;
@@ -632,6 +636,87 @@ typedef struct Sub801CA780 {
     u8 unk4;
 } Sub801CA780;
 
+typedef struct Sub801C9B30 {
+    u16 unk0;
+    u16 unk2;
+    u8 unk4;
+    u8 unk5;
+    u8 unk6;
+    u8 unk7;
+    u8 unk8;
+    u8 _pad9[0x2];
+    s8 unkB;
+    u8 unkC;
+    u8 _padD[0x2];
+    u8 unkF;
+    u8 unk10;
+    u8 unk11;
+    s16 unk12;
+    s16 unk14;
+    s16 unk16;
+    s16 unk18;
+    s16 unk1A;
+    s16 unk1C;
+    s16 unk1E;
+    u8 unk20;
+    u8 _pad21[0x1];
+    u8 unk22;
+    u8 _pad23[0x1];
+    u16 unk24;
+    u8 unk26;
+} Sub801C9B30;
+
+typedef struct Color801C9B30 {
+    u8 unk0;
+    u8 unk1;
+    u8 unk2;
+    u8 unk3;
+} Color801C9B30;
+
+typedef struct Param801C9B30 {
+    u16 unk0;
+    u16 unk2;
+    s16 unk4;
+    u16 unk6;
+    u16 unk8;
+    u16 unkA;
+    u16 unkC;
+    u16 unkE;
+    u16 unk10;
+    Color801C9B30 unk12;
+    u8 _pad16[0x2];
+    s32 unk18;
+    s32 unk1C;
+} Param801C9B30;
+
+typedef struct Tbl8008E530 {
+    s32 unk0;
+    s32 unk4;
+    s16 unk8;
+    u8 _padA[0x2];
+    u16 unkC;
+    u16 unkE;
+    u16 unk10;
+    u16 unk12;
+    u8 _pad14[0x4];
+    Color801C9B30 unk18;
+} Tbl8008E530;
+
+typedef struct Tbl8008FB58 {
+    s16 unk0;
+    u8 _pad2[0x16];
+} Tbl8008FB58;
+
+typedef struct Tbl8008FC48 {
+    s16 unk0;
+    u8 _pad2[0x26];
+} Tbl8008FC48;
+
+typedef struct Tbl8008FEE8 {
+    s16 unk0;
+    u8 _pad2[0x22];
+} Tbl8008FEE8;
+
 /* @externs */
 extern Sub801C5E2C D_801CC190;
 void func_801CC100(Obj801C4E64 *arg0);
@@ -786,5 +871,9 @@ extern Obj801C4E64 D_801A26B8[];
 Obj801C4E64 *func_8006D5BC(Obj801C4E64 *arg0, Sub801C50B0 *arg1, s32 arg2, s32 arg3);
 void func_800835E8(Obj801C4E64 *arg0, Obj801C4E64 *arg1, u8 *arg2, Sub801C50B0 *arg3, Sub801C50B0 *arg4);
 void func_8007A334(Obj801C4E64 *arg0, Sub801C50B0 *arg1, u8 *arg2);
+extern Tbl8008E530 D_8008E530[];
+extern Tbl8008FB58 D_8008FB58[];
+extern Tbl8008FC48 D_8008FC48[];
+extern Tbl8008FEE8 D_8008FEE8[];
 
 #endif /* FDAT080_H */
