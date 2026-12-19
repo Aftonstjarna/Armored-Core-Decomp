@@ -539,7 +539,8 @@ typedef struct View801C9C9C {
     s16 unk2C;
     u8 _pad2E[0x8];
     u16 unk36;
-    u8 _pad38[0x4];
+    u16 unk38;
+    u8 _pad3A[0x2];
     u8 unk3C;
     u8 unk3D;
     u8 unk3E;
@@ -743,6 +744,14 @@ typedef struct Elem8008E530 {
     Sub801CA470_Color unk18;
 } Elem8008E530;
 
+typedef struct Elem8008E610 {
+    u8 unk0;
+    u8 unk1;
+    u8 _pad2[0x2];
+    u16 unk4;
+    u16 unk6;
+} Elem8008E610;
+
 typedef struct Elem8008FB58 {
     s16 unk0;
     u8 _pad2[0x16];
@@ -918,6 +927,7 @@ extern Elem801C8DCC D_8019880E[];
 void func_8006E780(s32 *arg0, Elem801C5EA8 *arg1);
 void func_801C8C04(Obj801C4E64 *arg0, s32 arg1, s32 *arg2);
 extern Elem8008E530 D_8008E530[];
+extern Elem8008E610 D_8008E610[];
 extern Elem8008FB58 D_8008FB58[];
 extern Elem8008FC48 D_8008FC48[];
 extern Elem8008FEE8 D_8008FEE8[];
