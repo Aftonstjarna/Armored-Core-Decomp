@@ -138,7 +138,8 @@ typedef struct Obj801C52C0 {
     u8 unk14C;
     u8 _pad14D[0xF];
     s32 unk15C;
-    u8 _pad160[0x4];
+    u16 unk160;
+    u16 unk162;
     u16 unk164;
     u8 _pad166[0xA];
 } Obj801C52C0;
@@ -246,13 +247,24 @@ typedef struct Elem801C75E8 {
     s16 unk6;
     u8 _pad8[0x6];
     s16 unkE;
-    u8 _pad10[0x18];
+    u8 _pad10[0x12];
+    s8 unk22;
+    s8 unk23;
+    s8 unk24;
+    s8 unk25;
+    s8 unk26;
+    s8 unk27;
     union {
         u16 s;
         u8 b[2];
     } unk28;
     u8 unk2A;
-    u8 _pad2B[0x9];
+    u8 unk2B;
+    u8 unk2C;
+    u8 unk2D;
+    u8 unk2E;
+    u8 unk2F;
+    u8 _pad30[0x4];
 } Elem801C75E8;
 
 typedef struct Elem801C7094 {
@@ -483,6 +495,8 @@ void func_801C6DAC(Obj801C993C *arg0);
 s32 func_801C6EB4(Elem801C75E8 *arg0, s32 arg1);
 s32 func_801C6F84(Elem801C75E8 *arg0, s32 arg1, s32 arg2);
 void func_801C7094(Obj801C52C0 *arg0, s32 arg1, u32 *arg2);
+s32 func_801C725C(Obj801C52C0 *arg0);
+void func_8006E780(u32 *arg0, Elem801C5F00 *arg1);
 void func_8007A0E4();
 extern Elem801C7094 D_8019880E[];
 void func_801C993C(Obj801C993C *arg0);
