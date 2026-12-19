@@ -512,6 +512,19 @@ typedef struct Sub801C9CBC {
     u8 _pad5[0x3];
 } Sub801C9CBC;
 
+typedef struct Elem8008E610 {
+    u8 unk0;
+    u8 unk1;
+    u8 _pad2[0x2];
+    u16 unk4;
+    u16 unk6;
+} Elem8008E610;
+
+typedef struct Sub801CA02C {
+    u8 _pad0[0x38];
+    u16 unk38;
+} Sub801CA02C;
+
 /* @externs */
 void func_801C5538(Obj801C4EB8 *arg0);
 void func_801C640C(Obj801C4F4C *arg0);
@@ -653,5 +666,6 @@ extern Elem8008E530 D_8008E530[];
 extern Elem8008FB58 D_8008FB58[];
 extern Elem8008FC48 D_8008FC48[];
 extern Elem8008FEE8 D_8008FEE8[];
+extern Elem8008E610 D_8008E610[];
 
 #endif /* FDAT060_H */
