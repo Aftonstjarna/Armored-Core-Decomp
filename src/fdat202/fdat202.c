@@ -12977,7 +12977,103 @@ void func_800778B8(Obj8007618C *arg0, s32 arg1, s32 arg2, Sub8004DE88 *arg3, s32
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8007790C);
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80077B78);
+void func_80077B78(Obj8007618C *arg0, s32 arg1, s32 arg2, s32 arg3, Obj80077B78 *arg4, s32 arg5, ...) {
+    Sub8004DE88 pos[3];
+    Sub8004DE88 dir;
+    Sub8004DE88 rot;
+    Sub80077B78 info;
+    s32 *ap;
+    s32 p0;
+    s32 p1;
+    s32 sfx;
+    s32 time;
+
+    if (!(D_801A5DD8[arg0->unk10.unk6 >> 5] & (1 << (arg0->unk10.unk6 & 0x1F)))) {
+        return;
+    }
+    ap = &arg5;
+    info.unk0 = arg1;
+    info.unk2 = arg2;
+    info.unk4 = arg3;
+    while (--arg5 != -1) {
+        if ((arg4->unk0 & 0x8000) || arg0->unk60 == 0) {
+            goto alt;
+        }
+        p0 = *++ap;
+        p1 = *++ap;
+        if (func_800745D0(arg0, (s32)pos, arg4->unk0 & 0xFF, arg4->unk2, 2, p0, p1) == 0) {
+            continue;
+        }
+        dir.unk0 = pos[1].unk0 - pos[0].unk0;
+        dir.unk2 = pos[1].unk2 - pos[0].unk2;
+        dir.unk4 = pos[1].unk4 - pos[0].unk4;
+    dispatch:
+        switch (arg4->unk0 & 0x7000) {
+        case 0x0000:
+            if (sfx != 0xFF) {
+                sfx = arg4->unk10;
+            }
+            switch (arg4->unk0 & 0xF00) {
+            case 0x000:
+                func_80085E98(arg0, (Sub8004DE88 *)&info, &pos[0], &dir, arg4->unk4, arg4->unk6, arg4->unkC, (s32 *)arg4->unk12, arg4->unk8, arg4->unkA, arg4->unkE, &arg4->unk18, &arg4->unk1C, 0, sfx);
+                break;
+            case 0x100:
+                func_800860EC((s32)arg0, (Sub8008399C *)&info, &pos[0], &dir, arg4->unk4, arg4->unk6, arg4->unkC, arg4->unk8, arg4->unkA, arg4->unkE, &arg4->unk18, &arg4->unk1C, 0, sfx);
+                break;
+            case 0x800:
+                func_80014AE4(dir.unk0, dir.unk2, dir.unk4, &rot);
+                rot.unk0 += *++ap;
+                rot.unk2 += *++ap;
+                func_800862E8((s32)arg0, (Sub8008399C *)&info, (s32)&pos[0], &rot, &dir, arg4->unkC, arg4->unkA, arg4->unkE, (Obj8007618C *)*++ap);
+                break;
+            case 0x900:
+                func_80087DEC((s32)arg0, &pos[0], (s32)&dir, (Sub8008399C *)&info, arg4->unkA, 0x34, NULL);
+                break;
+            case 0xA00:
+                func_80014AE4(dir.unk0, dir.unk2, dir.unk4, &rot);
+                func_80014338(&dir, arg4->unk4, &dir);
+                func_80086448(arg0, (Sub8004DE88 *)&info, &pos[0], &rot, &dir, arg4->unkC, arg4->unkA, arg4->unkE);
+                break;
+            }
+            sfx = 0xFF;
+            break;
+        case 0x2000:
+            func_800889B4(arg0, &pos[0], &dir, (Sub8004DE88 *)&info, arg4->unk6, (arg4->unk0 & 0xF00) >> 8);
+            break;
+        case 0x4000:
+            func_80014AE4(dir.unk0, dir.unk2, dir.unk4, &rot);
+            func_8008915C(arg0, &pos[0], &dir, (Sub8004DE88 *)&info, arg4->unk6, (arg4->unk0 & 0xF00) >> 8, 0, &rot);
+            break;
+        case 0x6000:
+            func_8008840C(arg0, &pos[0], &dir, (Sub8004DE88 *)&info, arg4->unk6, (arg4->unk0 & 0xF00) >> 8);
+            break;
+        case 0x7000:
+            time = (s16)(arg4->unk6 / 600);
+            VectorNormalSS(&dir, &pos[1]);
+            pos[1].unk0 = (pos[1].unk0 * 75) >> 9;
+            pos[1].unk2 = (pos[1].unk2 * 75) >> 9;
+            pos[1].unk4 = (pos[1].unk4 * 75) >> 9;
+            func_80014AE4(dir.unk0, dir.unk2, dir.unk4, &rot);
+            func_80086448(arg0, (Sub8004DE88 *)&info, &pos[0], &rot, &pos[1], 0x31, 0, time);
+            break;
+        }
+        continue;
+    alt:
+        p0 = *++ap;
+        ap++;
+        if (func_800745D0(arg0, (s32)pos, arg4->unk0 & 0xFF, arg4->unk2, 1, p0) == 0) {
+            continue;
+        }
+        rot.unk0 = -arg0->unk64.unk12.unk0;
+        if (arg0->unk64.unk12.unk4 != 0) {
+            rot.unk2 = arg0->unk10.unk2 - arg0->unk64.unk12.unk4;
+        } else {
+            rot.unk2 = arg0->unk10.unk2 - arg0->unk64.unk12.unk2;
+        }
+        func_80014774(&rot, &dir);
+        goto dispatch;
+    }
+}
 
 Elem800781E8 *func_8007816C(Obj8007618C *arg0, Obj8007618C *arg1, Sub8004DE88 *arg2) {
     Sub8007816C sp10;

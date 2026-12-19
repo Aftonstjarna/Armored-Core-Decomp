@@ -4810,4 +4810,30 @@ void func_8007EAE8(Obj8007618C *arg0);
 void func_80011FD8(void *arg0);
 void func_8008ABF4(void);
 
+typedef struct Obj80077B78 {
+    u16 unk0;
+    u16 unk2;
+    s16 unk4;
+    s16 unk6;
+    s16 unk8;
+    s16 unkA;
+    s16 unkC;
+    s16 unkE;
+    s16 unk10;
+    u8 unk12[6];
+    s32 unk18;
+    s32 unk1C;
+} Obj80077B78;
+
+typedef struct Sub80077B78 {
+    u8 unk0;
+    u8 unk1;
+    u16 unk2;
+    u8 unk4;
+    u8 unk5;
+} Sub80077B78;
+
+Obj800860EC *func_800860EC(s32 arg0, Sub8008399C *arg1, Sub8004DE88 *arg2, Sub8004DE88 *arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 *arg10, s32 *arg11, s32 arg12, s32 arg13);
+Obj80087DEC *func_80087DEC(s32 arg0, Sub8004DE88 *arg1, s32 arg2, Sub8008399C *arg3, s32 arg4, s32 arg5, Sub8004DE88 *arg6);
+
 #endif /* FDAT202_H */
