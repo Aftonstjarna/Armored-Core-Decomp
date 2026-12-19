@@ -244,7 +244,8 @@ typedef struct Sub80078CFC {
     u8 _pad8[0x4];
     void (*unkC)(s32 *, s32 *);
     void (*unk10)(Obj80078CFC *);
-    u8 _pad14[0xC];
+    void (*unk14)(void);
+    u8 _pad18[0x8];
     void (*unk20[0x10])(Obj80078CFC *);
     void (*unk60[0x10])(struct Elem800730DC *);
     void (*unkA0[1])(struct Elem800736AC *);
@@ -264,6 +265,9 @@ typedef struct Obj8004C340 {
     u16 unk10;
     u16 unk12;
     u16 unk14;
+    u16 unk16;
+    u16 unk18;
+    u16 unk1A;
 } Obj8004C340;
 
 typedef struct Obj8007A108 {
@@ -4741,6 +4745,15 @@ extern u32 D_80048608;
 extern s32 D_8004860C;
 extern Obj80053908 D_800B17C8[];
 extern u16 D_801A2818;
+extern u8 D_800411F8;
+extern u8 D_8004121C;
+extern Sub80078CFC D_801C4B40;
+u8 *func_8004C854(u8 *arg0);
+void func_80056A54(void);
+void func_80056AD0(u8 *arg0);
+void func_80057994(u16 arg0, Obj80053908 *arg1);
+void func_8006D9DC(void);
+void func_8007EAE8(Obj8007618C *arg0);
 void func_80011FD8(void *arg0);
 void func_8008ABF4(void);
 
