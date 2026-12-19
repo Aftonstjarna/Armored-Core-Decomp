@@ -14061,7 +14061,139 @@ void func_8007B2DC(Obj800732FC *arg0) {
     func_8004EF78(&arg0->unk64);
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8007B318);
+void func_8007B318(Obj800732FC *arg0, Obj8007A108 *arg1) {
+    Sub8004DE88 sp40[3];
+    Sub8004DE88 sp58;
+    Sub8004DE88 sp60;
+    Elem8007B318 *tbl;
+    Elem8007BBC4 *e;
+    s32 weapon;
+    s32 count;
+    s32 type;
+    s32 speed;
+    s32 sfx;
+    s32 part;
+    s32 bit;
+    s32 idx;
+
+    count = 1;
+    weapon = arg1->unk1;
+    switch (arg1->unk9 & 3) {
+    case 1:
+        count = 2;
+        break;
+    case 2:
+        count = 4;
+        break;
+    }
+    type = 0;
+    if (weapon >= 0x14) {
+        type = 1;
+    }
+    if (weapon >= 0x28) {
+        type = 2;
+    }
+    if (weapon >= 0x3C) {
+        type = 3;
+    }
+    switch (type) {
+    case 0:
+        tbl = &D_8008A220[weapon];
+        speed = tbl->unk8;
+        break;
+    case 1:
+        speed = D_8008B938[weapon - 0x14].unk0;
+        break;
+    case 2:
+        speed = D_8008BBD8[weapon - 0x28].unk0;
+        break;
+    case 3:
+        speed = D_8008B848[weapon - 0x3C].unk0;
+        break;
+    }
+    if (!(arg1->unkC & 4)) {
+        func_8007A5EC(arg0, arg1, speed, arg1->unk9 & 8, D_80039D18->unk286);
+    } else {
+        arg0->unk64.unk12.unk0 = D_80039D18->unk220;
+        arg0->unk64.unk12.unk4 = 0;
+        arg0->unk64.unk12.unk2 = 0;
+        D_80039D18->unk84[0].unk0 = 0;
+    }
+    arg0->unk64.unk12.unk6 = arg1->unkA;
+    arg0->unk148 &= ~0xF0;
+    arg0->unk15C &= ~((1 << arg1->unk3) | (1 << arg1->unk5));
+    if (arg0->unk64.unk1 == 0xFF) {
+        if (arg0->unk3F == 0) {
+            if ((D_80039D18->unk8 & D_80039D18->unk29C) && arg1->unk10 != 0) {
+                sfx = 0;
+                while (--count != -1) {
+                    if (!func_8007B27C(arg1)) {
+                        return;
+                    }
+                    if (!(count & 1)) {
+                        part = arg1->unk2;
+                        bit = arg1->unk3;
+                    } else {
+                        part = arg1->unk4;
+                        bit = arg1->unk5;
+                    }
+                    e = (Elem8007BBC4 *)D_80039D18->unk84;
+                    arg0->unk15C |= 1 << bit;
+                    idx = count & 2;
+                    if ((arg1->unk9 & 4) || (e->unk0 != 0 && (e->unk16 & 8))) {
+                        if (func_800732FC(arg0, (s32)sp40, part, bit, 1, idx) == 0) {
+                            goto next;
+                        }
+                        sp58.unk0 = -D_80039D18->unk220 - e->unk18;
+                        sp58.unk2 = arg0->unk10.unk2 + e->unk1A;
+                        func_80014774(&sp58, &sp40[1]);
+                    } else {
+                        if (func_800732FC(arg0, (s32)sp40, part, bit, 2, idx, idx + 1) == 0) {
+                            goto next;
+                        }
+                        sp40[1].unk0 -= sp40[0].unk0;
+                        sp40[1].unk2 -= sp40[0].unk2;
+                        sp40[1].unk4 -= sp40[0].unk4;
+                    }
+                    if (weapon >= 0x46) {
+                        func_80014AE4(sp40[1].unk0, sp40[1].unk2, sp40[1].unk4, &sp58);
+                        func_80086A98((s32)arg0, (Sub8004F1D4 *)&sp40[0], (s32)&sp40[1],
+                                      (Sub8004F1D4 *)&arg1->unk24, weapon - 0x46, 0x34, &sp58);
+                    } else if (weapon >= 0x3C) {
+                        func_800870B8(arg0, &sp40[0], &sp40[1], &arg1->unk24, arg1->unk16, weapon - 0x3C);
+                    } else if (weapon >= 0x28) {
+                        func_80014AE4(sp40[1].unk0, sp40[1].unk2, sp40[1].unk4, &sp60);
+                        func_80087E08(arg0, &sp40[0], &sp40[1], &arg1->unk24, arg1->unk16, weapon - 0x28, 0x31,
+                                      &sp60);
+                    } else if (weapon >= 0x14) {
+                        func_80087660(arg0, &sp40[0], &sp40[1], &arg1->unk24, arg1->unk16, weapon - 0x14);
+                    } else {
+                        if (sfx != 0xFF) {
+                            sfx = tbl->unk15;
+                        }
+                        func_80084B44(arg0, &arg1->unk24, &sp40[0], &sp40[1], tbl->unk8, arg1->unk16, tbl->unk10,
+                                      &tbl->unk18, tbl->unkC, tbl->unkE, 0, &tbl->unk0, &tbl->unk4, tbl->unkA, sfx);
+                        sfx = 0xFF;
+                    }
+                    func_80088C28(D_80039D18->unk84[0].unk0, 1, arg0);
+                next:
+                    if (--arg1->unk10 == 0) {
+                        break;
+                    }
+                }
+                arg0->unk64.unk1 = arg1->unkB;
+                arg0->unk64.unk10 = 0;
+                arg0->unk3F = arg1->unk23;
+                arg0->unk148 |= 0xF0;
+                arg0->unk14E = 0xB4;
+                arg0->unk14F = 0xA0;
+                arg0->unk150 = 0x8C;
+            }
+        } else {
+            arg0->unk3F--;
+        }
+    }
+}
 
 Elem8007BBC4 *func_8007B8CC(Obj800732FC *arg0, Obj8007A108 *arg1, Tbl8007BBC4 *arg2, s32 arg3, s32 arg4, s32 arg5) {
     Seg8007BE54 seg;
