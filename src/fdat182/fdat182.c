@@ -1,7 +1,60 @@
 #include "common.h"
 #include "fdat182.h"
 
-INCLUDE_ASM("asm/USA/fdat182/nonmatchings/fdat182", func_801B81E8);
+s32 func_801B81E8(Obj801B8280 *arg0, s32 arg1, s32 arg2, ...) {
+    Sub801B860C pos;
+    Sub801B81E8Fx fx;
+    Sub801B81E8 *sub;
+    s32 hp;
+
+    if (arg1 == 0x8000) {
+        sub = arg0->unk38;
+        hp = sub->unk0;
+        if (hp == 0xFFFF) {
+            return 0;
+        }
+        hp -= (*(Sub801B81E8Hit **)(&arg2 + 1))->unk2;
+        if (hp <= 0) {
+            pos.unk0 = (arg0->unk18 + arg0->unk20) >> 1;
+            pos.unk2 = (arg0->unk1A + arg0->unk22) >> 1;
+            pos.unk4 = (arg0->unk1C + arg0->unk24) >> 1;
+            sub->unk0 = 0xFFFF;
+            if (sub->unk4 != 0) {
+                func_8004D04C(sub->unk4, &arg0->unk10, sub->unk5, 0);
+            }
+            if (sub->unk3 != 0) {
+                D_801B89A8.unk17 = D_801B89AC.unk17 = sub->unk3 * 100;
+                func_8008569C(0, &pos, D_801B89A8.unk17, sub->unk3 * 2 - 1, &D_801B89A8);
+            }
+            if (sub->unk2 != 0) {
+                func_800860A4(arg0, &arg0->unk10, 30, 20, sub->unk2, 0);
+            }
+            if (sub->unkC != 0 && sub->unkC != 99) {
+                fx.unk0 = 0x17;
+                fx.unk2 = sub->unkE;
+                fx.unk4 = sub->unkD;
+                func_80086444(0, &pos, &fx, sub->unkC, 1);
+            }
+            if (func_8006C8FC(arg0) != 0) {
+                if (sub->unkC != 99) {
+                    func_8006C83C(arg0);
+                } else {
+                    arg0->unk2C = NULL;
+                }
+                func_80088D2C(sub->unk6, sub->unk7, sub->unk8, sub->unkA, sub->unkB);
+            } else {
+                if (sub->unkC != 99) {
+                    func_8006C83C(arg0);
+                } else {
+                    arg0->unk2C = NULL;
+                }
+            }
+        } else {
+            sub->unk0 = hp;
+        }
+    }
+    return 0;
+}
 
 void func_801B8440(Obj801B8280 *arg0) {
     Sub801C5550 *task;
