@@ -945,7 +945,52 @@ void func_801C88A4(Obj801C88A4 *arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/USA/fdat092/nonmatchings/fdat092", func_801C8AE4);
 
-INCLUDE_ASM("asm/USA/fdat092/nonmatchings/fdat092", func_801C9044);
+s32 func_801C9044(Obj801C52C0 *arg0, Sub801C7DA8 *arg1, s32 arg2, s32 arg3) {
+    Buf801C9044 buf;
+    Sub801C55B4 vec;
+    Sub801C55B4 vel;
+    Sub801C55B4 outPos;
+    Sub801C55B4 outRot;
+
+    if (func_800745D0(arg0, &vec, arg1->unk5, arg1->unk6, 1, 1) != 0) {
+        if (func_80073C2C(arg0->unk48, &vec, arg0->unk12, 0, (u16)arg2, (u16)arg0->unk36, arg1->unk12, (s16)-arg1->unk14, arg1->unk16, (s16)-arg1->unk18, arg1->unk1A, &buf) != 0 &&
+            (buf.unk10.unk6 & 2)) {
+            if (arg0->unk133 >= arg1->unk1E) {
+                if (arg1->unk0 == 1) {
+                    if (arg0->unk134 < arg1->unk1C) {
+                        arg0->unk134++;
+                    }
+                    arg0->unk133 = 0;
+                }
+            } else {
+                arg0->unk133++;
+            }
+            if (arg1->unk11 != 0) {
+                vel.unk0 = buf.unk10.unk0 - arg0->unk10C.unk0;
+                vel.unk2 = buf.unk10.unk2 - arg0->unk10C.unk2;
+                vel.unk4 = buf.unk10.unk4 - arg0->unk10C.unk4;
+                arg0->unk10C = buf.unk10;
+                func_80015258(&vec, &arg0->unk10, arg3, &buf.unk10, &vel, &outPos, &outRot, arg1->unk11);
+            } else {
+                outRot = buf.unk18;
+            }
+            if (arg1->unk0 != 0) {
+                arg0->unk64.unk12 = outRot.unk0;
+                arg0->unk64.unk14 = -outRot.unk2;
+                arg0->unk64.unk16 = 0;
+            } else {
+                arg0->unk64.unk12 = outRot.unk0;
+                arg0->unk64.unk16 = -outRot.unk2;
+                arg0->unk64.unk14 = 0;
+            }
+            return 1;
+        }
+        arg0->unk133 = 0;
+        arg0->unk134 = 0;
+    }
+    arg0->unk64.unk12 = arg0->unk64.unk14 = arg0->unk64.unk16 = 0;
+    return 0;
+}
 
 void func_801C92D0(Obj801C52C0 *arg0, Sub801C7DA8 *arg1) {
     Seg801C7DA8 seg;
