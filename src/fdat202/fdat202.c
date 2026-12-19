@@ -14016,7 +14016,110 @@ void func_8007BA2C(void) {
     D_80040FC8 = D_800411C0;
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8007BA98);
+void func_8007BA98(Obj8007618C *arg0, Obj8007A108 *arg1, s32 arg2, s32 arg3, s32 arg4) {
+    Elem80073F38 sp30[16];
+    Sub8004DE88 sp330;
+    Sub8007BA98 *s;
+    Elem8007BA98 *p;
+    Elem8007BA98 *best;
+    u16 prevFlags;
+    s32 count;
+    s32 lockTime;
+    s32 steps;
+
+    s = (Sub8007BA98 *)&D_80041020;
+    p = s->unk4;
+    s->unk0 = p;
+    prevFlags = p->unk10.unk6;
+    if (func_800745D0(arg0, (s32)&sp330, arg1->unk2, arg1->unk3, 1, 0) != 0) {
+        count = func_80073F38(&sp330, arg0->unk10.unk2, D_800411C0, arg4, arg0->unk36, arg1->unk14,
+                              -arg1->unk18, arg1->unk18, -arg1->unk1A, arg1->unk1A, sp30);
+        if (count != 0) {
+            best = (Elem8007BA98 *)func_80015440(sp30, count, sizeof(Elem80073F38), func_800743A0, p->unk0);
+            if (p->unk0 == best->unk0) {
+                best->unk28.unk0 = best->unk10.unk0 - p->unk10.unk0;
+                best->unk28.unk2 = best->unk10.unk2 - p->unk10.unk2;
+                best->unk28.unk4 = best->unk10.unk4 - p->unk10.unk4;
+                p->unk10.unk0 = best->unk10.unk0;
+                p->unk10.unk2 = best->unk10.unk2;
+                p->unk10.unk4 = best->unk10.unk4;
+                p->unk18.unk0 = best->unk18.unk0;
+                p->unk18.unk2 = best->unk18.unk2;
+                p->unk18.unk4 = best->unk18.unk4;
+                p->unk20 = p->unk10;
+                p->unk10.unk6 = best->unk10.unk6;
+                p->unk4 = best->unk4;
+                if (p->unk18.unk6 < 0x4000) {
+                    p->unk18.unk6++;
+                }
+                if ((p->unk10.unk6 & 2)
+                    && best->unk18.unk0 >= -arg1->unk1C && best->unk18.unk0 <= arg1->unk1C
+                    && best->unk18.unk2 >= -arg1->unk1E && best->unk18.unk2 <= arg1->unk1E) {
+                    p->unk10.unk6 |= 4;
+                    lockTime = (SquareRoot0(best->unk28.unk0 * best->unk28.unk0
+                                            + best->unk28.unk2 * best->unk28.unk2
+                                            + best->unk28.unk4 * best->unk28.unk4) * arg1->unk20) >> 8;
+                    lockTime = (lockTime * p->unk4) >> 15;
+                    p->unk20.unk6 = lockTime - p->unk8;
+                    if (p->unk20.unk6 <= 0) {
+                        p->unk8 = lockTime + 0x20;
+                        steps = p->unkA >> 2;
+                        if (steps > 8) {
+                            steps = 8;
+                        }
+                        func_80015258(&sp330, (s32)&arg0->unk10, arg2, (s32 *)&p->unk10, (s32 *)&best->unk28, &p->unk20, (s32)&p->unk18, steps);
+                        p->unk18.unk0 -= D_800411C0;
+                        p->unk20.unk6 = lockTime - p->unkA;
+                        if (p->unkA < 0x4000) {
+                            p->unkA++;
+                        }
+                        if (p->unkA >= lockTime) {
+                            p->unk10.unk6 |= 8;
+                            if (!(prevFlags & 8)) {
+                                func_8004CFF4(0x2A, 0x64);
+                            }
+                            goto check_aim;
+                        }
+                    } else {
+                        p->unk20.unk6 += lockTime;
+                        if (p->unk8 < 0x4000) {
+                            p->unk8++;
+                        }
+                        p->unkA = 0;
+                    }
+                } else {
+                    p->unk8 = p->unkA = 0;
+                }
+                if (!(D_801A5DC4 & 1)) {
+                    func_8004CFF4(0x2E, 0x64);
+                }
+            } else {
+                *p = *best;
+                p->unk28 = D_80039C78;
+                p->unk20 = p->unk10;
+                p->unk8 = p->unkA = p->unkC = p->unkE = 0;
+                p->unk18.unk6 = 0;
+                p->unk10.unk6 &= ~8;
+            }
+        check_aim:
+            if (p->unk10.unk6 & 2) {
+                if (arg3 != 0) {
+                    arg0->unk64.unk12.unk0 = p->unk18.unk0 + D_800411C0;
+                    arg0->unk64.unk12.unk2 = -p->unk18.unk2;
+                    arg0->unk64.unk12.unk4 = 0;
+                } else {
+                    arg0->unk64.unk12.unk0 = p->unk18.unk0 + D_800411C0;
+                    arg0->unk64.unk12.unk4 = -p->unk18.unk2;
+                    arg0->unk64.unk12.unk2 = 0;
+                }
+                return;
+            }
+        }
+    }
+    arg0->unk64.unk12.unk0 = D_800411C0;
+    arg0->unk64.unk12.unk2 = arg0->unk64.unk12.unk4 = 0;
+    p->unk0 = 0;
+}
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8007C02C);
 

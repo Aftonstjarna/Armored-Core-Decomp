@@ -285,9 +285,14 @@ typedef struct Obj8007A108 {
     u8 _padD[0x3];
     u16 unk10;
     u16 unk12;
-    u8 _pad14[0x2];
+    s16 unk14;
     s16 unk16;
-    u8 _pad18[0xB];
+    s16 unk18;
+    s16 unk1A;
+    s16 unk1C;
+    s16 unk1E;
+    s16 unk20;
+    u8 _pad22[0x1];
     u8 unk23;
     Sub8004DE88 unk24;
 } Obj8007A108;
@@ -1242,6 +1247,24 @@ typedef struct Elem8007DF08 {
     s16 unk1E;
     u8 _pad20[0x1C];
 } Elem8007DF08;
+
+typedef struct Elem8007BA98 {
+    s32 unk0;
+    s32 unk4;
+    s16 unk8;
+    s16 unkA;
+    s16 unkC;
+    s16 unkE;
+    Sub8004DE88 unk10;
+    Sub8004DE88 unk18;
+    Sub8004DE88 unk20;
+    Sub8004DE88 unk28;
+} Elem8007BA98;
+
+typedef struct Sub8007BA98 {
+    Elem8007BA98 *unk0;
+    Elem8007BA98 unk4[8];
+} Sub8007BA98;
 
 typedef struct Obj8007DF08 {
     u8 unk0;
@@ -3547,6 +3570,7 @@ void func_8007A140(Obj8007618C *arg0, Obj8007A108 *arg1);
 void func_8007A160(Obj8007618C *arg0, Obj8007A108 *arg1);
 void func_8007A17C(Obj8007618C *arg0, Obj8007A108 *arg1);
 void func_8007BA98(Obj8007618C *arg0, Obj8007A108 *arg1, s32 arg2, s32 arg3, s32 arg4);
+void *func_80015440(void *arg0, s32 arg1, s32 arg2, s32 (*arg3)(void *, void *, s32), s32 arg4);
 s32 func_8007C730(Obj8007A108 *arg0);
 s32 func_800745D0(Obj8007618C *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, ...);
 void VectorNormalSS(Sub8004DE88 *arg0, Sub8004DE88 *arg1);
