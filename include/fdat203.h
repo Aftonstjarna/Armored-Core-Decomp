@@ -265,7 +265,10 @@ typedef struct Elem8007CB08 {
     u8 _padD[0x1];
     u16 unkE;
     u16 unk10;
-    u8 _pad12[0x2A];
+    u8 _pad12[0xA];
+    s16 unk1C;
+    s16 unk1E;
+    u8 _pad20[0x1C];
 } Elem8007CB08;
 
 typedef struct Obj800781F0 {
@@ -3866,6 +3869,7 @@ void func_80076638(Obj800732FC *arg0, s32 arg1, s32 arg2, Sub8004DE88 *arg3, s32
 void func_8007A3C8(Obj800732FC *arg0);
 extern s16 D_80194764[];
 extern s16 D_80194766;
+extern s32 D_8019476C;
 s32 func_800132CC(s32 arg0, s32 arg1, s32 arg2);
 extern Tbl8007BE54 D_8008A348[];
 extern Hdr8007BE54 *D_8019DB6C[];

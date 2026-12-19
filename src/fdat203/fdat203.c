@@ -1839,7 +1839,98 @@ void func_80052218(Sub8004DE88 *arg0, Sub8005218C *arg1) {
     gte_stsxy(arg1);
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_80052238);
+void func_80052238(Elem8007CB08 *arg0, Elem8007A590 *arg1) {
+    Sub8004DE88 rot;
+    Sub8004DE88 pos;
+    Sub8004DE88 pts3d[8];
+    Sub8005218C pts2d[9];
+    Obj80013A88 mtx;
+    Sub8004DE88 dir;
+    Sub8004DE88 ang;
+    Obj800732FC *player;
+    s32 x;
+    s32 y;
+    s32 i;
+
+    player = D_80039D18->unk394;
+    if (arg0->unkC == 0) {
+        return;
+    }
+    pos.unk0 = player->unk8.unk0 - D_8019D960.unk72A4.unk14;
+    pos.unk2 = player->unk8.unk2 - D_8019D960.unk72A4.unk18;
+    pos.unk4 = player->unk8.unk4 - D_8019D960.unk72A4.unk1C;
+    ApplyMatrix(&D_8019D960.unk72A4, &pos, &mtx.unk14);
+    rot.unk2 = -player->unk10.unk2;
+    rot.unk0 = -D_80039D18->unk220;
+    rot.unk4 = 0;
+    RotMatrixYXZ(&rot, &mtx);
+    MulMatrix2(&D_8019D960.unk72A4, &mtx);
+    SetRotMatrix(&mtx);
+    SetTransMatrix(&mtx);
+    if (arg0->unkC & 1) {
+        x = rsin(arg0->unk1E) << 2;
+        y = rsin(arg0->unk1C) << 2;
+        pts3d[0].unk0 = pts3d[5].unk0 = -x + 0x200;
+        pts3d[1].unk0 = pts3d[4].unk0 = x - 0x200;
+        pts3d[3].unk0 = x;
+        pts3d[2].unk0 = x;
+        pts3d[6].unk0 = pts3d[7].unk0 = -x;
+        pts3d[0].unk2 = pts3d[1].unk2 = -y;
+        pts3d[2].unk2 = pts3d[7].unk2 = -y + 0x200;
+        pts3d[3].unk2 = pts3d[6].unk2 = y - 0x200;
+        pts3d[5].unk2 = y;
+        pts3d[4].unk2 = y;
+        pts3d[0].unk4 = pts3d[1].unk4 = pts3d[2].unk4 = pts3d[3].unk4 =
+        pts3d[4].unk4 = pts3d[5].unk4 = pts3d[6].unk4 = pts3d[7].unk4 = 0x4000;
+        func_80052218(&pts3d[0], &pts2d[0]);
+        func_80052218(&pts3d[1], &pts2d[1]);
+        func_80052218(&pts3d[2], &pts2d[2]);
+        func_80052218(&pts3d[3], &pts2d[3]);
+        func_80052218(&pts3d[4], &pts2d[4]);
+        func_80052218(&pts3d[5], &pts2d[5]);
+        func_80052218(&pts3d[6], &pts2d[6]);
+        func_80052218(&pts3d[7], &pts2d[7]);
+        pts2d[8] = pts2d[0];
+        func_800608C4(pts2d, &D_80089744[10], 8, 0x10, -1);
+    }
+    if ((arg0->unkC & 2) && arg1 != NULL) {
+        i = (D_8019476C & 3) + 1;
+        if (arg1->unk0 != 0) {
+            rot.unk2 = -player->unk10.unk2;
+            rot.unk0 = 0;
+            RotMatrixYXZ(&rot, &mtx);
+            MulMatrix2(&D_8019D960.unk72A4, &mtx);
+            SetRotMatrix(&mtx);
+            ang.unk2 = ((Elem8007BBC4 *)arg1)->unk1A;
+            ang.unk0 = -((Elem8007BBC4 *)arg1)->unk18 - D_80039D18->unk220;
+            func_80014774(&ang, &dir);
+        } else {
+            dir.unk0 = dir.unk2 = 0;
+            dir.unk4 = 0x1000;
+        }
+        pts3d[0].unk0 = pts3d[1].unk0 = (dir.unk0 * i) >> 2;
+        pts3d[0].unk2 = pts3d[1].unk2 = (dir.unk2 * i) >> 2;
+        pts3d[0].unk4 = pts3d[1].unk4 = ((dir.unk4 * i) >> 2) + 0x400;
+        dir.unk0 >>= 1;
+        dir.unk2 >>= 1;
+        dir.unk4 >>= 1;
+        pts3d[0].unk0 -= 0x96;
+        pts3d[1].unk0 += 0x96;
+        for (i = 0; i < 3; i++) {
+            func_80052218(&pts3d[0], &pts2d[0]);
+            func_80052218(&pts3d[1], &pts2d[1]);
+            func_800608C4(pts2d, &D_80089744[12], 1, 0x10, 1);
+            pts3d[0].unk0 += dir.unk0;
+            pts3d[0].unk2 += dir.unk2;
+            pts3d[0].unk4 += dir.unk4;
+            pts3d[1].unk0 += dir.unk0;
+            pts3d[1].unk2 += dir.unk2;
+            pts3d[1].unk4 += dir.unk4;
+        }
+        while (--i != 0) {
+        }
+    }
+}
 
 void func_8005267C(s32 arg0, s32 arg1, s16 arg2) {
     D_80089834[-8].unk8 = D_80089834[-7].unk8 = D_80089834[-6].unk8 = D_80089834[-5].unk8 = arg2;
