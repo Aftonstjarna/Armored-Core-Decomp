@@ -6073,7 +6073,98 @@ INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8005FFE4);
 
 INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_80060020);
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_80060374);
+void func_80060374(Sub8005218C *arg0, Elem8008AA58 *arg1, s32 arg2, s32 *arg3, s32 arg4, s32 arg5) {
+    Gt48005EDFC *p;
+    u32 *ot;
+
+    ot = &D_8019D960.unk0[arg4];
+    p = (Gt48005EDFC *)D_8019D95C[0]->unk8;
+    D_8019D95C[0]->unk8 += sizeof(Gt48005EDFC);
+    if (D_8019D95C[0]->unk8 > D_8019D95C[0]->unk4) {
+        return;
+    }
+    p->unk4.w = *arg3;
+    p->unkE = arg1->unk0;
+    p->unk16 = arg1->unk2;
+    switch (arg2) {
+    case 0:
+        p->unk8.h.x = arg0->unk0;
+        p->unk8.h.y = arg0->unk2;
+        p->unk10.h.x = arg0->unk0 + arg1->unk6;
+        p->unk10.h.y = arg0->unk2;
+        p->unk18.h.x = arg0->unk0;
+        p->unk18.h.y = arg0->unk2 + arg1->unk7;
+        p->unk20.h.x = arg0->unk0 + arg1->unk6;
+        p->unk20.h.y = arg0->unk2 + arg1->unk7;
+        p->unkC = arg1->unk4;
+        p->unkD = arg1->unk5;
+        p->unk14 = arg1->unk4 + arg1->unk6;
+        p->unk15 = arg1->unk5;
+        p->unk1C = arg1->unk4;
+        p->unk1D = arg1->unk5 + arg1->unk7;
+        p->unk24 = arg1->unk4 + arg1->unk6;
+        p->unk25 = arg1->unk5 + arg1->unk7;
+        break;
+    case 1:
+        p->unk8.h.x = arg0->unk0;
+        p->unk8.h.y = arg0->unk2;
+        p->unk10.h.x = arg0->unk0 + arg1->unk7;
+        p->unk10.h.y = arg0->unk2;
+        p->unk18.h.x = arg0->unk0;
+        p->unk18.h.y = arg0->unk2 + arg1->unk6;
+        p->unk20.h.x = arg0->unk0 + arg1->unk7;
+        p->unk20.h.y = arg0->unk2 + arg1->unk6;
+        p->unk1C = arg1->unk4 - 1;
+        p->unk1D = arg1->unk5;
+        p->unkC = arg1->unk4 + arg1->unk6 - 1;
+        p->unkD = arg1->unk5;
+        p->unk24 = arg1->unk4 - 1;
+        p->unk25 = arg1->unk5 + arg1->unk7;
+        p->unk14 = arg1->unk4 + arg1->unk6 - 1;
+        p->unk15 = arg1->unk5 + arg1->unk7;
+        break;
+    case 2:
+        p->unk8.h.x = arg0->unk0;
+        p->unk8.h.y = arg0->unk2;
+        p->unk10.h.x = arg0->unk0 + arg1->unk6;
+        p->unk10.h.y = arg0->unk2;
+        p->unk18.h.x = arg0->unk0;
+        p->unk18.h.y = arg0->unk2 + arg1->unk7;
+        p->unk20.h.x = arg0->unk0 + arg1->unk6;
+        p->unk20.h.y = arg0->unk2 + arg1->unk7;
+        p->unk24 = arg1->unk4 - 1;
+        p->unk25 = arg1->unk5 - 1;
+        p->unk1C = arg1->unk4 + arg1->unk6 - 1;
+        p->unk1D = arg1->unk5 - 1;
+        p->unk14 = arg1->unk4 - 1;
+        p->unk15 = arg1->unk5 + arg1->unk7 - 1;
+        p->unkC = arg1->unk4 + arg1->unk6 - 1;
+        p->unkD = arg1->unk5 + arg1->unk7 - 1;
+        break;
+    case 3:
+        p->unk8.h.x = arg0->unk0;
+        p->unk8.h.y = arg0->unk2;
+        p->unk10.h.x = arg0->unk0 + arg1->unk7;
+        p->unk10.h.y = arg0->unk2;
+        p->unk18.h.x = arg0->unk0;
+        p->unk18.h.y = arg0->unk2 + arg1->unk6;
+        p->unk20.h.x = arg0->unk0 + arg1->unk7;
+        p->unk20.h.y = arg0->unk2 + arg1->unk6;
+        p->unk14 = arg1->unk4;
+        p->unk15 = arg1->unk5 - 1;
+        p->unk24 = arg1->unk4 + arg1->unk6;
+        p->unk25 = arg1->unk5 - 1;
+        p->unkC = arg1->unk4;
+        p->unkD = arg1->unk5 + arg1->unk7 - 1;
+        p->unk1C = arg1->unk4 + arg1->unk6;
+        p->unk1D = arg1->unk5 + arg1->unk7 - 1;
+        break;
+    }
+    p->tag.len = 9;
+    p->unk4.c.code = arg5 | 0x2C;
+    p->tag.addr = *ot;
+    *ot = (*ot & 0xFF000000) | ((u32)p & 0xFFFFFF);
+}
 
 void func_800608C4(Sub8005218C *arg0, s32 *arg1, s32 arg2, s32 arg3, s32 arg4) {
     Line800608C4 *p3;
