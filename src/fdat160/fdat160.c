@@ -32,7 +32,40 @@ void func_801C86A4(Obj801C6870 *arg0) {
     arg0->unkA += 0x80;
 }
 
-INCLUDE_ASM("asm/USA/fdat160/nonmatchings/fdat160", func_801C86B8);
+void func_801C86B8(Obj801C86B8 *arg0) {
+    Sub801C88E4 sp10;
+    Sub801C88E4 sp18;
+    Sub801C5550 *sub;
+    Elem801C8BA8 *wp;
+
+    sub = arg0->unk14;
+    wp = (Elem801C8BA8 *)sub->unkC;
+    sp10.unk0 = wp->unk0 - arg0->unk0;
+    sp10.unk2 = wp->unk2 - arg0->unk2;
+    sp10.unk4 = wp->unk4 - arg0->unk4;
+    func_80014AE4(sp10.unk0, sp10.unk2, sp10.unk4, &sp18);
+    arg0->unk8 = func_800132CC(arg0->unk8, sp18.unk0, arg0->unk2C);
+    arg0->unkA = func_800132CC(arg0->unkA, sp18.unk2 - 0x400, arg0->unk2C);
+    arg0->unkC = func_800132CC(arg0->unkC, sp18.unk4, arg0->unk2C);
+    func_80014338(&sp10, arg0->unk2A, &sp10);
+    arg0->unk0 += sp10.unk0;
+    arg0->unk2 += sp10.unk2;
+    arg0->unk4 += sp10.unk4;
+    if (arg0->unk0 >= wp->unk0 - 0x20 && arg0->unk0 <= wp->unk0 + 0x20 &&
+        arg0->unk2 >= wp->unk2 - 0x28 && arg0->unk2 <= wp->unk2 + 0x20 &&
+        arg0->unk4 >= wp->unk4 - 0x20 && arg0->unk4 <= wp->unk4 + 0x20) {
+        if (wp->unk28 != 0) {
+            sub->unkC = (u32)&D_801A4C68[wp->unk28];
+        } else {
+            wp = &D_801A4C68[arg0->unk28];
+            sub->unkC = (u32)wp;
+            arg0->unk0 = wp->unk0;
+            arg0->unk2 = wp->unk2;
+            arg0->unk4 = wp->unk4;
+        }
+    }
+    arg0->unkE = func_8006D990(arg0->unkE, arg0);
+}
 
 void func_801C88E4(Obj801C8580 *arg0) {
     Sub801C5550 *sub;
