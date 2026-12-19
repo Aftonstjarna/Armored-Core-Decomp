@@ -704,6 +704,14 @@ typedef struct Buf801CAB0C {
     s32 unk1C;
 } Buf801CAB0C;
 
+typedef struct Tbl8008E610 {
+    u8 unk0;
+    u8 unk1;
+    u8 _pad2[0x2];
+    u16 unk4;
+    u16 unk6;
+} Tbl8008E610;
+
 /* @externs */
 void func_801C5518(Obj801C4EB8 *arg0);
 void func_801C63EC(Obj801C5D08 *arg0);
@@ -875,5 +883,6 @@ extern Tbl8008FC48 D_8008FC48[];
 extern Tbl8008FEE8 D_8008FEE8[];
 extern Tbl8008FB58 D_8008FB58[];
 extern Tbl8008E530 D_8008E530[];
+extern Tbl8008E610 D_8008E610[];
 
 #endif /* FDAT056_H */
