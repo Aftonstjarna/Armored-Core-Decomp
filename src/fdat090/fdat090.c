@@ -1545,7 +1545,81 @@ void func_801CA57C(Obj801C52C0 *arg0, Sub801C7DA8 *arg1) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat090/nonmatchings/fdat090", func_801CA8EC);
+void func_801CA8EC(Obj801C52C0 *arg0, Sub801C7DA8 *arg1) {
+    Sub801CA57C sp30;
+    Tbl8008E610 *tbl;
+    Atk801CA57C *atk;
+    s32 count;
+    s32 type;
+    s32 idx;
+    s32 val;
+
+    arg0->unk64.unk12.unk0 = arg0->unk64.unk12.unk2 = arg0->unk64.unk12.unk4 = 0;
+    arg0->unk64.unk12.unk6 = arg1->unkB;
+    if (arg0->unk3F == 0) {
+        if (arg0->unk3E == 0) {
+            func_801C9B1C(arg0, arg1, 0, 0);
+            if (arg0->unk134 == 0) {
+                return;
+            }
+            if (arg1->unkF < (rand() & 0xFF)) {
+                return;
+            }
+            if ((arg1->unk2 & 0x20) && arg0->unk134 < arg1->unk1C) {
+                return;
+            }
+            arg0->unk3E = arg0->unk134;
+            arg0->unk133 = 0;
+            arg0->unk134 = 0;
+        }
+        if (arg1->unk2 & 0x10) {
+            count = arg0->unk3E;
+        } else {
+            count = 1;
+        }
+        type = arg1->unk2 & 0xF;
+        while (--count != -1) {
+            arg0->unk3E--;
+            if ((((Sub801C5634 *)arg0->unk48)->unk38 & 8) && rand() < 0x4000) {
+                break;
+            }
+            if (!(arg1->unk2 & 0x40)) {
+                sp30.unk0 = (type < 10) ? (arg1->unk5 | 0x800) : (arg1->unk5 | 0x900);
+                sp30.unk2 = arg1->unk6;
+            } else if (arg0->unk3E & 1) {
+                sp30.unk0 = (type < 10) ? (arg1->unk5 | 0x800) : (arg1->unk5 | 0x900);
+                sp30.unk2 = arg1->unk6;
+            } else {
+                sp30.unk0 = (type < 10) ? (arg1->unk7 | 0x800) : (arg1->unk7 | 0x900);
+                sp30.unk2 = arg1->unk8;
+            }
+            if (!(arg1->unk2 & 0x80)) {
+                idx = 0;
+            } else if (!(arg1->unk2 & 0x40)) {
+                idx = arg0->unk3E << 1;
+            } else {
+                idx = arg0->unk3E & 0xFFFE;
+            }
+            atk = (Atk801CA57C *)&arg1->unk22;
+            if (type < 10) {
+                tbl = &D_8008E610[arg1->unk2 & 0xF];
+                sp30.unkA = tbl->unk0;
+                sp30.unkC = 0x30;
+                sp30.unkE = tbl->unk1;
+                val = func_80014D78(tbl->unk4) - (tbl->unk4 >> 1);
+                func_80077B78(arg0, atk->unk0, atk->unk2, atk->unk4, (u16 *)&sp30, 1, idx, idx + 1, val, func_80014D78(tbl->unk6) - (tbl->unk6 >> 1), arg0->unk48);
+            } else {
+                sp30.unkA = arg1->unk2 - 10;
+                func_80077B78(arg0, atk->unk0, atk->unk2, atk->unk4, (u16 *)&sp30, 1, idx, idx + 1);
+            }
+        }
+        if (arg0->unk3E == 0) {
+            arg0->unk3F = arg1->unk20;
+        }
+    } else {
+        arg0->unk3F--;
+    }
+}
 
 s32 func_801CAC68(Obj801C52C0 *arg0, Sub801C55B4 *arg1) {
     s32 dx;
