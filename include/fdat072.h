@@ -328,6 +328,25 @@ typedef struct Obj8019FAB8 {
     Elem801A26B8 unk2C00[1];
 } Obj8019FAB8;
 
+typedef struct Sub801C6638 {
+    Sub8004DE88 unk0;
+    Sub8004DE88 unk8;
+} Sub801C6638;
+
+typedef struct Obj801C6638 {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    u8 _pad6[0x1C];
+    s8 unk22;
+    s8 unk23;
+    s8 unk24;
+    s8 unk25;
+    s8 unk26;
+    s8 unk27;
+    u8 unk28;
+} Obj801C6638;
+
 /* @externs */
 Sub801C5EC0 *func_80072120(s32 arg0);
 void func_801C5D98();
@@ -388,6 +407,10 @@ extern u8 D_801C6C00[];
 extern s32 D_801A5DC8;
 extern Elem801C5EA8 D_801D0B68[];
 extern Obj801C59E8 D_801A26B8[];
+extern Obj801C59E8 D_801A2828[];
+extern u16 D_80040FB0;
+extern Sub801C6638 D_800411C6;
+extern Sub801C6638 D_800411D6;
 extern s32 D_8019F524[];
 extern Obj801987D8 D_801987D8;
 extern u16 D_8019F52A;
