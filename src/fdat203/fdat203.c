@@ -16019,7 +16019,110 @@ s32 func_800812B0(Obj800732FC *arg0, Sub8004DE88 *arg1) {
     return 0x7FFF;
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_80081358);
+void func_80081358(Obj800732FC *arg0) {
+    Sub8004DE88 norm;
+    Sub8004DE88 tri[3];
+    Elem80054008 *elem;
+    s32 max_val;
+    s32 max_idx;
+    s32 min_val;
+    s16 sum;
+
+    func_8007CB90();
+    func_8004CE38(
+        D_80039D18->unk4C->unk1,
+        D_8019D838 + 0x1300,
+        &arg0->unk8,
+        (arg0->unk10E >> 7) + 0x32,
+        0x1F40,
+        0x2710,
+        arg0->unk10E >> 7
+    );
+    arg0->unk10E -= 0x100;
+    if (arg0->unk10E < 0) {
+        arg0->unk10E = 0;
+    }
+    if (arg0->unk60 == 0) {
+        return;
+    }
+    elem = &((Obj800558A8 *)arg0->unk60)->unk20[D_80039D18->unk2AE];
+    D_8008A958.unk2 = func_800812B0(arg0, &D_8008A958);
+    D_8008A960.unk2 = func_800812B0(arg0, &D_8008A960);
+    D_8008A968.unk2 = func_800812B0(arg0, &D_8008A968);
+    D_8008A970.unk2 = func_800812B0(arg0, &D_8008A970);
+    if (D_8008A958.unk2 > D_8008A960.unk2) {
+        max_val = D_8008A958.unk2;
+        max_idx = 0;
+    } else {
+        max_val = D_8008A960.unk2;
+        max_idx = 1;
+    }
+    if (max_val < D_8008A968.unk2) {
+        max_val = D_8008A968.unk2;
+        max_idx = 2;
+    }
+    if (max_val < D_8008A970.unk2) {
+        max_idx = 3;
+    }
+    if (max_val == 0x7FFF) {
+        norm.unk0 = norm.unk4 = 0;
+        norm.unk2 = arg0->unk10A;
+    } else {
+        switch (max_idx) {
+            case 0:
+                tri[0] = D_8008A960;
+                tri[1] = D_8008A968;
+                tri[2] = D_8008A970;
+                break;
+            case 1:
+                tri[0] = D_8008A958;
+                tri[1] = D_8008A968;
+                tri[2] = D_8008A970;
+                break;
+            case 2:
+                tri[0] = D_8008A958;
+                tri[1] = D_8008A970;
+                tri[2] = D_8008A960;
+                break;
+            case 3:
+                tri[0] = D_8008A958;
+                tri[1] = D_8008A968;
+                tri[2] = D_8008A960;
+                break;
+        }
+        if (tri[0].unk2 < tri[1].unk2) {
+            min_val = tri[0].unk2;
+        } else {
+            min_val = tri[1].unk2;
+        }
+        if (tri[2].unk2 < min_val) {
+            min_val = tri[2].unk2;
+        }
+        tri[0].unk2 -= min_val;
+        if (tri[0].unk2 > 0x78) {
+            tri[0].unk2 = 0x78;
+        }
+        tri[1].unk2 -= min_val;
+        if (tri[1].unk2 > 0x78) {
+            tri[1].unk2 = 0x78;
+        }
+        tri[2].unk2 -= min_val;
+        if (tri[2].unk2 > 0x78) {
+            tri[2].unk2 = 0x78;
+        }
+        func_8001467C(&tri[0], &tri[1], &tri[2], &norm);
+        norm.unk2 = -norm.unk2;
+        sum = abs(norm.unk0) + abs(norm.unk4);
+        if (norm.unk2 < sum) {
+            norm.unk2 = sum;
+        }
+    }
+    arg0->unk108 = func_80013390(arg0->unk108, norm.unk0, 0x20);
+    arg0->unk10A = func_80013390(arg0->unk10A, norm.unk2, 0x20);
+    arg0->unk10C = func_80013390(arg0->unk10C, norm.unk4, 0x20);
+    func_80013CC0(&arg0->unk108, elem->unk14);
+    elem->unk26 = 0x3A;
+}
 
 void func_8008182C(Obj800732FC *arg0) {
     arg0->unk50 = func_8008001C;
