@@ -142,7 +142,11 @@ typedef struct Obj801C5454 {
     u8 unk14A;
     u8 unk14B;
     u8 unk14C;
-    u8 _pad14D[0xF];
+    u8 _pad14D;
+    u8 unk14E;
+    u8 unk14F;
+    u8 unk150;
+    u8 _pad151[0xB];
     s32 unk15C;
     u16 unk160;
     u16 unk162;
@@ -446,7 +450,11 @@ typedef struct Obj801C5D08 {
     u8 unk14A;
     u8 unk14B;
     u8 unk14C;
-    u8 _pad14D[0xF];
+    u8 _pad14D;
+    u8 unk14E;
+    u8 unk14F;
+    u8 unk150;
+    u8 _pad151[0xB];
     s32 unk15C;
     u16 unk160;
     u8 _pad162[0x2];
@@ -513,7 +521,8 @@ typedef struct Sub801C9F3C {
     s16 unk1A;
     s16 unk1C;
     s16 unk1E;
-    u8 _pad20[0x2];
+    u8 unk20;
+    u8 _pad21;
     Sub8004DE88 unk22;
 } Sub801C9F3C;
 
@@ -676,6 +685,56 @@ typedef struct Sub801C88E0 {
 typedef struct Elem801C906C {
     u8 _pad0[0x40];
 } Elem801C906C;
+
+typedef struct Color801CA710 {
+    u8 unk0;
+    u8 unk1;
+    u8 unk2;
+    u8 unk3;
+} Color801CA710;
+
+typedef struct Buf801CA710 {
+    u16 unk0;
+    u16 unk2;
+    s16 unk4;
+    u16 unk6;
+    u16 unk8;
+    u16 unkA;
+    u16 unkC;
+    u16 unkE;
+    u16 unk10;
+    Color801CA710 unk12;
+    s32 unk18;
+    s32 unk1C;
+} Buf801CA710;
+
+typedef struct Tbl8008FC48 {
+    s16 unk0;
+    u8 _pad2[0x26];
+} Tbl8008FC48;
+
+typedef struct Tbl8008FEE8 {
+    s16 unk0;
+    u8 _pad2[0x22];
+} Tbl8008FEE8;
+
+typedef struct Tbl8008FB58 {
+    s16 unk0;
+    u8 _pad2[0x16];
+} Tbl8008FB58;
+
+typedef struct Tbl8008E530 {
+    s32 unk0;
+    s32 unk4;
+    s16 unk8;
+    u8 _padA[0x2];
+    u16 unkC;
+    u16 unkE;
+    u16 unk10;
+    u16 unk12;
+    u8 _pad14[0x4];
+    Color801CA710 unk18;
+} Tbl8008E530;
 
 /* @externs */
 extern Elem801C5454 D_801CCD2C;
@@ -843,5 +902,9 @@ void func_800784F8(Obj801C5454 *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_80075BC0(Obj801C5454 *arg0, Sub8004DE88 *arg1);
 extern Elem801C906C D_801D0B68[];
 void func_8006E780(u32 *arg0, Elem801C906C *arg1);
+extern Tbl8008E530 D_8008E530[];
+extern Tbl8008FB58 D_8008FB58[];
+extern Tbl8008FC48 D_8008FC48[];
+extern Tbl8008FEE8 D_8008FEE8[];
 
 #endif /* FDAT050_H */
