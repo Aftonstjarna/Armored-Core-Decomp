@@ -1898,6 +1898,11 @@ typedef struct Sub8006F95C {
     u8 _pad6[0x2];
 } Sub8006F95C;
 
+typedef union Pair8006F4EC {
+    s32 w;
+    Sub8004EC58 s;
+} Pair8006F4EC;
+
 typedef struct Obj8006F95C {
     s32 unk0[16];
     u8 _pad40[0x4];

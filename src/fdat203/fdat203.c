@@ -10156,7 +10156,133 @@ s32 func_8006F3C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return ret;
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8006F4EC);
+s32 func_8006F4EC(s32 arg0, Elem8006E85C *arg1, s32 *arg2, Sub8006F95C *arg3) {
+    s32 denom;
+    s32 num;
+    s32 x;
+    s32 y;
+    s32 z;
+    u32 diff;
+    Pair8006F4EC pt;
+    Pair8006F4EC c0;
+    Pair8006F4EC c1;
+    Pair8006F4EC c2;
+    Pair8006F4EC c3;
+    Sub8004DE88 *v;
+
+    denom = ((Sub80070848 *)arg1)->unk2 * arg2[3] + ((Sub80070848 *)arg1)->unk4 * arg2[4] + ((Sub80070848 *)arg1)->unk6 * arg2[5];
+    if (denom == 0) {
+        return 0;
+    }
+    denom >>= 12;
+    if (denom == 0) {
+        denom = 1;
+    }
+    num = -(((Sub80070848 *)arg1)->unk2 * arg2[0] + ((Sub80070848 *)arg1)->unk4 * arg2[1] + ((Sub80070848 *)arg1)->unk6 * arg2[2] + ((Sub80070848 *)arg1)->unk8) >> 12;
+
+    x = (arg2[3] * num) / denom + arg2[0];
+    arg3->unk0.unk0 = x;
+    if (arg2[3] > 0) {
+        diff = x - arg2[0];
+        if (diff > (u32)arg2[3]) {
+            return 0;
+        }
+    } else {
+        diff = arg2[0] - x;
+        if (diff > (u32)-arg2[3]) {
+            return 0;
+        }
+    }
+
+    y = (arg2[4] * num) / denom + arg2[1];
+    arg3->unk0.unk2 = y;
+    if (arg2[4] > 0) {
+        diff = y - arg2[1];
+        if (diff > (u32)arg2[4]) {
+            return 0;
+        }
+    } else {
+        diff = arg2[1] - y;
+        if (diff > (u32)-arg2[4]) {
+            return 0;
+        }
+    }
+
+    z = (arg2[5] * num) / denom + arg2[2];
+    arg3->unk0.unk4 = z;
+    if (arg2[5] > 0) {
+        diff = z - arg2[2];
+        if (diff > (u32)arg2[5]) {
+            return 0;
+        }
+    } else {
+        diff = arg2[2] - z;
+        if (diff > (u32)-arg2[5]) {
+            return 0;
+        }
+    }
+
+    switch ((s32)((arg1->unk0 >> 2) & 3)) {
+    case 0:
+        pt.s.unk0 = z;
+        pt.s.unk2 = y;
+        v = (Sub8004DE88 *)(arg0 + (((Sub80070848 *)arg1)->unkC & 0x7FF8));
+        c0.s.unk0 = v->unk4;
+        c0.s.unk2 = v->unk2;
+        v = (Sub8004DE88 *)(arg0 + ((((Sub80070848 *)arg1)->unkC >> 16) & 0x7FF8));
+        c1.s.unk0 = v->unk4;
+        c1.s.unk2 = v->unk2;
+        v = (Sub8004DE88 *)(arg0 + (((Sub80070848 *)arg1)->unk10 & 0x7FF8));
+        c2.s.unk0 = v->unk4;
+        c2.s.unk2 = v->unk2;
+        if ((((Sub80070848 *)arg1)->unk10 & 0x7FF80000) == 0x7FF80000) {
+            return func_8006F2DC(pt.w, c0.w, c1.w, c2.w);
+        }
+        v = (Sub8004DE88 *)(arg0 + ((((Sub80070848 *)arg1)->unk10 >> 16) & 0x7FF8));
+        c3.s.unk0 = v->unk4;
+        c3.s.unk2 = v->unk2;
+        return func_8006F3C0(pt.w, c0.w, c1.w, c2.w, c3.w);
+    case 1:
+        pt.s.unk0 = z;
+        pt.s.unk2 = x;
+        v = (Sub8004DE88 *)(arg0 + (((Sub80070848 *)arg1)->unkC & 0x7FF8));
+        c0.s.unk0 = v->unk4;
+        c0.s.unk2 = v->unk0;
+        v = (Sub8004DE88 *)(arg0 + ((((Sub80070848 *)arg1)->unkC >> 16) & 0x7FF8));
+        c1.s.unk0 = v->unk4;
+        c1.s.unk2 = v->unk0;
+        v = (Sub8004DE88 *)(arg0 + (((Sub80070848 *)arg1)->unk10 & 0x7FF8));
+        c2.s.unk0 = v->unk4;
+        c2.s.unk2 = v->unk0;
+        if ((((Sub80070848 *)arg1)->unk10 & 0x7FF80000) == 0x7FF80000) {
+            return func_8006F2DC(pt.w, c0.w, c1.w, c2.w);
+        }
+        v = (Sub8004DE88 *)(arg0 + ((((Sub80070848 *)arg1)->unk10 >> 16) & 0x7FF8));
+        c3.s.unk0 = v->unk4;
+        c3.s.unk2 = v->unk0;
+        return func_8006F3C0(pt.w, c0.w, c1.w, c2.w, c3.w);
+    case 2:
+        pt.s.unk0 = y;
+        pt.s.unk2 = x;
+        v = (Sub8004DE88 *)(arg0 + (((Sub80070848 *)arg1)->unkC & 0x7FF8));
+        c0.s.unk0 = v->unk2;
+        c0.s.unk2 = v->unk0;
+        v = (Sub8004DE88 *)(arg0 + ((((Sub80070848 *)arg1)->unkC >> 16) & 0x7FF8));
+        c1.s.unk0 = v->unk2;
+        c1.s.unk2 = v->unk0;
+        v = (Sub8004DE88 *)(arg0 + (((Sub80070848 *)arg1)->unk10 & 0x7FF8));
+        c2.s.unk0 = v->unk2;
+        c2.s.unk2 = v->unk0;
+        if ((((Sub80070848 *)arg1)->unk10 & 0x7FF80000) == 0x7FF80000) {
+            return func_8006F2DC(pt.w, c0.w, c1.w, c2.w);
+        }
+        v = (Sub8004DE88 *)(arg0 + ((((Sub80070848 *)arg1)->unk10 >> 16) & 0x7FF8));
+        c3.s.unk0 = v->unk2;
+        c3.s.unk2 = v->unk0;
+        return func_8006F3C0(pt.w, c0.w, c1.w, c2.w, c3.w);
+    }
+    return 0;
+}
 
 Elem8006E85C **func_8006F95C(Sub8006D560 *arg0, Sub8004F1D4 *arg1, s32 arg2) {
     Obj8006F95C *scr = (Obj8006F95C *)0x1F800000;
