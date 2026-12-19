@@ -10148,7 +10148,137 @@ s32 func_8007003C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return ret;
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80070168);
+s32 func_80070168(s32 arg0, Elem8006F4D8 *arg1, s32 *arg2, Sub8004DE88 *arg3) {
+    Sub80070168 *poly;
+    Sub8004DE88 *p;
+    s32 denom;
+    s32 num;
+    s32 ix;
+    s32 iy;
+    s32 iz;
+    u32 d;
+    Pt8005F5DC pt;
+    Pt8005F5DC v0;
+    Pt8005F5DC v1;
+    Pt8005F5DC v2;
+    Pt8005F5DC v3;
+
+    poly = (Sub80070168 *)arg1;
+    denom = poly->unk2[0] * arg2[3] + poly->unk2[1] * arg2[4] + poly->unk2[2] * arg2[5];
+    if (denom == 0) {
+        return 0;
+    }
+    denom >>= 12;
+    if (denom == 0) {
+        denom = 1;
+    }
+    num = -(poly->unk2[0] * arg2[0] + poly->unk2[1] * arg2[1] + poly->unk2[2] * arg2[2] + poly->unk8) >> 12;
+
+    ix = (arg2[3] * num) / denom + arg2[0];
+    arg3->unk0 = ix;
+    if (arg2[3] > 0) {
+        d = ix - arg2[0];
+        if (d > (u32)arg2[3]) {
+            return 0;
+        }
+    } else {
+        d = arg2[0] - ix;
+        if (d > (u32)-arg2[3]) {
+            return 0;
+        }
+    }
+
+    iy = (arg2[4] * num) / denom + arg2[1];
+    arg3->unk2 = iy;
+    if (arg2[4] > 0) {
+        d = iy - arg2[1];
+        if (d > (u32)arg2[4]) {
+            return 0;
+        }
+    } else {
+        d = arg2[1] - iy;
+        if (d > (u32)-arg2[4]) {
+            return 0;
+        }
+    }
+
+    iz = (arg2[5] * num) / denom + arg2[2];
+    arg3->unk4 = iz;
+    if (arg2[5] > 0) {
+        d = iz - arg2[2];
+        if (d > (u32)arg2[5]) {
+            return 0;
+        }
+    } else {
+        d = arg2[2] - iz;
+        if (d > (u32)-arg2[5]) {
+            return 0;
+        }
+    }
+
+    switch (poly->unk0_2) {
+    case 0:
+        pt.v.x = iz;
+        pt.v.y = iy;
+        p = &((Sub8004DE88 *)arg0)[poly->unkC_3];
+        v0.v.x = p->unk4;
+        v0.v.y = p->unk2;
+        p = &((Sub8004DE88 *)arg0)[poly->unkC_19];
+        v1.v.x = p->unk4;
+        v1.v.y = p->unk2;
+        p = &((Sub8004DE88 *)arg0)[poly->unk10_3];
+        v2.v.x = p->unk4;
+        v2.v.y = p->unk2;
+        if (poly->unk10_19 == 0xFFF) {
+            return func_8006FF58(pt.w, v0.w, v1.w, v2.w);
+        }
+        p = &((Sub8004DE88 *)arg0)[poly->unk10_19];
+        v3.v.x = p->unk4;
+        v3.v.y = p->unk2;
+        return func_8007003C(pt.w, v0.w, v1.w, v2.w, v3.w);
+
+    case 1:
+        pt.v.x = iz;
+        pt.v.y = ix;
+        p = &((Sub8004DE88 *)arg0)[poly->unkC_3];
+        v0.v.x = p->unk4;
+        v0.v.y = p->unk0;
+        p = &((Sub8004DE88 *)arg0)[poly->unkC_19];
+        v1.v.x = p->unk4;
+        v1.v.y = p->unk0;
+        p = &((Sub8004DE88 *)arg0)[poly->unk10_3];
+        v2.v.x = p->unk4;
+        v2.v.y = p->unk0;
+        if (poly->unk10_19 == 0xFFF) {
+            return func_8006FF58(pt.w, v0.w, v1.w, v2.w);
+        }
+        p = &((Sub8004DE88 *)arg0)[poly->unk10_19];
+        v3.v.x = p->unk4;
+        v3.v.y = p->unk0;
+        return func_8007003C(pt.w, v0.w, v1.w, v2.w, v3.w);
+
+    case 2:
+        pt.v.x = iy;
+        pt.v.y = ix;
+        p = &((Sub8004DE88 *)arg0)[poly->unkC_3];
+        v0.v.x = p->unk2;
+        v0.v.y = p->unk0;
+        p = &((Sub8004DE88 *)arg0)[poly->unkC_19];
+        v1.v.x = p->unk2;
+        v1.v.y = p->unk0;
+        p = &((Sub8004DE88 *)arg0)[poly->unk10_3];
+        v2.v.x = p->unk2;
+        v2.v.y = p->unk0;
+        if (poly->unk10_19 == 0xFFF) {
+            return func_8006FF58(pt.w, v0.w, v1.w, v2.w);
+        }
+        p = &((Sub8004DE88 *)arg0)[poly->unk10_19];
+        v3.v.x = p->unk2;
+        v3.v.y = p->unk0;
+        return func_8007003C(pt.w, v0.w, v1.w, v2.w, v3.w);
+    }
+    return 0;
+}
 
 Obj80087BC8 *func_800705D8(Sub80087BC8 *arg0, Sub8004DE88 *arg1, s32 arg2) {
     Scr800705D8 *s;

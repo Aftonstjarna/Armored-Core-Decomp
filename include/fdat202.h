@@ -2273,6 +2273,24 @@ typedef struct Elem8006F4D8 {
     u16 unk12;
 } Elem8006F4D8;
 
+typedef struct Sub80070168 {
+    u32 unk0_0 : 2;
+    u32 unk0_2 : 2;
+    u32 unk0_4 : 12;
+    s16 unk2[3];
+    s32 unk8;
+    u32 unkC_0 : 3;
+    u32 unkC_3 : 12;
+    u32 unkC_15 : 4;
+    u32 unkC_19 : 12;
+    u32 unkC_31 : 1;
+    u32 unk10_0 : 3;
+    u32 unk10_3 : 12;
+    u32 unk10_15 : 4;
+    u32 unk10_19 : 12;
+    u32 unk10_31 : 1;
+} Sub80070168;
+
 typedef struct Obj8006D9DC {
     u16 unk0;
     u8 _pad2[0x2];
