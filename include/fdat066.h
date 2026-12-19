@@ -123,7 +123,11 @@ typedef struct Obj801C52C0 {
     u8 unk14A;
     u8 unk14B;
     u8 unk14C;
-    u8 _pad14D[0xF];
+    u8 _pad14D;
+    u8 unk14E;
+    u8 unk14F;
+    u8 unk150;
+    u8 _pad151[0xB];
     s32 unk15C;
     u16 unk160;
     u16 unk162;
@@ -471,7 +475,8 @@ typedef struct Sub801C7DA8 {
     s16 unk1A;
     s16 unk1C;
     s16 unk1E;
-    u8 _pad20[0x2];
+    u8 unk20;
+    u8 _pad21;
     Sub801C6510 unk22;
 } Sub801C7DA8;
 
@@ -520,6 +525,64 @@ typedef struct Part801C7DA8 {
 typedef struct Elem801C7E34 {
     u8 _pad0[0x40];
 } Elem801C7E34;
+
+typedef struct Color801C94D8 {
+    u8 unk0;
+    u8 unk1;
+    u8 unk2;
+    u8 unk3;
+} Color801C94D8;
+
+typedef struct Sub801C94D8Sp20 {
+    u16 unk0;
+    u16 unk2;
+    s16 unk4;
+    s16 unk6;
+    u16 unk8;
+    u16 unkA;
+    u16 unkC;
+    u16 unkE;
+    u16 unk10;
+    Color801C94D8 unk12;
+    s32 unk18;
+    s32 unk1C;
+} Sub801C94D8Sp20;
+
+typedef struct Elem8008E530 {
+    s32 unk0;
+    s32 unk4;
+    s16 unk8;
+    s16 unkA;
+    u16 unkC;
+    u16 unkE;
+    u16 unk10;
+    u16 unk12;
+    u8 _pad14[0x4];
+    Color801C94D8 unk18;
+} Elem8008E530;
+
+typedef struct Elem8008FC48 {
+    s16 unk0;
+    u8 _pad2[0x26];
+} Elem8008FC48;
+
+typedef struct Elem8008FEE8 {
+    s16 unk0;
+    u8 _pad2[0x22];
+} Elem8008FEE8;
+
+typedef struct Elem8008FB58 {
+    s16 unk0;
+    u8 _pad2[0x16];
+} Elem8008FB58;
+
+typedef struct Sub801C94D8Unk22 {
+    u8 unk0;
+    u8 _pad1;
+    u16 unk2;
+    u8 unk4;
+    u8 _pad5;
+} Sub801C94D8Unk22;
 
 /* @externs */
 extern Sub801C52C0 D_801CBAF4;
@@ -658,5 +721,10 @@ void func_800835E8(Obj801C52C0 *arg0, Elem801A26B8 *arg1, u8 *arg2, Sub801C6510 
 void func_8007A334(Obj801C52C0 *arg0, Seg801C7DA8 *arg1, u8 *arg2);
 extern Elem801C7E34 D_801D0B68[];
 void func_8006E780(s32 *arg0, Elem801C7E34 *arg1);
+extern Elem8008E530 D_8008E530[];
+extern Elem8008FC48 D_8008FC48[];
+extern Elem8008FEE8 D_8008FEE8[];
+extern Elem8008FB58 D_8008FB58[];
+void func_80077B78(Obj801C52C0 *arg0, s32 arg1, u16 arg2, u8 arg3, Sub801C94D8Sp20 *arg4, s32 arg5, s32 arg6, s32 arg7, ...);
 
 #endif /* FDAT066_H */
