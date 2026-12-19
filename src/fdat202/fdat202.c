@@ -16884,7 +16884,142 @@ void func_800841F8(Obj800841F8 *arg0, Sub800841F8 *arg1, Sub8004DE88 *arg2, s32 
     node->unk12 = arg1->unk18[3];
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80084314);
+void func_80084314(Obj800862E8 *arg0) {
+    Sub8004DE88 prevPos;
+    Sub8004DE88 targetPos;
+    Sub8004DE88 rot;
+    Sub8004DE88 dir;
+    Sub8004DE88 hitPos;
+    Sub8004DE88 vel;
+    Sub8004DE88 targetVel;
+    union {
+        Sub8004DE88 vec;
+        Sub80084EE0 dmg;
+    } u;
+    Sub8004DE88 leadPos;
+    Elem800862E8 *elem;
+    s32 accel;
+    s32 i;
+    s32 hit;
+    s32 val;
+    u32 flags;
+    s32 *frame;
+
+    elem = &D_8009019C[arg0->unk3C];
+    if (arg0->unk38 == 0xA) {
+        arg0->unk8 &= ~0x80000000;
+    }
+    if (arg0->unk38 >= elem->unk0) {
+        arg0->unkB8.unk0 = func_800132CC(arg0->unkB8.unk0, 0x400, 0x10);
+        goto coast;
+    }
+    if (arg0->unk38 < arg0->unk3A) {
+    coast:
+        arg0->unk1E.unk2 += 8;
+        if (arg0->unk1E.unk2 > elem->unkE) {
+            arg0->unk1E.unk2 = elem->unkE;
+        }
+        accel = 0;
+    } else {
+        if (arg0->unk38 == arg0->unk3A) {
+            if (arg0->unkB8.unk6 != 0) {
+                func_8004CE44(2, &arg0->unk0, 0x6E, 0);
+            }
+        } else {
+            func_8004C98C(0xC, ((Elem800835A0 *)arg0 - D_801AEB3C) + 0x2000, (Sub8004C98C *)arg0, (Sub8004C98C *)&arg0->unk1E, 0x3C, 0xFA0, 0x10CC, 0, 0x1F4);
+        }
+        if (arg0->unk38 == arg0->unk3A + 6 && arg0->unk3C == 3) {
+            for (i = 3; i != -1; i--) {
+                u.vec = arg0->unkB8;
+                if (i < 2) {
+                    u.vec.unk2 = (u.vec.unk2 + 0x1C0) % 0x1000;
+                } else {
+                    u.vec.unk2 = (u.vec.unk2 - 0x1C0) % 0x1000;
+                }
+                if (i & 1) {
+                    u.vec.unk0 = (u.vec.unk0 - 0x200) % 0x1000;
+                }
+                vel = arg0->unk1E;
+                func_800862E8(arg0->unk8, &arg0->unk18, (s32)arg0, &u.vec, &vel, 0x30, 0, 1, arg0->unk34)->unkB8.unk6 = 0;
+            }
+            arg0->unk12 = 0;
+            return;
+        }
+        accel = elem->unkC;
+        if (func_800742DC(arg0->unk34, &targetPos) != 0 && !(arg0->unk3E & 2)) {
+            targetVel.unk0 = targetPos.unk0 - arg0->unk26.unk0;
+            targetVel.unk2 = targetPos.unk2 - arg0->unk26.unk2;
+            targetVel.unk4 = targetPos.unk4 - arg0->unk26.unk4;
+            arg0->unk26 = targetPos;
+            func_80015258(&arg0->unk0, 0, elem->unkE, (s32 *)&targetPos, (s32 *)&targetVel, &leadPos, 0, elem->unk14);
+            leadPos.unk0 -= arg0->unk0.unk0;
+            leadPos.unk2 -= arg0->unk0.unk2;
+            leadPos.unk4 -= arg0->unk0.unk4;
+            func_80014AE4(leadPos.unk0, leadPos.unk2, leadPos.unk4, &rot);
+            if (func_800148E4(arg0->unkB8.unk0, rot.unk0, elem->unk12) != 0 &&
+                func_800148E4(arg0->unkB8.unk2, rot.unk2, elem->unk12) != 0) {
+                arg0->unk3E |= 1;
+            } else if (arg0->unk3E & 1) {
+                arg0->unk3E |= 2;
+            }
+        } else {
+            rot.unk0 = arg0->unkB8.unk0;
+            rot.unk2 = arg0->unkB8.unk2;
+            if (rand() < 0xCCD) {
+                rot.unk0 += (rand() & 0x3F) - 0x20;
+                rot.unk2 += (rand() & 0x3F) - 0x20;
+            }
+        }
+        arg0->unkB8.unk0 = func_800132CC(arg0->unkB8.unk0, rot.unk0, elem->unk10);
+        arg0->unkB8.unk2 = func_800132CC(arg0->unkB8.unk2, rot.unk2, elem->unk10);
+        rot.unk0 = -arg0->unkB8.unk0;
+        rot.unk2 = arg0->unkB8.unk2;
+        func_80014774(&rot, &dir);
+    }
+    prevPos = arg0->unk0;
+    hit = func_80083FA0((Obj80084DAC *)arg0, accel, elem->unkE, &arg0->unk1E, &dir, &hitPos);
+    if (hit != 0) {
+        flags = elem->unk24;
+        func_800873F8(hit, &hitPos, flags & 0x3FF, (flags >> 10) & 0xFF, (flags >> 18) & 0x1F, 1);
+        func_800835E8(arg0->unk8, hit, (s16 *)&arg0->unk18, (s16 *)&arg0->unk1E, &hitPos);
+        if ((Elem8006DA98 *)hit >= (Elem8006DA98 *)D_801E8B74 &&
+            (Elem8006DA98 *)hit <= &((Elem8006DA98 *)D_801E8B74)[255] &&
+            (((Elem8006DA98 *)hit)->unk0->unkE & 1)) {
+            val = (elem->unk20 >> 17) & 0x3FF;
+            func_80086DDC(0, &hitPos, val >> 2, elem->unk16, 0x28, val >> 2, (val >> 2) << 2, val >> 3, (val >> 2) << 1, 0x40);
+        }
+        func_80086854(0, (Obj800895B0 *)&hitPos, (s32 *)&elem->unk20);
+        if (arg0->unk3C >= 2 && arg0->unk3C < 8) {
+            u.dmg = *(Sub80084EE0 *)&arg0->unk18;
+            u.dmg.unk2 >>= 3;
+            u.dmg.unk4 >>= 2;
+            func_80087798(0, (Obj80083928 *)&hitPos, (s16 *)&u.dmg, 5, 1);
+        }
+        if (accel != 0) {
+            func_800841F8((Obj800841F8 *)arg0, (Sub800841F8 *)elem, &prevPos, (s32)&hitPos, &dir);
+        }
+        arg0->unk12 = 0;
+    } else {
+        if (arg0->unk12 == 0) {
+            func_80086854(0, (Obj800895B0 *)arg0, (s32 *)&elem->unk20);
+            arg0->unk12 = 0;
+        }
+        if (accel != 0) {
+            arg0->unkC6 = (arg0->unkC6 == 0);
+            func_8008589C(0, (Obj80085580 *)arg0, elem->unk8, elem->unkA, 0, arg0->unkE)->unk12 = 0;
+            frame = &D_801A5DC4;
+            if (*frame & 1) {
+                func_800841F8((Obj800841F8 *)arg0, (Sub800841F8 *)elem, &prevPos, (s32)arg0, &dir);
+            }
+            if ((*frame & 7) == 0) {
+                func_80089F7C((s32)arg0->unk34, 1, arg0->unk8 | 0x80000000);
+            }
+        } else {
+            arg0->unkC6 = 0;
+        }
+    }
+    arg0->unk38++;
+}
 
 void func_80084A98(Sub8004DE88 *arg0, s32 arg1, s32 arg2, Sub8004DE88 *arg3) {
     s32 dx;
