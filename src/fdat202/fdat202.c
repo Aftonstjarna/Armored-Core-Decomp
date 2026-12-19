@@ -14121,7 +14121,168 @@ void func_8007BA98(Obj8007618C *arg0, Obj8007A108 *arg1, s32 arg2, s32 arg3, s32
     p->unk0 = 0;
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8007C02C);
+void func_8007C02C(Obj8007618C *arg0, Obj8007A108 *arg1, Tbl8007D068 *arg2) {
+    Elem80073F38 sp30[16];
+    Sub8004CF7C sp330;
+    Obj8007449C sp340;
+    Sub8004DE88 sp348;
+    Sub8004DE88 sp350;
+    Elem8007BA98 *p;
+    Elem8007BA98 *q;
+    Obj8007618C *target;
+    s32 count;
+    s32 totalLocks;
+    s32 i;
+    s32 j;
+    s32 speed;
+    s32 dx;
+    s32 dy;
+    s32 dz;
+    s32 dist;
+
+    if (func_800745D0(arg0, (s32)&sp330.unk0, arg1->unk2, arg1->unk3, 1, 0) != 0) {
+        count = func_80073F38(&sp330.unk0, arg0->unk10.unk2, D_80040FA4.unk21C, D_80041226,
+                              arg0->unk36, arg1->unk14,
+                              -arg1->unk1C, arg1->unk1C, -arg1->unk1E, arg1->unk1E, sp30);
+        if (count != 0) {
+            p = (Elem8007BA98 *)D_80040FA4.unk80;
+            i = 8;
+            do {
+                if (p->unk0 != 0) {
+                    if (p->unk18.unk2 < -arg1->unk1A || p->unk18.unk2 > arg1->unk1A ||
+                        p->unk18.unk0 < -arg1->unk18 || p->unk18.unk0 > arg1->unk18) {
+                        p->unk0 = 0;
+                    }
+                }
+                p++;
+            } while (--i != 0);
+
+            p = (Elem8007BA98 *)D_80040FA4.unk80;
+            i = 8;
+            do {
+                if (p->unk0 != 0) {
+                    q = (Elem8007BA98 *)sp30;
+                    j = count;
+                    do {
+                        if (p->unk0 == q->unk0) {
+                            p->unk4 = q->unk4;
+                            p->unk10.unk0 = q->unk10.unk0;
+                            p->unk10.unk2 = q->unk10.unk2;
+                            p->unk10.unk4 = q->unk10.unk4;
+                            p->unk18.unk0 = q->unk18.unk0;
+                            p->unk18.unk2 = q->unk18.unk2;
+                            p->unk18.unk4 = q->unk18.unk4;
+                            p->unk10.unk6 = (p->unk10.unk6 & ~3) | (q->unk10.unk6 & 3);
+                            q->unk0 = 0;
+                            goto next_slot;
+                        }
+                        q++;
+                    } while (--j != 0);
+                    p->unk0 = 0;
+                }
+            next_slot:
+                p++;
+            } while (--i != 0);
+
+            q = (Elem8007BA98 *)sp30;
+            j = count;
+            do {
+                if (q->unk0 != 0 && (q->unk10.unk6 & 2)) {
+                    p = (Elem8007BA98 *)D_80040FA4.unk80;
+                    i = 8;
+                    do {
+                        if (p->unk0 == 0) {
+                            p->unk0 = q->unk0;
+                            p->unk4 = q->unk4;
+                            p->unk10 = q->unk10;
+                            p->unk18 = q->unk18;
+                            p->unk8 = p->unkA = p->unk20.unk6 = p->unkC = p->unkE = 0;
+                        }
+                        p++;
+                    } while (--i != 0);
+                    break;
+                }
+                q++;
+            } while (--j != 0);
+
+            totalLocks = 0;
+            q = (Elem8007BA98 *)D_80040FA4.unk80;
+            i = 8;
+            do {
+                if (q->unk0 != 0) {
+                    if (rand() < 0xCCD) {
+                        target = (Obj8007618C *)q->unk0;
+                        if ((s32 *)target >= D_801A26B8 && (s32 *)target <= &D_801A26B8[0x564]) {
+                            if (target->unk38 & 8) {
+                                q->unk20.unk6 = 0;
+                                q->unk10.unk6 &= 0xFFE7;
+                            }
+                        }
+                    }
+                    if (q->unk10.unk6 & 8) {
+                        totalLocks += q->unk20.unk6;
+                    }
+                }
+                q++;
+            } while (--i != 0);
+
+            if (totalLocks >= arg1->unk22 || totalLocks >= arg1->unk10) {
+                D_80040FA4.unk24.unk6 = 0;
+                D_80040FA4.unk1E = 0;
+                return;
+            }
+            D_80040FA4.unk1E = arg1->unk22 - totalLocks;
+            sp340.unk0 = D_80040FA4.unk7C->unk0;
+            sp340.unk4 = (s32)D_80040FA4.unk20;
+            q = (Elem8007BA98 *)func_80015440(D_80040FA4.unk80, 8, sizeof(Elem8007BA98),
+                                              (s32 (*)(void *, void *, s32))func_8007449C, (s32)&sp340);
+            if (D_80040FA4.unk7C->unk0 != q->unk0) {
+                D_80040FA4.unk20 = NULL;
+            }
+            D_80040FA4.unk7C = (Elem8007D068 *)q;
+            if (q->unk0 != 0 && (q->unk10.unk6 & 2) && q->unk20.unk6 < 6) {
+                speed = (arg1->unk20 * 3) >> 4;
+                D_80040FA4.unk24.unk0 = func_800132CC(D_80040FA4.unk24.unk0, q->unk18.unk0, speed);
+                D_80040FA4.unk24.unk2 = func_800132CC(D_80040FA4.unk24.unk2, q->unk18.unk2, speed);
+                sp348.unk0 = -D_80040FA4.unk21C - D_80040FA4.unk24.unk0;
+                sp348.unk2 = arg0->unk10.unk2 + D_80040FA4.unk24.unk2;
+                func_80014774(&sp348, &sp350);
+                dx = q->unk10.unk0 - sp330.unk0.unk0;
+                dy = q->unk10.unk2 - sp330.unk0.unk2;
+                dz = q->unk10.unk4 - sp330.unk0.unk4;
+                dist = SquareRoot0(dx * dx + dy * dy + dz * dz);
+                D_80040FA4.unk24.unk6 = 1;
+                D_80040FA4.unk2C.unk0 = sp330.unk0.unk0 + ((dist * sp350.unk0) >> 12);
+                D_80040FA4.unk2C.unk2 = sp330.unk0.unk2 + ((dist * sp350.unk2) >> 12);
+                D_80040FA4.unk2C.unk4 = sp330.unk0.unk4 + ((dist * sp350.unk4) >> 12);
+                if ((*(u32 *)&D_80040FA4.unk24 & 0x0FFF0FFF) == (*(u32 *)&q->unk18 & 0x0FFF0FFF)) {
+                    if (q->unk8 > arg1->unk9) {
+                        q->unk10.unk6 |= 0x18;
+                        if (q->unk20.unk6 < 6) {
+                            q->unk20.unk6++;
+                            func_8004CFF4(D_80040FA4.unk1E == 1 ? 0x2C : 0x2B, 0x64);
+                        }
+                        D_80040FA4.unk24.unk6 = 0;
+                        D_80040FA4.unk24.unk4 = 0;
+                        D_80040FA4.unk24.unk2 = 0;
+                        D_80040FA4.unk24.unk0 = D_80040FA4.unk21C;
+                        q->unk8 = 0;
+                    } else {
+                        q->unk8++;
+                        if (!(((Sub8007A334Col *)&D_801A5DC4)->unk0 & 3)) {
+                            func_8004CFF4(0x2F, 0x64);
+                        }
+                    }
+                }
+            } else {
+                D_80040FA4.unk24.unk6 = 0;
+            }
+            return;
+        }
+    }
+    func_8007BA2C();
+    D_80040FA4.unk1E = arg1->unk22;
+}
 
 s32 func_8007C730(Obj8007A108 *arg0) {
     if (*(u8 *)&arg0->unk24 & 0x20) {
