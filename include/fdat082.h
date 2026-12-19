@@ -31,7 +31,10 @@ typedef struct Sub801C4E64 {
     s16 unkA;
     s16 unkC;
     s16 unkE;
-    u8 _pad10[0x8];
+    u8 _pad10[0x2];
+    s16 unk12;
+    s16 unk14;
+    s16 unk16;
     s16 unk18;
     u8 _pad1A[0x4E];
 } Sub801C4E64;
@@ -470,8 +473,11 @@ typedef struct Elem801C6064 {
 typedef struct View801C9C9C {
     u8 _pad0[0x8];
     Sub801C50B0 unk8;
-    u8 _pad10[0x26];
-    s16 unk36;
+    Sub801C50B0 unk10;
+    u8 _pad18[0x14];
+    s16 unk2C;
+    u8 _pad2E[0x8];
+    u16 unk36;
     u8 _pad38[0x4];
     u8 unk3C;
     u8 unk3D;
@@ -487,16 +493,30 @@ typedef struct View801C9C9C {
     struct Mdl801C7DA8 *unk60;
     Sub801C4E64 unk64;
     Sub801C50B0 unkCC;
-    u8 _padD4[0x34];
+    u8 _padD4[0x18];
+    u8 unkEC;
+    u8 _padED[0xF];
+    u16 unkFC;
+    u8 _padFE[0x1];
+    u8 unkFF;
+    u8 _pad100[0x8];
     Elem801C6B68 *unk108;
-    u8 _pad10C[0x27];
+    Sub801C50B0 unk10C;
+    u8 _pad114[0x1F];
     u8 unk133;
-    u8 _pad134[0x1];
+    u8 unk134;
     u8 unk135;
 } View801C9C9C;
 
+typedef struct Buf801C9A10 {
+    u8 _pad0[0x10];
+    Sub801C50B0 unk10;
+    Sub801C50B0 unk18;
+    u8 _pad20[0x10];
+} Buf801C9A10;
+
 typedef struct Sub801C7DA8 {
-    u8 _pad0[0x2];
+    u16 unk0;
     u16 unk2;
     u8 unk4;
     u8 unk5;
@@ -509,9 +529,15 @@ typedef struct Sub801C7DA8 {
     u8 _padD[0x2];
     u8 unkF;
     u8 unk10;
-    u8 _pad11;
+    u8 unk11;
     s16 unk12;
-    u8 _pad14[0xE];
+    s16 unk14;
+    s16 unk16;
+    s16 unk18;
+    s16 unk1A;
+    s16 unk1C;
+    s16 unk1E;
+    u8 _pad20[0x2];
     Sub801C50B0 unk22;
 } Sub801C7DA8;
 
@@ -689,6 +715,7 @@ extern s32 D_801CD610;
 extern s32 D_801CD614;
 extern s32 D_801CD618;
 s32 SquareRoot0(s32 arg0);
+s32 func_80015258(Sub801C50B0 *arg0, Sub801C50B0 *arg1, s32 arg2, Sub801C50B0 *arg3, Sub801C50B0 *arg4, Sub801C50B0 *arg5, Sub801C50B0 *arg6, s32 arg7);
 s32 func_801C9A10(View801C9C9C *arg0, Sub801C7DA8 *arg1, s32 arg2, s32 arg3);
 void VectorNormalSS(Sub801C50B0 *arg0, Sub801C50B0 *arg1);
 void func_801C7728(View801C9C9C *arg0, s32 arg1, s32 arg2, s32 arg3, Sub801C50B0 *arg4);
