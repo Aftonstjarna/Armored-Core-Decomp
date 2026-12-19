@@ -184,7 +184,9 @@ typedef struct Obj801C75B4 {
 typedef struct Obj801C52C0_fdat000 {
     u8 _pad0[0x8];
     Sub801C55B4 unk8;
-    u8 _pad10[0x1C];
+    u8 _pad10[0x6];
+    s16 unk16;
+    u8 _pad18[0x14];
     Sub801C5550 *unk2C;
     u8 _pad30[0x6];
     s16 unk36;
@@ -232,7 +234,7 @@ typedef struct Obj801C52C0_fdat000 {
     u8 _pad14D[0xF];
     s32 unk15C;
     u16 unk160;
-    u8 _pad162[0x2];
+    u16 unk162;
     u16 unk164;
     u8 _pad166[0x2];
 } Obj801C52C0_fdat000;
@@ -365,7 +367,13 @@ typedef struct Elem801C878C {
     s16 unk6;
     u8 _pad8[0x6];
     u16 unkE;
-    u8 _pad10[0x18];
+    u8 _pad10[0x12];
+    s8 unk22;
+    s8 unk23;
+    s8 unk24;
+    s8 unk25;
+    s8 unk26;
+    s8 unk27;
     union {
         u16 unk28;
         struct {
@@ -374,7 +382,12 @@ typedef struct Elem801C878C {
         } b;
     } u28;
     u8 unk2A;
-    u8 _pad2B[0x9];
+    u8 unk2B;
+    u8 unk2C;
+    u8 unk2D;
+    u8 unk2E;
+    u8 unk2F;
+    u8 _pad30[0x4];
 } Elem801C878C;
 
 typedef struct Elem801C8238 {
@@ -803,6 +816,8 @@ void func_800869F0(s32 arg0, Sub801C55B4 *arg1, s32 arg2, s32 arg3, Bit801CCBAC 
 void func_800873F8(Obj801C608C *arg0, Sub801C55B4 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_80087798(s32 arg0, Sub801C55B4 *arg1, Sub801C608C_sp20 *arg2, s32 arg3, s32 arg4);
 s32 func_80014D78(s32 arg0);
+void func_8006E780(u32 *arg0, Elem801C5F00 *arg1);
+s32 func_801C8400(Obj801C52C0_fdat000 *arg0);
 void func_801C88A4(Obj801C88A4 *arg0, s32 arg1);
 
 #endif /* FDAT092_H */
