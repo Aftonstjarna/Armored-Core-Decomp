@@ -3526,7 +3526,7 @@ void func_80079DB0(Obj8007618C *arg0);
 void func_80079EC0(Obj8007618C *arg0);
 void func_80079EF4(Obj8007618C *arg0);
 void func_8007A654();
-void func_8007ACC0();
+void func_8007ACC0(Obj8007618C *arg0);
 void func_8007B868(Obj8007618C *arg0);
 extern u8 D_8004121A;
 s32 func_80081318(Obj8007618C *arg0);
@@ -4835,5 +4835,7 @@ typedef struct Sub80077B78 {
 
 Obj800860EC *func_800860EC(s32 arg0, Sub8008399C *arg1, Sub8004DE88 *arg2, Sub8004DE88 *arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 *arg10, s32 *arg11, s32 arg12, s32 arg13);
 Obj80087DEC *func_80087DEC(s32 arg0, Sub8004DE88 *arg1, s32 arg2, Sub8008399C *arg3, s32 arg4, s32 arg5, Sub8004DE88 *arg6);
+
+extern Sub8004F1D4 D_80041258;
 
 #endif /* FDAT202_H */
