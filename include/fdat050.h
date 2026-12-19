@@ -736,6 +736,14 @@ typedef struct Tbl8008E530 {
     Color801CA710 unk18;
 } Tbl8008E530;
 
+typedef struct Tbl8008E610 {
+    u8 unk0;
+    u8 unk1;
+    u8 _pad2[0x2];
+    u16 unk4;
+    u16 unk6;
+} Tbl8008E610;
+
 /* @externs */
 extern Elem801C5454 D_801CCD2C;
 void func_801CCCE0(Obj801C5454 *arg0);
@@ -903,6 +911,7 @@ void func_80075BC0(Obj801C5454 *arg0, Sub8004DE88 *arg1);
 extern Elem801C906C D_801D0B68[];
 void func_8006E780(u32 *arg0, Elem801C906C *arg1);
 extern Tbl8008E530 D_8008E530[];
+extern Tbl8008E610 D_8008E610[];
 extern Tbl8008FB58 D_8008FB58[];
 extern Tbl8008FC48 D_8008FC48[];
 extern Tbl8008FEE8 D_8008FEE8[];
