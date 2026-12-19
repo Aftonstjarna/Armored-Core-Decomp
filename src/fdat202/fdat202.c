@@ -17992,7 +17992,104 @@ Obj800889B4 *func_800889B4(Obj8007618C *arg0, Sub8004DE88 *arg1, Sub8004DE88 *ar
     func_8004CE44(e->unkA, arg1, 0x64, 0);
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80088C80);
+void func_80088C80(Obj80088C80 *arg0) {
+    Sub8004DE88 sp30;
+    Elem8008523C sp38;
+    Elem8008523C sp40;
+    Sub80084EE0 dmg;
+    Sub8004DE88 sp50;
+    Elem8008FEE8 *e;
+    s32 type;
+    s32 hit;
+    s32 val;
+    s32 id;
+    s32 sprite;
+    s32 i;
+
+    type = arg0->unk1E;
+    e = &D_8008FEE8[type];
+    if (type < 6) {
+        arg0->unkC6 = !arg0->unkC6;
+    }
+    if (type == 6) {
+        arg0->unkCC -= 4;
+        arg0->unkCD -= 4;
+        arg0->unkCE -= 4;
+    }
+    if (type == 7) {
+        arg0->unkCC -= 12;
+        arg0->unkCD -= 12;
+        arg0->unkCE -= 12;
+    }
+    if (arg0->unk12 == 0) {
+        if (arg0->unk28.unk6 != 0) {
+            sp30.unk0 = arg0->unk28.unk0 - arg0->unk0.unk0;
+            sp30.unk2 = arg0->unk28.unk2 - arg0->unk0.unk2;
+            sp30.unk4 = arg0->unk28.unk4 - arg0->unk0.unk4;
+            if (func_8006D534(arg0->unk8, (s32)arg0, (s32)&sp30, &arg0->unk28) != 0) {
+                goto hit_check;
+            }
+        explode:
+            if (arg0->unk28.unk6 != 0) {
+                if (arg0->unk28.unk6 == 2) {
+                    val = (arg0->unk30 >> 17) & 0x3FF;
+                    func_80086C9C(0, &arg0->unk28, 0x28, val, val << 2, val >> 4, val >> 2,
+                                  (-val) >> 8, (-val) >> 3, val >> 2, 0x41, NULL);
+                }
+                if (arg0->unk28.unk6 == 1) {
+                    if (e->unk17 != 0) {
+                        dmg = *(Sub80084EE0 *)&arg0->unk18;
+                        id = 5;
+                        if (type == 6) {
+                            id = 0x11;
+                        }
+                        dmg.unk2 >>= 3;
+                        dmg.unk4 >>= 2;
+                        func_80087798(0, (Obj80083928 *)&arg0->unk28, (s16 *)&dmg, id, 1);
+                    } else if (e->unk18 != 0) {
+                        func_8008589C(0, (Obj80085580 *)&arg0->unk28, 0x23, e->unk18 << 6, 0, arg0->unkE)->unk12 = ((arg0->unk30 >> 5) & 0x1F) - 2;
+                    }
+                    if (type == 6) {
+                        for (i = 15; i != -1; i--) {
+                            sp50.unk0 = ((rand() * 0x40) >> 15) - 0x20;
+                            sp50.unk2 = ((rand() * 0x28) >> 15) - 0x28;
+                            sp50.unk4 = ((rand() * 0x40) >> 15) - 0x20;
+                            func_80089DE4((s32)&arg0->unk28, &sp50);
+                        }
+                    }
+                    func_800869F0(0, &arg0->unk28, e->unkB, e->unkA, (s32 *)&arg0->unk30);
+                }
+                arg0->unk0 = arg0->unk28;
+                arg0->unkE = func_8006E6B4(arg0->unkE, (Obj800895B0 *)arg0);
+                func_800873F8(arg0->unk38, &arg0->unk28, arg0->unk34 & 0x3FF, (arg0->unk34 >> 10) & 0xFF, (arg0->unk34 >> 18) & 0x1F, 1);
+                func_800835E8(arg0->unk8, arg0->unk38, arg0->unk18.unk0, (s16 *)&arg0->unk20, &arg0->unk28);
+                arg0->unk12 = 0;
+            }
+        }
+    } else {
+    hit_check:
+        hit = func_8006D534(arg0->unk8, (s32)arg0, (s32)&arg0->unk20, &arg0->unk28);
+        if (hit != 0) {
+            func_800873F8(hit, &arg0->unk28, arg0->unk34 & 0x3FF, (arg0->unk34 >> 10) & 0xFF, (arg0->unk34 >> 18) & 0x1F, 1);
+            func_800835E8(arg0->unk8, hit, arg0->unk18.unk0, (s16 *)&arg0->unk20, &arg0->unk28);
+            goto explode;
+        }
+    }
+    arg0->unk0.unk0 += arg0->unk20.unk0;
+    arg0->unk0.unk2 += arg0->unk20.unk2;
+    arg0->unk0.unk4 += arg0->unk20.unk4;
+    arg0->unkE = func_8006E6B4(arg0->unkE, (Obj800895B0 *)arg0);
+    if (e->unkC != 0) {
+        func_80056B54(0, (Obj80085580 *)arg0, 0, arg0->unkE, 0xFFFF, e->unk10, e->unkC);
+    }
+    sprite = 0x125;
+    if (type == 6) {
+        sprite = 0x127;
+    }
+    sp38.unk0[0] = sp38.unk0[1] = sp38.unk0[2] = 0x48;
+    sp40.unk0[0] = sp40.unk0[1] = sp40.unk0[2] = 8;
+    func_80087A68((s32)arg0, sprite, e->unk19, e->unk1A, e->unk1B, &sp38, &sp40, e->unk13);
+}
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8008915C);
 

@@ -4898,11 +4898,49 @@ typedef struct Tbl8008E530 {
 
 typedef struct Elem8008FEE8 {
     s16 unk0;
-    u8 _pad2[0x22];
+    u8 _pad2[0x8];
+    u8 unkA;
+    u8 unkB;
+    s32 unkC;
+    u8 unk10[3];
+    u8 unk13;
+    u8 _pad14[0x3];
+    u8 unk17;
+    u8 unk18;
+    u8 unk19;
+    u8 unk1A;
+    u8 unk1B;
+    u8 _pad1C[0x8];
 } Elem8008FEE8;
+
+typedef struct Obj80088C80 {
+    Sub8004DE88 unk0;
+    s32 unk8;
+    u8 _padC[0x2];
+    s16 unkE;
+    s8 unk10;
+    u8 _pad11;
+    s16 unk12;
+    void (*unk14)(struct Obj80088C80 *);
+    Sub8008399C unk18;
+    s16 unk1E;
+    Sub8004DE88 unk20;
+    Sub8004DE88 unk28;
+    u32 unk30;
+    u32 unk34;
+    s32 unk38;
+    u8 _pad3C[0x8A];
+    u16 unkC6;
+    u8 _padC8[0x4];
+    u8 unkCC;
+    u8 unkCD;
+    u8 unkCE;
+} Obj80088C80;
 
 extern Tbl8008E530 D_8008E530[];
 extern Elem8008FEE8 D_8008FEE8[];
+void func_80088C80(Obj80088C80 *arg0);
+Obj80089DE4 *func_80089DE4(s32 arg0, Sub8004DE88 *arg1);
 void func_8007C7C8(Obj8007618C *arg0, Obj8007A108 *arg1);
 
 extern Sub8004F1D4 D_80041258;
