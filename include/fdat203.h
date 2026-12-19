@@ -3510,14 +3510,22 @@ typedef struct Elem80072BDC {
 
 typedef struct Obj800818C0 {
     u8 unk0;
-    u8 _pad1[0x7];
+    u8 unk1;
+    u8 unk2;
+    u8 _pad3[0x1];
+    s32 *unk4;
     u16 unk8;
     u16 unkA;
     s16 unkC;
-    u8 _padE[0xA];
+    u16 unkE;
+    u16 unk10;
+    u8 _pad12[0x2];
+    s32 unk14;
     s32 unk18;
-    u8 _pad1C[0x10];
+    Sub8004DE88 unk1C;
+    Sub8004DE88 unk24;
     Sub8004DE88 unk2C;
+    s32 unk34;
 } Obj800818C0;
 
 typedef struct Elem8004D774 {
