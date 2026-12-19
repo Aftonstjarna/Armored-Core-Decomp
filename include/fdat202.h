@@ -1471,17 +1471,29 @@ typedef struct Obj80087BC8 {
 typedef struct Sub8008C178 {
     u8 _pad0[0x10];
     u16 unk10;
+    s16 unk12[0x100];
 } Sub8008C178;
+
+typedef struct Sub8008B380 {
+    Sub8004DE88 unk0;
+    Sub8004DE88 unk8;
+    Sub8004DE88 unk10;
+    Sub8004DE88 unk18;
+    u16 unk20;
+    u16 unk22;
+    u16 unk24;
+    u16 unk26;
+} Sub8008B380;
 
 typedef struct Elem8008C178 {
     u8 *unk0;
-    s32 unk4;
-    u8 _pad8[0x4];
+    Obj8007618C *unk4;
+    u32 unk8;
     u16 unkC;
-    u8 _padE[0x2];
+    u16 unkE;
     u16 unk10;
     u8 _pad12[0x2];
-    Sub8008C178 *unk14;
+    void *unk14;
 } Elem8008C178;
 
 typedef struct Obj8008C178 {
@@ -3328,6 +3340,7 @@ extern Obj8004C340 D_8019F518;
 extern Elem800835A0 D_801AEB3C[0x100];
 extern Elem80085580 D_80090364[];
 void LoadAverageCol(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, u8 *arg4);
+void LoadAverageShort12(Sub8004DE88 *arg0, Sub8004DE88 *arg1, s32 arg2, s32 arg3, Sub8004DE88 *arg4);
 void func_80056B54(s32 arg0, Obj80085580 *arg1, s32 arg2, s32 arg3, s32 arg4, u8 *arg5, ...);
 s32 func_80083738(Obj80085580 *arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, u8 *arg5, u8 *arg6, s32 arg7);
 Sub80085580 *func_8008589C(s32 arg0, Obj80085580 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);

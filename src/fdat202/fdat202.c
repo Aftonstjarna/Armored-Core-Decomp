@@ -19083,7 +19083,350 @@ void func_8008B320(Obj8008B320 *arg0) {
     func_8004DEAC(sub->unk64, func_8004E22C(sub->unk64, sub->unk10, sub->unk10, sp18, sp20), sp18, sp20);
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8008B380);
+void func_8008B380(void) {
+    Sub8004DE88 oldPos;
+    Sub8004DE88 sp30;
+    Sub8004DE88 sp38;
+    Sub8004DE88 sp40;
+    u8 *base;
+    Elem8008C178 *e;
+    s32 n;
+    Sub8008B380 *sub;
+    u16 *p;
+    u16 cmd;
+    u32 flags;
+    s32 elapsed;
+    s32 t;
+    s32 invT;
+
+    n = D_801D0B51[0];
+    e = D_801D0B60[0];
+    base = (u8 *)D_801D0B64;
+    for (n--; n != -1; e++, n--) {
+        if (e->unk10 == 0xFFFF) {
+            continue;
+        }
+        sub = (Sub8008B380 *)e->unk14;
+        if (e->unk10 == 0) {
+            p = (u16 *)e->unk0;
+            e->unk8 = 0;
+            while (1) {
+                cmd = *p++;
+                if (cmd < 0x20) {
+                    e->unk8 |= 1 << cmd;
+                }
+                switch (cmd) {
+                case 0:
+                    sub->unk8 = sub->unk0;
+                    sub->unk8.unk6 = (u8 *)p - base;
+                    p += 3;
+                    break;
+                case 2:
+                    sub->unk18 = sub->unk10;
+                    sub->unk18.unk6 = (u8 *)p - base;
+                    p += 3;
+                    break;
+                case 8:
+                case 9:
+                    {
+                        s32 a1 = *p++;
+                        s32 a2 = *p++;
+                        s32 a3 = *p++;
+
+                        func_8004E98C(&e->unk4->unk64, a1, a2, a3);
+                    }
+                    break;
+                case 0xA:
+                    {
+                        Obj8007618C *obj = e->unk4;
+                        u16 v;
+
+                        sub->unk20 = (u8 *)p - base;
+                        p++;
+                        v = *p++;
+                        obj->unk64.unk10 = 0;
+                        obj->unk64.unk1 = v;
+                        obj->unk64.unk12.unk6 = *p++;
+                        obj->unk64.unk12.unk0 = *p++;
+                        obj->unk64.unk12.unk2 = *p++;
+                        obj->unk64.unk12.unk4 = *p++;
+                        obj->unk15C = 0;
+                    }
+                    break;
+                case 0xB:
+                    func_8008B320((Obj8008B320 *)e);
+                    break;
+                case 0xE:
+                    sub->unk24 = (u8 *)p - base;
+                    p += 7;
+                    break;
+                case 0xF:
+                    sub->unk26 = (u8 *)p - base;
+                    p += *p * 2 + 1;
+                    break;
+                case 0x1000:
+                    e->unk4 = (Obj8007618C *)&D_801D0B60[0][*p++];
+                    break;
+                case 0x1001:
+                    sub->unk0.unk0 = *p++;
+                    if ((u16)sub->unk0.unk0 == 0x8000) {
+                        sub->unk0 = *(Sub8004DE88 *)&D_80198B08[*p].unk0;
+                        p += 2;
+                    } else {
+                        sub->unk0.unk2 = *p++;
+                        sub->unk0.unk4 = *p++;
+                    }
+                    break;
+                case 0x1002:
+                    sub->unk10.unk0 = *p++;
+                    if ((u16)sub->unk0.unk0 == 0x8000) {
+                        sub->unk0 = *(Sub8004DE88 *)&D_80198B08[*p].unk8;
+                        p += 2;
+                    } else {
+                        sub->unk10.unk2 = *p++;
+                        sub->unk10.unk4 = *p++;
+                    }
+                    break;
+                case 0x1003:
+                    {
+                        Desc80078B14 *desc = &D_8019F538.unk580[*p++];
+
+                        if (desc->unk0 != 1) {
+                            func_80078CFC((u8 *)desc);
+                        }
+                        desc->unk14 &= ~0x40;
+                        e->unk4 = (Obj8007618C *)&D_8019F538.unk3180[desc->unk1];
+                        sub->unk0 = e->unk4->unk8;
+                        sub->unk10 = e->unk4->unk10;
+                    }
+                    break;
+                case 0x100C:
+                    {
+                        Desc80078B14 *desc = &D_8019F538.unk580[*p++];
+
+                        desc->unk14 |= 0x40;
+                        if (desc->unk0 == 1) {
+                            func_80078D78((s32)&D_8019F538.unk3180[desc->unk1], (s32)desc);
+                        }
+                    }
+                    break;
+                case 0x1004:
+                    func_800529F0(0, 0, *p++);
+                    break;
+                case 0x1005:
+                    {
+                        Obj80078CFC *obj8 = D_8019F538.unk3180;
+                        s32 i;
+
+                        for (i = 0x10; i != 0; obj8++, i--) {
+                            if (obj8->unk0 != NULL) {
+                                obj8->unk32 |= 0x8000;
+                            }
+                        }
+                    }
+                    break;
+                case 0x1006:
+                    {
+                        s16 *dst = ((Sub8008C178 *)sub)->unk12;
+                        Elem800835A0 *elem = D_801AEB3C;
+                        s32 i;
+
+                        ((Sub8008C178 *)sub)->unk10 |= 1;
+                        for (i = 0x100; i != 0; i--, elem++) {
+                            *dst++ = elem->unk6;
+                            if (elem->unk6 >= 0) {
+                                elem->unk6 = -2;
+                            }
+                        }
+                    }
+                    break;
+                case 0x1007:
+                    func_8004DB18(*p++);
+                    break;
+                case 0x1008:
+                    {
+                        s32 cnt = *p++;
+                        s32 idx = *p++;
+                        s32 val = *p++;
+
+                        for (cnt--; cnt != -1; idx++, cnt--) {
+                            ((u8 *)D_801D0B68[idx].unk38)[6] = val;
+                        }
+                    }
+                    break;
+                case 0x1009:
+                    {
+                        s32 cnt = *p++;
+                        s32 idx = *p++;
+                        s32 val = *p++;
+                        Elem800730DC *el;
+
+                        for (cnt--; cnt != -1; idx++, cnt--) {
+                            el = &D_801D0B68[idx];
+                            if (el->unk2C != NULL && el->unk2C->unk4 != NULL) {
+                                el->unk2C->unk4(el, val + 0x8200, 0);
+                            }
+                        }
+                    }
+                    break;
+                case 0x100A:
+                    func_8004C318(*p++);
+                    break;
+                case 0x100B:
+                    {
+                        s32 idx = *p++;
+
+                        D_80198B08[idx].unk1C = *p++;
+                        func_80073170();
+                    }
+                    break;
+                case 0xFFF0:
+                    e->unk10 = e->unkE = *p++;
+                    e->unk0 = (u8 *)p;
+                    goto done_cmds;
+                case 0xFFFF:
+                    e->unk10 = 0xFFFF;
+                    if (e->unkC == 1 && (((Sub8008C178 *)sub)->unk10 & 1)) {
+                        s16 *dst = ((Sub8008C178 *)sub)->unk12;
+                        Elem800835A0 *elem;
+                        s32 i;
+
+                        ((Sub8008C178 *)sub)->unk10 |= 1;
+                        elem = D_801AEB3C;
+                        for (i = 0x100; i != 0; i--, elem++) {
+                            elem->unk6 = *dst++;
+                        }
+                    }
+                    goto next_elem;
+                }
+            }
+        }
+    done_cmds:
+        flags = e->unk8;
+        oldPos = sub->unk0;
+        elapsed = e->unkE - e->unk10;
+        t = (elapsed << 12) / e->unkE;
+        invT = 0x1000 - t;
+        if (flags & 1) {
+            s16 *q = (s16 *)(base + sub->unk8.unk6);
+
+            if ((u16)q[0] == 0x8000) {
+                LoadAverageShort12((Sub8004DE88 *)&D_80198B08[q[1]].unk0, &sub->unk8, t, invT, &sub->unk0);
+            } else {
+                sp30.unk0 = q[0];
+                sp30.unk2 = q[1];
+                sp30.unk4 = q[2];
+                LoadAverageShort12(&sp30, &sub->unk8, t, invT, &sub->unk0);
+            }
+        }
+        if (flags & 4) {
+            s16 *q = (s16 *)(base + sub->unk18.unk6);
+
+            if ((u16)q[0] == 0x8000) {
+                LoadAverageShort12((Sub8004DE88 *)&D_80198B08[q[1]].unk8, &sub->unk18, t, invT, &sub->unk10);
+            } else {
+                sp38.unk0 = q[0];
+                sp38.unk2 = q[1];
+                sp38.unk4 = q[2];
+                LoadAverageShort12(&sp38, &sub->unk18, t, invT, &sub->unk10);
+            }
+        }
+        if (flags & 0x100) {
+            func_8004EC4C(&e->unk4->unk64);
+        }
+        if (flags & 0x200) {
+            func_8004ECA8(&e->unk4->unk64);
+        }
+        if (flags & 0x400) {
+            Obj8007618C *obj = e->unk4;
+
+            if (obj->unk64.unk1 != 0xFF) {
+                func_8004ED5C(&obj->unk64);
+            }
+            obj->unk15C ^= *(u16 *)(base + sub->unk20);
+        }
+        if (flags & 0x800) {
+            Obj8007618C *obj = e->unk4;
+
+            if (func_8004F024(&obj->unk64, &obj->unk8) == 0) {
+                func_8008B320((Obj8008B320 *)e);
+            }
+            sub->unk0.unk0 = obj->unk8.unk0;
+            sub->unk0.unk2 = obj->unk8.unk2;
+            sub->unk0.unk4 = obj->unk8.unk4;
+        }
+        if (flags & 0x4000) {
+            u16 *snd;
+            s16 a7;
+            s16 a8;
+
+            snd = (u16 *)(base + sub->unk24);
+            sp40.unk0 = sub->unk0.unk0 - oldPos.unk0;
+            sp40.unk2 = sub->unk0.unk2 - oldPos.unk2;
+            sp40.unk4 = sub->unk0.unk4 - oldPos.unk4;
+            a7 = snd[4];
+            a8 = snd[5];
+            if (snd[6] == 0) {
+                func_8004C98C(snd[0], n + 0x5000, (Sub8004C98C *)&sub->unk0, (Sub8004C98C *)&sp40, snd[1], snd[2], snd[3], a7, a8);
+            } else if (elapsed % snd[6] == 0) {
+                func_8004C98C(snd[0], 0, (Sub8004C98C *)&sub->unk0, (Sub8004C98C *)&sp40, snd[1], snd[2], snd[3], a7, a8);
+            }
+        }
+        if (flags & 0x8000) {
+            s32 inWater;
+            Obj8007618C *obj = e->unk4;
+            u16 *wp = (u16 *)(base + sub->unk26);
+            s32 first = 1;
+            s32 cnt;
+
+            inWater = (obj->unk2E <= obj->unk8.unk2 && obj->unk2E >= obj->unk8.unk2 - obj->unk2A);
+            cnt = *wp++;
+            for (cnt--; cnt != -1; wp += 2, cnt--) {
+                if (inWater) {
+                    if (first) {
+                        func_80078250(obj, wp[0], wp[1], 0, 0xA0, (rand() & 0x7F) + 0x12C, 0x42, (u8 *)(n + 0x5100));
+                    } else {
+                        func_80078250(obj, wp[0], wp[1], 0, 0xA0, (rand() & 0x7F) + 0x12C, -1, NULL);
+                    }
+                } else {
+                    func_8007832C(obj, wp[0], wp[1]);
+                }
+                first = 0;
+            }
+        }
+        if (flags & 0x10000) {
+            func_8008792C();
+        }
+        if (flags & 0x20000) {
+            func_800736AC();
+        }
+        if (flags & 0x40000) {
+            func_80073104();
+        }
+        if (flags & 0x80000) {
+            s32 *pFlag = &D_8019F524;
+
+            *pFlag |= 0x400;
+            func_800796F4();
+        }
+        if (e->unkC == 2) {
+            Obj8007618C *obj = e->unk4;
+
+            if (obj != NULL) {
+                obj->unk8.unk0 = sub->unk0.unk0;
+                obj->unk8.unk2 = sub->unk0.unk2;
+                obj->unk8.unk4 = sub->unk0.unk4;
+                obj->unk10.unk0 = sub->unk10.unk0;
+                obj->unk10.unk2 = sub->unk10.unk2;
+                obj->unk10.unk4 = sub->unk10.unk4;
+                obj->unk10.unk6 = func_8006E6B4(obj->unk10.unk6, (Obj800895B0 *)&obj->unk8);
+                func_80078598(obj);
+            }
+        }
+        e->unk10--;
+    next_elem:;
+    }
+}
 
 void *func_8008C154(s32 arg0) {
     u8 *ret;
