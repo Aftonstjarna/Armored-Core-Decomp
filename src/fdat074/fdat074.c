@@ -525,7 +525,50 @@ void func_801C6B58(Obj801C6B58 *arg0) {
     task->unk0 = func_801C6A78;
 }
 
-INCLUDE_ASM("asm/USA/fdat074/nonmatchings/fdat074", func_801C6B94);
+void func_801C6B94(Obj801C6B94 *arg0) {
+    Sub801C6B94 box;
+    Obj801C5AF0 *obj;
+    s32 i;
+
+    box.unk0.unk0 = arg0->unk0 + ((s8)arg0->unk22 << 8);
+    box.unk8.unk0 = arg0->unk0 + ((s8)arg0->unk25 << 8);
+    box.unk0.unk2 = arg0->unk2 + ((s8)arg0->unk23 << 8);
+    box.unk8.unk2 = arg0->unk2 + ((s8)arg0->unk26 << 8);
+    box.unk0.unk4 = arg0->unk4 + ((s8)arg0->unk24 << 8);
+    box.unk8.unk4 = arg0->unk4 + ((s8)arg0->unk27 << 8);
+    if (D_8019F52A != 0xFFFF) {
+        if (D_801A26B8[0].unk8 >= box.unk0.unk0 && D_801A26B8[0].unk8 <= box.unk8.unk0 &&
+            D_801A26B8[0].unkA >= box.unk0.unk2 && D_801A26B8[0].unkA <= box.unk8.unk2 &&
+            D_801A26B8[0].unkC >= box.unk0.unk4 && D_801A26B8[0].unkC <= box.unk8.unk4) {
+            ((Sub80040FB0 *)&D_800411C6)[-1].unk0 |= 1 << arg0->unk28;
+        }
+        switch (arg0->unk28) {
+            case 1:
+                D_800411C6 = box;
+                break;
+            case 2:
+                D_800411D6 = box;
+                break;
+        }
+    }
+    if (arg0->unk28 == 1) {
+        obj = &D_801A26B8[1];
+        i = 0xF;
+        do {
+            if (obj->unk0 != NULL && (obj->unk36 & 0x100)) {
+                if (obj->unk8 < box.unk0.unk0 || obj->unk8 > box.unk8.unk0 ||
+                    obj->unkA < box.unk0.unk2 || obj->unkA > box.unk8.unk2 ||
+                    obj->unkC < box.unk0.unk4 || obj->unkC > box.unk8.unk4) {
+                    if (obj->unk54 != NULL) {
+                        obj->unk54(obj, 8, &box);
+                    }
+                }
+            }
+            obj++;
+            i--;
+        } while (i != 0);
+    }
+}
 
 void func_801C6EB0(Obj801C6B58 *arg0) {
     Sub801C6B58 *task;
