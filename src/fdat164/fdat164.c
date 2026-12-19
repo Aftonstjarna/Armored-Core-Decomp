@@ -1,7 +1,80 @@
 #include "common.h"
 #include "fdat164.h"
 
-INCLUDE_ASM("asm/USA/fdat164/nonmatchings/fdat164", func_801C8580);
+void func_801C8580(Obj801C87F4 *arg0) {
+    Sub801C89D4 *task;
+    Sub801C87F4_38 *sub;
+
+    task = arg0->unk2C;
+    sub = arg0->unk38;
+    task->unk10.unk0 += sub->unk6;
+    if (sub->unk6 > 0) {
+        if (task->unk10.unk0 > sub->unk0) {
+            task->unk10.unk0 = sub->unk0;
+        }
+    } else {
+        if (task->unk10.unk0 < -sub->unk0) {
+            task->unk10.unk0 = -sub->unk0;
+        }
+    }
+
+    task->unk10.unk2 += sub->unk8;
+    if (sub->unk8 > 0) {
+        if (task->unk10.unk2 > sub->unk2) {
+            task->unk10.unk2 = sub->unk2;
+        }
+    } else {
+        if (task->unk10.unk2 < -sub->unk2) {
+            task->unk10.unk2 = -sub->unk2;
+        }
+    }
+
+    task->unk10.unk4 += sub->unkA;
+    if (sub->unkA > 0) {
+        if (task->unk10.unk4 > sub->unk4) {
+            task->unk10.unk4 = sub->unk4;
+        }
+    } else {
+        if (task->unk10.unk4 < -sub->unk4) {
+            task->unk10.unk4 = -sub->unk4;
+        }
+    }
+
+    task->unk8 = task->unk10;
+    if (func_80071BC0(arg0) == 0) {
+        task->unk8 = D_80039C78;
+    }
+
+    if (sub->unk6 > 0) {
+        if (arg0->unk10.unk0 > task->unk1E) {
+            sub->unk6 = -sub->unk6;
+        }
+    } else {
+        if (arg0->unk10.unk0 < task->unk18) {
+            sub->unk6 = -sub->unk6;
+        }
+    }
+
+    if (sub->unk8 > 0) {
+        if (arg0->unk10.unk2 > task->unk20) {
+            sub->unk8 = -sub->unk8;
+        }
+    } else {
+        if (arg0->unk10.unk2 < task->unk1A) {
+            sub->unk8 = -sub->unk8;
+        }
+    }
+
+    if (sub->unkA > 0) {
+        if (arg0->unk10.unk4 > task->unk22) {
+            sub->unkA = -sub->unkA;
+        }
+    } else {
+        if (arg0->unk10.unk4 < task->unk1C) {
+            sub->unkA = -sub->unkA;
+        }
+    }
+}
 
 s32 func_801C87F4(Obj801C87F4 *arg0, s32 arg1, Sub801C87F4_Arg *arg2, ...) {
     Sub801C8C90 pos;
