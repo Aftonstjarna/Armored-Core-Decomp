@@ -1237,7 +1237,10 @@ typedef struct Elem8007DF08 {
     u8 _padD[0x1];
     u16 unkE;
     u16 unk10;
-    u8 _pad12[0x2A];
+    u8 _pad12[0xA];
+    s16 unk1C;
+    s16 unk1E;
+    u8 _pad20[0x1C];
 } Elem8007DF08;
 
 typedef struct Obj8007DF08 {
@@ -1245,7 +1248,9 @@ typedef struct Obj8007DF08 {
     u8 unk1;
     u8 _pad2[0x6A];
     Elem8007BA2C unk6C[8];
-    u8 _pad1EC[0x6E];
+    u8 _pad1EC[0x1C];
+    u16 unk208;
+    u8 _pad20A[0x50];
     u16 unk25A;
     u8 _pad25C[0x2];
     u8 unk25E;
@@ -3353,6 +3358,7 @@ void func_8008D288();
 void func_8008CB5C();
 void func_8008CC88();
 extern s32 D_801987CC;
+extern s32 D_80198804;
 void func_80057F74(s32 arg0);
 void func_80058028(s32 *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern Mat80058B04 D_800B1228;
@@ -4360,7 +4366,9 @@ typedef struct Obj800519F8 {
     s16 unkE;
     s16 unk10[3];
     u16 unk16;
-    u8 _pad18[0xE];
+    s16 unk18;
+    s16 unk1A;
+    u8 _pad1C[0xA];
     s16 unk26;
     u8 _pad28[0x8];
 } Obj800519F8;

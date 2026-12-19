@@ -1630,7 +1630,96 @@ void func_8005154C(SVECTOR *arg0, s32 *arg1) {
     gte_stsxy(arg1);
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8005156C);
+void func_8005156C(Elem8007DF08 *arg0, Elem8007BA2C *arg1) {
+    Sub8004DE88 rot;
+    Sub8004DE88 diff;
+    SVECTOR pts3d[8];
+    Sub8007BA2C pts2d[10];
+    Sub8006F234 mat;
+    Sub8004DE88 dir;
+    Sub8004DE88 ang;
+    Obj800519F8 *obj;
+    s32 x;
+    s32 y;
+    s32 i;
+
+    if (arg0->unkC == 0) {
+        return;
+    }
+    obj = (Obj800519F8 *)arg1;
+    diff.unk0 = D_801A26C0.unk0 - D_801A5F28.unk7754.unk14[0];
+    diff.unk2 = D_801A26C0.unk2 - D_801A5F28.unk7754.unk14[1];
+    diff.unk4 = D_801A26C0.unk4 - D_801A5F28.unk7754.unk14[2];
+    ApplyMatrix(&D_801A5F28.unk7754, &diff, mat.unk14);
+    rot.unk4 = 0;
+    rot.unk2 = -D_801A26CA;
+    rot.unk0 = -D_80040FB8.unk208;
+    RotMatrixYXZ(&rot, &mat);
+    MulMatrix2(&D_801A5F28.unk7754, &mat);
+    SetRotMatrix(&mat);
+    SetTransMatrix(&mat);
+    if (arg0->unkC & 1) {
+        x = rsin(arg0->unk1E) * 4;
+        y = rsin(arg0->unk1C) * 4;
+        pts3d[0].vx = pts3d[5].vx = -x + 0x200;
+        pts3d[1].vx = pts3d[4].vx = x - 0x200;
+        pts3d[2].vx = pts3d[3].vx = x;
+        pts3d[6].vx = pts3d[7].vx = -x;
+        pts3d[0].vy = pts3d[1].vy = -y;
+        pts3d[2].vy = pts3d[7].vy = -y + 0x200;
+        pts3d[3].vy = pts3d[6].vy = y - 0x200;
+        pts3d[4].vy = pts3d[5].vy = y;
+        pts3d[0].vz = pts3d[1].vz = pts3d[2].vz = pts3d[3].vz =
+            pts3d[4].vz = pts3d[5].vz = pts3d[6].vz = pts3d[7].vz = 0x4000;
+        func_8005154C(&pts3d[0], (s32 *)&pts2d[0]);
+        func_8005154C(&pts3d[1], (s32 *)&pts2d[1]);
+        func_8005154C(&pts3d[2], (s32 *)&pts2d[2]);
+        func_8005154C(&pts3d[3], (s32 *)&pts2d[3]);
+        func_8005154C(&pts3d[4], (s32 *)&pts2d[4]);
+        func_8005154C(&pts3d[5], (s32 *)&pts2d[5]);
+        func_8005154C(&pts3d[6], (s32 *)&pts2d[6]);
+        func_8005154C(&pts3d[7], (s32 *)&pts2d[7]);
+        pts2d[8] = pts2d[0];
+        func_800610A4(pts2d, &D_8008DA1C[10], 8, 16, -1);
+    }
+    if ((arg0->unkC & 2) && obj != NULL) {
+        i = (D_80198804 & 3) + 1;
+        if (obj->unk0 != 0) {
+            rot.unk0 = 0;
+            rot.unk2 = -D_801A26CA;
+            RotMatrixYXZ(&rot, &mat);
+            MulMatrix2(&D_801A5F28.unk7754, &mat);
+            SetRotMatrix(&mat);
+            ang.unk2 = obj->unk1A;
+            ang.unk0 = -obj->unk18 - D_80040FB8.unk208;
+            func_80014774(&ang, &dir);
+        } else {
+            dir.unk0 = dir.unk2 = 0;
+            dir.unk4 = 0x1000;
+        }
+        pts3d[0].vx = pts3d[1].vx = (dir.unk0 * i) >> 2;
+        pts3d[0].vy = pts3d[1].vy = (dir.unk2 * i) >> 2;
+        pts3d[0].vz = pts3d[1].vz = ((dir.unk4 * i) >> 2) + 0x400;
+        pts3d[0].vx -= 0x96;
+        pts3d[1].vx += 0x96;
+        dir.unk0 >>= 1;
+        dir.unk2 >>= 1;
+        dir.unk4 >>= 1;
+        for (i = 0; i < 3; i++) {
+            func_8005154C(&pts3d[0], (s32 *)&pts2d[0]);
+            func_8005154C(&pts3d[1], (s32 *)&pts2d[1]);
+            func_800610A4(pts2d, &D_8008DA1C[12], 1, 16, 1);
+            pts3d[0].vx += dir.unk0;
+            pts3d[0].vy += dir.unk2;
+            pts3d[0].vz += dir.unk4;
+            pts3d[1].vx += dir.unk0;
+            pts3d[1].vy += dir.unk2;
+            pts3d[1].vz += dir.unk4;
+        }
+        do {
+        } while (--i != 0);
+    }
+}
 
 void func_800519B0(s32 arg0, s32 arg1, s32 arg2) {
     D_8008DB0C[-8].unk8 = D_8008DB0C[-7].unk8 = D_8008DB0C[-6].unk8 = D_8008DB0C[-5].unk8 = arg2;
