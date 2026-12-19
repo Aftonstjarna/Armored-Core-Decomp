@@ -12817,7 +12817,105 @@ void func_80076638(Obj800732FC *arg0, s32 arg1, s32 arg2, Sub8004DE88 *arg3, s32
 
 INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8007668C);
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_800768F8);
+void func_800768F8(Obj800732FC *arg0, s32 arg1, s32 arg2, s32 arg3, Sub800768F8 *arg4, s32 arg5, ...) {
+    Sub8004DE88 sp40[3];
+    Sub8004DE88 sp58;
+    Sub8004DE88 sp60;
+    Sub800768F8Info sp68;
+    s32 *va;
+    s32 sfx;
+    s32 time;
+    s32 a;
+    s32 b;
+
+    va = &arg5;
+    sp68.unk0 = arg1;
+    sp68.unk2 = arg2;
+    sp68.unk4 = arg3;
+    while (--arg5 != -1) {
+        if (!(arg4->unk0 & 0x8000) && arg0->unk60 != 0) {
+            a = *++va;
+            b = *++va;
+            if (func_800732FC(arg0, (s32)sp40, arg4->unk0 & 0xFF, arg4->unk2, 2, a, b) == 0) {
+                continue;
+            }
+            sp58.unk0 = sp40[1].unk0 - sp40[0].unk0;
+            sp58.unk2 = sp40[1].unk2 - sp40[0].unk2;
+            sp58.unk4 = sp40[1].unk4 - sp40[0].unk4;
+dispatch:
+            switch (arg4->unk0 & 0x7000) {
+            case 0x0000:
+                if (sfx != 0xFF) {
+                    sfx = arg4->unk10;
+                }
+                switch (arg4->unk0 & 0xF00) {
+                case 0x000:
+                    func_80084B44(arg0, (Sub8004DE88 *)&sp68, &sp40[0], &sp58, arg4->unk4, arg4->unk6, arg4->unkC,
+                                  (s32 *)&arg4->unk12, arg4->unk8, arg4->unkA, arg4->unkE, &arg4->unk18, &arg4->unk1C,
+                                  0, sfx);
+                    break;
+                case 0x100:
+                    func_80084D98((s32)arg0, (Sub8004F1D4 *)&sp68, (Sub8004F1D4 *)&sp40[0], &sp58, arg4->unk4,
+                                  arg4->unk6, arg4->unkC, arg4->unk8, arg4->unkA, arg4->unkE, (u32 *)&arg4->unk18,
+                                  (u32 *)&arg4->unk1C, 0, sfx);
+                    break;
+                case 0x800:
+                    func_80014AE4(sp58.unk0, sp58.unk2, sp58.unk4, &sp60);
+                    sp60.unk0 += *++va;
+                    sp60.unk2 += *++va;
+                    func_80084F94((s32)arg0, (Sub8004F1D4 *)&sp68, (Sub8004F1D4 *)&sp40[0], &sp60, &sp58, arg4->unkC,
+                                  arg4->unkA, arg4->unkE, (void *)*++va);
+                    break;
+                case 0x900:
+                    func_80086A98((s32)arg0, (Sub8004F1D4 *)&sp40[0], (s32)&sp58, (Sub8004F1D4 *)&sp68, arg4->unkA,
+                                  0x34, NULL);
+                    break;
+                case 0xA00:
+                    func_80014AE4(sp58.unk0, sp58.unk2, sp58.unk4, &sp60);
+                    func_80014338(&sp58, arg4->unk4, &sp58);
+                    func_800850F4(arg0, (Sub8004DE88 *)&sp68, &sp40[0], &sp60, &sp58, arg4->unkC, arg4->unkA,
+                                  arg4->unkE);
+                    break;
+                }
+                sfx = 0xFF;
+                break;
+            case 0x2000:
+                func_80087660(arg0, &sp40[0], &sp58, (Sub8004DE88 *)&sp68, arg4->unk6, (arg4->unk0 & 0xF00) >> 8);
+                break;
+            case 0x4000:
+                func_80014AE4(sp58.unk0, sp58.unk2, sp58.unk4, &sp60);
+                func_80087E08(arg0, &sp40[0], &sp58, (Sub8004DE88 *)&sp68, arg4->unk6, (arg4->unk0 & 0xF00) >> 8, 0,
+                              &sp60);
+                break;
+            case 0x6000:
+                func_800870B8(arg0, &sp40[0], &sp58, (Sub8004DE88 *)&sp68, arg4->unk6, (arg4->unk0 & 0xF00) >> 8);
+                break;
+            case 0x7000:
+                time = (s16)(arg4->unk6 / 600);
+                VectorNormalSS(&sp58, &sp40[1]);
+                sp40[1].unk0 = (sp40[1].unk0 * 75) >> 9;
+                sp40[1].unk2 = (sp40[1].unk2 * 75) >> 9;
+                sp40[1].unk4 = (sp40[1].unk4 * 75) >> 9;
+                func_80014AE4(sp58.unk0, sp58.unk2, sp58.unk4, &sp60);
+                func_800850F4(arg0, (Sub8004DE88 *)&sp68, &sp40[0], &sp60, &sp40[1], 0x31, 0, time);
+                break;
+            }
+        } else {
+            a = *++va;
+            va++;
+            if (func_800732FC(arg0, (s32)sp40, arg4->unk0 & 0xFF, arg4->unk2, 1, a) != 0) {
+                sp60.unk0 = -arg0->unk64.unk12.unk0;
+                if (arg0->unk64.unk12.unk4 != 0) {
+                    sp60.unk2 = arg0->unk10.unk2 - arg0->unk64.unk12.unk4;
+                } else {
+                    sp60.unk2 = arg0->unk10.unk2 - arg0->unk64.unk12.unk2;
+                }
+                func_80014774(&sp60, &sp58);
+                goto dispatch;
+            }
+        }
+    }
+}
 
 Sub80076F38 *func_80076EBC(Obj80076F38 *arg0, Obj80076F38 *arg1, Sub8004DE88 *arg2) {
     Sub8006D560 seg;

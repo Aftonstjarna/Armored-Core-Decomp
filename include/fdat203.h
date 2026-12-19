@@ -4970,6 +4970,34 @@ void func_8007F958(Obj800732FC *arg0);
 void func_8008182C(Obj800732FC *arg0);
 Obj80084F94 *func_80084F94(s32 arg0, Sub8004F1D4 *arg1, Sub8004F1D4 *arg2, Sub8004DE88 *arg3,
                            Sub8004DE88 *arg4, s32 arg5, s32 arg6, s32 arg7, void *arg8);
+Obj80084D98 *func_80084D98(s32 arg0, Sub8004F1D4 *arg1, Sub8004F1D4 *arg2, Sub8004DE88 *arg3,
+                           s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9,
+                           u32 *arg10, u32 *arg11, s32 arg12, s32 arg13);
+Obj80086A98 *func_80086A98(s32 arg0, Sub8004F1D4 *arg1, s32 arg2, Sub8004F1D4 *arg3,
+                           s32 arg4, s32 arg5, Sub8004DE88 *arg6);
+
+typedef struct Sub800768F8 {
+    u16 unk0;
+    u16 unk2;
+    s16 unk4;
+    s16 unk6;
+    s16 unk8;
+    s16 unkA;
+    s16 unkC;
+    s16 unkE;
+    s16 unk10;
+    Sub8004F1D4 unk12;
+    s32 unk18;
+    s32 unk1C;
+} Sub800768F8;
+
+typedef struct Sub800768F8Info {
+    u8 unk0;
+    u8 _pad1;
+    s16 unk2;
+    u8 unk4;
+    u8 _pad5;
+} Sub800768F8Info;
 typedef struct Blk8019B4F8 {
     Elem80072BDC unk0[2];
     Obj80077854 unk58[2];
