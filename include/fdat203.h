@@ -3554,6 +3554,21 @@ typedef struct Hdr8004ECF8 {
     Sub8004ECF8 unk4;
 } Hdr8004ECF8;
 
+typedef struct Elem8004E448 {
+    u16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+} Elem8004E448;
+
+typedef struct Hdr8004E448 {
+    u16 unk0;
+    u16 unk2;
+    s16 unk4;
+    u16 unk6;
+    Elem8004E448 unk8[1];
+} Hdr8004E448;
+
 /* @externs */
 extern volatile u8 D_800895C8;
 s32 func_800309A8(s32 arg0, s32 arg1, void (*arg2)(void));
@@ -4322,6 +4337,7 @@ u32 *func_80016190(s32 arg0);
 void StoreImage(s16 *arg0, u32 *arg1);
 void LoadImage(void *arg0, u32 *arg1);
 void ApplyMatrix(Obj80013A88 *arg0, Sub8004DE88 *arg1, s32 *arg2);
+void ApplyMatrixSV(Obj80013A88 *arg0, Sub8004DE88 *arg1, Sub8004DE88 *arg2);
 void RotMatrixYXZ(Sub8004DE88 *arg0, Obj80013A88 *arg1);
 void func_8001462C(Obj80013A88 *arg0, Sub8004DE88 *arg1);
 

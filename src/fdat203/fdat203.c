@@ -943,7 +943,215 @@ s32 func_8004E288(Sub8004DE88 *arg0, Sub8004DE88 *arg1, s32 arg2, s32 arg3, s32 
     return min;
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8004E448);
+s32 func_8004E448(Obj8004EE14 *arg0, Sub8004F1D4 *arg1, Sub8004F1D4 *arg2, Sub8004DE88 *arg3, Sub8004DE88 *arg4) {
+    Sub8004DE88 sp10;
+    Sub8004DE88 sp18;
+    Sub8004DE88 sp20;
+    Obj80013A88 sp28;
+    Sub8004DE88 sp48;
+    Sub8004EE14 *tbl;
+    s32 off;
+    Hdr8004E448 *hdr;
+    Elem8004E448 *kf;
+    Elem8004E448 *kfEnd;
+    Elem8004E448 *p;
+    Sub8004F1D4 *r;
+    s32 count;
+    s32 hasRot;
+    s32 i;
+    s32 ret;
+
+    tbl = arg0->unk1C;
+    off = tbl->unkC[arg0->unk0] + 0xC;
+    hdr = (Hdr8004E448 *)((s32)tbl + off);
+    count = hdr->unk6;
+    kf = hdr->unk8;
+    hasRot = count & 0x8000;
+    count &= 0x7FFF;
+    kfEnd = &kf[count];
+
+    if (arg0->unkC >= 0) {
+        if (arg0->unkA == 0) {
+            sp10.unk0 = kf->unk2;
+            sp10.unk2 = kf->unk4;
+            sp10.unk4 = kf->unk6;
+            if (hasRot != 0) {
+                *(Sub8004DE88 *)arg1 = *(Sub8004DE88 *)arg2;
+                sp18.unk0 = ((Sub8004F1D4 *)kfEnd)->unk0;
+                sp18.unk2 = ((Sub8004F1D4 *)kfEnd)->unk2;
+                sp18.unk4 = ((Sub8004F1D4 *)kfEnd)->unk4;
+            }
+            ret = kf->unk0;
+            goto apply;
+        }
+    } else {
+        if (arg0->unkA == 0) {
+            sp10.unk0 = kfEnd[-1].unk2;
+            sp10.unk2 = kfEnd[-1].unk4;
+            sp10.unk4 = kfEnd[-1].unk6;
+            if (hasRot != 0) {
+                Sub8004F1D4 *r2;
+
+                *(Sub8004DE88 *)arg1 = *(Sub8004DE88 *)arg2;
+                r2 = (Sub8004F1D4 *)((s32)kfEnd + count * 6);
+                sp18.unk0 = r2[-1].unk0;
+                sp18.unk2 = r2[-1].unk2;
+                sp18.unk4 = r2[-1].unk4;
+            }
+            p = kfEnd - 2;
+            goto diff;
+        }
+        if (arg0->unkA <= kf->unk0) {
+            sp10.unk0 = -kf->unk2;
+            sp10.unk2 = -kf->unk4;
+            sp10.unk4 = -kf->unk6;
+            if (hasRot != 0) {
+                sp18.unk0 = -((Sub8004F1D4 *)kfEnd)->unk0;
+                sp18.unk2 = -((Sub8004F1D4 *)kfEnd)->unk2;
+                sp18.unk4 = -((Sub8004F1D4 *)kfEnd)->unk4;
+            }
+            ret = -kf->unk0;
+            goto apply;
+        }
+    }
+
+    p = kf;
+    for (i = 0; i < count; p++, i++) {
+        s32 keyT = p->unk0;
+        s32 cur = arg0->unkA;
+        if (keyT >= cur) {
+            if (cur == keyT) {
+                sp10.unk0 = p->unk2;
+                sp10.unk2 = p->unk4;
+                sp10.unk4 = p->unk6;
+                ret = cur;
+                if (hasRot != 0) {
+                    r = (Sub8004F1D4 *)((s32)kfEnd + i * 6);
+                    sp18.unk0 = r->unk0;
+                    sp18.unk2 = r->unk2;
+                    sp18.unk4 = r->unk4;
+                }
+                break;
+            } else {
+                s32 denom;
+                s32 x;
+                s32 y;
+                s32 z;
+                s32 maxXZ;
+                s32 maxY;
+                s32 clamped;
+                s32 len0;
+                s32 len1;
+
+                if (i >= count - 1) {
+                    p--;
+                }
+                denom = p->unk0;
+                sp10.unk0 = p->unk2;
+                sp10.unk2 = p->unk4;
+                sp10.unk4 = p->unk6;
+                ret = cur;
+                if (hasRot != 0) {
+                    r = (Sub8004F1D4 *)((s32)kfEnd + i * 6);
+                    sp18.unk0 = r->unk0;
+                    sp18.unk2 = r->unk2;
+                    sp18.unk4 = r->unk4;
+                }
+                if (arg0->unkC >= 0) {
+                    p++;
+                } else {
+                    p--;
+                }
+                ret = p->unk0 - ret;
+                denom = p->unk0 - denom;
+                sp10.unk0 = p->unk2 - sp10.unk0;
+                x = (sp10.unk0 * ret) / denom;
+                sp10.unk2 = p->unk4 - sp10.unk2;
+                y = (sp10.unk2 * ret) / denom;
+                sp10.unk4 = p->unk6 - sp10.unk4;
+                z = (sp10.unk4 * ret) / denom;
+                sp10.unk0 = x;
+                sp10.unk2 = y;
+                sp10.unk4 = z;
+                if (hasRot != 0) {
+                    r = (Sub8004F1D4 *)((s32)kfEnd + i * 6);
+                    sp18.unk0 = r->unk0 - sp18.unk0;
+                    x = (sp18.unk0 * ret) / denom;
+                    sp18.unk2 = r->unk2 - sp18.unk2;
+                    y = (sp18.unk2 * ret) / denom;
+                    sp18.unk4 = r->unk4 - sp18.unk4;
+                    z = (sp18.unk4 * ret) / denom;
+                    sp18.unk0 = x;
+                    sp18.unk2 = y;
+                    sp18.unk4 = z;
+                }
+                sp48 = sp10;
+                maxXZ = arg0->unk6 * 4;
+                maxY = arg0->unk8 * 2;
+                clamped = 0;
+                if (sp10.unk0 > maxXZ) {
+                    sp10.unk0 = maxXZ;
+                    clamped = 1;
+                } else if (sp10.unk0 < -maxXZ) {
+                    sp10.unk0 = -maxXZ;
+                    clamped = 1;
+                }
+                if (sp10.unk4 > maxXZ) {
+                    sp10.unk4 = maxXZ;
+                    clamped = 1;
+                } else if (sp10.unk4 < -maxXZ) {
+                    sp10.unk4 = -maxXZ;
+                    clamped = 1;
+                }
+                if (sp10.unk2 > maxY) {
+                    sp10.unk2 = maxY;
+                    clamped = 1;
+                } else if (sp10.unk2 < -maxY) {
+                    sp10.unk2 = -maxY;
+                    clamped = 1;
+                }
+                if (clamped != 0) {
+                    len0 = SquareRoot0(sp48.unk0 * sp48.unk0 + sp48.unk2 * sp48.unk2 + sp48.unk4 * sp48.unk4);
+                    len1 = SquareRoot0(sp10.unk0 * sp10.unk0 + sp10.unk2 * sp10.unk2 + sp10.unk4 * sp10.unk4);
+                    ret = (ret * len1) / len0;
+                }
+                goto apply;
+            }
+        }
+    }
+
+    if (arg0->unkC >= 0) {
+        p++;
+    } else {
+        p--;
+    }
+diff:
+    sp10.unk0 = p->unk2 - sp10.unk0;
+    sp10.unk2 = p->unk4 - sp10.unk2;
+    sp10.unk4 = p->unk6 - sp10.unk4;
+    if (hasRot != 0) {
+        r = (Sub8004F1D4 *)((s32)kfEnd + i * 6);
+        sp18.unk0 = r->unk0 - sp18.unk0;
+        sp18.unk2 = r->unk2 - sp18.unk2;
+        sp18.unk4 = r->unk4 - sp18.unk4;
+    }
+    ret = p->unk0 - ret;
+
+apply:
+    sp20.unk0 = arg1->unk0;
+    sp20.unk2 = 0x800 - arg1->unk2;
+    sp20.unk4 = arg1->unk4;
+    RotMatrixYXZ(&sp20, &sp28);
+    ApplyMatrixSV(&sp28, &sp10, arg3);
+    arg3->unk0 >>= 2;
+    arg3->unk2 >>= 2;
+    arg3->unk4 >>= 2;
+    *arg4 = sp18;
+    if (ret == 0) {
+        ret = 1;
+    }
+    return ret;
+}
 
 void func_8004EBA8(Obj8004EE14 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg0->unk0 != arg1) {
