@@ -81,7 +81,8 @@ typedef struct Elem801C5454 {
     u8 unk48;
     u8 unk49;
     u8 unk4A;
-    u8 _pad4B[0x4F9];
+    u8 unk4B;
+    u8 _pad4C[0x4F8];
 } Elem801C5454;
 
 typedef struct Obj801C5454 {
@@ -775,7 +776,7 @@ void func_801C7E4C();
 void func_801CB6AC(Obj801C5454 *arg0);
 void func_801C9750();
 void func_801CAE50();
-void func_801CB360();
+void func_801CB360(Obj801C5454 *arg0, Sub801C62A8 *arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_801CB9B0(Obj801CB74C *arg0, s32 arg1);
 void func_8008A80C();
 u16 func_80073904(void);
