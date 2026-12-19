@@ -2934,12 +2934,22 @@ typedef struct Sub8007816C {
 
 typedef struct Obj80082C58 {
     u8 unk0;
-    u8 _pad1[0x7];
+    u8 unk1;
+    u8 unk2;
+    u8 _pad3[0x1];
+    u8 *unk4;
     u16 unk8;
-    u8 _padA[0xE];
+    u16 unkA;
+    s16 unkC;
+    u16 unkE;
+    s16 unk10;
+    u8 _pad12[0x2];
+    s32 unk14;
     s32 unk18;
-    u8 _pad1C[0x10];
+    Sub8004DE88 unk1C;
+    Sub8004DE88 unk24;
     Sub8004DE88 unk2C;
+    s32 unk34;
 } Obj80082C58;
 
 typedef struct Sub8008399C {
@@ -3421,6 +3431,8 @@ extern Mat8008D3B0 D_8009089C;
 extern Sub8004DE88 D_801A26C0;
 extern s16 D_801A26CA;
 extern u16 D_801A26E2[];
+extern Obj800558A8 *D_801A2718;
+extern u16 D_801A2724;
 extern u8 D_80041218;
 extern char D_8004C1AC[];
 void func_8005715C(void);
