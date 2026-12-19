@@ -527,7 +527,49 @@ void func_801C67AC(Obj801C6658 *arg0) {
     task->unk0 = func_801C66CC;
 }
 
-INCLUDE_ASM("asm/USA/fdat080/nonmatchings/fdat080", func_801C67E8);
+void func_801C67E8(Obj801C67E8 *arg0) {
+    Seg801C935C box;
+    Obj801C4E64 *actor;
+    u16 *flags;
+    s32 i;
+
+    box.unk0.unk0 = arg0->unk0.unk0 + (arg0->unk22 << 8);
+    box.unk8.unk0 = arg0->unk0.unk0 + (arg0->unk25 << 8);
+    box.unk0.unk2 = arg0->unk0.unk2 + (arg0->unk23 << 8);
+    box.unk8.unk2 = arg0->unk0.unk2 + (arg0->unk26 << 8);
+    box.unk0.unk4 = arg0->unk0.unk4 + (arg0->unk24 << 8);
+    box.unk8.unk4 = arg0->unk0.unk4 + (arg0->unk27 << 8);
+    if (D_8019F52A != 0xFFFF) {
+        if (D_801A26B8[0].unk8.unk0 >= box.unk0.unk0 && D_801A26B8[0].unk8.unk0 <= box.unk8.unk0 &&
+            D_801A26B8[0].unk8.unk2 >= box.unk0.unk2 && D_801A26B8[0].unk8.unk2 <= box.unk8.unk2 &&
+            D_801A26B8[0].unk8.unk4 >= box.unk0.unk4 && D_801A26B8[0].unk8.unk4 <= box.unk8.unk4) {
+            flags = &D_80040FB0;
+            *flags |= 1 << arg0->unk28;
+        }
+        switch (arg0->unk28) {
+        case 1:
+            D_800411C6 = box;
+            break;
+        case 2:
+            D_800411D6 = box;
+            break;
+        }
+    }
+    if (arg0->unk28 == 1) {
+        actor = &D_801A26B8[1];
+        for (i = 15; i != 0; actor++, i--) {
+            if (actor->unk0 != NULL && (actor->unk36 & 0x100)) {
+                if (actor->unk8.unk0 < box.unk0.unk0 || actor->unk8.unk0 > box.unk8.unk0 ||
+                    actor->unk8.unk2 < box.unk0.unk2 || actor->unk8.unk2 > box.unk8.unk2 ||
+                    actor->unk8.unk4 < box.unk0.unk4 || actor->unk8.unk4 > box.unk8.unk4) {
+                    if (actor->unk54 != NULL) {
+                        actor->unk54(actor, 8, &box);
+                    }
+                }
+            }
+        }
+    }
+}
 
 void func_801C6B04(Obj801C6B04 *arg0) {
     Sub801C6B04 *task;
@@ -654,7 +696,47 @@ INCLUDE_ASM("asm/USA/fdat080/nonmatchings/fdat080", func_801C726C);
 
 INCLUDE_ASM("asm/USA/fdat080/nonmatchings/fdat080", func_801C7558);
 
-INCLUDE_ASM("asm/USA/fdat080/nonmatchings/fdat080", func_801C785C);
+void func_801C785C(Obj801C4E64 *arg0, Elem801C6B68 *arg1, u8 *arg2) {
+    Sub801C50B0 seg0[2];
+    Sub801C50B0 seg1[2];
+    Sub801C50B0 vec0;
+    Sub801C50B0 vec1;
+    Sub801C50B0 vec2;
+    Obj801C4E64 *hit;
+    s32 dist;
+    s32 val;
+
+    if (arg1->unk42 & 0x8000) {
+        Bit801CC6D4 sp58 = { 0x1C4A, 300, 31 };
+        dist = arg1->unk42 & 0xFFF;
+        func_80014728((s16)arg0->unk12, &vec2);
+        vec0.unk0 = arg0->unk8.unk0 + ((vec2.unk0 * dist) >> 12);
+        vec0.unk4 = arg0->unk8.unk4 + ((vec2.unk4 * dist) >> 12);
+        vec0.unk2 = arg0->unk8.unk2;
+        hit = func_8006D5BC(arg0, &arg0->unk8, dist, arg0->unk64.unk8);
+        val = 10;
+        if (hit != NULL && hit >= &D_801A26B8[0] && hit <= &D_801A26B8[15]) {
+            vec2.unk2 = (hit->unk8.unk2 - (hit->unk64.unk8 >> 1)) - (arg0->unk8.unk2 - (arg0->unk64.unk8 >> 1));
+            vec1.unk0 = hit->unk8.unk0 - (vec2.unk0 >> 1);
+            vec1.unk4 = hit->unk8.unk4 - (vec2.unk4 >> 1);
+            vec1.unk2 = hit->unk8.unk2 - (arg0->unk64.unk8 >> 1);
+            func_800835E8(arg0, hit, arg2, &vec2, &arg0->unk8);
+            func_800873F8((Obj801C6658 *)hit, &vec1, 20, 20, val, 1);
+            func_800869F0(0, &vec1, 500, 6, &sp58);
+        }
+    } else if (func_800745D0(arg0, seg0, arg1->unk2C, arg1->unk2D, 2, 0, 1) != 0) {
+        seg1[0].unk0 = (arg0->unk10C[0].unk0 + seg0[0].unk0) >> 1;
+        seg1[0].unk2 = (arg0->unk10C[0].unk2 + seg0[0].unk2) >> 1;
+        seg1[0].unk4 = (arg0->unk10C[0].unk4 + seg0[0].unk4) >> 1;
+        seg1[1].unk0 = (arg0->unk10C[1].unk0 + seg0[1].unk0) >> 1;
+        seg1[1].unk2 = (arg0->unk10C[1].unk2 + seg0[1].unk2) >> 1;
+        seg1[1].unk4 = (arg0->unk10C[1].unk4 + seg0[1].unk4) >> 1;
+        func_8007A334(arg0, seg1, arg2);
+        func_8007A334(arg0, seg0, arg2);
+        arg0->unk10C[0] = seg0[0];
+        arg0->unk10C[1] = seg0[1];
+    }
+}
 
 void func_801C7B4C(Obj801C4E64 *arg0) {
     Elem801C6B68 *info;
