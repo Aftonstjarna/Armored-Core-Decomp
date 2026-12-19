@@ -2829,6 +2829,26 @@ typedef struct Sub80072120 {
     Sub8004DE88 unk8;
 } Sub80072120;
 
+typedef struct Obj80072548 {
+    Sub8004DE88 unk0;
+    Sub8004DE88 unk8;
+    Sub8004DE88 unk10;
+    Sub8004CF7C unk18;
+    u8 _pad28[0x4];
+    Sub80072120 *unk2C;
+    u8 _pad30[0x10];
+} Obj80072548;
+
+typedef struct Elem80072548 {
+    Sub80075350 *unk0;
+    u8 _pad4[0x4];
+    Sub8004DE88 unk8;
+    u8 _pad10[0x18];
+    u16 unk28;
+    u16 unk2A;
+    u8 _pad2C[0x144];
+} Elem80072548;
+
 typedef struct Sub80073674 {
     s32 unk0;
     s32 unk4;

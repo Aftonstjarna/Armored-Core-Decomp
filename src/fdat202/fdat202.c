@@ -11012,7 +11012,79 @@ s32 func_800722B4(Elem800730DC *arg0, Sub8006F4D8 *arg1, s32 arg2, s32 arg3) {
     return 0;
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80072548);
+void func_80072548(Obj80072548 *arg0) {
+    Sub8004DE88 sp10;
+    Sub8004DE88 sp18;
+    Sub8004CF7C sp20;
+    Sub8004CF7C sp30;
+    Sub8006F4D8 sp40;
+    Sub8004DE88 sp50;
+    Sub8004DE88 sp58;
+    s32 idx;
+    Sub80072120 *parent;
+    Elem80072548 *p;
+    s32 i;
+
+    idx = arg0 - (Obj80072548 *)D_801D0B68;
+    parent = arg0->unk2C;
+    func_8006DD00(&arg0->unk0, idx);
+
+    sp10 = arg0->unk10;
+    sp18 = sp10;
+    sp18.unk0 += parent->unk8.unk0;
+    sp18.unk2 += parent->unk8.unk2;
+    sp18.unk4 += parent->unk8.unk4;
+
+    sp20 = arg0->unk18;
+    sp30 = sp20;
+    sp30.unk0.unk0 += parent->unk8.unk0;
+    sp30.unk8.unk0 += parent->unk8.unk0;
+    sp30.unk0.unk2 += parent->unk8.unk2;
+    sp30.unk8.unk2 += parent->unk8.unk2;
+    sp30.unk0.unk4 += parent->unk8.unk4;
+    sp30.unk8.unk4 += parent->unk8.unk4;
+
+    p = (Elem80072548 *)D_801A26B8;
+    i = 0x10;
+    do {
+        if (p->unk0 != NULL && p->unk28 != 0 && !(p->unk0->unk14 & 4)) {
+            sp40.unk0 = p->unk8.unk0 - p->unk28;
+            sp40.unk8 = p->unk8.unk0 + p->unk28;
+            sp40.unk4 = p->unk8.unk4 - p->unk28;
+            sp40.unkC = p->unk8.unk4 + p->unk28;
+            sp40.unk2 = p->unk8.unk2 - p->unk2A;
+            sp40.unkA = p->unk8.unk2 + 0x18;
+
+            arg0->unk10 = sp10;
+            arg0->unk18 = sp20;
+            if (func_800722B4((Elem800730DC *)arg0, &sp40, 0, 0) != 0) {
+hit:
+                sp58 = parent->unk8;
+                func_800749A0((Obj8007618C *)p, &p->unk8, &sp50, &sp58);
+                p->unk8.unk0 = sp50.unk0;
+                p->unk8.unk2 = sp50.unk2;
+                p->unk8.unk4 = sp50.unk4;
+            } else {
+                arg0->unk10 = sp18;
+                arg0->unk18 = sp30;
+                if (func_800722B4((Elem800730DC *)arg0, &sp40, 0, 0) != 0) {
+                    goto hit;
+                }
+            }
+        }
+        p++;
+    } while (--i != 0);
+
+    arg0->unk10 = sp18;
+    arg0->unk18 = sp30;
+    arg0->unk0.unk0 += parent->unk8.unk0;
+    arg0->unk0.unk2 += parent->unk8.unk2;
+    arg0->unk0.unk4 += parent->unk8.unk4;
+    arg0->unk8.unk0 += parent->unk8.unk0;
+    arg0->unk8.unk2 += parent->unk8.unk2;
+    arg0->unk8.unk4 += parent->unk8.unk4;
+    func_8006DC3C(&arg0->unk0, idx);
+}
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80072A00);
 
