@@ -2228,7 +2228,144 @@ void func_80053950(u16 *arg0, Elem8005460C *arg1) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80053A54);
+u16 *func_80053A54(u16 *arg0, Elem8005460C *arg1, s32 arg2, s32 arg3, s32 arg4) {
+    s32 count;
+    s32 cmd;
+    s32 sub;
+    Elem8005460C *elem;
+
+    for (; arg2 <= arg3; arg2++) {
+        count = *arg0++;
+        for (count--; count != -1; count--) {
+            cmd = *arg0++;
+            elem = &arg1[cmd >> 8];
+            if (cmd & 1) {
+                if (elem->unk26 & arg4) {
+                    goto skip;
+                }
+                sub = cmd & 0xC;
+                if (sub != 0) {
+                    if (sub == 4) {
+                        elem->unk6[0] += *arg0++;
+                        elem->unk6[1] += *arg0++;
+                        elem->unk6[2] += *arg0++;
+                    } else if (sub == 8) {
+                        elem->unk6[0] += ((s8 *)arg0)[0];
+                        elem->unk6[1] += ((s8 *)arg0)[1];
+                        elem->unk6[2] += ((s8 *)arg0)[2];
+                        arg0 += 2;
+                    }
+                    elem->unk26 |= 1;
+                }
+                sub = cmd & 0x30;
+                if (sub != 0) {
+                    if (sub == 0x10) {
+                        elem->unkC[0] = (elem->unkC[0] * *arg0++) >> 12;
+                        elem->unkC[1] = (elem->unkC[1] * *arg0++) >> 12;
+                        elem->unkC[2] = (elem->unkC[2] * *arg0++) >> 12;
+                    } else if (sub == 0x20) {
+                        elem->unkC[0] = (elem->unkC[0] * ((s8 *)arg0)[0]) >> 12;
+                        elem->unkC[1] = (elem->unkC[1] * ((s8 *)arg0)[1]) >> 12;
+                        elem->unkC[2] = (elem->unkC[2] * ((s8 *)arg0)[2]) >> 12;
+                        arg0 += 2;
+                    }
+                    elem->unk26 |= 1;
+                }
+                sub = cmd & 0xC0;
+                if (sub != 0) {
+                    if (sub == 0x40) {
+                        elem->unk0[0] += *arg0++;
+                        elem->unk0[1] += *arg0++;
+                        elem->unk0[2] += *arg0++;
+                    } else if (sub == 0x80) {
+                        elem->unk0[0] += ((s8 *)arg0)[0];
+                        elem->unk0[1] += ((s8 *)arg0)[1];
+                        elem->unk0[2] += ((s8 *)arg0)[2];
+                        arg0 += 2;
+                    }
+                }
+            } else {
+                if (elem->unk26 & arg4) {
+                    goto skip;
+                }
+                sub = cmd & 0xC;
+                if (sub != 0) {
+                    if (sub == 4) {
+                        elem->unk6[0] = *arg0++;
+                        elem->unk6[1] = *arg0++;
+                        elem->unk6[2] = *arg0++;
+                    } else if (sub == 8) {
+                        elem->unk6[0] = ((s8 *)arg0)[0];
+                        elem->unk6[1] = ((s8 *)arg0)[1];
+                        elem->unk6[2] = ((s8 *)arg0)[2];
+                        arg0 += 2;
+                    } else if (sub == 0xC) {
+                        elem->unk6[0] = elem->unk6[1] = elem->unk6[2] = 0;
+                    }
+                    elem->unk26 |= 1;
+                }
+                sub = cmd & 0x30;
+                if (sub != 0) {
+                    if (sub == 0x10) {
+                        elem->unkC[0] = *arg0++;
+                        elem->unkC[1] = *arg0++;
+                        elem->unkC[2] = *arg0++;
+                    } else if (sub == 0x20) {
+                        elem->unkC[0] = ((s8 *)arg0)[0];
+                        elem->unkC[1] = ((s8 *)arg0)[1];
+                        elem->unkC[2] = ((s8 *)arg0)[2];
+                        arg0 += 2;
+                    } else if (sub == 0x30) {
+                        elem->unkC[0] = elem->unkC[1] = elem->unkC[2] = 0x1000;
+                    }
+                    elem->unk26 |= 1;
+                }
+                sub = cmd & 0xC0;
+                if (sub != 0) {
+                    if (sub == 0x40) {
+                        elem->unk0[0] = *arg0++;
+                        elem->unk0[1] = *arg0++;
+                        elem->unk0[2] = *arg0++;
+                    } else if (sub == 0x80) {
+                        elem->unk0[0] = ((s8 *)arg0)[0];
+                        elem->unk0[1] = ((s8 *)arg0)[1];
+                        elem->unk0[2] = ((s8 *)arg0)[2];
+                        arg0 += 2;
+                    } else if (sub == 0xC0) {
+                        elem->unk0[0] = elem->unk0[1] = elem->unk0[2] = 0;
+                    }
+                }
+            }
+            continue;
+        skip:
+            sub = cmd & 0xC;
+            if (sub != 0) {
+                if (sub == 4) {
+                    arg0 += 3;
+                } else if (sub == 8) {
+                    arg0 += 2;
+                }
+            }
+            sub = cmd & 0x30;
+            if (sub != 0) {
+                if (sub == 0x10) {
+                    arg0 += 3;
+                } else if (sub == 0x20) {
+                    arg0 += 2;
+                }
+            }
+            sub = cmd & 0xC0;
+            if (sub != 0) {
+                if (sub == 0x40) {
+                    arg0 += 3;
+                } else if (sub == 0x80) {
+                    arg0 += 2;
+                }
+            }
+        }
+    }
+    return arg0;
+}
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80053FAC);
 
