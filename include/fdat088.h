@@ -585,6 +585,29 @@ typedef struct Buf801C9900 {
     u8 _pad20[0x8];
 } Buf801C9900;
 
+typedef struct Target801C9C70 {
+    u8 _pad0[0x38];
+    u16 unk38;
+} Target801C9C70;
+
+typedef struct Ent8008E610 {
+    u8 unk0;
+    u8 unk1;
+    u8 _pad2[0x2];
+    u16 unk4;
+    u16 unk6;
+} Ent8008E610;
+
+typedef struct Buf801C9C70 {
+    u16 unk0;
+    u16 unk2;
+    u8 _pad4[0x6];
+    u16 unkA;
+    u16 unkC;
+    u16 unkE;
+    u8 _pad10[0x10];
+} Buf801C9C70;
+
 /* @externs */
 extern s32 D_801CC9D0;
 extern Elem801C52DC D_801CBF1C;
@@ -744,6 +767,7 @@ extern Ent8008FC48 D_8008FC48[];
 extern Ent8008FEE8 D_8008FEE8[];
 extern Ent8008FB58 D_8008FB58[];
 extern Ent8008E530 D_8008E530[];
+extern Ent8008E610 D_8008E610[];
 void func_80077B78(Obj801C52DC *arg0, s32 arg1, u16 arg2, u8 arg3, Buf801C9900 *arg4, s32 arg5, s32 arg6, s32 arg7, ...);
 
 #endif /* FDAT088_H */
