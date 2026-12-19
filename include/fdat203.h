@@ -571,7 +571,7 @@ typedef struct Obj8007A108 {
     s16 unk1C;
     s16 unk1E;
     s16 unk20;
-    u8 _pad22[0x1];
+    u8 unk22;
     u8 unk23;
     Sub8004DE88 unk24;
 } Obj8007A108;
