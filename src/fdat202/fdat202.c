@@ -6053,7 +6053,98 @@ INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_800607C4);
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80060800);
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80060B54);
+void func_80060B54(Sub8007BA2C *arg0, Elem8006131C *arg1, s32 arg2, s32 *arg3, s32 arg4, s32 arg5) {
+    Poly8005F5DC *prim;
+    Sub8008C95C *ot;
+
+    prim = (Poly8005F5DC *)D_801A5F24[0]->unk8;
+    ot = (Sub8008C95C *)(D_801A5F28.unk0 + arg4);
+    D_801A5F24[0]->unk8 += sizeof(Poly8005F5DC);
+    if ((u32)D_801A5F24[0]->unk8 > (u32)D_801A5F24[0]->unk4) {
+        return;
+    }
+    prim->unk4.w = *arg3;
+    prim->unkE = arg1->unk0;
+    prim->unk16 = arg1->unk2;
+    switch (arg2) {
+        case 0:
+            prim->unk8.v.x = arg0->unk0;
+            prim->unk8.v.y = arg0->unk2;
+            prim->unk10.v.x = arg0->unk0 + arg1->unk6;
+            prim->unk10.v.y = arg0->unk2;
+            prim->unk18.v.x = arg0->unk0;
+            prim->unk18.v.y = arg0->unk2 + arg1->unk7;
+            prim->unk20.v.x = arg0->unk0 + arg1->unk6;
+            prim->unk20.v.y = arg0->unk2 + arg1->unk7;
+            prim->unkC = arg1->unk4;
+            prim->unkD = arg1->unk5;
+            prim->unk14 = arg1->unk4 + arg1->unk6;
+            prim->unk15 = arg1->unk5;
+            prim->unk1C = arg1->unk4;
+            prim->unk1D = arg1->unk5 + arg1->unk7;
+            prim->unk24 = arg1->unk4 + arg1->unk6;
+            prim->unk25 = arg1->unk5 + arg1->unk7;
+            break;
+        case 1:
+            prim->unk8.v.x = arg0->unk0;
+            prim->unk8.v.y = arg0->unk2;
+            prim->unk10.v.x = arg0->unk0 + arg1->unk7;
+            prim->unk10.v.y = arg0->unk2;
+            prim->unk18.v.x = arg0->unk0;
+            prim->unk18.v.y = arg0->unk2 + arg1->unk6;
+            prim->unk20.v.x = arg0->unk0 + arg1->unk7;
+            prim->unk20.v.y = arg0->unk2 + arg1->unk6;
+            prim->unk1C = arg1->unk4 - 1;
+            prim->unk1D = arg1->unk5;
+            prim->unkC = arg1->unk4 + arg1->unk6 - 1;
+            prim->unkD = arg1->unk5;
+            prim->unk24 = arg1->unk4 - 1;
+            prim->unk25 = arg1->unk5 + arg1->unk7;
+            prim->unk14 = arg1->unk4 + arg1->unk6 - 1;
+            prim->unk15 = arg1->unk5 + arg1->unk7;
+            break;
+        case 2:
+            prim->unk8.v.x = arg0->unk0;
+            prim->unk8.v.y = arg0->unk2;
+            prim->unk10.v.x = arg0->unk0 + arg1->unk6;
+            prim->unk10.v.y = arg0->unk2;
+            prim->unk18.v.x = arg0->unk0;
+            prim->unk18.v.y = arg0->unk2 + arg1->unk7;
+            prim->unk20.v.x = arg0->unk0 + arg1->unk6;
+            prim->unk20.v.y = arg0->unk2 + arg1->unk7;
+            prim->unk24 = arg1->unk4 - 1;
+            prim->unk25 = arg1->unk5 - 1;
+            prim->unk1C = arg1->unk4 + arg1->unk6 - 1;
+            prim->unk1D = arg1->unk5 - 1;
+            prim->unk14 = arg1->unk4 - 1;
+            prim->unk15 = arg1->unk5 + arg1->unk7 - 1;
+            prim->unkC = arg1->unk4 + arg1->unk6 - 1;
+            prim->unkD = arg1->unk5 + arg1->unk7 - 1;
+            break;
+        case 3:
+            prim->unk8.v.x = arg0->unk0;
+            prim->unk8.v.y = arg0->unk2;
+            prim->unk10.v.x = arg0->unk0 + arg1->unk7;
+            prim->unk10.v.y = arg0->unk2;
+            prim->unk18.v.x = arg0->unk0;
+            prim->unk18.v.y = arg0->unk2 + arg1->unk6;
+            prim->unk20.v.x = arg0->unk0 + arg1->unk7;
+            prim->unk20.v.y = arg0->unk2 + arg1->unk6;
+            prim->unk14 = arg1->unk4;
+            prim->unk15 = arg1->unk5 - 1;
+            prim->unk24 = arg1->unk4 + arg1->unk6;
+            prim->unk25 = arg1->unk5 - 1;
+            prim->unkC = arg1->unk4;
+            prim->unkD = arg1->unk5 + arg1->unk7 - 1;
+            prim->unk1C = arg1->unk4 + arg1->unk6;
+            prim->unk1D = arg1->unk5 + arg1->unk7 - 1;
+            break;
+    }
+    prim->tag.unk0_24 = 9;
+    prim->unk4.b[3] = arg5 | 0x2C;
+    prim->tag.unk0_0 = ot->unk0_0;
+    ot->unk0_0 = (u32)prim;
+}
 
 void func_800610A4(Sub8007BA2C *arg0, s32 *arg1, s32 arg2, s32 arg3, s32 arg4) {
     Line800610A4 *p3;
