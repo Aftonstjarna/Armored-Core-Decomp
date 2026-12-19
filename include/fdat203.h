@@ -382,7 +382,8 @@ typedef struct Obj800781F0 {
     u8 unk2B1;
     u8 unk2B2;
     u8 unk2B3;
-    u8 _pad2B4[0xA];
+    u8 _pad2B4[0x4];
+    Sub80073FAC unk2B8;
     u16 unk2BE;
     s32 unk2C0;
     u8 _pad2C4[0x14];
@@ -3890,7 +3891,7 @@ void func_800771CC(Obj800771CC *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s3
 void func_8007A590(void);
 void func_80075460(Obj800732FC *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 void func_80079144();
-void func_800797D0();
+void func_800797D0(Obj800732FC *arg0);
 void func_8007668C(Obj800732FC *arg0, s32 arg1, s32 arg2, s32 arg3, Sub8004DE88 *arg4, s32 arg5, void (*arg6)());
 void func_80076638(Obj800732FC *arg0, s32 arg1, s32 arg2, Sub8004DE88 *arg3, s32 arg4, void (*arg5)());
 void func_8007A3C8(Obj800732FC *arg0);
