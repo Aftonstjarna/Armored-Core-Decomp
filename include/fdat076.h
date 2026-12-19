@@ -87,7 +87,8 @@ typedef struct Obj801C52C0 {
     s16 unk2C;
     u8 _pad2E[0x8];
     s16 unk36;
-    u8 _pad38[0x4];
+    u16 unk38;
+    u8 _pad3A[0x2];
     u8 unk3C;
     u8 unk3D;
     u8 unk3E;
@@ -317,7 +318,8 @@ typedef struct Obj801C993C {
     s16 unk2E;
     u8 _pad30[0x6];
     s16 unk36;
-    u8 _pad38[0x4];
+    u16 unk38;
+    u8 _pad3A[0x2];
     u8 unk3C;
     u8 unk3D;
     u8 _pad3E[0x3];
@@ -474,6 +476,14 @@ typedef struct Sub801C8900 {
     u8 _pad5[0x3];
 } Sub801C8900;
 
+typedef struct Tbl801C8C70 {
+    u8 unk0;
+    u8 unk1;
+    u8 _pad2[0x2];
+    u16 unk4;
+    u16 unk6;
+} Tbl801C8C70;
+
 /* @externs */
 extern Sub801C52C0 D_801CAF1C;
 void func_801CAED0(Obj801C52C0 *arg0);
@@ -604,5 +614,6 @@ extern Elem8008FC48 D_8008FC48[];
 extern Elem8008FEE8 D_8008FEE8[];
 extern Elem8008FB58 D_8008FB58[];
 extern Tbl801C8900 D_8008E530[];
+extern Tbl801C8C70 D_8008E610[];
 
 #endif /* FDAT076_H */
