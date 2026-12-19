@@ -11086,7 +11086,134 @@ hit:
     func_8006DC3C(&arg0->unk0, idx);
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80072A00);
+s32 func_80072A00(Obj80072548 *arg0) {
+    Sub8004DE88 sp10;
+    Sub8004DE88 sp18;
+    Sub8004CF7C sp20;
+    Sub8004CF7C sp30;
+    Elem80072A00 sp40[16];
+    Sub8006F4D8 sp100;
+    Sub8004DE88 sp110;
+    Sub8004DE88 sp118;
+    s32 absY;
+    s32 idx;
+    Sub80072120 *parent;
+    Elem80072548 *p;
+    Elem80072A00 *dst;
+    s32 i;
+    s32 ret;
+    s32 absX;
+    s16 yPad;
+    s16 yOff;
+    s16 dy;
+
+    idx = arg0 - (Obj80072548 *)D_801D0B68;
+    parent = arg0->unk2C;
+    func_8006DD00(&arg0->unk0, idx);
+
+    sp10 = arg0->unk10;
+    sp18 = sp10;
+    sp18.unk0 += parent->unk8.unk0;
+    sp18.unk2 += parent->unk8.unk2;
+    sp18.unk4 += parent->unk8.unk4;
+
+    sp20 = arg0->unk18;
+    sp30 = sp20;
+    sp30.unk0.unk0 += parent->unk8.unk0;
+    sp30.unk8.unk0 += parent->unk8.unk0;
+    sp30.unk0.unk2 += parent->unk8.unk2;
+    sp30.unk8.unk2 += parent->unk8.unk2;
+    sp30.unk0.unk4 += parent->unk8.unk4;
+    sp30.unk8.unk4 += parent->unk8.unk4;
+
+    ret = 1;
+    yOff = 0;
+    absX = abs(parent->unk8.unk0);
+    dy = parent->unk8.unk2;
+    absY = abs(dy);
+    if (dy >= -15) {
+        yPad = dy + 0x10;
+    } else {
+        yPad = 0x10;
+        yOff = (dy >> 1) - 8;
+    }
+
+    dst = sp40;
+    p = (Elem80072548 *)D_801A26B8;
+    i = 0x10;
+    do {
+        if (p->unk0 != NULL && p->unk28 != 0 && !(p->unk0->unk14 & 4)) {
+            sp100.unk0 = p->unk8.unk0 - p->unk28;
+            sp100.unk8 = p->unk8.unk0 + p->unk28;
+            sp100.unk4 = p->unk8.unk4 - p->unk28;
+            sp100.unkC = p->unk8.unk4 + p->unk28;
+            sp100.unk2 = p->unk8.unk2 - p->unk2A - 0x32;
+            sp100.unkA = p->unk8.unk2 + yOff;
+
+            arg0->unk10 = sp18;
+            arg0->unk18 = sp30;
+            if (func_800722B4((Elem800730DC *)arg0, &sp100, 0, 0) != 0) {
+                s32 hit;
+
+                sp118 = parent->unk8;
+                p->unk2A += 0x32;
+                hit = func_800749A0((Obj8007618C *)p, &p->unk8, &dst->unk4, &sp118);
+                p->unk2A -= 0x32;
+                if (hit != 0) {
+                    if (abs(sp118.unk0) * 2 < absX
+                        || abs(sp118.unk2) * 2 < absY
+                        || abs(sp118.unk4) * 2 < absX) {
+fail:
+                        ret = 0;
+                        arg0->unk10 = sp10;
+                        arg0->unk18 = sp20;
+                        goto done;
+                    }
+                    if ((parent->unk8.unk2 > 0 && sp118.unk2 < 0)
+                        || (parent->unk8.unk2 < 0 && sp118.unk2 > 0)) {
+                        goto fail;
+                    }
+                }
+                dst->unk0 = p;
+                dst++;
+            } else {
+                arg0->unk10 = sp10;
+                arg0->unk18 = sp20;
+                sp100.unkA += yPad;
+                if (func_800722B4((Elem800730DC *)arg0, &sp100, 0, 0) != 0) {
+                    sp118 = parent->unk8;
+                    func_800749A0((Obj8007618C *)p, &p->unk8, &dst->unk4, &sp118);
+                    dst->unk0 = p;
+                    dst++;
+                }
+            }
+        }
+        p++;
+    } while (--i != 0);
+
+    dst->unk0 = NULL;
+    dst = sp40;
+    while (dst->unk0 != NULL) {
+        Elem80072548 *q = dst->unk0;
+
+        q->unk8.unk0 = dst->unk4.unk0;
+        q->unk8.unk2 = dst->unk4.unk2;
+        q->unk8.unk4 = dst->unk4.unk4;
+        dst++;
+    }
+
+    arg0->unk10 = sp18;
+    arg0->unk18 = sp30;
+    arg0->unk0.unk0 += parent->unk8.unk0;
+    arg0->unk0.unk2 += parent->unk8.unk2;
+    arg0->unk0.unk4 += parent->unk8.unk4;
+    arg0->unk8.unk0 += parent->unk8.unk0;
+    arg0->unk8.unk2 += parent->unk8.unk2;
+    arg0->unk8.unk4 += parent->unk8.unk4;
+done:
+    func_8006DC3C(&arg0->unk0, idx);
+    return ret;
+}
 
 void func_800730DC(void) {
     Elem800730DC *p;

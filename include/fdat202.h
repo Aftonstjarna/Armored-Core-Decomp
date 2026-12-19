@@ -2849,6 +2849,11 @@ typedef struct Elem80072548 {
     u8 _pad2C[0x144];
 } Elem80072548;
 
+typedef struct Elem80072A00 {
+    Elem80072548 *unk0;
+    Sub8004DE88 unk4;
+} Elem80072A00;
+
 typedef struct Sub80073674 {
     s32 unk0;
     s32 unk4;
