@@ -919,7 +919,23 @@ typedef struct Elem80056D5C {
 typedef struct Sub80072488 {
     void (*unk0)(struct Elem8006DC20 *);
     void (*unk4)();
+    Sub8004DE88 unk8;
 } Sub80072488;
+
+typedef struct Sub800718CC {
+    Sub8004DE88 unk0;
+    Sub8004DE88 unk8;
+} Sub800718CC;
+
+typedef struct Obj800718CC {
+    Obj8006D0DC unk0;
+    s16 unkE;
+    Sub8004DE88 unk10;
+    Sub800718CC unk18;
+    u16 *unk28;
+    Sub80072488 *unk2C;
+    u8 _pad30[0x10];
+} Obj800718CC;
 
 typedef struct Elem8006DC20 {
     Obj8006D0DC unk0;
