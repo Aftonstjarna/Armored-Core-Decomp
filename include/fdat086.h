@@ -442,6 +442,14 @@ typedef struct View801CA094 {
     u8 unk133;
     u8 unk134;
     u8 unk135;
+    u8 _pad136[0x12];
+    u16 unk148;
+    u8 _pad14A[0x4];
+    u8 unk14E;
+    u8 unk14F;
+    u8 unk150;
+    u8 _pad151[0xB];
+    u32 unk15C;
 } View801CA094;
 
 typedef struct Sub801C7DA8 {
@@ -466,7 +474,8 @@ typedef struct Sub801C7DA8 {
     s16 unk1A;
     s16 unk1C;
     s16 unk1E;
-    u8 _pad20[0x2];
+    u8 unk20;
+    u8 _pad21[0x1];
     Sub801C55B4 unk22;
 } Sub801C7DA8;
 
@@ -695,6 +704,65 @@ typedef struct Sub801C8A38 {
     s16 unk4;
 } Sub801C8A38;
 
+typedef struct Sub801CA868 {
+    u8 unk0;
+    u8 _pad1[0x1];
+    u16 unk2;
+    u8 unk4;
+    u8 _pad5[0x3];
+} Sub801CA868;
+
+typedef struct Color801CA868 {
+    u8 unk0;
+    u8 unk1;
+    u8 unk2;
+    u8 unk3;
+} Color801CA868;
+
+typedef struct Buf801CA868 {
+    u16 unk0;
+    u16 unk2;
+    s16 unk4;
+    u16 unk6;
+    u16 unk8;
+    u16 unkA;
+    u16 unkC;
+    u16 unkE;
+    u16 unk10;
+    Color801CA868 unk12;
+    u8 _pad16[0x2];
+    s32 unk18;
+    s32 unk1C;
+} Buf801CA868;
+
+typedef struct Tbl8008E530 {
+    s32 unk0;
+    s32 unk4;
+    s16 unk8;
+    u8 _padA[0x2];
+    u16 unkC;
+    u16 unkE;
+    u16 unk10;
+    u16 unk12;
+    u8 _pad14[0x4];
+    Color801CA868 unk18;
+} Tbl8008E530;
+
+typedef struct Tbl8008FC48 {
+    s16 unk0;
+    u8 _pad2[0x26];
+} Tbl8008FC48;
+
+typedef struct Tbl8008FEE8 {
+    s16 unk0;
+    u8 _pad2[0x22];
+} Tbl8008FEE8;
+
+typedef struct Tbl8008FB58 {
+    s16 unk0;
+    u8 _pad2[0x16];
+} Tbl8008FB58;
+
 /* @externs */
 extern Elem801C6508 D_801CCF68;
 void func_801CCE38(Obj801C6508 *arg0);
@@ -855,5 +923,9 @@ void func_8007A334(Obj801C6508 *arg0, Sub8004DE88 *arg1, u8 *arg2);
 void func_800784F8(Obj801C6508 *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_80075BC0(Obj801C6508 *arg0, Sub8004DE88 *arg1);
 void func_8006E780(s32 *arg0, Elem801C5F00 *arg1);
+extern Tbl8008E530 D_8008E530[];
+extern Tbl8008FC48 D_8008FC48[];
+extern Tbl8008FEE8 D_8008FEE8[];
+extern Tbl8008FB58 D_8008FB58[];
 
 #endif /* FDAT086_H */
