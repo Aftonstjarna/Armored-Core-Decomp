@@ -1424,7 +1424,92 @@ void func_801CA3D8(Obj801C52C0 *arg0, Sub801C7DA8 *arg1) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat052/nonmatchings/fdat052", func_801CA748);
+void func_801CA748(Obj801C52C0 *arg0, Sub801C7DA8 *arg1) {
+    Sub801CA3D8 sp30;
+    Elem8008E610 *ptr;
+    Hit801CA3D8 *hit;
+    s32 count;
+    s32 type;
+    s32 idx;
+
+    arg0->unk64.unk12 = arg0->unk64.unk14 = arg0->unk64.unk16 = 0;
+    arg0->unk64.unk18 = arg1->unkB;
+    if (arg0->unk3F == 0) {
+        if (arg0->unk3E == 0) {
+            func_801C9978(arg0, arg1, 0, 0);
+            if (arg0->unk134 == 0) {
+                return;
+            }
+            if (arg1->unkF < (rand() & 0xFF)) {
+                return;
+            }
+            if ((arg1->unk2 & 0x20) && (arg0->unk134 < arg1->unk1C)) {
+                return;
+            }
+            arg0->unk3E = arg0->unk134;
+            arg0->unk133 = 0;
+            arg0->unk134 = 0;
+        }
+        if (arg1->unk2 & 0x10) {
+            count = arg0->unk3E;
+        } else {
+            count = 1;
+        }
+        type = arg1->unk2 & 0xF;
+        while (--count != -1) {
+            arg0->unk3E--;
+            if ((arg0->unk48->unk38 & 8) && rand() < 0x4000) {
+                break;
+            }
+            if (!(arg1->unk2 & 0x40)) {
+                sp30.unk0 = (type < 10) ? (arg1->unk5 | 0x800) : (arg1->unk5 | 0x900);
+                sp30.unk2 = arg1->unk6;
+            } else if (arg0->unk3E & 1) {
+                sp30.unk0 = (type < 10) ? (arg1->unk5 | 0x800) : (arg1->unk5 | 0x900);
+                sp30.unk2 = arg1->unk6;
+            } else {
+                sp30.unk0 = (type < 10) ? (arg1->unk7 | 0x800) : (arg1->unk7 | 0x900);
+                sp30.unk2 = arg1->unk8;
+            }
+            if (!(arg1->unk2 & 0x80)) {
+                idx = 0;
+            } else if (!(arg1->unk2 & 0x40)) {
+                idx = arg0->unk3E * 2;
+            } else {
+                idx = arg0->unk3E & 0xFFFE;
+            }
+            if (type < 10) {
+                ptr = &D_8008E610[arg1->unk2 & 0xF];
+                sp30.unkA = ptr->unk0;
+                sp30.unkC = 0x30;
+                sp30.unkE = ptr->unk1;
+                hit = (Hit801CA3D8 *)&arg1->unk22;
+                func_80077B78(
+                    arg0,
+                    hit->unk0,
+                    hit->unk2,
+                    hit->unk4,
+                    &sp30,
+                    1,
+                    idx,
+                    idx + 1,
+                    func_80014D78(ptr->unk4) - (ptr->unk4 >> 1),
+                    func_80014D78(ptr->unk6) - (ptr->unk6 >> 1),
+                    arg0->unk48
+                );
+            } else {
+                sp30.unkA = arg1->unk2 - 10;
+                hit = (Hit801CA3D8 *)&arg1->unk22;
+                func_80077B78(arg0, hit->unk0, hit->unk2, hit->unk4, &sp30, 1, idx, idx + 1);
+            }
+        }
+        if (arg0->unk3E == 0) {
+            arg0->unk3F = arg1->unk20;
+        }
+    } else {
+        arg0->unk3F--;
+    }
+}
 
 s32 func_801CAAC4(Obj801C52C0 *arg0, Sub801C7410 *arg1) {
     s32 dx;
