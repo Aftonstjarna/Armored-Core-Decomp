@@ -456,6 +456,19 @@ typedef struct Elem8008E530 {
     Color801C8F08 unk18;
 } Elem8008E530;
 
+typedef struct Elem8008E610 {
+    u8 unk0;
+    u8 unk1;
+    u8 _pad2[0x2];
+    u16 unk4;
+    u16 unk6;
+} Elem8008E610;
+
+typedef struct Target801C9278 {
+    u8 _pad0[0x38];
+    u16 unk38;
+} Target801C9278;
+
 typedef struct Shot801C8F08 {
     u16 unk0;
     u16 unk2;
@@ -678,7 +691,8 @@ extern Elem8008FC48 D_8008FC48[];
 extern Elem8008FEE8 D_8008FEE8[];
 extern Elem8008FB58 D_8008FB58[];
 extern Elem8008E530 D_8008E530[];
-void func_80077B78(Obj801C52C0 *arg0, s32 arg1, u16 arg2, u8 arg3, Shot801C8F08 *arg4, s32 arg5, s32 arg6, s32 arg7);
+extern Elem8008E610 D_8008E610[];
+void func_80077B78(Obj801C52C0 *arg0, s32 arg1, u16 arg2, u8 arg3, Shot801C8F08 *arg4, s32 arg5, s32 arg6, s32 arg7, ...);
 extern s32 D_801A5DC8;
 void D_80076014();
 void D_80076078();
