@@ -927,6 +927,11 @@ typedef struct Sub800718CC {
     Sub8004DE88 unk8;
 } Sub800718CC;
 
+typedef struct Sub80071D84 {
+    Obj800732FC *unk0;
+    Sub8004DE88 unk4;
+} Sub80071D84;
+
 typedef struct Obj800718CC {
     Obj8006D0DC unk0;
     s16 unkE;

@@ -11094,7 +11094,135 @@ void func_800718CC(Obj800718CC *arg0) {
     func_8006D0DC(&arg0->unk0, idx);
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_80071D84);
+s32 func_80071D84(Obj800718CC *arg0) {
+    Sub8004DE88 origPos;
+    Sub8004DE88 newPos;
+    Sub800718CC origBox;
+    Sub800718CC newBox;
+    Sub80071D84 arr[2];
+    Sub800718CC testBox;
+    Sub8004DE88 vec68;
+    Sub8004DE88 vec70;
+    Sub80072488 *parent;
+    s32 absDy;
+    s32 idx;
+    Obj800732FC *obj;
+    Obj800732FC *dstObj;
+    Sub80071D84 *p;
+    s32 i;
+    s32 ret;
+    s16 var90;
+    s16 dy;
+    s16 fp;
+    s32 absDx;
+
+    idx = arg0 - (Obj800718CC *)D_801C40F0;
+    parent = arg0->unk2C;
+    func_8006D1A0(&arg0->unk0, idx);
+
+    origPos = arg0->unk10;
+    newPos = origPos;
+    newPos.unk0 += parent->unk8.unk0;
+    newPos.unk2 += parent->unk8.unk2;
+    newPos.unk4 += parent->unk8.unk4;
+
+    origBox = arg0->unk18;
+    newBox = origBox;
+    newBox.unk0.unk0 += parent->unk8.unk0;
+    newBox.unk8.unk0 += parent->unk8.unk0;
+    newBox.unk0.unk2 += parent->unk8.unk2;
+    newBox.unk8.unk2 += parent->unk8.unk2;
+    newBox.unk0.unk4 += parent->unk8.unk4;
+    newBox.unk8.unk4 += parent->unk8.unk4;
+
+    ret = 1;
+    var90 = 0;
+    absDx = abs(parent->unk8.unk0);
+    dy = parent->unk8.unk2;
+    absDy = abs(dy);
+    if (dy >= -15) {
+        fp = dy + 0x10;
+    } else {
+        fp = 0x10;
+        var90 = (dy >> 1) - 8;
+    }
+
+    p = arr;
+    obj = (Obj800732FC *)D_8019B550;
+    i = 2;
+    do {
+        if (obj->unk0 != NULL && obj->unk28 != 0 && !(obj->unk0->unk14 & 4)) {
+            testBox.unk0.unk0 = obj->unk8.unk0 - obj->unk28;
+            testBox.unk8.unk0 = obj->unk8.unk0 + obj->unk28;
+            testBox.unk0.unk4 = obj->unk8.unk4 - obj->unk28;
+            testBox.unk8.unk4 = obj->unk8.unk4 + obj->unk28;
+            testBox.unk0.unk2 = obj->unk8.unk2 - obj->unk2A - 0x32;
+            testBox.unk8.unk2 = obj->unk8.unk2 + var90;
+
+            arg0->unk10 = newPos;
+            arg0->unk18 = newBox;
+            if (func_80071638((Elem8006DC20 *)arg0, (Obj8006D0DC *)&testBox, 0, 0) != 0) {
+                s32 hit;
+
+                vec70 = parent->unk8;
+                obj->unk2A += 0x32;
+                hit = func_800736CC(obj, &obj->unk8, &p->unk4, &vec70);
+                obj->unk2A -= 0x32;
+                if (hit != 0) {
+                    if (abs(vec70.unk0) * 2 < absDx ||
+                        abs(vec70.unk2) * 2 < absDy ||
+                        abs(vec70.unk4) * 2 < absDx) {
+                    blocked:
+                        ret = 0;
+                        arg0->unk10 = origPos;
+                        arg0->unk18 = origBox;
+                        goto done;
+                    }
+                    if ((parent->unk8.unk2 > 0 && vec70.unk2 < 0) ||
+                        (parent->unk8.unk2 < 0 && vec70.unk2 > 0)) {
+                        goto blocked;
+                    }
+                }
+                p->unk0 = obj;
+                p++;
+            } else {
+                arg0->unk10 = origPos;
+                arg0->unk18 = origBox;
+                testBox.unk8.unk2 += fp;
+                if (func_80071638((Elem8006DC20 *)arg0, (Obj8006D0DC *)&testBox, 0, 0) != 0) {
+                    vec70 = parent->unk8;
+                    func_800736CC(obj, &obj->unk8, &p->unk4, &vec70);
+                    p->unk0 = obj;
+                    p++;
+                }
+            }
+        }
+        obj++;
+        i--;
+    } while (i != 0);
+
+    p->unk0 = NULL;
+    p = arr;
+    while (p->unk0 != NULL) {
+        dstObj = p->unk0;
+        dstObj->unk8.unk0 = p->unk4.unk0;
+        dstObj->unk8.unk2 = p->unk4.unk2;
+        dstObj->unk8.unk4 = p->unk4.unk4;
+        p++;
+    }
+
+    arg0->unk10 = newPos;
+    arg0->unk18 = newBox;
+    arg0->unk0.unk0 += parent->unk8.unk0;
+    arg0->unk0.unk2 += parent->unk8.unk2;
+    arg0->unk0.unk4 += parent->unk8.unk4;
+    arg0->unk0.unk8 += parent->unk8.unk0;
+    arg0->unk0.unkA += parent->unk8.unk2;
+    arg0->unk0.unkC += parent->unk8.unk4;
+done:
+    func_8006D0DC(&arg0->unk0, idx);
+    return ret;
+}
 
 void func_80072460(void) {
     Elem8006DC20 *p;
