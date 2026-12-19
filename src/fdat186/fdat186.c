@@ -1,7 +1,60 @@
 #include "common.h"
 #include "fdat186.h"
 
-INCLUDE_ASM("asm/USA/fdat186/nonmatchings/fdat186", func_801B81E8);
+s32 func_801B81E8(Obj801B81E8 *arg0, s32 arg1, s32 arg2, ...) {
+    Sub801B81E8Data *data;
+    Sub801B847C pos;
+    Sub801B81E8Fx fx;
+    s32 hp;
+
+    if (arg1 == 0x8000) {
+        data = arg0->unk38;
+        hp = data->unk0;
+        if (hp == 0xFFFF) {
+            return 0;
+        }
+        hp -= (*(Sub801B81E8Dmg **)(&arg2 + 1))->unk2;
+        if (hp <= 0) {
+            pos.unk0 = (arg0->unk18 + arg0->unk20) >> 1;
+            pos.unk2 = (arg0->unk1A + arg0->unk22) >> 1;
+            pos.unk4 = (arg0->unk1C + arg0->unk24) >> 1;
+            data->unk0 = 0xFFFF;
+            if (data->unk4 != 0) {
+                func_8004D04C(data->unk4, &arg0->unk10, data->unk5, 0);
+            }
+            if (data->unk3 != 0) {
+                D_801B8818.unk0_17 = D_801B881C.unk0_17 = data->unk3 * 100;
+                func_8008569C(0, &pos, D_801B8818.unk0_17, data->unk3 * 2 - 1, &D_801B8818);
+            }
+            if (data->unk2 != 0) {
+                func_800860A4(arg0, &arg0->unk10, 0x1E, 0x14, data->unk2, 0);
+            }
+            if (data->unkC != 0 && data->unkC != 0x63) {
+                fx.unk0 = 0x17;
+                fx.unk2 = data->unkE;
+                fx.unk4 = data->unkD;
+                func_80086444(0, &pos, &fx, data->unkC, 1);
+            }
+            if (func_8006C8FC(arg0) != 0) {
+                if (data->unkC != 0x63) {
+                    func_8006C83C(arg0);
+                } else {
+                    arg0->unk2C = NULL;
+                }
+                func_80088D2C(data->unk6, data->unk7, data->unk8, data->unkA, data->unkB);
+            } else {
+                if (data->unkC != 0x63) {
+                    func_8006C83C(arg0);
+                } else {
+                    arg0->unk2C = NULL;
+                }
+            }
+        } else {
+            data->unk0 = hp;
+        }
+    }
+    return 0;
+}
 
 void func_801B8440(Obj801B8280 *arg0) {
     Sub801C5550 *task;
