@@ -1609,7 +1609,8 @@ typedef struct Obj80057A00 {
     Sub8006F234 unk77A4[4];
     Sub8006F234 unk7824[4];
     Mat80058B04 unk78A4;
-    u8 _pad78C4[0x40];
+    Mat80058B04 unk78C4;
+    u8 _pad78E4[0x20];
     Obj80062090 unk7904[0x100];
     Elem800658B8 unk8904[16];
     Elem800658B8 *unk8C04;
@@ -3529,7 +3530,7 @@ void func_8005E434(Elem800736AC *arg0);
 void func_8005EB50(s32 arg0, u8 arg1, u8 *arg2);
 void func_8005E300(u16 arg0, Elem800736AC *arg1, Light8005C904 *arg2);
 void func_8005E22C(u16 arg0, Sub8004F1D4 *arg1, Light8005C904 *arg2);
-void func_8005D19C(u16 arg0, Sub8004F1D4 *arg1, Sub8004F1D4 *arg2, Pair8006131C *arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, u8 *arg9, Sub8004DE88 *arg10, s32 arg11, s32 arg12, s32 arg13, s32 arg14, s32 arg15, s32 arg16);
+s32 func_8005D19C(u16 arg0, Sub8004F1D4 *arg1, Sub8004F1D4 *arg2, Pair8006131C *arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, u8 *arg9, Sub8004DE88 *arg10, s32 arg11, s32 arg12, s32 arg13, s32 arg14, s32 arg15, s32 arg16);
 void func_80062090(s32 arg0);
 s32 func_8005C630(Sub8004F1D4 *arg0);
 void func_8005FB90(Sub8004F1D4 *arg0, Sub8004F1D4 *arg1, Elem8006131C *arg2, Pair8006131C *arg3, s32 arg4);
@@ -4680,6 +4681,7 @@ void MulMatrix0(Sub8006F234 *m0, Sub8006F234 *m1, Sub8006F234 *m2);
 void func_8005D0F0(u16 *arg0);
 u32 func_80067AB4(Sub8004DE88 *arg0, s32 arg1, s32 arg2);
 void func_800659EC(Obj80055A24 *arg0, Obj80053908 *arg1, s32 arg2, u32 arg3, u16 arg4, s32 arg5, s32 arg6);
+void func_80064C3C(u16 arg0, s32 arg1, s32 arg2, u16 arg3, s32 arg4);
 extern u8 D_801D8B68[];
 void func_80071E14(u8 *arg0, s32 arg1);
 
