@@ -1695,7 +1695,8 @@ typedef struct Obj800573FC {
     Obj80013A88 unk72F4[4];
     Obj80013A88 unk7374[4];
     Mat800584F4 unk73F4;
-    u8 _pad7414[0x40];
+    Mat800584F4 unk7414;
+    u8 _pad7434[0x20];
     Ent800614C8 unk7454[0x100];
 } Obj800573FC;
 
@@ -3804,7 +3805,7 @@ extern Elem8008AA58 D_8008AA58[];
 void func_8005E370(s32 arg0, u8 arg1, u8 *arg2);
 void func_8005DCF0(u16 arg0, Elem80072A30 *arg1, Light8005C2F4 *arg2);
 void func_8005DC1C(u16 arg0, Sub8004F1D4 *arg1, Light8005C2F4 *arg2);
-void func_8005CB8C(u16 arg0, Sub8004F1D4 *arg1, Sub8004F1D4 *arg2, Pair80060B3C *arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, u8 *arg9, Sub8004DE88 *arg10, s32 arg11, s32 arg12, s32 arg13, s32 arg14, s32 arg15, s32 arg16);
+s32 func_8005CB8C(u16 arg0, Sub8004F1D4 *arg1, Sub8004F1D4 *arg2, Pair80060B3C *arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, u8 *arg9, Sub8004DE88 *arg10, s32 arg11, s32 arg12, s32 arg13, s32 arg14, s32 arg15, s32 arg16);
 void func_800614C8(s32 arg0);
 s32 func_8005C020(Sub8004F1D4 *arg0);
 void func_8005F3B0(Sub8004F1D4 *arg0, Sub8004F1D4 *arg1, Elem8008AA58 *arg2, Pair80060B3C *arg3, s32 arg4);
@@ -4914,6 +4915,7 @@ Obj80013A88 *MulMatrix0(Obj80013A88 *arg0, Obj80013A88 *arg1, Obj80013A88 *arg2)
 void func_8005CAE0(u16 *arg0);
 u32 func_80066F54(Sub8004F1D4 *arg0, s32 arg1, s32 arg2);
 void func_80064E8C(Obj80055420 *arg0, Cnt800584F4 *arg1, s32 arg2, u32 arg3, u16 arg4, s32 arg5, s32 arg6);
+void func_800640DC(u16 arg0, s32 arg1, s32 arg2, u16 arg3, s32 arg4);
 
 typedef struct Rec80071198 {
     u32 unk0[13];
