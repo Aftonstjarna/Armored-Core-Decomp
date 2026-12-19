@@ -48,7 +48,7 @@ typedef struct Sub801C65E0 {
     u8 unk4;
     u8 _pad5;
     s16 unk6;
-    s16 unk8;
+    u16 unk8;
     s16 unkA;
     s16 unkC;
     s16 unkE;
@@ -117,6 +117,20 @@ typedef struct Obj801C5F14 {
     s8 unk2D;
     u8 unk2E;
 } Obj801C5F14;
+
+typedef struct Obj801C6030 {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    u8 _pad6[0x1C];
+    u8 unk22;
+    u8 unk23;
+    u8 unk24;
+    u8 unk25;
+    u8 unk26;
+    u8 unk27;
+    u8 unk28;
+} Obj801C6030;
 
 typedef struct Sub801C55A0 {
     u8 _pad0[0x1C];
@@ -190,7 +204,7 @@ typedef struct Obj801CB994 {
     u16 unk160;
     u8 _pad162[0x2];
     u16 unk164;
-    u8 _pad166[0x2];
+    u8 _pad166[0xA];
 } Obj801CB994;
 
 typedef struct Sub801C5EA0 {
@@ -242,7 +256,9 @@ typedef struct Sub801C5634 {
     u8 _pad2E[0xA];
     u16 unk38;
     u8 _pad3A[0x2];
-    u8 unk3C[0xA];
+    u8 unk3C[0x6];
+    u16 unk42;
+    u8 _pad44[0x2];
     u8 unk46;
     u8 unk47;
     u8 _pad48[0x2];
@@ -460,7 +476,7 @@ Sub801C5EA0 *func_80073674(s32 arg0);
 s32 func_801C5E58(s32 arg0, s32 arg1);
 s32 func_801C5D18(Obj801C5EA0 *arg0, s32 arg1);
 void func_801C5F14(Obj801C5F14 *arg0);
-void func_801C6030();
+void func_801C6030(Obj801C6030 *arg0);
 void func_80056C6C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 extern Obj801C63FC *D_801A5DC0;
 void func_8004CE44(s32 arg0, Sub801C63FC *arg1, s32 arg2, s32 arg3);
@@ -590,5 +606,15 @@ void func_801C810C(Obj801CB994 *arg0, s32 arg1, Sub801C63FC *arg2);
 void func_801C8168(Obj801CB994 *arg0, s32 arg1, Sub801C63FC *arg2);
 void func_801C81C4(Obj801C81C4 *arg0, s32 arg1);
 s32 func_80015258(Sub801C63FC *arg0, s16 *arg1, s32 arg2, Sub801C63FC *arg3, Sub801C63FC *arg4, Sub801C63FC *arg5, Sub801C63FC *arg6, s32 arg7);
+extern u16 D_8019F52A;
+extern Sub801C63FC D_801A26C0;
+extern u16 D_80040FB0[];
+extern Seg801C7DA8 D_800411C6;
+extern Seg801C7DA8 D_800411D6;
+extern Obj801CB994 D_801A26B8[];
+extern Obj801CB994 D_801A2828[];
+Obj801CB994 *func_8006D5BC(Obj801CB994 *arg0, Sub801C63FC *arg1, s32 arg2, s32 arg3);
+void func_800835E8(Obj801CB994 *arg0, Obj801CB994 *arg1, u8 *arg2, Sub801C63FC *arg3, Sub801C63FC *arg4);
+void func_8007A334(Obj801CB994 *arg0, Sub801C63FC *arg1, u8 *arg2);
 
 #endif /* FDAT068_H */
