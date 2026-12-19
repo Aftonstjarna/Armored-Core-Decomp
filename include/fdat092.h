@@ -147,7 +147,11 @@ typedef struct Obj801C52C0 {
     u8 unk14A;
     u8 unk14B;
     u8 unk14C;
-    u8 _pad14D[0xF];
+    u8 _pad14D;
+    u8 unk14E;
+    u8 unk14F;
+    u8 unk150;
+    u8 _pad151[0xB];
     s32 unk15C;
     u16 unk160;
     u8 _pad162[0x2];
@@ -231,7 +235,11 @@ typedef struct Obj801C52C0_fdat000 {
     u8 unk14A;
     u8 unk14B;
     u8 unk14C;
-    u8 _pad14D[0xF];
+    u8 _pad14D;
+    u8 unk14E;
+    u8 unk14F;
+    u8 unk150;
+    u8 _pad151[0xB];
     s32 unk15C;
     u16 unk160;
     u16 unk162;
@@ -477,7 +485,8 @@ typedef struct Sub801C7DA8 {
     s16 unk1A;
     s16 unk1C;
     s16 unk1E;
-    u8 _pad20[0x2];
+    u8 unk20;
+    u8 _pad21;
     Sub801C55B4 unk22;
 } Sub801C7DA8;
 
@@ -651,6 +660,56 @@ typedef struct Obj801C88A4 {
     u8 unkFF;
 } Obj801C88A4;
 
+typedef struct Clr801C9AA4 {
+    u8 unk0;
+    u8 unk1;
+    u8 unk2;
+    u8 unk3;
+} Clr801C9AA4;
+
+typedef struct Buf801C9AA4 {
+    u16 unk0;
+    u16 unk2;
+    s16 unk4;
+    s16 unk6;
+    u16 unk8;
+    u16 unkA;
+    u16 unkC;
+    u16 unkE;
+    s16 unk10;
+    Clr801C9AA4 unk12;
+    s32 unk18;
+    s32 unk1C;
+} Buf801C9AA4;
+
+typedef struct Elem8008FC48 {
+    s16 unk0;
+    u8 _pad2[0x26];
+} Elem8008FC48;
+
+typedef struct Elem8008FEE8 {
+    s16 unk0;
+    u8 _pad2[0x22];
+} Elem8008FEE8;
+
+typedef struct Elem8008FB58 {
+    s16 unk0;
+    u8 _pad2[0x16];
+} Elem8008FB58;
+
+typedef struct Elem8008E530 {
+    s32 unk0;
+    s32 unk4;
+    s16 unk8;
+    u8 _padA[0x2];
+    u16 unkC;
+    u16 unkE;
+    u16 unk10;
+    u16 unk12;
+    u8 _pad14[0x4];
+    Clr801C9AA4 unk18;
+} Elem8008E530;
+
 /* @externs */
 extern Elem801C52C0 D_801CC0C0;
 void func_801CC074(Obj801C52C0 *arg0);
@@ -819,5 +878,9 @@ s32 func_80014D78(s32 arg0);
 void func_8006E780(u32 *arg0, Elem801C5F00 *arg1);
 s32 func_801C8400(Obj801C52C0_fdat000 *arg0);
 void func_801C88A4(Obj801C88A4 *arg0, s32 arg1);
+extern Elem8008FC48 D_8008FC48[];
+extern Elem8008FEE8 D_8008FEE8[];
+extern Elem8008FB58 D_8008FB58[];
+extern Elem8008E530 D_8008E530[];
 
 #endif /* FDAT092_H */
