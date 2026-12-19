@@ -351,7 +351,69 @@ void func_801C5F5C(Obj801C5F5C *arg0) {
     func_800131D0(&sub->unk1A, sub->unk12, arg0->unk38->unk2);
 }
 
-INCLUDE_ASM("asm/USA/fdat098/nonmatchings/fdat098", func_801C6068);
+void func_801C6068(Obj801C64BC *arg0) {
+    Task801C64BC *task;
+    Sub801C64BC *sub;
+
+    task = arg0->unk2C;
+    sub = arg0->unk38;
+
+    task->unk10.unk0 += sub->unk6;
+    if (sub->unk6 > 0) {
+        if (task->unk10.unk0 > sub->unk0) {
+            task->unk10.unk0 = sub->unk0;
+        }
+    } else if (task->unk10.unk0 < -sub->unk0) {
+        task->unk10.unk0 = -sub->unk0;
+    }
+
+    task->unk10.unk2 += sub->unk8;
+    if (sub->unk8 > 0) {
+        if (task->unk10.unk2 > sub->unk2) {
+            task->unk10.unk2 = sub->unk2;
+        }
+    } else if (task->unk10.unk2 < -sub->unk2) {
+        task->unk10.unk2 = -sub->unk2;
+    }
+
+    task->unk10.unk4 += sub->unkA;
+    if (sub->unkA > 0) {
+        if (task->unk10.unk4 > sub->unk4) {
+            task->unk10.unk4 = sub->unk4;
+        }
+    } else if (task->unk10.unk4 < -sub->unk4) {
+        task->unk10.unk4 = -sub->unk4;
+    }
+
+    task->unk8 = task->unk10;
+    if (func_80072A00(arg0) == 0) {
+        task->unk8 = D_80039C78;
+    }
+
+    if (sub->unk6 > 0) {
+        if (arg0->unk10.unk0 > task->unk1E) {
+            sub->unk6 = -sub->unk6;
+        }
+    } else if (arg0->unk10.unk0 < task->unk18) {
+        sub->unk6 = -sub->unk6;
+    }
+
+    if (sub->unk8 > 0) {
+        if (arg0->unk10.unk2 > task->unk20) {
+            sub->unk8 = -sub->unk8;
+        }
+    } else if (arg0->unk10.unk2 < task->unk1A) {
+        sub->unk8 = -sub->unk8;
+    }
+
+    if (sub->unkA > 0) {
+        if (arg0->unk10.unk4 > task->unk22) {
+            sub->unkA = -sub->unkA;
+        }
+    } else if (arg0->unk10.unk4 < task->unk1C) {
+        sub->unkA = -sub->unkA;
+    }
+}
 
 s32 func_801C62DC(Obj801C64BC *arg0, s32 arg1, s32 arg2, ...) {
     Sub8004DE88 pos;
@@ -457,7 +519,60 @@ void func_801C67C8(Obj801C6710 *arg0) {
     task->unk0 = func_801C662C;
 }
 
-INCLUDE_ASM("asm/USA/fdat098/nonmatchings/fdat098", func_801C6804);
+s32 func_801C6804(Obj801C6804 *arg0, s32 arg1, s32 arg2, ...) {
+    Sub8004DE88 pos;
+    Sub801C62DC sp20;
+    Sub801C6804 *sub;
+    s32 hp;
+
+    if (arg1 == 0x8000) {
+        sub = arg0->unk38;
+        hp = sub->unk0;
+        if (hp == 0xFFFF) {
+            return 0;
+        }
+        hp -= ((Sub801C62DC_Arg **)&arg2)[1]->unk2;
+        if (hp <= 0) {
+            pos.unk0 = (arg0->unk18 + arg0->unk20) >> 1;
+            pos.unk2 = (arg0->unk1A + arg0->unk22) >> 1;
+            pos.unk4 = (arg0->unk1C + arg0->unk24) >> 1;
+            sub->unk0 = 0xFFFF;
+            if (sub->unk4 != 0) {
+                func_8004CE44(sub->unk4, &arg0->unk10, sub->unk5, 0);
+            }
+            if (sub->unk3 != 0) {
+                D_801CE3A0.unk17 = D_801CE3A4.unk17 = sub->unk3 * 100;
+                func_800869F0(0, &pos, D_801CE3A0.unk17, sub->unk3 * 2 - 1, &D_801CE3A0);
+            }
+            if (sub->unk2 != 0) {
+                func_800873F8((Obj801C64BC *)arg0, &arg0->unk10, 0x1E, 0x14, sub->unk2, 0);
+            }
+            if (sub->unkC != 0 && sub->unkC != 99) {
+                sp20.unk0 = 0x17;
+                sp20.unk2 = sub->unkE;
+                sp20.unk4 = sub->unkD;
+                func_80087798(0, &pos, &sp20, sub->unkC, 1);
+            }
+            if (func_8006D45C(arg0) != 0) {
+                if (sub->unkC != 99) {
+                    func_8006D39C((Obj801C52C0 *)arg0);
+                } else {
+                    arg0->unk2C = NULL;
+                }
+                func_8008A0B0(sub->unk6, sub->unk7, sub->unk8, sub->unkA, sub->unkB);
+            } else {
+                if (sub->unkC != 99) {
+                    func_8006D39C((Obj801C52C0 *)arg0);
+                } else {
+                    arg0->unk2C = NULL;
+                }
+            }
+        } else {
+            sub->unk0 = hp;
+        }
+    }
+    return 0;
+}
 
 void func_801C6A5C(Obj801C52C0 *arg0) {
     Sub801C6A5C *task;
