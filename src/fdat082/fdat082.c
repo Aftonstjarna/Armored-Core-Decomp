@@ -1059,7 +1059,158 @@ void func_801C9270(View801C9C9C *arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat082/nonmatchings/fdat082", func_801C94B0);
+s32 func_801C94B0(Obj801C4E64 *arg0, s32 arg1, ...) {
+    Sub801C50B0 vec;
+    u8 weights[8];
+    Elem801C6B68 *info;
+    s32 dist;
+    Sub801C94B0_D8 *tier;
+    Sub801C94B0_E *sub;
+    View801C9C9C_1 *box;
+    Elem801C9158 *elem;
+    s32 d0;
+    s32 d1;
+    u8 *dst;
+    u8 *src;
+    Sub801C94B0_D8 *p;
+    s32 count;
+    s32 act;
+
+    info = arg0->unk108;
+    dist = func_80073714(arg0, 0x7FFFFFFF);
+    switch (arg1) {
+    case 4:
+        if (arg0->unk3C == 0x61 && arg0->unk40 != 0xFF) {
+            arg0->unk40 = 0;
+        }
+        arg0->unkCC.unk2 = 0;
+        arg0->unk3D = 0;
+        tier = &info->unkD8[arg0->unk42];
+        sub = &tier->unkE[arg0->unk136];
+        goto pick_stance;
+    case 1:
+    case 2:
+    case 3:
+        arg0->unk48 = *(s32 *)(&arg1 + 1);
+        if (rand() >= 0x2667) {
+            return 0;
+        }
+        tier = &info->unkD8[arg0->unk42];
+        sub = &tier->unkE[arg0->unk136];
+        goto pick_stance;
+    case 8:
+        box = *(View801C9C9C_1 **)(&arg1 + 1);
+        vec.unk0 = (box->unk0.unk0 + box->unk8.unk0) >> 1;
+        vec.unk4 = (box->unk0.unk4 + box->unk8.unk4) >> 1;
+        switch (info->unkCE) {
+        case 1:
+        case 0x30:
+            vec.unk2 = box->unk8.unk2 - 1000;
+            func_80075B08(arg0, info->unkCE, (Elem801C9158 *)&vec);
+            break;
+        case 0x41:
+            vec.unk2 = (box->unk0.unk2 + box->unk8.unk2) >> 1;
+            func_80075B08(arg0, info->unkCE, (Elem801C9158 *)&vec);
+            break;
+        }
+        return 0;
+    case 9:
+        elem = &D_80198B08[arg0->unk126];
+        if (elem->u.b.unk28 != 0) {
+            if (elem->u.b.unk29 != 0) {
+                if (elem->u.b.unk28 == arg0->unk124) {
+                    arg0->unk126 = elem->u.b.unk28;
+                update_node:
+                    arg0->unk42 = D_80198B08[arg0->unk126].unk2B;
+                    arg0->unk44 = func_80073904();
+                    break;
+                } else if (elem->u.b.unk29 == arg0->unk124) {
+                    arg0->unk126 = elem->u.b.unk29;
+                    goto update_node;
+                } else {
+                    d0 = func_801C8AF4(&D_80198B08[elem->u.b.unk28], arg0->unk124, 0);
+                    d1 = func_801C8AF4(&D_80198B08[elem->u.b.unk29], arg0->unk124, 0);
+                    if (d0 <= d1) {
+                        arg0->unk126 = elem->u.b.unk28;
+                    } else {
+                        arg0->unk126 = elem->u.b.unk29;
+                    }
+                    goto update_node;
+                }
+            } else {
+                arg0->unk126 = elem->u.b.unk28;
+                goto update_node;
+            }
+        } else if (elem->u.b.unk29 != 0) {
+            arg0->unk126 = elem->u.b.unk29;
+            goto update_node;
+        } else {
+            arg0->unk126 = -1;
+        }
+        break;
+    case 0:
+        break;
+    case 5:
+        return 0;
+    case 0x8100:
+        return 0;
+    default:
+        return 0;
+    }
+
+    if (arg0->unkFE != 0 && func_801C8DCC(arg0) != 0) {
+        tier = &info->unkD8[arg0->unk42];
+    } else {
+        tier = &info->unkD8[arg0->unk42];
+        if (dist >= tier->unk4 || func_80073924(arg0->unk44) > tier->unkC) {
+            dst = weights;
+            src = info->unkCF;
+            count = info->unkC8;
+            p = info->unkD8;
+            do {
+                *dst = 0;
+                if (p == tier) {
+                    if (dist < tier->unk4) {
+                        *dst = *src;
+                    }
+                } else {
+                    if (dist < p->unk0) {
+                        *dst = *src;
+                    }
+                }
+                p++;
+                dst++;
+                src++;
+                count--;
+            } while (count != 0);
+            arg0->unk42 = func_80014DFC(info->unkC8, weights, 1);
+            arg0->unk44 = func_80073904();
+            tier = &info->unkD8[arg0->unk42];
+        }
+    }
+
+    if (dist >= tier->unk8) {
+        arg0->unk136 = 0;
+    } else {
+        arg0->unk136 = 1;
+    }
+    sub = &tier->unkE[arg0->unk136];
+    if (func_80073924(arg0->unk12A) > sub->unkC[arg0->unk130]) {
+    pick_stance:
+        arg0->unk130 = func_80014DFC(info->unkCA, sub->unk0, 1);
+        arg0->unk12A = func_80073904();
+    }
+
+    act = func_80014DFC(info->unkCC + 1, info->unk3B8[arg0->unk130], 1);
+    if (act != 0) {
+        func_801C9270((View801C9C9C *)arg0, *(act + info->unk398 - 1));
+    }
+    if (func_80073924(arg0->unk12C) > info->unk50[arg0->unk132].unkC * 60) {
+        arg0->unk132 = func_80014DFC(info->unk4C, &info->unk50[0].unkB, sizeof(Sub801C94B0_50));
+        arg0->unk12C = func_80073904();
+    }
+    return 0;
+}
 
 s32 func_801C9A10(View801C9C9C *arg0, Sub801C7DA8 *arg1, s32 arg2, s32 arg3) {
     Buf801C9A10 buf;
