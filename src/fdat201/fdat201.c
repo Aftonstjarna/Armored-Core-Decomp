@@ -6041,7 +6041,151 @@ void func_8006CC78(Obj80068A20 *arg0) {
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8006D1D8);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8006D6E8);
+void func_8006D6E8(Obj80068A20 *arg0) {
+    Sub80068A20 *sub;
+    Sub8006D6E8Cursor *cursor;
+    Sub8006FD24 *grid;
+    s16 x;
+    s16 y;
+
+    sub = &arg0->unk7C;
+    cursor = (Sub8006D6E8Cursor *)arg0->unk98->_pad7C;
+    grid = (Sub8006FD24 *)&arg0->unk9C->unk7C;
+    if ((D_801A2550.unk18 & 0x40) &&
+        !(cursor->unk2 >= 0xAC && cursor->unk2 < 0x12C && cursor->unk4 >= 0x24 &&
+          cursor->unk4 < 0xA4) &&
+        sub->unk8 != 2) {
+        if (cursor->unk2 < 0xAC) {
+            if (grid->unk0 != 0) {
+                grid->unk0 -= 2;
+            }
+        } else if (cursor->unk2 >= 0x12C) {
+            grid->unk0 += 2;
+            if (sub->unk8 == 4) {
+                if (grid->unk0 > 0x20) {
+                    grid->unk0 = 0x20;
+                }
+            } else if (grid->unk0 > 0x30) {
+                grid->unk0 = 0x30;
+            }
+        }
+        if (cursor->unk4 < 0x24) {
+            if (grid->unk2 != 0) {
+                grid->unk2 -= 2;
+            }
+        } else if (cursor->unk4 >= 0xA4) {
+            grid->unk2 += 2;
+            if (sub->unk8 == 4) {
+                if (grid->unk2 > 0x20) {
+                    grid->unk2 = 0x20;
+                }
+            } else if (grid->unk2 > 0x30) {
+                grid->unk2 = 0x30;
+            }
+        }
+    }
+    x = grid->unk0 + (cursor->unk2 - 0xAC) / sub->unk8;
+    y = grid->unk2 + (cursor->unk4 - 0x24) / sub->unk8;
+    if ((D_801A2550.unk18 & 0x10) && !(D_801A2550.unk1C & 0x10) && cursor->unk2 >= 0xAC &&
+        cursor->unk2 < 0x12C && cursor->unk4 >= 0x24 && cursor->unk4 < 0xA4) {
+        sub->unkA = func_8006C4C0(sub, x, y);
+    }
+    if (D_801A2550.unk18 & 2) {
+        D_801A2550.unk0 |= 2;
+        if (D_801A2574 != 0) {
+            D_801A2550.unk4 = 6 / D_801A2574;
+            if (!(D_801A2550.unk1C & 2)) {
+                D_801A2550.unk6 = 12 / D_801A2574;
+            }
+        } else {
+            D_801A2550.unk4 = 6;
+            if (!(D_801A2550.unk1C & 2)) {
+                D_801A2550.unk6 = 12;
+            }
+        }
+        sub->unkA++;
+        if (sub->unkA == 0x10) {
+            sub->unkA = 0;
+        }
+    } else if (D_801A2550.unk18 & 1) {
+        D_801A2550.unk0 |= 1;
+        if (D_801A2574 != 0) {
+            D_801A2550.unk4 = 6 / D_801A2574;
+            if (!(D_801A2550.unk1C & 1)) {
+                D_801A2550.unk6 = 12 / D_801A2574;
+            }
+        } else {
+            D_801A2550.unk4 = 6;
+            if (!(D_801A2550.unk1C & 1)) {
+                D_801A2550.unk6 = 12;
+            }
+        }
+        if (sub->unkA != 0) {
+            sub->unkA--;
+        } else {
+            sub->unkA = 0xF;
+        }
+    }
+    if ((D_801A2550.unk18 & 0x100) && !(D_801A2550.unk1C & 0x100) &&
+        (D_801A2550.unk18 & 0xC) != 0xC) {
+        if (sub->unk8 == 2) {
+            grid->unk0 = (x - 0x10) & -2;
+            grid->unk2 = (y - 0x10) & -2;
+            sub->unk8 = 4;
+            if (grid->unk0 > 0x20) {
+                grid->unk0 = 0x20;
+            }
+            if (grid->unk2 > 0x20) {
+                grid->unk2 = 0x20;
+            }
+        } else if (sub->unk8 == 4) {
+            grid->unk0 = (x - 8) & -2;
+            grid->unk2 = (y - 8) & -2;
+            sub->unk8 = 8;
+            if (grid->unk0 > 0x30) {
+                grid->unk0 = 0x30;
+            }
+            if (grid->unk2 > 0x30) {
+                grid->unk2 = 0x30;
+            }
+        } else {
+            sub->unk8 = 2;
+            grid->unk0 = 0;
+            grid->unk2 = 0;
+        }
+        if (grid->unk0 < 0) {
+            grid->unk0 = 0;
+        }
+        if (grid->unk2 < 0) {
+            grid->unk2 = 0;
+        }
+        if (cursor->unk2 >= 0xAC && cursor->unk2 < 0x12C && cursor->unk4 >= 0x24 &&
+            cursor->unk4 < 0xA4) {
+            cursor->unk2 = (x - grid->unk0) * sub->unk8 + 0xAC;
+            cursor->unk4 = (y - grid->unk2) * sub->unk8 + 0x24;
+        }
+    }
+    if ((D_801A2550.unk18 & 8) && !(D_801A2550.unk1C & 8)) {
+        sub->unk10++;
+        sub->unk12 = 0;
+        if (sub->unk10 >= 7) {
+            sub->unk10 = 0;
+        }
+        if (sub->unk10 == 0) {
+            func_8006F55C();
+        }
+    } else if ((D_801A2550.unk18 & 4) && !(D_801A2550.unk1C & 4)) {
+        if (sub->unk10 != 0) {
+            sub->unk10--;
+        } else {
+            sub->unk10 = 6;
+        }
+        sub->unk12 = 0;
+        if (sub->unk10 == 0) {
+            func_8006F55C();
+        }
+    }
+}
 
 void func_8006DCEC(Obj8006DCEC *arg0) {
     Sub8006DCEC *sub = arg0->unk98;

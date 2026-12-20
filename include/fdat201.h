@@ -4141,6 +4141,14 @@ typedef struct Sub8006BA08Cursor {
     u16 unk4;
 } Sub8006BA08Cursor;
 
+typedef struct Sub8006D6E8Cursor {
+    u8 _pad0[0x2];
+    s16 unk2;
+    s16 unk4;
+} Sub8006D6E8Cursor;
+
+void func_8006D6E8(Obj80068A20 *arg0);
+
 typedef struct Sub8006BA08Grid {
     u16 unk0;
     u16 unk2;
