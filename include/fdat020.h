@@ -46,12 +46,13 @@ typedef struct Sub801C52C0 {
     u8 unk31;
     u8 unk32;
     u8 unk33;
-    u8 _pad34[0x6];
+    u8 _pad34[0x4];
+    u16 unk38;
     u8 unk3A;
     u8 unk3B;
     u8 unk3C[0x6];
     u16 unk42;
-    u8 _pad44[0x2];
+    u16 unk44;
     u8 unk46;
     u8 unk47;
     u8 unk48;
@@ -59,7 +60,7 @@ typedef struct Sub801C52C0 {
     u8 unk4A;
     u8 unk4B;
     u16 unk4C;
-    u8 _pad4E[0x2];
+    u16 unk4E;
     Elem801C7460A unk50[3];
     u16 unkC8;
     u16 unkCA;
@@ -157,7 +158,7 @@ typedef struct Obj801C52C0 {
     s16 unk128;
     s16 unk12A;
     s16 unk12C;
-    s16 unk12E;
+    u16 unk12E;
     u8 unk130;
     u8 unk131;
     u8 unk132;
@@ -455,6 +456,26 @@ typedef struct Tbl8008E610 {
     u16 unk6;
 } Tbl8008E610;
 
+typedef struct Elem801C8B60 {
+    u8 _pad0[0x4];
+    Sub801C52D0 unk4;
+    u8 _padC[0x14];
+} Elem801C8B60;
+
+typedef struct Sub80086F20 {
+    u8 _pad0[0x12];
+    s16 unk12;
+} Sub80086F20;
+
+typedef struct Elem801CAF9C {
+    u8 _pad0[0x24];
+} Elem801CAF9C;
+
+typedef struct Wpn801C8B60 {
+    u16 unk0;
+    u8 _pad2[0x26];
+} Wpn801C8B60;
+
 /* @externs */
 extern Sub801C52C0 D_801CAA3C;
 void func_801CA9F0(Obj801C52C0 *arg0);
@@ -475,7 +496,7 @@ void func_801C5B5C();
 void func_801C93BC(Obj801C52C0 *arg0);
 void func_801C96C0(Obj801C945C *arg0, s32 arg1);
 s32 func_801C7460(Obj801C52C0 *arg0, s32 arg1, ...);
-void func_801C8B60();
+void func_801C8B60(Obj801C52C0 *arg0);
 void func_801C9070(Obj801C945C *arg0, Sub801C563C *arg1, s32 arg2, s32 arg3, s32 arg4);
 u16 func_80073904(void);
 extern Sub801C52D0 D_80039C78;
@@ -576,5 +597,16 @@ s32 func_80075798(Obj801C945C *arg0, Sub801C563C *arg1, s32 arg2, s32 arg3, s32 
 s32 func_80073714(Obj801C52C0 *arg0, s32 arg1);
 s32 func_80073924(u16 arg0);
 s32 func_80014DFC(s32 arg0, u8 *arg1, s32 arg2);
+void func_80078598(Obj801C52C0 *arg0);
+s32 func_800564AC(Mdl801C7DA8 *arg0, s32 arg1, Sub801C52D0 *arg2, Sub801C52D0 *arg3, s32 arg4, Elem801C8B60 *arg5);
+Sub80086F20 *func_80086F20(s32 arg0, Sub801C52D0 *arg1, s32 arg2, s32 arg3, s32 arg4, u8 *arg5, u8 *arg6, u8 *arg7, u8 *arg8);
+s32 func_800754D0(Obj801C52C0 *arg0, Elem801CAF9C *arg1);
+void func_80078E1C(Obj801C52C0 *arg0);
+void func_8007C790(Obj801C52C0 *arg0);
+extern Elem801CAF9C D_801CAF9C[];
+extern u8 D_801CAFE4[];
+extern u8 D_8019F52E[];
+extern u8 D_801CAFEC[];
+extern u8 D_801CAFF0[];
 
 #endif /* FDAT020_H */
