@@ -16039,7 +16039,60 @@ void func_80080D20(Obj8007618C *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80080DA0);
+void func_80080DA0(Obj8007618C *arg0) {
+    Sub8004DE88 sp20;
+    s32 speed;
+
+    func_80079798(arg0, D_800411B4, D_800411B6);
+    switch (arg0->unk3C) {
+    case 1:
+        func_80014728(arg0->unk10.unk2, &sp20);
+    move:
+        arg0->unkCC.unk0 += (sp20.unk0 * ((Sub8004E98C *)&D_800411B0)->unk0) >> 12;
+        arg0->unkCC.unk4 += (sp20.unk4 * ((Sub8004E98C *)&D_800411B0)->unk0) >> 12;
+        speed = SquareRoot0(arg0->unkCC.unk0 * arg0->unkCC.unk0 + arg0->unkCC.unk4 * arg0->unkCC.unk4);
+        if (speed > D_800411B2) {
+            arg0->unkCC.unk0 = (arg0->unkCC.unk0 * D_800411B2) / speed;
+            arg0->unkCC.unk4 = (arg0->unkCC.unk4 * ((Sub8004E98C *)&D_800411B2)->unk0) / speed;
+        }
+        break;
+    case 2:
+        func_80014728(arg0->unk10.unk2 + 0x200, &sp20);
+        goto move;
+    case 3:
+        func_80014728(arg0->unk10.unk2 - 0x200, &sp20);
+        goto move;
+    case 6:
+        func_80014728(arg0->unk10.unk2 + 0x800, &sp20);
+        goto move;
+    case 7:
+        func_80014728(arg0->unk10.unk2 + 0x600, &sp20);
+        goto move;
+    case 8:
+        func_80014728(arg0->unk10.unk2 + 0xA00, &sp20);
+        goto move;
+    case 4:
+        func_80014728(arg0->unk10.unk2 + 0x400, &sp20);
+        goto move;
+    case 5:
+        func_80014728(arg0->unk10.unk2 - 0x400, &sp20);
+        goto move;
+    default:
+        speed = func_800143B8(&arg0->unkCC, D_800411B0, D_800411B2, &arg0->unkCC);
+        break;
+    }
+    arg0->unk10E = func_80013390(arg0->unk10E, speed, 0x200);
+    if (speed != 0 && arg0->unk2E <= arg0->unk8.unk2 && arg0->unk2E >= arg0->unk8.unk2 - arg0->unk2A) {
+        if (D_8004124F.unk0 != 0) {
+            Sub80080DA0 *ptr = &D_8004124F.unk1[D_801A5DC4 % D_8004124F.unk0];
+
+            func_80078250(arg0, ptr->unk0, ptr->unk1, 0, 0x8C, (rand() & 0x7F) + 0xFA, 0x42, D_801A5DC0->unk1F00);
+        }
+    }
+    if (func_8004F080(&arg0->unk64, &arg0->unk8) == 0 && arg0->unk50 != NULL) {
+        arg0->unk50(arg0, arg0->unk41);
+    }
+}
 
 void func_80081088(Obj8007618C *arg0, s32 arg1, s32 arg2, s32 arg3, Sub8004DE88 *arg4) {
     Sub8004DE88 sp18;

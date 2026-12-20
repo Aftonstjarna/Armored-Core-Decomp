@@ -3348,7 +3348,7 @@ Sub80085580 *func_8008589C(s32 arg0, Obj80085580 *arg1, s32 arg2, s32 arg3, s32 
 s32 func_8006D534(s32 arg0, s32 arg1, s32 arg2, Sub8004DE88 *arg3);
 void func_800873F8(s32 arg0, Sub8004DE88 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_800835E8(s32 arg0, s32 arg1, s16 *arg2, s16 *arg3, Sub8004DE88 *arg4);
-void func_80080DA0();
+void func_80080DA0(Obj8007618C *arg0);
 void func_80081088(Obj8007618C *arg0, s32 arg1, s32 arg2, s32 arg3, Sub8004DE88 *arg4);
 extern u8 D_8008DBC8[];
 s32 rcos(s32 arg0);
@@ -5023,6 +5023,17 @@ Obj80089DE4 *func_80089C30(s32 arg0, Sub8004DE88 *arg1, s32 arg2);
 Obj80089DE4 *func_80089DE4(s32 arg0, Sub8004DE88 *arg1);
 void func_8007C7C8(Obj8007618C *arg0, Obj8007A108 *arg1);
 
+typedef struct Sub80080DA0 {
+    u8 unk0;
+    u8 unk1;
+} Sub80080DA0;
+
+typedef struct Obj80080DA0 {
+    u8 unk0;
+    Sub80080DA0 unk1[1];
+} Obj80080DA0;
+
+extern Obj80080DA0 D_8004124F;
 extern Sub8004F1D4 D_80041258;
 extern u8 D_8004124E;
 extern Sub8004DE88 D_8008EC68;
