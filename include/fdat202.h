@@ -5032,6 +5032,7 @@ extern Sub8004DE88 D_8008EC80;
 s32 abs(s32 arg0);
 s32 func_80013390(s32 arg0, s32 arg1, s32 arg2);
 void func_80013CC0(s16 *arg0, s16 (*arg1)[3]);
+s32 func_800143B8(Sub8004DE88 *arg0, s32 arg1, s32 arg2, Sub8004DE88 *arg3);
 void func_8001467C(Sub8004DE88 *arg0, Sub8004DE88 *arg1, Sub8004DE88 *arg2, Sub8004DE88 *arg3);
 void func_8008A778(s32 arg0, s32 arg1, s32 arg2);
 void func_8008C2FC(s32 arg0, ...);

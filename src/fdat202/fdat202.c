@@ -14352,7 +14352,75 @@ void func_8007ACC0(Obj8007618C *arg0) {
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8007B160);
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8007B548);
+void func_8007B548(Obj8007618C *arg0) {
+    Sub8004DE88 sp10;
+    s32 speed;
+
+    func_800784F8(arg0, 0x190, 0xA0, 0x1F4);
+    if (arg0->unk3C == 0x81) {
+        if (arg0->unkCC.unk6 != 0) {
+            arg0->unkCC.unk6--;
+            goto fall;
+        }
+        arg0->unk36 &= 0xFFEF;
+    }
+    func_80079798(arg0, D_800411B4, D_800411B6);
+    if ((D_80040FA8 & D_8004123A) && !(D_80040FC0.h & 1)) {
+        arg0->unkCC.unk2 -= D_800411A8;
+        func_8007A19C(arg0);
+        func_8007A058(arg0);
+    } else {
+    fall:
+        arg0->unkCC.unk2 += 0x100;
+        if (arg0->unkCC.unk2 > 0x2580) {
+            arg0->unkCC.unk2 = 0x2580;
+        }
+        func_8007A02C(arg0);
+    }
+    if (arg0->unkCC.unk2 < -D_800411AA) {
+        arg0->unkCC.unk2 = -D_800411AA;
+    }
+    switch (arg0->unk3C) {
+    case 0x41:
+        func_80014728(arg0->unk10.unk2, &sp10);
+    move:
+        arg0->unkCC.unk0 += (sp10.unk0 * ((Sub8004E98C *)&D_800411AC)->unk0) >> 12;
+        arg0->unkCC.unk4 += (sp10.unk4 * ((Sub8004E98C *)&D_800411AC)->unk0) >> 12;
+        speed = SquareRoot0(arg0->unkCC.unk0 * arg0->unkCC.unk0 + arg0->unkCC.unk4 * arg0->unkCC.unk4);
+        if (speed > D_800411AE) {
+            arg0->unkCC.unk0 = (arg0->unkCC.unk0 * D_800411AE) / speed;
+            arg0->unkCC.unk4 = (arg0->unkCC.unk4 * ((Sub8004E98C *)&D_800411AE)->unk0) / speed;
+        }
+        break;
+    case 0x42:
+        func_80014728(arg0->unk10.unk2 + 0x200, &sp10);
+        goto move;
+    case 0x43:
+        func_80014728(arg0->unk10.unk2 - 0x200, &sp10);
+        goto move;
+    case 0x44:
+        func_80014728(arg0->unk10.unk2 + 0x800, &sp10);
+        goto move;
+    case 0x45:
+        func_80014728(arg0->unk10.unk2 + 0x600, &sp10);
+        goto move;
+    case 0x46:
+        func_80014728(arg0->unk10.unk2 + 0xA00, &sp10);
+        goto move;
+    case 0x47:
+        func_80014728(arg0->unk10.unk2 + 0x400, &sp10);
+        goto move;
+    case 0x48:
+        func_80014728(arg0->unk10.unk2 - 0x400, &sp10);
+        goto move;
+    default:
+        func_800143B8(&arg0->unkCC, D_800411AC >> 2, D_800411AE, &arg0->unkCC);
+        break;
+    }
+    if (func_8004F080(&arg0->unk64, &arg0->unk8) == 0 && arg0->unk50 != NULL) {
+        arg0->unk50(arg0, arg0->unk41);
+    }
+}
 
 void func_8007B868(Obj8007618C *arg0) {
     if (arg0->unkCC.unk6 == 0) {
