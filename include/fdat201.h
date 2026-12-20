@@ -4434,6 +4434,7 @@ extern u8 D_800B8A64[];
 extern u32 *D_801F3704;
 extern s32 D_801BC4AC;
 void func_8006DD54(Obj80068A20 *arg0);
+s32 SquareRoot0(s32 arg0);
 void func_8006E490(Obj80068A20 *arg0, s16 arg1);
 void func_8006E924(Obj80068A20 *arg0, s16 arg1);
 void func_8006EC38(Obj80068A20 *arg0, s16 arg1);

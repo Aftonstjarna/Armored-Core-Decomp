@@ -6294,7 +6294,74 @@ void func_8006E0A8(s32 arg0) {
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8006E148);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8006E490);
+void func_8006E490(Obj80068A20 *arg0, s16 arg1) {
+    Sub8006DCEC *cursor;
+    Obj8006FC84 *grid;
+    Sub80068A20 *sub;
+    s16 tx;
+    s16 ty;
+    s16 x0;
+    s16 y0;
+    s16 x;
+    s16 y;
+    s16 err;
+
+    cursor = arg0->unk98;
+    tx = ((s16)cursor->unk7E - 0xAC) / arg0->unk7C.unk8;
+    ty = ((s16)cursor->unk80 - 0x24) / arg0->unk7C.unk8;
+    grid = arg0->unk9C;
+    x0 = arg0->unk92;
+    sub = &arg0->unk7C;
+    y0 = arg0->unk94;
+    x = x0 - (grid->unk7C + tx);
+    y = y0 - (grid->unk7E + ty);
+    if (x < 0) {
+        x *= -1;
+    }
+    if (y < 0) {
+        y *= -1;
+    }
+    x = SquareRoot0(x * x + y * y);
+    y = 0;
+    err = 3 - x * 2;
+    if (arg1 != 0) {
+        while (y <= x) {
+            func_8006C408(sub, (s16)(x0 + x), (s16)(y0 + y));
+            func_8006C408(sub, (s16)(x0 + x), (s16)(y0 - y));
+            func_8006C408(sub, (s16)(x0 - x), (s16)(y0 + y));
+            func_8006C408(sub, (s16)(x0 - x), (s16)(y0 - y));
+            func_8006C408(sub, (s16)(x0 + y), (s16)(y0 + x));
+            func_8006C408(sub, (s16)(x0 + y), (s16)(y0 - x));
+            func_8006C408(sub, (s16)(x0 - y), (s16)(y0 + x));
+            func_8006C408(sub, (s16)(x0 - y), (s16)(y0 - x));
+            if (err < 0) {
+                err += y * 4 + 6;
+            } else {
+                err += (y - x) * 4 + 10;
+                x--;
+            }
+            y++;
+        }
+    } else {
+        while (y <= x) {
+            func_8007053C(sub, x0 + x, y0 + y, 3, (s32 *)&D_800B7E58, 1);
+            func_8007053C(sub, x0 + x, y0 - y, 3, (s32 *)&D_800B7E58, 1);
+            func_8007053C(sub, x0 - x, y0 + y, 3, (s32 *)&D_800B7E58, 1);
+            func_8007053C(sub, x0 - x, y0 - y, 3, (s32 *)&D_800B7E58, 1);
+            func_8007053C(sub, x0 + y, y0 + x, 3, (s32 *)&D_800B7E58, 1);
+            func_8007053C(sub, x0 + y, y0 - x, 3, (s32 *)&D_800B7E58, 1);
+            func_8007053C(sub, x0 - y, y0 + x, 3, (s32 *)&D_800B7E58, 1);
+            func_8007053C(sub, x0 - y, y0 - x, 3, (s32 *)&D_800B7E58, 1);
+            if (err < 0) {
+                err += y * 4 + 6;
+            } else {
+                err += (y - x) * 4 + 10;
+                x--;
+            }
+            y++;
+        }
+    }
+}
 
 void func_8006E924(Obj80068A20 *arg0, s16 arg1) {
     Sub8006DCEC *cursor;
