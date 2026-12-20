@@ -1276,11 +1276,16 @@ typedef struct Sub8007BA98 {
 typedef struct Obj8007DF08 {
     u8 unk0;
     u8 unk1;
-    u8 _pad2[0x6A];
+    u8 _pad2[0x4];
+    u16 unk6;
+    u16 unk8;
+    u8 _padA[0x62];
     Elem8007BA2C unk6C[8];
     u8 _pad1EC[0x1C];
     u16 unk208;
-    u8 _pad20A[0x50];
+    u8 _pad20A[0x32];
+    s32 unk23C;
+    u8 _pad240[0x1A];
     u16 unk25A;
     u8 _pad25C[0x2];
     u8 unk25E;
@@ -3126,7 +3131,7 @@ extern Obj8007A19C *D_801A5DC0;
 void func_8004CE44(s32 arg0, Sub8004DE88 *arg1, s32 arg2, s32 arg3);
 s32 func_8004CC30(s32 arg0, s32 arg1, Sub8004C98C *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 s32 func_8004ED5C(Sub8007618C *arg0);
-void func_8007DF98(void);
+void func_8007DF98(Obj8007618C *arg0);
 extern s8 D_801987D1;
 extern s8 D_801987D2;
 extern s32 D_801987D4;
@@ -3331,7 +3336,7 @@ extern Elem8007BA2C D_80041024[8];
 extern u16 D_800411C0;
 void func_8007EF94(Obj8007618C *arg0, s32 arg1);
 void func_8008080C();
-void func_80080D00(void);
+void func_80080D00(Obj8007618C *arg0);
 void func_800813D8(Obj8007618C *arg0, s32 arg1);
 s32 func_8008238C(Obj8007618C *arg0, s32 arg1, ...);
 void func_800826FC();
@@ -3948,7 +3953,8 @@ typedef struct Obj80085948 {
 typedef struct Obj80085A14 {
     u8 _pad0[0x10];
     s8 unk10;
-    u8 _pad11[0x3];
+    u8 _pad11[0x1];
+    s16 unk12;
     void (*unk14)();
     u8 _pad18[0xA0];
     Sub8004DE88 unkB8;
@@ -4414,7 +4420,8 @@ Obj80086598 *func_80086598(s32 arg0, Sub8008399C *arg1, s32 *arg2, s32 *arg3, s3
 typedef struct Obj80086F20 {
     u8 _pad0[0x10];
     s8 unk10;
-    u8 _pad11[0x3];
+    u8 _pad11[0x1];
+    s16 unk12;
     void (*unk14)();
     Sub8004DE88 unk18;
     Sub8004DE88 unk20;
@@ -5135,5 +5142,20 @@ extern Sub8007BA2C D_8008DA10;
 extern Sub8007BA2C D_8008DA14;
 extern s16 D_800908D0;
 void func_80012670(char *arg0, s32 arg1, s32 arg2);
+Obj80085A14 *func_80085A14(s32 arg0, s32 arg1, Sub8004DE88 *arg2, s32 arg3, Pair8006131C *arg4, s32 arg5);
+extern Sub800754D0 D_8008EC30;
+extern Sub8004DE88 D_8008EC54;
+extern Elem8008523C D_8008EC5C;
+extern Elem8008523C D_8008EC60;
+extern Sub8004DE88 D_8019F52E;
+extern u8 D_80041202;
+extern u8 D_80041203;
+extern u16 D_8004120A;
+extern u16 D_8004120E;
+extern u16 D_80041238;
+extern u16 D_8004123E;
+extern u8 D_80041248;
+extern u8 D_80041249;
+extern u16 D_8004125A;
 
 #endif /* FDAT202_H */
