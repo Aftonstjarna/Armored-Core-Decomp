@@ -3143,7 +3143,7 @@ struct Obj80089DE4 *func_80089484(Obj800895B0 *arg0, s16 *arg1, s32 arg2, s32 ar
 extern u16 D_8019F528;
 void func_800529F0(s32 arg0, s32 arg1, s32 arg2);
 extern u8 D_80031A94[];
-extern s16 D_8019F52C;
+extern u16 D_8019F52C;
 extern s8 D_801D0B44;
 extern s16 D_801D0B46;
 extern s8 D_801AC8A0;
@@ -4919,7 +4919,8 @@ typedef struct Elem8008AF2C {
     u16 unk12;
     u8 _pad14[0x10];
     u8 unk24;
-    u8 _pad25[0x17];
+    u8 _pad25[0x5];
+    char unk2A[0x12];
 } Elem8008AF2C;
 
 extern s32 D_80039CA4;
@@ -5062,5 +5063,77 @@ void func_8008A778(s32 arg0, s32 arg1, s32 arg2);
 void func_8008C2FC(s32 arg0, ...);
 extern Elem8006131C D_8008DB98[];
 s32 func_80052B28(Elem80052338 *arg0, s32 arg1);
+
+typedef struct Obj80050468 {
+    u16 unk0;
+    u8 _pad2[0x7];
+    u8 unk9;
+    u8 _padA[0x4];
+    u16 unkE;
+    u16 unk10;
+    u8 _pad12[0x204];
+    Sub8004DE88 unk216[2];
+    Sub8004DE88 unk226[2];
+    s16 unk236;
+    s16 unk238;
+    s16 unk23A;
+    s16 unk23C;
+    s16 unk23E;
+    s16 unk240;
+    u8 _pad242[0x12];
+    u16 unk254;
+    u8 _pad256[0x4];
+    u16 unk25A;
+    u8 _pad25C[0x4];
+    u16 unk260;
+    u8 _pad262[0x5];
+    u8 unk267;
+    u8 _pad268[0x1];
+    u8 unk269;
+    u8 _pad26A[0x5E];
+    u8 unk2C8;
+    u8 _pad2C9[0x1];
+    Elem8008AF2C unk2CA[1];
+} Obj80050468;
+
+typedef struct Sub80050468 {
+    u32 unk0;
+    Word80057A00 unk4;
+    Elem8006131C unk8;
+} Sub80050468;
+
+extern Obj80050468 D_80040FB0;
+extern u8 D_80040FB9;
+extern u16 D_801A281A;
+extern Elem8006131C D_8008D938[];
+extern Elem8006131C D_8008D968;
+extern Elem8006131C D_8008D974;
+extern Sub8007BA2C D_8008D980;
+extern Word80057A00 D_8008D984;
+extern Elem8006131C D_8008D988;
+extern Sub8007BA2C D_8008D994;
+extern Elem8006131C D_8008D998;
+extern Sub8007BA2C D_8008D9A4;
+extern Elem8006131C D_8008D9A8;
+extern Sub8007BA2C D_8008D9B4;
+extern Elem8006131C D_8008D9B8;
+extern Sub8007BA2C D_8008D9C4;
+extern Elem8006131C D_8008D9C8;
+extern Sub8007BA2C D_8008D9D4;
+extern Sub8007BA2C D_8008D9D8;
+extern s32 D_8008D9DC;
+extern s32 D_8008D9E0;
+extern s32 D_8008D9E4;
+extern s32 D_8008D9E8;
+extern s32 D_8008D9EC;
+extern u32 D_8008D9F0;
+extern u32 D_8008D9F4;
+extern u32 D_8008D9F8;
+extern Sub80050468 D_8008D9FC;
+extern Word80057A00 D_8008DA00;
+extern Sub8007BA2C D_8008DA10;
+extern Sub8007BA2C D_8008DA14;
+extern s16 D_800908D0;
+void func_80012670(char *arg0, s32 arg1, s32 arg2);
 
 #endif /* FDAT202_H */
