@@ -11380,7 +11380,77 @@ Obj8004DEB0 *func_8007F2A8(void *arg0) {
     return task;
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8007F30C);
+void func_8007F30C(Obj8004DEB0 *arg0) {
+    Tile8006C554 *tile;
+    Sub8007F30C *sub;
+    Sub8006DCEC *otObj;
+    u8 part;
+    u8 zone;
+    u8 r;
+    u8 g;
+    u8 b;
+
+    sub = (Sub8007F30C *)&arg0->unk7C->unk7C;
+    otObj = sub->unk10;
+    switch (sub->unk9) {
+        case 'H':
+            part = 0;
+            break;
+        case 'G':
+            part = 1;
+            break;
+        case 'C':
+            part = 1;
+            break;
+        case 'A':
+            part = 2;
+            break;
+        case 'B':
+            part = 3;
+            break;
+    }
+    switch (sub->unkA) {
+        case 'B':
+            zone = 0;
+            break;
+        case 'O':
+            zone = 1;
+            break;
+        case 'D':
+            zone = 2;
+            break;
+        case 'J':
+            zone = 3;
+            break;
+    }
+    r = (u8)D_80031A64[part][zone].unk0;
+    g = (u8)D_80031A64[part][zone].unk1;
+    b = (u8)D_80031A64[part][zone].unk2;
+    tile = (Tile8006C554 *)D_801EF6C8.next;
+    D_801EF6C8.next += sizeof(Tile8006C554);
+    tile->tag.len = 3;
+    tile->rgb.unk3 = 0x60;
+    tile->x0 = (s16)(D_801BCE18[D_801EF6C8.cur].sub0.clip.x + 0xAA) -
+               D_801BCE18[D_801EF6C8.cur].sub0.ofs[0];
+    tile->y0 = (s16)(D_801BCE18[D_801EF6C8.cur].sub0.clip.y + 0xBD) -
+               D_801BCE18[D_801EF6C8.cur].sub0.ofs[1];
+    tile->w = 0xF;
+    tile->h = 0xF;
+    if (r >= 0x3F) {
+        r = 0x3F;
+    }
+    if (g >= 0x3F) {
+        g = 0x3F;
+    }
+    if (b >= 0x3F) {
+        b = 0x3F;
+    }
+    tile->rgb.unk0 = r * 4;
+    tile->rgb.unk1 = g * 4;
+    tile->rgb.unk2 = b * 4;
+    ((PTag8006C554 *)tile)->addr = ((PTag8006C554 *)&otObj->unk18[D_801EF6C8.cur][1])->addr;
+    ((PTag8006C554 *)&otObj->unk18[D_801EF6C8.cur][1])->addr = (u32)tile;
+}
 
 INCLUDE_RODATA("asm/USA/fdat201/nonmatchings/fdat201", D_8004C63C);
 
@@ -11420,7 +11490,71 @@ void func_8007F758(Obj8004DEB0 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8007F7B0);
+Obj8007F7B0 *func_8007F7B0(u8 arg0, Obj8007F9C4 *arg1) {
+    Obj8007F7B0 *task;
+    u8 part;
+    u8 zone;
+
+    task = func_800501BC(2);
+    task->unk70 = (void (*)())func_8007F7B0;
+    task->unk74 = func_8007F9C4;
+    task->unk78 = func_800507F4;
+    task->unkA = 3;
+    task->unk16 = 0x15;
+    task->unk14 = 2;
+    task->unkC = D_800B84D8;
+    task->unk5 = 0;
+    task->unk40 = 0;
+    task->unk42 = 0;
+    task->unk44 = 0;
+    switch (arg1->unk85) {
+        case 'G':
+            part = 0;
+            break;
+        case 'H':
+            part = 0;
+            break;
+        case 'C':
+            part = 1;
+            break;
+        case 'A':
+            part = 2;
+            break;
+        case 'B':
+            part = 3;
+            break;
+    }
+    switch (arg1->unk86) {
+        case 'B':
+            zone = 0;
+            break;
+        case 'O':
+            zone = 1;
+            break;
+        case 'D':
+            zone = 2;
+            break;
+        case 'J':
+            zone = 3;
+            break;
+    }
+    if (arg0 == 'R') {
+        task->unk48 = (u8)D_80031A64[part][zone].unk0 + 0xE0;
+        task->unk4C = 0xB9;
+        task->unk50 = 0;
+    } else if (arg0 == 'G') {
+        task->unk48 = (u8)D_80031A64[part][zone].unk1 + 0xE0;
+        task->unk4C = 0xC1;
+        task->unk50 = 0;
+    } else {
+        task->unk48 = (u8)D_80031A64[part][zone].unk2 + 0xE0;
+        task->unk4C = 0xC9;
+        task->unk50 = 0;
+    }
+    task->unk7C = arg1;
+    task->unk80 = arg0;
+    return task;
+}
 
 void func_8007F9C4(Obj8004DEB0 *arg0) {
     Sub8007F9C4 *sub;

@@ -4749,7 +4749,43 @@ Obj8004F6DC *func_8004F6DC(s16 arg0, s16 arg1, Obj8004F6DC *arg2);
 s32 func_80029BA0(const char *arg0);
 void func_80055B3C(Obj8004DEB0 *arg0);
 void func_80055BA4(Obj8004DEB0 *arg0);
+
+typedef struct Sub8007F30C {
+    u8 _pad0[0x9];
+    u8 unk9;
+    u8 unkA;
+    u8 _padB[0x5];
+    Sub8006DCEC *unk10;
+} Sub8007F30C;
+
+typedef struct Obj8007F7B0 {
+    u8 _pad0[0x5];
+    u8 unk5;
+    u8 _pad6[0x4];
+    s16 unkA;
+    u8 *unkC;
+    u8 _pad10[0x4];
+    s16 unk14;
+    s16 unk16;
+    u8 _pad18[0x28];
+    u16 unk40;
+    u16 unk42;
+    u16 unk44;
+    u8 _pad46[0x2];
+    s32 unk48;
+    s32 unk4C;
+    s32 unk50;
+    u8 _pad54[0x1C];
+    void (*unk70)();
+    void (*unk74)();
+    void (*unk78)();
+    Obj8007F9C4 *unk7C;
+    u8 unk80;
+} Obj8007F7B0;
+
+extern u8 D_800B84D8[];
 extern u8 D_800B84E4[];
+Obj8007F7B0 *func_8007F7B0(u8 arg0, Obj8007F9C4 *arg1);
 Obj8007FED0 *func_8007FB44(Obj8007F9C4 *arg0);
 
 #endif /* FDAT201_H */
