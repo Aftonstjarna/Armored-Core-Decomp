@@ -4955,12 +4955,48 @@ typedef struct Elem8007AFC8 {
 
 typedef struct Tbl8007AFC8 {
     s16 unk0;
-    u8 _pad2[0x22];
+    u8 _pad2[0x8];
+    u8 unkA;
+    u8 unkB;
+    s32 unkC;
+    u8 unk10[3];
+    u8 unk13;
+    u8 _pad14[0x3];
+    u8 unk17;
+    u8 unk18;
+    u8 unk19;
+    u8 unk1A;
+    u8 unk1B;
+    u8 _pad1C[0x8];
 } Tbl8007AFC8;
+
+typedef struct Obj800876DC {
+    Obj8004F0B8 unk0;
+    s32 unk8;
+    u8 _padC[0x2];
+    s16 unkE;
+    s8 unk10;
+    u8 _pad11[0x1];
+    s16 unk12;
+    void (*unk14)(struct Obj800876DC *);
+    Sub80082384 unk18;
+    s16 unk1E;
+    Obj8004F0B8 unk20;
+    Obj8004F0B8 unk28;
+    u32 unk30;
+    u32 unk34;
+    s32 unk38;
+    u8 _pad3C[0x8A];
+    u16 unkC6;
+    u8 _padC8[0x4];
+    Sub80084288 unkCC;
+} Obj800876DC;
 
 extern Elem8007AFC8 D_8008A04C[];
 extern Tbl8007AFC8 D_8008BA04[];
 void func_8007AFC8(Obj80073138 *arg0, Obj8007A108 *arg1);
+void func_800876DC(Obj800876DC *arg0);
+Obj80088840 *func_80088840(Obj8004F0B8 *arg0, Obj8004F0B8 *arg1);
 
 void *func_80015440(void *arg0, s32 arg1, s32 arg2, s32 (*arg3)(void *, void *, s32), s32 arg4);
 Obj80084B48 *func_80084B48(Obj80073138 *arg0, Obj8004F0B8 *arg1, Obj8004F0B8 *arg2, Obj8004F0B8 *arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 *arg10, s32 *arg11, s32 arg12, s32 arg13);
