@@ -364,7 +364,7 @@ typedef struct Obj80077EAC {
     u16 unk20;
     u16 unk22;
     s32 unk24;
-    u16 unk28;
+    s16 unk28;
     s16 unk2A;
     s16 unk2C;
     s16 unk2E;
@@ -657,7 +657,7 @@ typedef struct Obj8007A108 {
     s16 unk1C;
     s16 unk1E;
     s16 unk20;
-    u8 _pad22[0x1];
+    u8 unk22;
     u8 unk23;
     Obj8004F0B8 unk24;
 } Obj8007A108;
