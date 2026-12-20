@@ -2242,7 +2242,96 @@ void func_80052650(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
 
 INCLUDE_RODATA("asm/USA/fdat202/nonmatchings/fdat202", D_8004ADC0);
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8005277C);
+void func_8005277C(s32 arg0, s32 arg1, u8 *arg2) {
+    s32 x;
+    s32 y;
+    s32 w;
+    s32 h;
+    s32 v6;
+    s32 v7;
+    s32 tmp;
+    u8 *p;
+    u8 c;
+    s32 cur_w;
+    s32 max_w;
+    s32 total_h;
+
+    x = 50;
+    y = 180;
+    w = 220;
+    h = 20;
+    v6 = 0;
+    v7 = 1;
+    while (1) {
+        c = *arg2;
+        arg2++;
+        switch (c) {
+            case 'M':
+            case 'm':
+                tmp = (func_80052350(&arg2) - 1) * 12;
+                y = 180 - tmp;
+                h = tmp + 20;
+                continue;
+            case 'L':
+            case 'l':
+                x = func_80052350(&arg2);
+                arg2++;
+                y = func_80052350(&arg2);
+                continue;
+            case 'W':
+            case 'w':
+                w = func_80052350(&arg2);
+                arg2++;
+                h = func_80052350(&arg2);
+                continue;
+            case 'C':
+            case 'c':
+                v6 = func_80052350(&arg2);
+                continue;
+            case 'P':
+            case 'p':
+                arg1 = func_80052350(&arg2);
+                continue;
+            case '/':
+                return;
+        }
+        arg2--;
+        break;
+    }
+    p = arg2;
+    max_w = 0;
+    total_h = 12;
+    cur_w = 0;
+    while ((c = *p++) != 0) {
+        if (c < 0x80) {
+            switch (c) {
+                case '\n':
+                    total_h += 12;
+                    if (max_w < cur_w) {
+                        max_w = cur_w;
+                    }
+                    cur_w = 0;
+                    break;
+                case ' ':
+                    cur_w += 6;
+                    break;
+                case 'F':
+                case 'f':
+                    goto done;
+            }
+        } else if (c < 0xF0) {
+            cur_w += 6;
+        } else {
+            p++;
+            cur_w += 12;
+        }
+    }
+done:
+    if (max_w < cur_w) {
+        max_w = cur_w;
+    }
+    func_80052650(x, y, w, h, (w - max_w) >> 1, (h - total_h) >> 1, v6, v7, arg0, arg1, (s32)arg2);
+}
 
 void func_800529F0(s32 arg0, s32 arg1, s32 arg2) {
     func_8005277C(arg0, arg1, (u8 *)&D_801ED850 + D_801ED850[arg2]);
