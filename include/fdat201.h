@@ -4631,5 +4631,21 @@ typedef struct Sub800695E8 {
 void func_80069C80(Obj8004DEB0 *arg0);
 void func_8008E6C4(Obj8004DEB0 *arg0);
 void func_80095778(Obj8004DEB0 *arg0);
+extern Obj80056EF4 *D_8017F4D8[];
+extern Obj80056EF4 *D_8017F508[];
+extern u8 D_800BDE18[];
+extern u8 D_800BDE24[];
+extern u8 D_800BDE30[];
+extern u8 D_800BDE3C[];
+extern u8 D_800BDE48[];
+extern u8 D_800BDE54[];
+extern u8 D_800BDE60[];
+extern u8 D_800BDE6C[];
+extern u8 D_800BDE78[];
+extern u8 D_800BDE84[];
+extern u8 D_800BDE90[];
+extern u8 D_800BDE9C[];
+void func_800B0CF0(Obj800B1924 *arg0);
+void func_800B146C(Obj800B1924 *arg0);
 
 #endif /* FDAT201_H */
