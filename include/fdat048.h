@@ -55,6 +55,27 @@ typedef struct Sub801C6124 {
     u8 _pad1A[0x4E];
 } Sub801C6124;
 
+typedef struct Sub801C7F48A {
+    u8 _pad0[0xB];
+    u8 unkB;
+    u8 unkC;
+    u8 _padD[0x1B];
+} Sub801C7F48A;
+
+typedef struct Sub801C7F48C {
+    u8 unk0[0xC];
+    u16 unkC[0xC];
+} Sub801C7F48C;
+
+typedef struct Sub801C7F48B {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    u16 unkC;
+    Sub801C7F48C unkE[2];
+    u8 _pad56[0x2];
+} Sub801C7F48B;
+
 typedef struct Elem801C5454 {
     u8 unk0;
     u8 unk1[0x8];
@@ -87,7 +108,18 @@ typedef struct Elem801C5454 {
     u8 unk49;
     u8 unk4A;
     u8 unk4B;
-    u8 _pad4C[0x4F8];
+    u16 unk4C;
+    u8 _pad4E[0x2];
+    Sub801C7F48A unk50[3];
+    u16 unkC8;
+    u16 unkCA;
+    u16 unkCC;
+    u8 unkCE;
+    u8 unkCF[0x8];
+    u8 _padD7;
+    Sub801C7F48B unkD8[8];
+    u8 unk398[0x20];
+    u8 unk3B8[0xC][0x21];
 } Elem801C5454;
 
 typedef struct Obj801C5454 {
@@ -105,11 +137,12 @@ typedef struct Obj801C5454 {
     Sub801C694C *unk38;
     u8 unk3C;
     u8 unk3D;
-    u8 _pad3E[0x3];
+    u8 _pad3E[0x2];
+    u8 unk40;
     u8 unk41;
     u8 unk42;
     u8 _pad43[0x1];
-    s16 unk44;
+    u16 unk44;
     u8 _pad46[0x2];
     struct Obj801C5454 *unk48;
     u8 _pad4C[0x4];
@@ -134,8 +167,8 @@ typedef struct Obj801C5454 {
     s16 unk124;
     s16 unk126;
     s16 unk128;
-    s16 unk12A;
-    s16 unk12C;
+    u16 unk12A;
+    u16 unk12C;
     s16 unk12E;
     u8 unk130;
     u8 unk131;
@@ -650,9 +683,12 @@ void func_8004DE88(Sub801C6124 *arg0, Sub8004DE88 *arg1);
 void func_800775B8(Obj801C5454 *arg0, s32 arg1, s32 arg2, s32 arg3, Sub8004DE88 *arg4, void (*arg5)());
 void func_801C6644();
 void func_801C9EA4(Obj801C5454 *arg0);
-void func_801C7F48();
+s32 func_801C7F48(Obj801C5454 *arg0, s32 arg1, ...);
 void func_801CA1A8(Obj801C9F44 *arg0, s32 arg1);
 u16 func_80073904(void);
+s32 func_80073714(Obj801C5454 *arg0, s32 arg1);
+s32 func_80073924(u16 arg0);
+s32 func_80014DFC(s32 arg0, u8 *arg1, s32 arg2);
 extern Sub8004DE88 D_80039C78;
 extern Elem8019880E D_8019880E[];
 extern Elem801C7BF0 D_80198B08[];
