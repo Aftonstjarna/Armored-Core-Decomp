@@ -5007,7 +5007,112 @@ s32 func_8005B8B4(Sub8004F1D4 *arg0, Sub8004F1D4 *arg1) {
     return acc == 0;
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8005BAA8);
+void func_8005BAA8(Elem8007229C *arg0, s32 arg1, Rec8005BAA8 **arg2, Rec8005BAA8 **arg3, Sv80060B08 *arg4) {
+    Vec8005BFE0 out;
+    Vec8005BFE0 in;
+    Light8005BAA8 *light;
+    s32 rot;
+    s32 model;
+    s32 hit;
+    Part8005C910 *el;
+    Rec8005BAA8 *pa;
+    Rec8005BAA8 *pb;
+    s32 h;
+    s32 id;
+
+    SetRotMatrix((Mat8005BAA8 *)&D_801ADCD0.unk72CC);
+    SetTransMatrix((Mat8005BAA8 *)((u8 *)D_801ADCD0.unk72EC - (u32)&((Mat8005BAA8 *)0)->t));
+    if (func_8005B8B4((Sub8004F1D4 *)&arg0->unk18, (Sub8004F1D4 *)&arg0->unk20) == 0) {
+        return;
+    }
+    arg0->unk34_24 = 1;
+    light = &D_801ADCD0.unk658C[arg0->unk30_0];
+    rot = -arg0->unk16 & 3;
+    in.unk0 = (arg0->unk10 - arg4->unk0) * 4;
+    in.unk4 = (arg0->unk12 - arg4->unk2) * 4;
+    in.unk8 = (arg0->unk14 - arg4->unk4) * 4;
+    if (arg1 == 0 && arg0->unk30_13) {
+        h = arg0->unk34_12 << 4;
+        if (!(arg0->unk18 - h < arg4->unk0 && arg4->unk0 < arg0->unk20 + h &&
+              arg0->unk1A - h < arg4->unk2 && arg4->unk2 < arg0->unk22 + h &&
+              arg0->unk1C - h < arg4->unk4 && arg4->unk4 < arg0->unk24 + h)) {
+            arg1 = 1;
+        }
+    }
+    id = arg0->unk1E + 0x104;
+    D_801ADCD0.unk8 = (u8 *)D_801ADCD0.unkC[id] + D_801ADCD0.unkC[id]->unk8;
+    model = arg1;
+    if (((Tmd8005C910 *)D_801ADCD0.unk8)->unk8 < 2) {
+        model = 0;
+    }
+    el = (Part8005C910 *)((u8 *)((Tmd8005C910 *)D_801ADCD0.unk8)->unkC + (model << 5) - (model << 2));
+    D_801ADCD0.unk61C = el->unk0;
+    hit = func_8006678C((Obj8006678C *)arg0, el->unk4);
+    if (arg1 == 0 &&
+        arg0->unk18 - 0x514 < arg4->unk0 && arg4->unk0 < arg0->unk20 + 0x514 &&
+        arg0->unk1A - 0x514 < arg4->unk2 && arg4->unk2 < arg0->unk22 + 0x514 &&
+        arg0->unk1C - 0x514 < arg4->unk4 && arg4->unk4 < arg0->unk24 + 0x514) {
+        SetColorMatrix(light->unk50);
+        SetBackColor(light->unk62, light->unk63, light->unk64);
+        SetLightMatrix(&light->unk0[rot]);
+        ApplyMatrixLV(D_801ADCD0.unk739C, &in, &out);
+        SetRotMatrix(&D_801ADCD0.unk739C[rot]);
+        SetTransMatrix((Mat8005BAA8 *)((u8 *)&out - (u32)&((Mat8005BAA8 *)0)->t));
+        if (hit != 0) {
+            func_80067198(model);
+        } else {
+            func_80067FF4(model, arg0->unk30_28);
+        }
+        return;
+    }
+    ApplyMatrixLV(D_801ADCD0.unk731C, &in, &out);
+    if (arg1 == 0) {
+        if (hit != 0) {
+            SetColorMatrix(light->unk50);
+            SetBackColor(light->unk62, light->unk63, light->unk64);
+            SetLightMatrix(&light->unk0[rot]);
+            if (light->unk66 != 0) {
+                SetFogNearFar((light->unk66 * 2) >> 5, (light->unk66 * 2) >> 3, 0x50);
+            }
+            D_801ADCD0.unk728C = light->unk66;
+            SetRotMatrix(&D_801ADCD0.unk731C[rot]);
+            SetTransMatrix((Mat8005BAA8 *)((u8 *)&out - (u32)&((Mat8005BAA8 *)0)->t));
+            func_8005AFC4(model, 0x78);
+        } else {
+            pa = *arg2;
+            pa->unk0 = out.unk0;
+            pa->unk4 = out.unk4;
+            pa->unk8 = out.unk8;
+            pa->unkC = rot;
+            pa->unk14 = light;
+            pa->unk10 = arg0;
+            *arg2 = ++pa;
+        }
+    } else {
+        if (hit != 0) {
+            SetColorMatrix(light->unk50);
+            SetBackColor(light->unk62, light->unk63, light->unk64);
+            SetLightMatrix(&light->unk0[rot]);
+            SetRotMatrix(&D_801ADCD0.unk731C[rot]);
+            if (light->unk66 != 0) {
+                SetFogNearFar((light->unk66 * 2) >> 5, (light->unk66 * 2) >> 3, 0x50);
+            }
+            D_801ADCD0.unk728C = light->unk66;
+            SetTransMatrix((Mat8005BAA8 *)((u8 *)&out - (u32)&((Mat8005BAA8 *)0)->t));
+            func_80063960(model, 0x78);
+        } else {
+            pb = *arg3;
+            pb->unk0 = out.unk0;
+            pb->unk4 = out.unk4;
+            pb->unk8 = out.unk8;
+            pb->unkC = rot;
+            pb->unkE = model ? 0x28 : 0xC;
+            pb->unk14 = light;
+            pb->unk10 = arg0;
+            *arg3 = ++pb;
+        }
+    }
+}
 
 void func_8005BFE0(void) {
     Sv80060B08 cam;
