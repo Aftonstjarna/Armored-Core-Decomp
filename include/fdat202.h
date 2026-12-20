@@ -4230,18 +4230,26 @@ typedef struct Obj80079370 {
     Sub8007D068 *unk20;
     Sub8004DE88 unk24;
     Sub8004DE88 unk2C;
-    u8 _pad34[0x48];
+    Sub8004DE88 unk34;
+    Sub8004DE88 unk3C;
+    u8 unk44;
+    u8 _pad45[0x37];
     Elem8007D068 *unk7C;
     Elem8007D068 unk80[8];
-    u8 _pad200[0x1C];
+    u8 _pad200[0x12];
+    s16 unk212;
+    u8 _pad214[0x8];
     s16 unk21C;
     s16 unk21E;
     s16 unk220;
-    u8 _pad222[0x32];
+    u8 _pad222[0x31];
+    u8 unk253;
     u8 unk254;
     u8 _pad255[0x21];
     u8 unk276;
-    u8 _pad277[0x15];
+    u8 _pad277[0xA];
+    u8 unk281;
+    u8 _pad282[0xA];
     u16 unk28C;
     u16 unk28E;
     u16 unk290;
@@ -4253,6 +4261,11 @@ typedef struct Obj80079370 {
     u16 unk29E;
     u16 unk2A0;
     u16 unk2A2;
+    u8 _pad2A4[0x2];
+    u8 unk2A6;
+    u8 unk2A7;
+    u8 _pad2A8[0xC];
+    Sub8004F1D4 unk2B4;
 } Obj80079370;
 
 typedef struct Elem80084DAC {
