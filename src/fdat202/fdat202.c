@@ -18589,7 +18589,45 @@ void func_80088C80(Obj80088C80 *arg0) {
     func_80087A68((s32)arg0, sprite, e->unk19, e->unk1A, e->unk1B, &sp38, &sp40, e->unk13);
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8008915C);
+static const Elem8008523C D_8004C158 = { { 0x80, 0x80, 0x80 }, 0 };
+
+Obj80088C80 *func_8008915C(Obj8007618C *arg0, Sub8004DE88 *arg1, Sub8004DE88 *arg2, Sub8004DE88 *arg3, s32 arg4, s32 arg5, s32 arg6, Sub8004DE88 *arg7) {
+    Sub8004DE88 dir;
+    Elem8008FEE8 *e;
+    Obj80088C80 *obj;
+
+    e = &D_8008FEE8[arg5];
+    obj = (Obj80088C80 *)func_80089ECC(1);
+    if (obj == (Obj80088C80 *)&D_8008EC88) {
+        return obj;
+    }
+    func_80085764((Obj80085394 *)obj, (s32)arg0, (s32)arg1, -1);
+    if (arg5 < 6) {
+        func_800857EC((Obj800857EC *)obj, e->unk6, 0, arg7);
+        obj->unkC6 = rand() & 1;
+    } else {
+        Sub8004DE88 scale;
+        Elem8008523C col;
+
+        col = D_8004C158;
+        scale.unk0 = scale.unk2 = scale.unk4 = e->unk2;
+        func_8008582C((Obj8008582C *)obj, e->unk6, arg7, &scale, (Pair8006131C *)&col);
+        obj->unk11 = 1;
+    }
+    obj->unk1E = arg5;
+    obj->unk18 = *(Sub8008399C *)arg3;
+    obj->unk20.unk6 = arg4 / e->unk0;
+    obj->unk14 = func_80088C80;
+    obj->unk30 = e->unk1C;
+    obj->unk34 = e->unk20;
+    VectorNormalSS(arg2, &dir);
+    obj->unk20.unk0 = (dir.unk0 * e->unk0) >> 12;
+    obj->unk20.unk2 = (dir.unk2 * e->unk0) >> 12;
+    obj->unk20.unk4 = (dir.unk4 * e->unk0) >> 12;
+    obj->unk28.unk6 = 0;
+    obj->unk38 = func_80085AFC((Obj80086598 *)obj, &obj->unk20, (s32)&dir, 0, arg4, &obj->unk28);
+    func_8004CE44(e->unk8, arg1, 100, 0);
+}
 
 void func_8008938C(Obj800895B0 *arg0) {
     if (--arg0->unk2A == 0) {
@@ -18881,7 +18919,78 @@ void func_8008A080(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8008A0B0);
+s32 func_8008A0B0(u8 arg0, u8 arg1, u16 arg2, u8 arg3, u8 arg4) {
+    s32 val;
+    s32 frames;
+    Elem800730DC *elem;
+
+    switch (arg0) {
+        case 1:
+            func_8008A048(arg3);
+            while (arg1-- != 0) {
+                ((u8 *)D_801D0B68[arg2].unk38)[6] = 0;
+                arg2++;
+            }
+            break;
+        case 2:
+            func_8008C2FC(arg1);
+            break;
+        case 3:
+            func_8008A048(arg1);
+            break;
+        case 4:
+            val = 0x100;
+            func_8008A048(arg1);
+            switch (arg4) {
+                case 1:
+                    val = 0x200;
+                    break;
+                case 2:
+                    val = 0x80;
+                    break;
+            }
+            frames = arg2 * 22;
+            func_8008A778(frames, val, arg3);
+            D_8019F52C = frames;
+            break;
+        case 5:
+            if (D_8019F528 == 0) {
+                func_8008A048(arg1);
+                func_8008A080(arg2);
+                func_8004C318(0x80);
+            }
+            break;
+        case 6:
+            if (D_8019F528 == 0) {
+                func_8008A048(arg1);
+                func_8008A080(arg2);
+                func_8004C318(0x100);
+            }
+            break;
+        case 7:
+            func_8008A048(arg1);
+            func_8008A080(arg2);
+            break;
+        case 8:
+            if (func_80052A2C(0x63) == 1) {
+                func_8004C318(0x100);
+            }
+            break;
+        case 9:
+            return D_8019F51C->unk8(arg2);
+        case 10:
+            func_8008A048(arg3);
+            while (arg1-- != 0) {
+                elem = &D_801D0B68[arg2];
+                if (elem->unk2C != NULL && elem->unk2C->unk4 != NULL) {
+                    elem->unk2C->unk4(elem, arg4 + 0x8200, 0);
+                }
+                arg2++;
+            }
+            break;
+    }
+    return 1;
+}
 
 void func_8008A344(void) {
     u8 **heap;
@@ -18984,7 +19093,7 @@ s32 func_8008A5CC(Sub8004DE88 *arg0, Sub8004DE88 *arg1) {
     return func_8008A464(0x8100, &dirCopy);
 }
 
-void func_8008A778(s16 arg0, s16 arg1, s8 arg2) {
+void func_8008A778(s32 arg0, s32 arg1, s32 arg2) {
     D_8019F52C = arg0;
     D_801D0B46 = arg1;
     D_801D0B44 = arg2;
