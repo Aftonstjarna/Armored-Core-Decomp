@@ -2732,7 +2732,7 @@ void DMACallback(s32 arg0, s32 arg1);
 extern u32 *D_800BE350;
 extern u8 D_800B91C4[];
 extern u8 D_800B91D0[];
-void (*func_8004F2CC(s32 arg0, s32 arg1, s8 arg2))();
+void (*func_8004F2CC(s16 arg0, s16 arg1, s8 arg2))();
 void func_8004E044();
 extern u8 D_80039CB0;
 extern u8 D_8004ADC4[];
@@ -2810,7 +2810,7 @@ void func_80054CD0();
 void func_80054D44();
 void func_8005513C();
 void func_800551B0();
-void func_80055950();
+void func_80055950(Obj8004DEB0 *arg0);
 Obj80051F24 *func_80051DF0(Obj8004DEB0 *arg0, void (*arg1)(), u8 *arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7);
 extern u8 D_8004B2E8[];
 void func_80056034();
@@ -4714,5 +4714,42 @@ extern u8 D_80040850[];
 void func_800AA520(Obj800AA710 *arg0);
 void func_800AA61C(Obj800AA710 *arg0);
 void func_800AA710(Obj800AA710 *arg0);
+
+typedef struct Obj8004F2CC {
+    u8 _pad0[0x2];
+    u8 unk2;
+    u8 unk3;
+    u8 _pad4[0x3C];
+    u16 unk40;
+    u16 unk42;
+    u16 unk44;
+    u8 _pad46[0x2];
+    s32 unk48;
+    s32 unk4C;
+    s32 unk50;
+    u8 _pad54[0x1C];
+    void (*unk70)();
+    void (*unk74)();
+    void (*unk78)();
+    u8 _pad7C[0x2];
+    u8 unk7E;
+    u8 unk7F;
+    Obj8004F6DC *unk80;
+} Obj8004F2CC;
+
+typedef struct Sub80055950 {
+    u8 _pad0[0x1C];
+    s32 unk1C[2];
+    u8 _pad24[0x4];
+    u8 unk28;
+} Sub80055950;
+
+void func_8004F4A4(Obj8004F4A4 *arg0);
+Obj8004F6DC *func_8004F6DC(s16 arg0, s16 arg1, Obj8004F6DC *arg2);
+s32 func_80029BA0(const char *arg0);
+void func_80055B3C(Obj8004DEB0 *arg0);
+void func_80055BA4(Obj8004DEB0 *arg0);
+extern u8 D_800B84E4[];
+Obj8007FED0 *func_8007FB44(Obj8007F9C4 *arg0);
 
 #endif /* FDAT201_H */
