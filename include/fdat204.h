@@ -1985,6 +1985,25 @@ typedef struct Sub8006EF2C {
     s32 unk14;
 } Sub8006EF2C;
 
+typedef struct Sub8006F328 {
+    u16 unk0_0 : 2;
+    u16 unk0_2 : 2;
+    u16 unk0_4 : 12;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+    s32 unk8;
+    Sub800707D0 unkC[4];
+} Sub8006F328;
+
+typedef union Pt8006F328 {
+    s32 w;
+    struct {
+        s16 unk0;
+        s16 unk2;
+    } s;
+} Pt8006F328;
+
 typedef struct Obj8006F798 {
     s32 unk0[0x11];
     s32 unk44[4];

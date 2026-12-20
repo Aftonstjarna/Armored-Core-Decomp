@@ -10206,7 +10206,138 @@ s32 func_8006F1FC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return ret;
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8006F328);
+s32 func_8006F328(s32 arg0, Elem8006E698 *arg1, s32 *arg2, Sub8004DE88 *arg3) {
+    Sub8006F328 *p;
+    s32 denom;
+    s32 num;
+    s32 x;
+    s32 y;
+    s32 z;
+    u32 d;
+    Pt8006F328 pt;
+    Pt8006F328 v0;
+    Pt8006F328 v1;
+    Pt8006F328 v2;
+    Pt8006F328 v3;
+    Sub8004DE88 *vp;
+
+    p = (Sub8006F328 *)arg1;
+    denom = p->unk2 * arg2[3] + p->unk4 * arg2[4] + p->unk6 * arg2[5];
+    if (denom == 0) {
+        return 0;
+    }
+    denom >>= 12;
+    if (denom == 0) {
+        denom = 1;
+    }
+    num = -(p->unk2 * arg2[0] + p->unk4 * arg2[1] + p->unk6 * arg2[2] + p->unk8) >> 12;
+
+    x = (arg2[3] * num) / denom + arg2[0];
+    arg3->unk0 = x;
+    if (arg2[3] > 0) {
+        d = x - arg2[0];
+        if (d > (u32)arg2[3]) {
+            return 0;
+        }
+    } else {
+        d = arg2[0] - x;
+        if (d > (u32)-arg2[3]) {
+            return 0;
+        }
+    }
+
+    y = (arg2[4] * num) / denom + arg2[1];
+    arg3->unk2 = y;
+    if (arg2[4] > 0) {
+        d = y - arg2[1];
+        if (d > (u32)arg2[4]) {
+            return 0;
+        }
+    } else {
+        d = arg2[1] - y;
+        if (d > (u32)-arg2[4]) {
+            return 0;
+        }
+    }
+
+    z = (arg2[5] * num) / denom + arg2[2];
+    arg3->unk4 = z;
+    if (arg2[5] > 0) {
+        d = z - arg2[2];
+        if (d > (u32)arg2[5]) {
+            return 0;
+        }
+    } else {
+        d = arg2[2] - z;
+        if (d > (u32)-arg2[5]) {
+            return 0;
+        }
+    }
+
+    switch (p->unk0_2) {
+    case 0:
+        pt.s.unk0 = z;
+        pt.s.unk2 = y;
+        vp = (Sub8004DE88 *)(arg0 + p->unkC[0].unk0_3 * 8);
+        v0.s.unk0 = vp->unk4;
+        v0.s.unk2 = vp->unk2;
+        vp = (Sub8004DE88 *)(arg0 + p->unkC[1].unk0_3 * 8);
+        v1.s.unk0 = vp->unk4;
+        v1.s.unk2 = vp->unk2;
+        vp = (Sub8004DE88 *)(arg0 + p->unkC[2].unk0_3 * 8);
+        v2.s.unk0 = vp->unk4;
+        v2.s.unk2 = vp->unk2;
+        if (p->unkC[3].unk0_3 == 0xFFF) {
+            return func_8006F118(pt.w, v0.w, v1.w, v2.w);
+        } else {
+            vp = (Sub8004DE88 *)(arg0 + p->unkC[3].unk0_3 * 8);
+            v3.s.unk0 = vp->unk4;
+            v3.s.unk2 = vp->unk2;
+            return func_8006F1FC(pt.w, v0.w, v1.w, v2.w, v3.w);
+        }
+    case 1:
+        pt.s.unk0 = z;
+        pt.s.unk2 = x;
+        vp = (Sub8004DE88 *)(arg0 + p->unkC[0].unk0_3 * 8);
+        v0.s.unk0 = vp->unk4;
+        v0.s.unk2 = vp->unk0;
+        vp = (Sub8004DE88 *)(arg0 + p->unkC[1].unk0_3 * 8);
+        v1.s.unk0 = vp->unk4;
+        v1.s.unk2 = vp->unk0;
+        vp = (Sub8004DE88 *)(arg0 + p->unkC[2].unk0_3 * 8);
+        v2.s.unk0 = vp->unk4;
+        v2.s.unk2 = vp->unk0;
+        if (p->unkC[3].unk0_3 == 0xFFF) {
+            return func_8006F118(pt.w, v0.w, v1.w, v2.w);
+        } else {
+            vp = (Sub8004DE88 *)(arg0 + p->unkC[3].unk0_3 * 8);
+            v3.s.unk0 = vp->unk4;
+            v3.s.unk2 = vp->unk0;
+            return func_8006F1FC(pt.w, v0.w, v1.w, v2.w, v3.w);
+        }
+    case 2:
+        pt.s.unk0 = y;
+        pt.s.unk2 = x;
+        vp = (Sub8004DE88 *)(arg0 + p->unkC[0].unk0_3 * 8);
+        v0.s.unk0 = vp->unk2;
+        v0.s.unk2 = vp->unk0;
+        vp = (Sub8004DE88 *)(arg0 + p->unkC[1].unk0_3 * 8);
+        v1.s.unk0 = vp->unk2;
+        v1.s.unk2 = vp->unk0;
+        vp = (Sub8004DE88 *)(arg0 + p->unkC[2].unk0_3 * 8);
+        v2.s.unk0 = vp->unk2;
+        v2.s.unk2 = vp->unk0;
+        if (p->unkC[3].unk0_3 == 0xFFF) {
+            return func_8006F118(pt.w, v0.w, v1.w, v2.w);
+        } else {
+            vp = (Sub8004DE88 *)(arg0 + p->unkC[3].unk0_3 * 8);
+            v3.s.unk0 = vp->unk2;
+            v3.s.unk2 = vp->unk0;
+            return func_8006F1FC(pt.w, v0.w, v1.w, v2.w, v3.w);
+        }
+    }
+    return 0;
+}
 
 s32 *func_8006F798(Sub8004DE88 *arg0, Sub8004DE88 *arg1, s32 arg2) {
     Obj8006F798 *s;
