@@ -258,6 +258,17 @@ typedef struct Elem8007A590 {
     s32 unk28[2];
 } Elem8007A590;
 
+typedef struct Sub80050998 {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+    s16 unk8;
+    s16 unkA;
+    s16 unkC;
+    s16 unkE;
+} Sub80050998;
+
 typedef struct Elem8007CB08 {
     u8 unk0;
     u8 _pad1[0x6];
@@ -272,7 +283,8 @@ typedef struct Elem8007CB08 {
     u8 _pad12[0xA];
     s16 unk1C;
     s16 unk1E;
-    u8 _pad20[0x1C];
+    u8 _pad20[0xA];
+    u8 unk2A[0x12];
 } Elem8007CB08;
 
 typedef struct Obj800781F0 {
@@ -320,7 +332,12 @@ typedef struct Obj800781F0 {
     s16 unk220;
     s16 unk222;
     s16 unk224;
-    u8 _pad226[0x28];
+    Sub80050998 unk226;
+    Sub80050998 unk236;
+    s16 unk246;
+    s16 unk248;
+    s16 unk24A;
+    s16 unk24C;
     s16 unk24E;
     s16 unk250;
     u8 _pad252[0x2];
@@ -339,7 +356,7 @@ typedef struct Obj800781F0 {
     u16 unk264;
     u16 unk266;
     u16 unk268;
-    u8 _pad26A[0x2];
+    u16 unk26A;
     u16 unk26C;
     u8 _pad26E[0x2];
     u16 unk270;
@@ -347,7 +364,9 @@ typedef struct Obj800781F0 {
     u8 unk274;
     u8 unk275;
     u8 unk276;
-    u8 _pad277[0x3];
+    u8 unk277;
+    u8 unk278;
+    u8 unk279;
     u8 unk27A;
     u8 unk27B;
     u8 _pad27C[0x1];
@@ -4342,17 +4361,6 @@ typedef struct Line80050858 {
     s16 unkE;
 } Line80050858;
 
-typedef struct Sub80050998 {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-} Sub80050998;
-
 s32 func_8005034C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5, s32 *arg6, s32 *arg7, s32 *arg8);
 void func_80050858(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4);
 void func_80050998(Sub80050998 *arg0, s32 *arg1, s32 arg2, s32 arg3);
@@ -5202,5 +5210,39 @@ extern Elem8008AA58 D_80089734;
 extern Sub8005218C D_80089740;
 extern s32 D_80089758;
 extern s32 D_8008975C;
+void func_80012670(u8 *arg0, s32 arg1, s32 arg2);
+extern Elem8008AA58 D_800895E0[];
+extern Elem8008AA58 D_80089610;
+extern Elem8008AA58 D_8008961C;
+extern Sub8005218C D_80089628;
+extern s32 D_8008962C;
+extern Elem8008AA58 D_80089630;
+extern Sub8005218C D_8008963C;
+extern Elem8008AA58 D_80089640;
+extern Sub8005218C D_8008964C;
+extern Elem8008AA58 D_80089650;
+extern Sub8005218C D_8008965C;
+extern Elem8008AA58 D_80089660;
+extern Sub8005218C D_8008966C;
+extern Elem8008AA58 D_80089670;
+extern Sub8005218C D_8008967C;
+extern Elem8008AA58 D_80089680;
+extern Sub8005218C D_8008968C;
+extern Sub8005218C D_80089690;
+extern s32 D_80089694;
+extern s32 D_80089698;
+extern s32 D_8008969C;
+extern s32 D_800896A0;
+extern s32 D_800896A4;
+extern s32 D_800896A8;
+extern s32 D_800896AC;
+extern s32 D_800896B0;
+extern s32 D_800896B4;
+extern s32 D_800896B8;
+extern u8 D_800896C0;
+extern u8 D_800896C2;
+extern Sub8005218C D_800896C8;
+extern Sub8005218C D_800896CC;
+extern s16 D_8008C840;
 
 #endif /* FDAT203_H */
