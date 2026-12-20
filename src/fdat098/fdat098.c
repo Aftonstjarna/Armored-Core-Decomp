@@ -1997,7 +1997,120 @@ s32 func_801CAEC8(Obj801C52C0 *arg0, Sub8004DE88 *arg1) {
     return abs(dx) + abs(dy) + abs(dz);
 }
 
-INCLUDE_ASM("asm/USA/fdat098/nonmatchings/fdat098", func_801CAF1C);
+void func_801CAF1C(Obj801C52C0 *arg0) {
+    Buf801CAF1C sp30[3];
+    Buf801C5314 buf;
+    Elem801CAF1C *elem;
+    Buf801CAF1C *p;
+    Elem801C7308 *box;
+    Sub801CAF1C_4E *sub;
+    s32 i;
+
+    elem = (Elem801CAF1C *)arg0->unk108;
+    func_80078598(arg0);
+    arg0->unk148 &= 0xF;
+    if (arg0->unk64.unk0 == 0x38 || arg0->unk64.unk0 == 0x2F) {
+        arg0->unk15C &= elem->unk38 | (1 << elem->unk2D);
+    } else {
+        arg0->unk15C &= elem->unk38;
+    }
+    if (arg0->unk40 != 0xFF) {
+        if (func_800564AC(arg0->unk60, arg0->unk8.unk6 + 0x80, &arg0->unk8, &arg0->unk10, 2, sp30) != 0) {
+            for (i = 2, p = sp30; i != 0; i--, p++) {
+                func_80086F20(0, &p->unk4, 0x29, 0x14, (rand() & 1) + 3, D_801CE418, D_8019F52E, D_801CE420, D_801CE424)->unk12 = 0x50;
+            }
+        }
+        if (func_800754D0((Obj801C5314 *)arg0, D_801CE3D0[elem->unk4B].unk0) != 0) {
+            func_80078E1C((Obj801C5314 *)arg0);
+        }
+        return;
+    }
+    if (arg0->unk126 != -1) {
+        box = &D_80198B08[arg0->unk126];
+        if (arg0->unk8.unk0 >= box->unk0 + (box->unk22 << 8)
+            && arg0->unk8.unk0 <= box->unk0 + (box->unk25 << 8)
+            && arg0->unk8.unk2 >= box->unk2 + (box->unk23 << 8) - 8
+            && arg0->unk8.unk2 <= box->unk2 + (box->unk26 << 8)
+            && arg0->unk8.unk4 >= box->unk4 + (box->unk24 << 8)
+            && arg0->unk8.unk4 <= box->unk4 + (box->unk27 << 8)) {
+            if (arg0->unk54 != NULL) {
+                arg0->unk54(arg0, 9);
+            }
+        }
+    }
+    if (arg0->unk3F == 0 && arg0->unk131 != arg0->unk132) {
+        arg0->unk131 = arg0->unk132;
+        if (arg0->unk3C == 0x22 && elem->unk0 == 0) {
+            arg0->unk3C = 0x23;
+            arg0->unk36 |= 0x10;
+        }
+        arg0->unk133 = 0;
+        arg0->unk134 = 0;
+        arg0->unk3E = 0;
+    }
+    if (arg0->unk64.unk1 != 0xFF) {
+        func_8007C790(arg0);
+    }
+    arg0->unk64.unk18 = -1;
+    if (arg0->unk3C == 0x20 || arg0->unk3C == 0x21) {
+        return;
+    }
+    if (arg0->unk12E == 0) {
+        if (arg0->unk48 != NULL && elem->unk3E != 0
+            && (arg0->unk8.unk2 - arg0->unk48->unk8.unk2 >= 0
+                    ? arg0->unk8.unk2 - arg0->unk48->unk8.unk2 < 1000
+                    : arg0->unk48->unk8.unk2 - arg0->unk8.unk2 < 1000)
+            && func_80073C2C(
+                   (Obj801C5314 *)arg0->unk48,
+                   &arg0->unk8,
+                   arg0->unk10.unk2,
+                   0,
+                   0,
+                   arg0->unk36,
+                   elem->unk42 & 0xFFF,
+                   -0x200,
+                   0x200,
+                   -0x200,
+                   0x200,
+                   &buf
+               ) != 0
+            && (buf.unk16 & 2)) {
+            if (!(arg0->unk36 & 0x10)) {
+                if (arg0->unk3D == 0xC0) {
+                    arg0->unk3C = 0x21;
+                    arg0->unk36 |= 0x10;
+                } else {
+                    arg0->unk3C = 0x20;
+                    arg0->unk36 |= 0x10;
+                }
+                arg0->unk12E = elem->unk44;
+                return;
+            }
+            if (arg0->unk3C == 0x22 && elem->unk0 == 0) {
+                arg0->unk3C = 0x23;
+                arg0->unk36 |= 0x10;
+                return;
+            }
+        }
+    } else {
+        arg0->unk12E--;
+    }
+    if (elem->unk4C != 0) {
+        sub = &elem->unk4E[arg0->unk131];
+        switch (sub->unk0) {
+        case 0:
+        case 0x80:
+            func_801CA7DC(arg0, (Sub801C7DA8 *)sub);
+            break;
+        case 1:
+            func_801CAB4C(arg0, (Sub801C7DA8 *)sub);
+            break;
+        case 2:
+            func_801CA008(arg0, (Sub801C7DA8 *)sub);
+            break;
+        }
+    }
+}
 
 void func_801CB42C(Obj801C52C0 *arg0, Sub801CB42C *arg1, s32 arg2, s32 arg3, s32 arg4) {
     Sub8004DE88 vec;
