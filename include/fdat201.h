@@ -546,6 +546,13 @@ typedef struct Obj800A8974 {
     u8 unk81;
 } Obj800A8974;
 
+typedef struct Obj800A89C0 {
+    u8 _pad0[0x74];
+    void (*unk74)();
+    u8 _pad78[0x14];
+    Obj80056EF4 *unk8C;
+} Obj800A89C0;
+
 typedef struct Sub800AE644 {
     void (*unk0)();
 } Sub800AE644;
@@ -2646,7 +2653,9 @@ u8 func_800A86D0(s32 arg0, s32 arg1, s32 arg2);
 extern u32 *D_801BC448;
 extern u32 *D_801F07E8;
 void func_800A8974(Obj800A8974 *arg0);
-void func_800A89C0();
+void func_800A89C0(Obj800A89C0 *arg0);
+void func_800A8FFC(Obj8004DEB0 *arg0);
+extern u8 D_800BDD70[];
 void func_80050AF4(s32 arg0, s32 arg1);
 extern u8 D_80039CAE;
 void func_800A9070(Obj8004DEB0 *arg0);
