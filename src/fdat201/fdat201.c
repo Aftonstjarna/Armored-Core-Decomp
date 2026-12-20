@@ -3775,7 +3775,130 @@ INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8005F5E8);
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80060168);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8006035C);
+void func_8006035C(Obj80064EB0 *arg0, SVECTOR *arg1) {
+    SVECTOR vec[4];
+    Rect8004FDF4 rect;
+
+    vec[0] = arg1[0];
+    vec[0].vx += 8;
+    vec[1] = arg1[1];
+    vec[1].vx -= 8;
+    vec[2] = arg1[2];
+    vec[2].vy = arg1[0].vy + 8;
+    vec[2].vx += 8;
+    vec[3] = arg1[3];
+    vec[3].vy = arg1[1].vy + 8;
+    vec[3].vx -= 8;
+    rect.x = 0xC8;
+    rect.y = 0xC0;
+    rect.w = 8;
+    rect.h = 8;
+    func_800646AC(arg0, vec, &rect);
+
+    vec[2] = arg1[2];
+    vec[2].vx += 8;
+    vec[3] = arg1[3];
+    vec[3].vx -= 8;
+    vec[0] = arg1[0];
+    vec[0].vy = arg1[2].vy - 8;
+    vec[0].vx += 8;
+    vec[1] = arg1[1];
+    vec[1].vy = arg1[3].vy - 8;
+    vec[1].vx -= 8;
+    rect.x = 0xC8;
+    rect.y = 0xD8;
+    rect.w = 8;
+    rect.h = 8;
+    func_800646AC(arg0, vec, &rect);
+
+    vec[0] = arg1[0];
+    vec[0].vy += 8;
+    vec[2] = arg1[2];
+    vec[2].vy -= 8;
+    vec[1] = arg1[1];
+    vec[1].vx = arg1[0].vx + 8;
+    vec[1].vy += 8;
+    vec[3] = arg1[3];
+    vec[3].vx = arg1[2].vx + 8;
+    vec[3].vy -= 8;
+    rect.x = 0xC0;
+    rect.y = 0xC8;
+    rect.w = 8;
+    rect.h = 8;
+    func_800646AC(arg0, vec, &rect);
+
+    vec[1] = arg1[1];
+    vec[1].vy += 8;
+    vec[3] = arg1[3];
+    vec[3].vy -= 8;
+    vec[0] = arg1[0];
+    vec[0].vx = arg1[1].vx - 8;
+    vec[0].vy += 8;
+    vec[2] = arg1[2];
+    vec[2].vx = arg1[3].vx - 8;
+    vec[2].vy -= 8;
+    rect.x = 0xD8;
+    rect.y = 0xC8;
+    rect.w = 8;
+    rect.h = 8;
+    func_800646AC(arg0, vec, &rect);
+
+    vec[0] = arg1[0];
+    vec[1] = arg1[1];
+    vec[1].vx = vec[0].vx + 8;
+    vec[2] = arg1[2];
+    vec[2].vy = vec[0].vy + 8;
+    vec[3] = arg1[3];
+    vec[3].vx = vec[0].vx + 8;
+    vec[3].vy = vec[0].vy + 8;
+    rect.x = 0xC0;
+    rect.y = 0xC0;
+    rect.w = 8;
+    rect.h = 8;
+    func_800646AC(arg0, vec, &rect);
+
+    vec[0] = arg1[0];
+    vec[0].vx = arg1[1].vx - 8;
+    vec[1] = arg1[1];
+    vec[2] = arg1[2];
+    vec[2].vx = vec[0].vx;
+    vec[2].vy = arg1[0].vy + 8;
+    vec[3] = arg1[3];
+    vec[3].vy = arg1[0].vy + 8;
+    rect.x = 0xD8;
+    rect.y = 0xC0;
+    rect.w = 8;
+    rect.h = 8;
+    func_800646AC(arg0, vec, &rect);
+
+    vec[0] = arg1[0];
+    vec[0].vy = arg1[2].vy - 8;
+    vec[1] = arg1[1];
+    vec[1].vx = arg1[0].vx + 8;
+    vec[0].vy = arg1[2].vy - 8;
+    vec[2] = arg1[2];
+    vec[3] = arg1[3];
+    vec[3].vx = arg1[0].vx + 8;
+    rect.x = 0xC0;
+    rect.y = 0xD8;
+    rect.w = 8;
+    rect.h = 8;
+    func_800646AC(arg0, vec, &rect);
+
+    vec[0] = arg1[0];
+    vec[0].vx = arg1[1].vx - 8;
+    vec[0].vy = arg1[2].vy - 8;
+    vec[1] = arg1[1];
+    vec[1].vy = arg1[2].vy - 8;
+    vec[2] = arg1[2];
+    vec[2].vx = arg1[3].vy - 8;
+    vec[3] = arg1[3];
+    rect.x = 0xD8;
+    rect.y = 0xD8;
+    rect.w = 8;
+    rect.h = 8;
+    func_800646AC(arg0, vec, &rect);
+}
 
 void func_80060ABC(Obj80064EB0 *arg0, SVECTOR *arg1) {
     SVECTOR vec[4];
