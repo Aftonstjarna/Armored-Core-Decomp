@@ -6,7 +6,8 @@
 /* @types */
 
 typedef struct Sub801C95BC_4E {
-    u8 _pad0[0xD];
+    u16 unk0;
+    u8 _pad2[0xB];
     u8 unkD;
     u8 unkE;
     u8 _padF[0x19];
@@ -35,15 +36,23 @@ typedef struct Elem801C52C0 {
     u8 _pad18[0xA];
     u16 unk22;
     u16 unk24;
-    u8 _pad26[0xA];
+    u8 _pad26[0x7];
+    u8 unk2D;
+    u8 _pad2E[0x2];
     u8 unk30;
     u8 unk31;
     u8 unk32;
     u8 unk33;
-    u8 _pad34[0x6];
+    u8 _pad34[0x4];
+    u16 unk38;
     u8 unk3A;
     u8 unk3B;
-    u8 _pad3C[0xF];
+    u8 _pad3C[0x2];
+    u16 unk3E;
+    u8 _pad40[0x2];
+    u16 unk42;
+    u16 unk44;
+    u8 _pad46[0x5];
     u8 unk4B;
     u16 unk4C;
     Sub801C95BC_4E unk4E[3];
@@ -154,7 +163,7 @@ typedef struct Obj801C52C0 {
     s16 unk128;
     s16 unk12A;
     s16 unk12C;
-    s16 unk12E;
+    u16 unk12E;
     u8 unk130;
     u8 unk131;
     u8 unk132;
@@ -751,6 +760,17 @@ typedef struct Tbl8008E610 {
     u16 unk6;
 } Tbl8008E610;
 
+typedef struct Sub801CACBC {
+    u8 _pad0[0x4];
+    Sub801C55B4 unk4;
+    u8 _padC[0x14];
+} Sub801CACBC;
+
+typedef struct Ret80086F20 {
+    u8 _pad0[0x12];
+    s16 unk12;
+} Ret80086F20;
+
 /* @externs */
 extern Elem801C52C0 D_801CCB98;
 void func_801CCB4C(Obj801C52C0 *arg0);
@@ -776,7 +796,7 @@ void func_8004DE88(Sub801C5798 *arg0, Sub801C55B4 *arg1);
 void func_800775B8(Obj801C52C0 *arg0, s32 arg1, s32 arg2, s32 arg3, Sub801C55B4 *arg4, void (*arg5)());
 void func_801C7CB8();
 s32 func_801C95BC(Obj801C52C0 *arg0, s32 arg1, ...);
-void func_801CACBC();
+void func_801CACBC(Obj801C52C0 *arg0);
 void func_801CB1CC(Obj801C52C0 *arg0, Sub801C5FC0 *arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_801CB518(Obj801C52C0 *arg0);
 void func_801CB81C(Obj801CB5B8 *arg0, s32 arg1);
@@ -924,5 +944,14 @@ extern Tbl8008FB58 D_8008FB58[];
 extern Tbl8008FC48 D_8008FC48[];
 extern Tbl8008FEE8 D_8008FEE8[];
 extern Tbl8008E610 D_8008E610[];
+void func_80078598(Obj801C52C0 *arg0);
+void func_8007C790(Obj801C52C0 *arg0);
+s32 func_800564AC(Mdl801C7DA8 *arg0, s32 arg1, Sub801C55B4 *arg2, s16 *arg3, s32 arg4, Sub801CACBC *arg5);
+Ret80086F20 *func_80086F20(s32 arg0, Sub801C55B4 *arg1, s32 arg2, s32 arg3, s32 arg4, u8 *arg5, u8 *arg6, u8 *arg7, u8 *arg8);
+extern u8 D_801CD1C8[][0x24];
+extern u8 D_801CD210[];
+extern u8 D_8019F52E[];
+extern u8 D_801CD218[];
+extern u8 D_801CD21C[];
 
 #endif /* FDAT090_H */
