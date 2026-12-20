@@ -257,7 +257,9 @@ typedef struct Obj80077CD8 {
     u8 _pad50[0x4];
     void (*unk54)(struct Obj80077CD8 *, s32);
     void (*unk58)(struct Obj80077CD8 *);
-    u8 _pad5C[0x104];
+    u8 _pad5C[0x10];
+    u16 unk6C;
+    u8 _pad6E[0xF2];
     u16 unk160;
     u16 unk162;
 } Obj80077CD8;
@@ -308,7 +310,8 @@ typedef struct Sub8008166C {
     u8 _pad12[0x2];
     s32 unk14;
     s32 unk18;
-    u8 _pad1C[0x10];
+    Obj8004F0B8 unk1C;
+    Obj8004F0B8 unk24;
     s16 unk2C;
     s16 unk2E;
     s16 unk30;
