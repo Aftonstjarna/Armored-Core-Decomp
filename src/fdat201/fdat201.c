@@ -20975,7 +20975,21 @@ void func_800AA520(Obj800AA710 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800AA61C);
+void func_800AA61C(Obj800AA710 *arg0) {
+    s16 i;
+
+    for (i = 0; i < 12; i++) {
+        D_80031A58[i] = D_80040830[1][i];
+    }
+    *(Elem800AD198 *)&D_80039D20 = D_80040E38[1];
+    if (func_800714FC(&D_80040850[0x24], (u8 *)&D_800419B8[1]) == 0) {
+        func_8005DED8((Obj8004DEB0 *)arg0, func_800AA710, (u8 *)"Player 2 equipment is incomplete.>", 0xC);
+        arg0->unk7F = 0;
+        arg0->unk74 = func_800507FC;
+    } else {
+        arg0->unk74 = func_800AA710;
+    }
+}
 
 void func_800AA710(Obj800AA710 *arg0) {
     s16 i;

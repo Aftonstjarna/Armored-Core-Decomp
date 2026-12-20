@@ -4712,6 +4712,7 @@ extern u8 D_800BDC44[];
 void func_800A39D8(Obj800A39D8 *arg0);
 extern u8 D_80040850[];
 void func_800AA520(Obj800AA710 *arg0);
-void func_800AA61C();
+void func_800AA61C(Obj800AA710 *arg0);
+void func_800AA710(Obj800AA710 *arg0);
 
 #endif /* FDAT201_H */
