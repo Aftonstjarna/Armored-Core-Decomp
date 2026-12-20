@@ -147,6 +147,7 @@ typedef struct Sub801C67E8 {
 typedef union Un801C4F4C_108 {
     Elem801C6814 *p;
     struct Sub801C5634 *s;
+    struct Sub801CA3FC *c;
     u8 b;
 } Un801C4F4C_108;
 
@@ -195,7 +196,7 @@ typedef struct Obj801C4F4C {
     s16 unk128;
     s16 unk12A;
     s16 unk12C;
-    s16 unk12E;
+    u16 unk12E;
     u8 unk130;
     u8 unk131;
     u8 unk132;
@@ -558,6 +559,39 @@ typedef struct Sub801CA02C {
     u16 unk38;
 } Sub801CA02C;
 
+typedef struct Sub801CA3FC_4E {
+    u16 unk0;
+    u8 _pad2[0x26];
+} Sub801CA3FC_4E;
+
+typedef struct Sub801CA3FC {
+    u8 unk0;
+    u8 _pad1[0x2C];
+    u8 unk2D;
+    u8 _pad2E[0xA];
+    u16 unk38;
+    u8 _pad3A[0x4];
+    u16 unk3E;
+    u8 _pad40[0x2];
+    u16 unk42;
+    u16 unk44;
+    u8 _pad46[0x5];
+    u8 unk4B;
+    u16 unk4C;
+    Sub801CA3FC_4E unk4E[3];
+} Sub801CA3FC;
+
+typedef struct Buf801CA3FC {
+    u8 _pad0[0x4];
+    Sub8004DE88 unk4;
+    u8 _padC[0x14];
+} Buf801CA3FC;
+
+typedef struct Task801CA3FC {
+    u8 _pad0[0x12];
+    s16 unk12;
+} Task801CA3FC;
+
 /* @externs */
 void func_801C5538(Obj801C4EB8 *arg0);
 void func_801C640C(Obj801C4F4C *arg0);
@@ -573,7 +607,7 @@ void func_800775B8(Obj801C4F4C *arg0, s32 arg1, s32 arg2, s32 arg3, Sub8004DE88 
 void func_801C73F8();
 void func_801CAC58(Obj801C4F4C *arg0);
 s32 func_801C8CFC(Obj801C4F4C *arg0, s32 arg1, ...);
-void func_801CA3FC();
+void func_801CA3FC(Obj801C4F4C *arg0);
 void func_801CA90C(Obj801C4F4C *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_801CAF5C(Obj801C95B8 *arg0, s32 arg1);
 void func_8008A80C();
@@ -701,5 +735,13 @@ extern Elem8008FB58 D_8008FB58[];
 extern Elem8008FC48 D_8008FC48[];
 extern Elem8008FEE8 D_8008FEE8[];
 extern Elem8008E610 D_8008E610[];
+s32 func_800564AC(Mdl801C7DA8 *arg0, s32 arg1, Sub8004DE88 *arg2, Sub8004DE88 *arg3, s32 arg4, Buf801CA3FC *arg5);
+Task801CA3FC *func_80086F20(s32 arg0, Sub8004DE88 *arg1, s32 arg2, s32 arg3, s32 arg4, u8 *arg5, u8 *arg6, u8 *arg7, u8 *arg8);
+void func_8007C790(Obj801C4F4C *arg0);
+extern u8 D_8019F52E[];
+extern u8 D_801CC96C[][0x24];
+extern u8 D_801CC9B4[];
+extern u8 D_801CC9BC[];
+extern u8 D_801CC9C0[];
 
 #endif /* FDAT060_H */
