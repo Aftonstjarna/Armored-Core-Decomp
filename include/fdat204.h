@@ -4874,4 +4874,9 @@ typedef struct Elem80071708 {
     u8 _pad2C[0x144];
 } Elem80071708;
 
+typedef struct Sub80071BC0 {
+    Elem80071708 *unk0;
+    Obj8004F0B8 unk4;
+} Sub80071BC0;
+
 #endif /* FDAT204_H */
