@@ -16235,7 +16235,46 @@ void func_80090CEC(Obj8004DEB0 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80090D60);
+const char D_8004CD84[] = "INFINITY";
+
+void func_80090D60(s32 arg0, u8 *arg1) {
+    s16 i;
+    s32 div;
+    s32 digit;
+    u8 started;
+
+    started = 0;
+    if (arg0 == 0xFFFF) {
+        __builtin_memcpy(arg1, D_8004CD84, 9);
+    } else if (arg0 == -1) {
+        for (div = 0; div < 6; div++) {
+            *arg1++ = '-';
+        }
+        *arg1 = 0;
+    } else {
+        div = 100000;
+        for (i = 0; i < 6; i++) {
+            digit = arg0 / div;
+            if (digit > 0) {
+                *arg1++ = digit + '0';
+                started = 1;
+                arg0 -= digit * div;
+            } else {
+                if (started != 0) {
+                    *arg1 = '0';
+                } else {
+                    *arg1 = ' ';
+                }
+                arg1++;
+            }
+            div /= 10;
+        }
+        *arg1 = 0;
+    }
+    if (*(arg1 - 1) == ' ') {
+        *(arg1 - 1) = '0';
+    }
+}
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80090E88);
 
@@ -18942,7 +18981,28 @@ void func_800A38A8(Obj80051C20 *arg0) {
     arg0->unk4C = *arg0->unk7C * 0x18;
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800A38CC);
+void func_800A38CC(Obj800A39D8 *arg0) {
+    if (func_800517C8() == 0 && func_80050078(func_8005BA2C) == &D_801BC4F8) {
+        func_8005DD38(0x3C0, 0x10, 0xF);
+        func_8005DE08(0x3C0, 0x28, 0xF);
+        func_8005D754(3, D_800BDC44, 0, 0, 4);
+        func_8005D754(3, D_800BDC44, 0, 0x18, 4);
+        func_800A3814((s32)&arg0->unk7C.unk22);
+        func_8005CB94((u8 *)"LOAD GAME>", 0x10, 4, 4)->unk14 = 2;
+        func_8005CB94((u8 *)"NEW GAME>", 0x10, 0x1C, 4)->unk14 = 2;
+        arg0->unk74 = func_800A39D8;
+    }
+}
+
+const char D_8004D17C[] = "\\GG\\STR\\STAFF.STR;1";
+const char D_8004D190[] = "\\GG\\STR\\ACED5.STR;1";
+const char D_8004D1A4[] = "\\GG\\STR\\ACED4.STR;1";
+const char D_8004D1B8[] = "\\GG\\STR\\ACED3.STR;1";
+const char D_8004D1CC[] = "\\GG\\STR\\ACED2.STR;1";
+const char D_8004D1E0[] = "\\GG\\STR\\ACED1.STR;1";
+const char D_8004D1F4[] = "\\GG\\STR\\ACOPB.STR;1";
+const char D_8004D208[24] = "\\GG\\STR\\DEMOPLAY.STR;1";
+const char D_8004D220[] = "\\GG\\STR\\ACOPA.STR;1";
 
 void func_800A39D8(Obj800A39D8 *arg0) {
     Sub800A310C *sub;
@@ -20898,7 +20958,22 @@ void func_800A9A38(u8 *arg0, u16 arg1) {
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800A9AFC);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800AA520);
+void func_800AA520(Obj800AA710 *arg0) {
+    s16 i;
+
+    arg0->unk7F = 1;
+    for (i = 0; i < 12; i++) {
+        D_80031A58[i] = D_80040830[0][i];
+    }
+    *(Elem800AD198 *)&D_80039D20 = D_80040E38[0];
+    if (func_800714FC(D_80040850, (u8 *)D_800419B8) == 0) {
+        func_8005DED8((Obj8004DEB0 *)arg0, func_800AA61C, (u8 *)"Player 1 equipment is incomplete.>", 0xC);
+        arg0->unk7F = 0;
+        arg0->unk74 = func_800507FC;
+    } else {
+        arg0->unk74 = func_800AA61C;
+    }
+}
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800AA61C);
 

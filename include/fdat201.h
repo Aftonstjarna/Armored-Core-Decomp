@@ -4707,5 +4707,11 @@ void func_8004F624(Obj8004DEB0 *arg0, s16 arg1, s16 arg2, s16 arg3);
 void func_80053E98();
 void func_80073D20(void);
 void func_80074F5C(s32 arg0, u8 *arg1);
+void func_80090D60(s32 arg0, u8 *arg1);
+extern u8 D_800BDC44[];
+void func_800A39D8(Obj800A39D8 *arg0);
+extern u8 D_80040850[];
+void func_800AA520(Obj800AA710 *arg0);
+void func_800AA61C();
 
 #endif /* FDAT201_H */
