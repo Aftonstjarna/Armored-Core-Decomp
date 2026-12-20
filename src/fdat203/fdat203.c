@@ -14065,7 +14065,95 @@ void func_80078FE4(Obj800732FC *arg0, u8 *arg1) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_80079144);
+void func_80079144(Obj800732FC *arg0) {
+    Sub8004DE88 dirs[3];
+    Obj800732FC *target;
+    s32 angle;
+    s32 i;
+
+    target = (Obj800732FC *)D_80039D18->unk84[0].unk0;
+    if (target != NULL) {
+        arg0->unk10.unk2 = func_800132CC(
+            arg0->unk10.unk2,
+            (s16)-ratan2(target->unk8.unk0 - arg0->unk8.unk0, target->unk8.unk4 - arg0->unk8.unk4),
+            (s16)D_80039D18->unk216);
+    }
+    if (arg0->unk64.unkA == 0) {
+        D_80039D18->unk48 = 1;
+    }
+    if (arg0->unk64.unkA >= 3 && arg0->unk64.unkA <= 11) {
+        func_80078C8C(arg0);
+        func_80078B38(arg0);
+    } else {
+        func_80078B0C(arg0);
+    }
+    if (arg0->unk64.unkA >= 0 && arg0->unk64.unkA <= 20) {
+        if (arg0->unk64.unkA == 8) {
+            func_8004D04C(0xF, &arg0->unk8, 0x78, 0);
+        }
+        func_80078BA8(arg0);
+    } else {
+        func_80078BCC(arg0);
+    }
+    if (arg0->unk64.unkA >= 7 && arg0->unk64.unkA <= 11) {
+        func_80078FE4(arg0, (u8 *)&D_80039D18->unk2B8);
+        if (((u8 *)&D_80039D18->unk254)[3] != 0 && D_80039D18->unk48 == 1 && (D_80039D18->unk8 & D_80039D18->unk29A)) {
+            angle = arg0->unk10.unk2;
+            func_80014728(angle - 0x80, &dirs[0]);
+            func_80014728(angle, &dirs[1]);
+            func_80014728(angle + 0x80, &dirs[2]);
+            switch (D_80039D18->unk285) {
+            case 0: {
+                Sub80073FAC sp38 = { 7, { 0 }, 0x400, 0x10 };
+                func_80087E08(arg0, &D_80039D18->unk38, &dirs[1], (Sub8004DE88 *)&sp38, 0xE10, 7, 0x31,
+                              (Sub8004DE88 *)&arg0->unk10);
+                break;
+            }
+            case 1: {
+                Sub80073FAC sp40 = { 7, { 0 }, 0x700, 0x10 };
+                func_80087E08(arg0, &D_80039D18->unk38, &dirs[1], (Sub8004DE88 *)&sp40, 0xE10, 7, 0x31,
+                              (Sub8004DE88 *)&arg0->unk10);
+                break;
+            }
+            case 2: {
+                Sub80073FAC sp48 = { 7, { 0 }, 0x400, 0x10 };
+                for (i = 2; i != -1; i--) {
+                    func_80087E08(arg0, &D_80039D18->unk38, &dirs[i], (Sub8004DE88 *)&sp48, 0xE10, 7, 0x31,
+                                  (Sub8004DE88 *)&arg0->unk10);
+                }
+                break;
+            }
+            case 3: {
+                Sub80073FAC sp50 = { 7, { 0 }, 0x1400, 0x20 };
+                func_80087E08(arg0, &D_80039D18->unk38, &dirs[1], (Sub8004DE88 *)&sp50, 0x2710, 6, 0x31,
+                              (Sub8004DE88 *)&arg0->unk10);
+                break;
+            }
+            }
+        }
+    } else if (arg0->unk64.unkA == 6) {
+        func_800732FC(arg0, (s32)&D_80039D18->unk38, D_80039D18->unk2AA, D_80039D18->unk2AB, 2, 0, 1);
+    } else if (arg0->unk64.unkA >= 12) {
+        if (arg0->unk41 != 0) {
+            arg0->unk64.unk2 = 1;
+            arg0->unk36 &= ~0x10;
+            func_80078BCC(arg0);
+        }
+    }
+    if (arg0->unk64.unkA >= 12) {
+        arg0->unkCC = D_80039C78;
+    } else if (arg0->unk64.unkA >= 7 && !(D_80039D18->unk8 & D_80039D18->unk290)) {
+        func_800143B8(&arg0->unkCC, 0x500, 0x1E00, &arg0->unkCC);
+    }
+    if (func_8004F29C(&arg0->unk64, &arg0->unk8) == 0) {
+        if (arg0->unk50 != NULL) {
+            arg0->unk50(arg0, arg0->unk41);
+        }
+    }
+    if (D_80039D18->unk8 & D_80039D18->unk29A) {
+        D_80039D18->unk48 = 0;
+    }
+}
 
 void func_80079624(Obj800732FC *arg0, u8 *arg1) {
     Seg8007BE54 sp20;

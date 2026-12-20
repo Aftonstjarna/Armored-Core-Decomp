@@ -298,7 +298,8 @@ typedef struct Obj800781F0 {
     Sub8004DE88 unk30;
     Sub8004DE88 unk38;
     Sub8004DE88 unk40;
-    u8 _pad48[0x4];
+    u8 unk48;
+    u8 _pad49[0x3];
     struct Sub800787B0 *unk4C;
     u8 _pad50[0x30];
     Obj8008196C *unk80;
@@ -358,7 +359,7 @@ typedef struct Obj800781F0 {
     u8 unk282;
     u8 unk283;
     u8 unk284;
-    u8 _pad285[0x1];
+    u8 unk285;
     u16 unk286;
     u16 unk288;
     u16 unk28A;
