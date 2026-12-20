@@ -13988,7 +13988,27 @@ void func_80087AEC(Obj8004DEB0 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80087C94);
+void func_80087C94(s32 arg0, u8 *arg1) {
+    s32 i;
+
+    arg1[0] = (arg0 % 100000) / 10000 + '0';
+    arg1[1] = (arg0 % 10000) / 1000 + '0';
+    arg1[2] = (arg0 % 1000) / 100 + '0';
+    arg1[3] = (arg0 % 100) / 10 + '0';
+    arg1[4] = arg0 % 10 + '0';
+    arg1[5] = 'C';
+    arg1[6] = 0;
+    for (i = 0; arg1[i] != 0; i++) {
+        if (arg1[i] == '0') {
+            arg1[i] = ' ';
+        } else {
+            break;
+        }
+    }
+    if (arg1[i] == 'C') {
+        __builtin_memcpy(arg1, " Parts", 7);
+    }
+}
 
 void func_80087EB8(u8 arg0, u8 arg1) {
     u8 buf[8];
@@ -16107,7 +16127,35 @@ void func_8008EE88(u8 *arg0, u8 *arg1) {
     arg0[i] = arg1[i];
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8008EED4);
+const s32 D_8004CCC4 = 0;
+
+u8 *func_8008EED4(u8 arg0, u8 arg1) {
+    switch (arg0) {
+    case 0:
+        return D_800B91F4[arg1];
+    case 1:
+        return D_800B944C[arg1];
+    case 2:
+        return D_800B9DF4[arg1];
+    case 3:
+        return D_800B94F4[arg1];
+    case 4:
+        return D_800BAFCC[arg1];
+    case 5:
+        return D_800BACCC[arg1];
+    case 6:
+        return D_800BB11C[arg1];
+    case 7:
+        return D_800BABAC[arg1];
+    case 8:
+        return D_800BA3F4[arg1];
+    case 9:
+        if (arg1 >= 0x10) {
+            return D_800BAADC[arg1 - 0x10];
+        }
+        return D_800BA134[arg1];
+    }
+}
 
 s32 func_8008F08C(u8 arg0, u8 arg1) {
     switch (arg0) {
