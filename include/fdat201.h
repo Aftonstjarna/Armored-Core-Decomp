@@ -4664,6 +4664,8 @@ void func_80090C58(Obj8004DEB0 *arg0);
 void func_80093B4C(Obj8004DEB0 *arg0);
 void func_80093EA0(Obj8004DEB0 *arg0);
 void func_80093EE8(void);
+void func_80094DC0(Obj8004DEB0 *arg0);
 void func_80095F4C(Obj8004DEB0 *arg0);
+void func_800960B4(Obj8004DEB0 *arg0);
 
 #endif /* FDAT201_H */
