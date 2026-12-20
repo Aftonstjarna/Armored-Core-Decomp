@@ -30,6 +30,27 @@ typedef struct Obj801C5D10 {
     u8 unkA;
 } Obj801C5D10;
 
+typedef struct Elem801C8ABC_28 {
+    u8 _pad0[0xB];
+    u8 unkB;
+    u8 unkC;
+    u8 _padD[0x1B];
+} Elem801C8ABC_28;
+
+typedef struct Elem801C8ABC_24 {
+    u8 unk0[0xC];
+    u16 unkC[0xC];
+} Elem801C8ABC_24;
+
+typedef struct Elem801C8ABC_58 {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    u16 unkC;
+    Elem801C8ABC_24 unkE[2];
+    u8 _pad56[0x2];
+} Elem801C8ABC_58;
+
 typedef struct Elem801C52C0 {
     u8 unk0;
     u8 unk1[0x8];
@@ -62,7 +83,18 @@ typedef struct Elem801C52C0 {
     u8 unk49;
     u8 unk4A;
     u8 unk4B;
-    u8 _pad4C[0x4F8];
+    u16 unk4C;
+    u8 _pad4E[0x2];
+    Elem801C8ABC_28 unk50[3];
+    u16 unkC8;
+    u16 unkCA;
+    u16 unkCC;
+    u8 unkCE;
+    u8 unkCF[8];
+    u8 _padD7;
+    Elem801C8ABC_58 unkD8[8];
+    u8 unk398[0x20];
+    u8 unk3B8[0xC][0x21];
 } Elem801C52C0;
 
 typedef struct Sub801C5E78 {
@@ -110,11 +142,11 @@ typedef struct Obj801C52C0 {
     u8 unk3D;
     u8 unk3E;
     u8 unk3F;
-    u8 _pad40[0x1];
+    u8 unk40;
     u8 unk41;
     u8 unk42;
     u8 _pad43[0x1];
-    s16 unk44;
+    u16 unk44;
     u8 _pad46[0x2];
     struct Obj801C52C0 *unk48;
     u8 _pad4C[0x4];
@@ -136,8 +168,8 @@ typedef struct Obj801C52C0 {
     s16 unk124;
     s16 unk126;
     s16 unk128;
-    s16 unk12A;
-    s16 unk12C;
+    u16 unk12A;
+    u16 unk12C;
     s16 unk12E;
     u8 unk130;
     u8 unk131;
@@ -666,11 +698,14 @@ void func_8004DE88(Sub801C605C *arg0, Sub801C5E78 *arg1);
 void func_800775B8(Obj801C52C0 *arg0, s32 arg1, s32 arg2, s32 arg3, Sub801C5E78 *arg4, void (*arg5)());
 void func_801C71B8();
 void func_801CAD1C(Obj801C93D4 *arg0, s32 arg1);
-void func_801C8ABC();
+s32 func_801C8ABC(Obj801C52C0 *arg0, s32 arg1, ...);
 void func_801CA1BC();
 void func_801CA6CC(Obj801C93D4 *arg0, Sub801CA6CC *arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_801CAA18(Obj801C52C0 *arg0);
+s32 func_80073714(Obj801C52C0 *arg0, s32 arg1);
 u16 func_80073904(void);
+s32 func_80073924(u16 arg0);
+s32 func_80014DFC(s32 arg0, u8 *arg1, s32 arg2);
 extern u8 D_801A26C0[];
 extern u16 D_801A26E0;
 extern u16 D_801A26E2;
