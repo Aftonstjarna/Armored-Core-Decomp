@@ -249,7 +249,7 @@ typedef struct Obj801C52DC {
     s16 unk128;
     s16 unk12A;
     s16 unk12C;
-    s16 unk12E;
+    u16 unk12E;
     u8 unk130;
     u8 unk131;
     u8 unk132;
@@ -321,8 +321,14 @@ typedef struct Sub801C7AD0 {
     u16 unk4;
 } Sub801C7AD0;
 
+typedef struct Sub801CA040 {
+    u16 unk0;
+    u8 _pad2[0x26];
+} Sub801CA040;
+
 typedef struct Sub801C5634 {
-    u8 _pad0[0x6];
+    u8 unk0;
+    u8 _pad1[0x5];
     u8 unk6;
     u8 _pad7[0x2];
     u8 unk9;
@@ -339,13 +345,15 @@ typedef struct Sub801C5634 {
     u8 _pad3A[0x2];
     Sub801C7AD0 unk3C;
     u16 unk42;
-    u8 _pad44[0x2];
+    u16 unk44;
     u8 unk46;
     u8 unk47;
     u8 unk48;
     u8 unk49;
     u8 unk4A;
     u8 unk4B;
+    u16 unk4C;
+    Sub801CA040 unk4E[3];
 } Sub801C5634;
 
 typedef struct Obj801C6870 {
@@ -640,6 +648,21 @@ typedef struct Buf801C9C70 {
     u8 _pad10[0x10];
 } Buf801C9C70;
 
+typedef struct Elem801CA040 {
+    u8 _pad0[0x4];
+    Sub8004DE88 unk4;
+    u8 _padC[0x14];
+} Elem801CA040;
+
+typedef struct Task801CA040 {
+    u8 _pad0[0x12];
+    s16 unk12;
+} Task801CA040;
+
+typedef struct Ent801CC9EC {
+    u8 _pad0[0x24];
+} Ent801CC9EC;
+
 /* @externs */
 extern s32 D_801CC9D0;
 extern Elem801C52DC D_801CBF1C;
@@ -804,5 +827,16 @@ void func_80077B78(Obj801C52DC *arg0, s32 arg1, u16 arg2, u8 arg3, Buf801C9900 *
 s32 func_80073714(Obj801C52DC *arg0, s32 arg1);
 s32 func_80073924(u16 arg0);
 s32 func_80014DFC(s32 arg0, u8 *arg1, s32 arg2);
+extern Ent801CC9EC D_801CC9EC[];
+extern u8 D_801CCA34[];
+extern u8 D_8019F52E[];
+extern u8 D_801CCA3C[];
+extern u8 D_801CCA40[];
+void func_80078598(Obj801C52DC *arg0);
+s32 func_800564AC(Mdl801C7DA8 *arg0, s32 arg1, Sub8004DE88 *arg2, Sub8004DE88 *arg3, s32 arg4, Elem801CA040 *arg5);
+Task801CA040 *func_80086F20(s32 arg0, Sub8004DE88 *arg1, s32 arg2, s32 arg3, s32 arg4, u8 *arg5, u8 *arg6, u8 *arg7, u8 *arg8);
+s32 func_800754D0(Obj801C52DC *arg0, Ent801CC9EC *arg1);
+void func_80078E1C(Obj801C52DC *arg0);
+void func_8007C790(Obj801C52DC *arg0);
 
 #endif /* FDAT088_H */
