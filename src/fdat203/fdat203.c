@@ -18481,7 +18481,27 @@ void func_80088038(Obj8008825C *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_80088130);
+Obj80088130 *func_80088130(Obj8008825C *arg0, Sub8004F1D4 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    Sub800844D8 color = { { 0x80, 0x80, 0x80, 0 } };
+    Obj80088130 *obj;
+
+    obj = (Obj80088130 *)func_80088B78(0);
+    if (obj == (Obj80088130 *)&D_8008A978) {
+        return obj;
+    }
+    func_80084410((Obj80085500 *)obj, 0, (Sub8004F1D4 *)arg0, -1);
+    obj->unk10 = 6;
+    obj->unkBE = arg3 * 3;
+    obj->unkBC = arg4;
+    obj->unkC0 = 0x64;
+    obj->unkB8 = color;
+    obj->unk24 = *(Sub8004DE88 *)arg1;
+    obj->unk24.unk6 = 0xC;
+    obj->unk1A = arg2;
+    obj->unk1C = arg3;
+    obj->unk1E = arg5;
+    obj->unk14 = func_80088038;
+}
 
 void func_8008825C(Obj8008825C *arg0) {
     if (--arg0->unk2A == 0) {
