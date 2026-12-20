@@ -4,6 +4,27 @@
 #include "common.h"
 
 /* @types */
+typedef struct Sub801C7574Weapon {
+    u8 _pad0[0xB];
+    u8 unkB;
+    u8 unkC;
+    u8 _padD[0x1B];
+} Sub801C7574Weapon;
+
+typedef struct Sub801C7574SubMode {
+    u8 unk0[0xC];
+    u16 unkC[0xC];
+} Sub801C7574SubMode;
+
+typedef struct Sub801C7574Mode {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    u16 unkC;
+    Sub801C7574SubMode unkE[2];
+    u8 _pad56[0x2];
+} Sub801C7574Mode;
+
 typedef struct Elem801C52C0 {
     u8 unk0;
     u8 unk1[0x8];
@@ -36,7 +57,18 @@ typedef struct Elem801C52C0 {
     u8 unk49;
     u8 unk4A;
     u8 unk4B;
-    u8 _pad4C[0x4F8];
+    u16 unk4C;
+    u8 _pad4E[0x2];
+    Sub801C7574Weapon unk50[3];
+    u16 unkC8;
+    u16 unkCA;
+    u16 unkCC;
+    u8 unkCE;
+    u8 unkCF[0x8];
+    u8 _padD7;
+    Sub801C7574Mode unkD8[8];
+    u8 unk398[0x20];
+    u8 unk3B8[12][0x21];
 } Elem801C52C0;
 
 typedef struct Sub8004DE88 {
@@ -440,11 +472,14 @@ void func_8004DE88(Sub801C5798 *arg0, Sub8004DE88 *arg1);
 void func_800775B8(Obj801C52C0 *arg0, s32 arg1, s32 arg2, s32 arg3, Sub8004DE88 *arg4, void (*arg5)());
 void func_801C5C70();
 void func_801C94D0(Obj801C52C0 *arg0);
-void func_801C7574();
+s32 func_801C7574(Obj801C52C0 *arg0, s32 arg1, ...);
 void func_801C8C74();
 void func_801C9184(Obj801C93D4 *arg0, Sub801C9184 *arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_801C97D4(Obj801C93D4 *arg0, s32 arg1);
 u16 func_80073904(void);
+s32 func_80073714(Obj801C52C0 *arg0, s32 arg1);
+s32 func_80073924(u16 arg0);
+s32 func_80014DFC(s32 arg0, u8 *arg1, s32 arg2);
 extern Sub8004DE88 D_80039C78;
 extern Elem801C721C D_80198B08[];
 extern Sub801C6CC8 D_8019880E[];
