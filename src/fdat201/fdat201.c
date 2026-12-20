@@ -4564,7 +4564,136 @@ void func_8006381C(Obj80064EB0 *arg0, SVECTOR *arg1) {
     func_8006035C(arg0, arg1);
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80063F64);
+void func_80063F64(Obj80064EB0 *arg0, SVECTOR *arg1) {
+    SVECTOR vec[4];
+    Rect8004FDF4 rect;
+
+    vec[0] = arg1[0];
+    vec[0].vx += 0x48;
+    vec[0].vy += 0x14;
+    vec[1] = arg1[1];
+    vec[1].vx = vec[0].vx + 8;
+    vec[1].vy += 0x14;
+    vec[2] = arg1[2];
+    vec[2].vx = vec[1].vx;
+    vec[2].vy = vec[0].vy + 8;
+    vec[3] = arg1[3];
+    vec[3].vx = vec[2].vx;
+    vec[3].vy = vec[1].vy + 8;
+    rect.x = 0xD0;
+    rect.y = 0xD0;
+    rect.w = 8;
+    rect.h = 8;
+    func_800646AC(arg0, vec, &rect);
+
+    vec[0] = arg1[0];
+    vec[0].vx += 0x48;
+    vec[0].vy = vec[0].vy;
+    vec[1] = arg1[1];
+    vec[1].vx = vec[0].vx + 8;
+    vec[1].vy = vec[0].vy;
+    vec[2] = arg1[2];
+    vec[2].vx = vec[0].vx;
+    vec[2].vy = vec[0].vy + 8;
+    vec[3] = arg1[3];
+    vec[3].vx = vec[1].vx;
+    vec[3].vy = vec[1].vy + 8;
+    rect.x = 0xD0;
+    rect.y = 0xC0;
+    rect.w = 8;
+    rect.h = 8;
+    func_800646AC(arg0, vec, &rect);
+
+    vec[0] = arg1[0];
+    vec[0].vx += 0x48;
+    vec[0].vy += 0x28;
+    vec[1] = arg1[1];
+    vec[1].vx = vec[0].vx + 8;
+    vec[1].vy = vec[0].vy;
+    vec[2] = arg1[2];
+    vec[2].vx = vec[0].vx;
+    vec[2].vy = vec[0].vy + 8;
+    vec[3] = arg1[3];
+    vec[3].vx = vec[1].vx;
+    vec[3].vy = vec[1].vy + 8;
+    rect.x = 0xD0;
+    rect.y = 0xD8;
+    rect.w = 8;
+    rect.h = 8;
+    func_800646AC(arg0, vec, &rect);
+
+    vec[0] = arg1[0];
+    vec[0].vx += 0x48;
+    vec[0].vy += 2;
+    vec[1] = arg1[1];
+    vec[1].vx = vec[0].vx + 8;
+    vec[1].vy += 2;
+    vec[2] = arg1[2];
+    vec[2].vy = vec[0].vy + 0x2C;
+    vec[2].vx += 0x48;
+    vec[3] = arg1[3];
+    vec[3].vy = vec[1].vy + 0x2C;
+    vec[3].vx = vec[2].vx + 8;
+    rect.x = 0xD0;
+    rect.y = 0xC8;
+    rect.w = 8;
+    rect.h = 8;
+    func_800646AC(arg0, vec, &rect);
+
+    vec[0] = arg1[0];
+    vec[0].vy += 0x14;
+    vec[1] = arg1[1];
+    vec[1].vx = arg1[0].vx + 8;
+    vec[1].vy += 0x14;
+    vec[2] = arg1[2];
+    vec[2].vy = vec[0].vy + 8;
+    vec[3] = arg1[3];
+    vec[3].vx = arg1[0].vx + 8;
+    vec[3].vy = vec[1].vy + 8;
+    rect.x = 0xC0;
+    rect.y = 0xD0;
+    rect.w = 8;
+    rect.h = 8;
+    func_800646AC(arg0, vec, &rect);
+
+    vec[0] = arg1[0];
+    vec[0].vx = arg1[1].vx - 8;
+    vec[0].vy += 0x14;
+    vec[1] = arg1[1];
+    vec[1].vx = arg1[1].vx;
+    vec[1].vy += 0x14;
+    vec[2] = arg1[2];
+    vec[2].vx = vec[0].vx;
+    vec[2].vy = vec[0].vy + 8;
+    vec[3] = arg1[3];
+    vec[3].vx = vec[1].vx;
+    vec[3].vy = vec[1].vy + 8;
+    rect.x = 0xD8;
+    rect.y = 0xD0;
+    rect.w = 8;
+    rect.h = 8;
+    func_800646AC(arg0, vec, &rect);
+
+    vec[0] = arg1[0];
+    vec[0].vx += 8;
+    vec[0].vy += 0x14;
+    vec[1] = arg1[1];
+    vec[1].vx -= 8;
+    vec[1].vy += 0x14;
+    vec[2] = arg1[2];
+    vec[2].vy = vec[0].vy + 8;
+    vec[2].vx += 8;
+    vec[3] = arg1[3];
+    vec[3].vy = vec[1].vy + 8;
+    vec[3].vx -= 8;
+    rect.x = 0xC8;
+    rect.y = 0xD0;
+    rect.w = 8;
+    rect.h = 8;
+    func_800646AC(arg0, vec, &rect);
+
+    func_8006035C(arg0, arg1);
+}
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800646AC);
 
