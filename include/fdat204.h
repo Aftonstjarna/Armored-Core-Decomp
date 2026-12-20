@@ -3182,6 +3182,31 @@ typedef struct Obj8004EBDC {
     Sub8004EBDC unk4;
 } Obj8004EBDC;
 
+typedef struct Elem8004E32C {
+    u16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+} Elem8004E32C;
+
+typedef struct Sub8004E32C {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+} Sub8004E32C;
+
+typedef struct Arr8004E32C {
+    Sub8004E32C unk0[1];
+} Arr8004E32C;
+
+typedef struct Obj8004E32C {
+    u16 unk0;
+    u16 unk2;
+    s16 unk4;
+    u16 unk6;
+    Elem8004E32C unk8[1];
+} Obj8004E32C;
+
 typedef struct Elem80055350 {
     u8 _pad0[0xC];
     s32 unkC;
@@ -4074,6 +4099,7 @@ u32 *func_80016190(s32 arg0);
 void StoreImage(s16 *arg0, u32 *arg1);
 void LoadImage(void *arg0, u32 *arg1);
 void ApplyMatrix(Rot8005BAA8 *arg0, Sub8004DE88 *arg1, s32 *arg2);
+void ApplyMatrixSV(Mat8005BAA8 *arg0, Obj8004F0B8 *arg1, Obj8004F0B8 *arg2);
 void RotMatrixYXZ(Sub8004DE88 *arg0, Mat8005BAA8 *arg1);
 void func_8001462C(Mat8005BAA8 *arg0, Sub8004DE88 *arg1);
 

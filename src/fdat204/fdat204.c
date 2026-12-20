@@ -832,7 +832,201 @@ s32 func_8004E16C(Obj8004F0B8 *arg0, Obj8004F0B8 *arg1, s32 arg2, s32 arg3, s32 
     return min;
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8004E32C);
+s32 func_8004E32C(Obj8004EDA8 *arg0, Obj8004F0B8 *arg1, Obj8004F0B8 *arg2, Obj8004F0B8 *arg3, Obj8004F0B8 *arg4) {
+    Obj8004F0B8 sp10;
+    Obj8004F0B8 sp18;
+    Sub8004DE88 sp20;
+    Mat8005BAA8 mat;
+    Sub8004EDA8 *data;
+    Obj8004E32C *hdr;
+    Elem8004E32C *keys;
+    Elem8004E32C *key;
+    Arr8004E32C *extra;
+    s32 count;
+    s32 span;
+    Sub8004E32C *ep;
+    s32 has_extra;
+    s32 i;
+    s32 ret;
+
+    data = arg0->unk1C;
+    hdr = (Obj8004E32C *)((u8 *)data + (data->unkC[arg0->unk0] + 0xC));
+    count = hdr->unk6;
+    keys = hdr->unk8;
+    has_extra = count & 0x8000;
+    count &= 0x7FFF;
+    extra = (Arr8004E32C *)(keys + count);
+    if (arg0->unkC >= 0) {
+        if (arg0->unkA == 0) {
+            sp10.unk0 = keys[0].unk2;
+            sp10.unk2 = keys[0].unk4;
+            sp10.unk4 = keys[0].unk6;
+            if (has_extra) {
+                *arg1 = *arg2;
+                sp18.unk0 = extra->unk0[0].unk0;
+                sp18.unk2 = extra->unk0[0].unk2;
+                sp18.unk4 = extra->unk0[0].unk4;
+            }
+            ret = keys[0].unk0;
+            goto transform;
+        }
+    } else {
+        if (arg0->unkA == 0) {
+            sp10.unk0 = ((Elem8004E32C *)extra)[-1].unk2;
+            sp10.unk2 = ((Elem8004E32C *)extra)[-1].unk4;
+            sp10.unk4 = ((Elem8004E32C *)extra)[-1].unk6;
+            if (has_extra) {
+                Sub8004E32C *q;
+
+                *arg1 = *arg2;
+                q = extra->unk0 + count;
+                sp18.unk0 = q[-1].unk0;
+                sp18.unk2 = q[-1].unk2;
+                sp18.unk4 = q[-1].unk4;
+            }
+            key = (Elem8004E32C *)extra - 2;
+            goto diff_key;
+        }
+        if (arg0->unkA <= keys[0].unk0) {
+            sp10.unk0 = -keys[0].unk2;
+            sp10.unk2 = -keys[0].unk4;
+            sp10.unk4 = -keys[0].unk6;
+            if (has_extra) {
+                sp18.unk0 = -extra->unk0[0].unk0;
+                sp18.unk2 = -extra->unk0[0].unk2;
+                sp18.unk4 = -extra->unk0[0].unk4;
+            }
+            ret = -keys[0].unk0;
+            goto transform;
+        }
+    }
+    key = keys;
+    for (i = 0; i < count; key++, i++) {
+        s32 kt;
+        s32 cur;
+
+        kt = key->unk0;
+        cur = arg0->unkA;
+        if (kt >= cur) {
+            if (cur == kt) {
+                sp10.unk0 = key->unk2;
+                sp10.unk2 = key->unk4;
+                sp10.unk4 = key->unk6;
+                ret = cur;
+                if (has_extra) {
+                    ep = &extra->unk0[i];
+                    sp18.unk0 = ep->unk0;
+                    sp18.unk2 = ep->unk2;
+                    sp18.unk4 = ep->unk4;
+                }
+                break;
+            } else {
+                Obj8004F0B8 orig;
+                s32 max_xz;
+                s32 max_y;
+                s32 clamped;
+                s32 len1;
+
+                if (i >= count - 1) {
+                    key--;
+                }
+                span = key->unk0;
+                sp10.unk0 = key->unk2;
+                sp10.unk2 = key->unk4;
+                sp10.unk4 = key->unk6;
+                ret = cur;
+                if (has_extra) {
+                    ep = &extra->unk0[i];
+                    sp18.unk0 = ep->unk0;
+                    sp18.unk2 = ep->unk2;
+                    sp18.unk4 = ep->unk4;
+                }
+                if (arg0->unkC >= 0) {
+                    key++;
+                } else {
+                    key--;
+                }
+                ret = key->unk0 - ret;
+                span = key->unk0 - span;
+                sp10.unk0 = key->unk2 - sp10.unk0;
+                sp10.unk2 = key->unk4 - sp10.unk2;
+                sp10.unk4 = key->unk6 - sp10.unk4;
+                sp10.unk0 = (sp10.unk0 * ret) / span;
+                sp10.unk2 = (sp10.unk2 * ret) / span;
+                sp10.unk4 = (sp10.unk4 * ret) / span;
+                if (has_extra) {
+                    ep = &extra->unk0[i];
+                    sp18.unk0 = ep->unk0 - sp18.unk0;
+                    sp18.unk2 = ep->unk2 - sp18.unk2;
+                    sp18.unk4 = ep->unk4 - sp18.unk4;
+                    sp18.unk0 = (sp18.unk0 * ret) / span;
+                    sp18.unk2 = (sp18.unk2 * ret) / span;
+                    sp18.unk4 = (sp18.unk4 * ret) / span;
+                }
+                orig = sp10;
+                max_xz = arg0->unk6 << 2;
+                max_y = arg0->unk8 << 1;
+                clamped = 0;
+                if (sp10.unk0 > max_xz) {
+                    sp10.unk0 = max_xz;
+                    clamped = 1;
+                } else if (sp10.unk0 < -max_xz) {
+                    sp10.unk0 = -max_xz;
+                    clamped = 1;
+                }
+                if (sp10.unk4 > max_xz) {
+                    sp10.unk4 = max_xz;
+                    clamped = 1;
+                } else if (sp10.unk4 < -max_xz) {
+                    sp10.unk4 = -max_xz;
+                    clamped = 1;
+                }
+                if (sp10.unk2 > max_y) {
+                    sp10.unk2 = max_y;
+                    clamped = 1;
+                } else if (sp10.unk2 < -max_y) {
+                    sp10.unk2 = -max_y;
+                    clamped = 1;
+                }
+                if (clamped) {
+                    len1 = SquareRoot0(orig.unk0 * orig.unk0 + orig.unk2 * orig.unk2 + orig.unk4 * orig.unk4);
+                    ret = (ret * SquareRoot0(sp10.unk0 * sp10.unk0 + sp10.unk2 * sp10.unk2 + sp10.unk4 * sp10.unk4)) / len1;
+                }
+                goto transform;
+            }
+        }
+    }
+    if (arg0->unkC >= 0) {
+        key++;
+    } else {
+        key--;
+    }
+diff_key:
+    sp10.unk0 = key->unk2 - sp10.unk0;
+    sp10.unk2 = key->unk4 - sp10.unk2;
+    sp10.unk4 = key->unk6 - sp10.unk4;
+    if (has_extra) {
+        ep = &extra->unk0[i];
+        sp18.unk0 = ep->unk0 - sp18.unk0;
+        sp18.unk2 = ep->unk2 - sp18.unk2;
+        sp18.unk4 = ep->unk4 - sp18.unk4;
+    }
+    ret = key->unk0 - ret;
+transform:
+    sp20.unk0 = arg1->unk0;
+    sp20.unk2 = 0x800 - arg1->unk2;
+    sp20.unk4 = arg1->unk4;
+    RotMatrixYXZ(&sp20, &mat);
+    ApplyMatrixSV(&mat, &sp10, arg3);
+    arg3->unk0 >>= 2;
+    arg3->unk2 >>= 2;
+    arg3->unk4 >>= 2;
+    *arg4 = sp18;
+    if (ret == 0) {
+        ret = 1;
+    }
+    return ret;
+}
 
 void func_8004EA8C(Obj8004EDA8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     Sub8004EA8C *hdr;
