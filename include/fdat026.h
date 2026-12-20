@@ -187,7 +187,7 @@ typedef struct Obj8007618C {
     s16 unk128;
     s16 unk12A;
     s16 unk12C;
-    s16 unk12E;
+    u16 unk12E;
     u8 unk130;
     u8 unk131;
     u8 unk132;
@@ -479,6 +479,43 @@ typedef struct Sub801C88DC {
     u16 unk38;
 } Sub801C88DC;
 
+typedef struct Elem801C8CAC {
+    u16 unk0;
+    u8 _pad2[0x26];
+} Elem801C8CAC;
+
+typedef struct Sub801C8CAC {
+    u8 unk0;
+    u8 _pad1[0x2C];
+    u8 unk2D;
+    u8 _pad2E[0xA];
+    u16 unk38;
+    u8 _pad3A[0x4];
+    u16 unk3E;
+    u8 _pad40[0x2];
+    u16 unk42;
+    u16 unk44;
+    u8 _pad46[0x5];
+    u8 unk4B;
+    u16 unk4C;
+    Elem801C8CAC unk4E[3];
+} Sub801C8CAC;
+
+typedef struct Buf801C8CAC {
+    u8 _pad0[0x4];
+    Sub8004DE88 unk4;
+    u8 _padC[0x14];
+} Buf801C8CAC;
+
+typedef struct Ret80086F20 {
+    u8 _pad0[0x12];
+    s16 unk12;
+} Ret80086F20;
+
+typedef struct Tbl801CB0EC {
+    u8 _pad0[0x24];
+} Tbl801CB0EC;
+
 /* @externs */
 extern Sub801C52C0 D_801CAB88;
 void func_801CAB3C(Obj8007618C *arg0);
@@ -509,7 +546,7 @@ void func_800775B8(Obj8007618C *arg0, s32 arg1, s32 arg2, s32 arg3, Sub8004DE88 
 void func_801C5CA8();
 void func_801C980C(Obj801C95A8 *arg0, s32 arg1);
 s32 func_801C75AC(Obj8007618C *arg0, s32 arg1, ...);
-void func_801C8CAC();
+void func_801C8CAC(Obj8007618C *arg0);
 void func_801C91BC(Obj801C95A8 *arg0, Sub801C91BC *arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_801C9508(Obj8007618C *arg0);
 u16 func_80073904(void);
@@ -613,5 +650,16 @@ void func_80077B78(Obj8007618C *arg0, s32 arg1, u16 arg2, u8 arg3, Param801C856C
 void func_80075418(Obj801C95A8 *arg0, Sub801C91BC *arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_80075750(Obj801C95A8 *arg0, s32 arg1);
 s32 func_80075798(Obj801C95A8 *arg0, Sub801C91BC *arg1, s32 arg2, s32 arg3, s32 arg4, Sub8004DE88 *arg5);
+void func_80078598(Obj8007618C *arg0);
+s32 func_800564AC(s32 arg0, s32 arg1, Sub8004DE88 *arg2, Sub8004DE88 *arg3, s32 arg4, Buf801C8CAC *arg5);
+Ret80086F20 *func_80086F20(s32 arg0, Sub8004DE88 *arg1, s32 arg2, s32 arg3, s32 arg4, u8 *arg5, u8 *arg6, u8 *arg7, u8 *arg8);
+s32 func_800754D0(Obj8007618C *arg0, Tbl801CB0EC *arg1);
+void func_80078E1C(Obj8007618C *arg0);
+void func_8007C790(Obj8007618C *arg0);
+extern Tbl801CB0EC D_801CB0EC[];
+extern u8 D_801CB134[];
+extern u8 D_8019F52E[];
+extern u8 D_801CB13C[];
+extern u8 D_801CB140[];
 
 #endif /* FDAT026_H */
