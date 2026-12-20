@@ -4216,10 +4216,10 @@ typedef struct Obj8008F3B4 {
     s16 unk5A;
     s16 unk5C;
     s16 unk5E;
-    u8 _pad60[0x14];
+    s16 unk60[10];
     s16 unk74;
     s16 unk76;
-    u8 _pad78[0x14];
+    s16 unk78[10];
     u8 unk8C[10];
     u16 unk96[10];
     u8 _padAA[0x2A];
@@ -4618,5 +4618,7 @@ typedef struct Sub800695E8 {
 } Sub800695E8;
 
 void func_80069C80(Obj8004DEB0 *arg0);
+void func_8008E6C4(Obj8004DEB0 *arg0);
+void func_80095778(Obj8004DEB0 *arg0);
 
 #endif /* FDAT201_H */
