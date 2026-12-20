@@ -1949,7 +1949,46 @@ INCLUDE_RODATA("asm/USA/fdat203/nonmatchings/fdat203", D_8004ADA0);
 
 INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_80050D78);
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_80051B84);
+void func_80051B84(void) {
+    if (D_8019B48C.unk0 & 0x300) {
+        func_8005DFF8(0, 0, 0x13F, 0xEF, &D_800896D0, 0xA, 2);
+        switch (D_8019B48C.unk0 & 0x300U) {
+            case 0x100:
+                func_80051E1C(0x7C, 0x6E, 0xA, 0x38, 4, (u8 *)"REMOTE:ERROR:FRAME");
+                break;
+            case 0x200:
+                func_80051E1C(0x7E, 0x78, 0xA, 0x38, 8, (u8 *)"REMOTE:ERROR:RAND");
+                break;
+            case 0x300:
+                func_80051E1C(0x80, 0x82, 0xA, 0x38, 0xF, (u8 *)"LINK CABLE ERROR");
+                break;
+        }
+    }
+    if (!(D_8019B48C.unk0 & 0x40)) {
+        switch (D_80039D30->unk10 & 0x30) {
+            case 0x30:
+                func_80060374(&D_800896E0, &D_800896D4, 0, &D_80089758, 9, 2);
+                break;
+            case 0x10:
+                func_80060374(&D_800896E4, &D_800896E8, 0, &D_80089758, 9, 2);
+                break;
+            case 0x20:
+                func_80060374(&D_800896F4, &D_800896F8, 0, &D_8008975C, 9, 2);
+                break;
+        }
+    }
+    if (D_8019B48C.unk0 & 0x1000) {
+        if (D_8019B48C.unk6 < 0x17) {
+            func_80060374(&D_80089710, &D_80089704, 0, &D_80089758, 9, 2);
+        } else {
+            func_80060374(&D_80089720, &D_80089714, 0, &D_80089758, 9, 2);
+        }
+    } else if (D_8019B48C.unk0 & 0x40) {
+        func_80060374(&D_80089730, &D_80089724, 0, &D_80089758, 9, 2);
+    } else if (D_8019B48C.unk0 & 0x80) {
+        func_80060374(&D_80089740, &D_80089734, 0, &D_80089758, 9, 2);
+    }
+}
 
 s32 func_80051E1C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 *arg5) {
     Gt48005EDFC *p;
@@ -18462,7 +18501,45 @@ void func_8008792C(Obj8008792C *arg0) {
     func_80086714(&arg0->unk0, sprite, elem->unk19, elem->unk1A, elem->unk1B, &c1, &c2, elem->unk13);
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_80087E08);
+Obj8008792C *func_80087E08(Obj800732FC *arg0, Sub8004DE88 *arg1, Sub8004DE88 *arg2, Sub8004DE88 *arg3,
+                           s32 arg4, s32 arg5, s32 arg6, Sub8004DE88 *arg7) {
+    Sub8004DE88 dir;
+    Obj8008792C *obj;
+    Elem8008BBD8 *elem;
+
+    elem = &D_8008BBD8[arg5];
+    obj = (Obj8008792C *)func_80088B78(1);
+    if (obj == (Obj8008792C *)&D_8008A978) {
+        return obj;
+    }
+    func_80084410((Obj80085500 *)obj, (s32)arg0, (Sub8004F1D4 *)arg1, -1);
+    if (arg5 < 6) {
+        func_80084498((Obj80084498 *)obj, elem->unk6, 0, arg7);
+        obj->unkC6 = rand() & 1;
+    } else {
+        static const Sub800844D8 s_color = { { 0x80, 0x80, 0x80, 0 } };
+        Sub8004DE88 scale;
+        Sub800844D8 color;
+
+        color = s_color;
+        scale.unk0 = scale.unk2 = scale.unk4 = elem->unk2;
+        func_800844D8((Obj800844D8 *)obj, elem->unk6, arg7, &scale, &color);
+        obj->unk11 = 1;
+    }
+    obj->unk1E = arg5;
+    obj->unk18 = *(Sub8004F1D4 *)arg3;
+    obj->unk20.unk6 = arg4 / elem->unk0;
+    obj->unk14 = func_8008792C;
+    obj->unk30 = elem->unk1C;
+    obj->unk34 = elem->unk20;
+    VectorNormalSS(arg2, &dir);
+    obj->unk20.unk0 = (dir.unk0 * elem->unk0) >> 12;
+    obj->unk20.unk2 = (dir.unk2 * elem->unk0) >> 12;
+    obj->unk20.unk4 = (dir.unk4 * elem->unk0) >> 12;
+    obj->unk28.unk6 = 0;
+    obj->unk38 = func_800847A8((Obj80085244 *)obj, &obj->unk20, (s32)&dir, 0, arg4, &obj->unk28);
+    func_8004D04C(elem->unk8, (Sub8004F1D4 *)arg1, 100, 0);
+}
 
 void func_80088038(Obj8008825C *arg0) {
     if (--arg0->unk2A == 0) {
