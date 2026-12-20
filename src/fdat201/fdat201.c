@@ -11265,7 +11265,91 @@ void func_800828BC(Obj800828BC *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800829F4);
+void func_800829F4(Obj800828BC *arg0) {
+    Sub80082E90 *sub;
+    s32 idx;
+    u16 i;
+    u16 col;
+    u16 row;
+    s16 maxRow;
+
+    sub = (Sub80082E90 *)arg0->unk7C;
+    idx = sub->unk1F + sub->unk1E * 5;
+    i = 0;
+
+    D_8017EF9C[0][i++] = D_800B8628[idx].unk0 >> 8;
+    D_8017EF9C[0][i++] = D_800B8628[idx].unk0;
+    if (D_800B8628[idx].unk2 != 0xFFFF) {
+        D_8017EF9C[0][i++] = D_800B8628[idx].unk2 >> 8;
+        D_8017EF9C[0][i++] = D_800B8628[idx].unk2;
+    }
+    if (D_800B8628[idx].unk4 != 0xFFFF) {
+        D_8017EF9C[0][i++] = D_800B8628[idx].unk4 >> 8;
+        D_8017EF9C[0][i++] = D_800B8628[idx].unk4;
+    }
+    if (D_800B8628[idx].unk6 != 0xFFFF) {
+        D_8017EF9C[0][i++] = D_800B8628[idx].unk6 >> 8;
+        D_8017EF9C[0][i++] = D_800B8628[idx].unk6;
+    }
+    D_8017EF9C[0][i++] = D_800B8628[idx].unk8 >> 8;
+    D_8017EF9C[0][i++] = D_800B8628[idx].unk8;
+    if (D_800B8628[idx].unkA != 0xFFFF) {
+        D_8017EF9C[0][i++] = D_800B8628[idx].unkA >> 8;
+        D_8017EF9C[0][i++] = D_800B8628[idx].unkA;
+    }
+    if (D_800B8628[idx].unkC != 0xFFFF) {
+        D_8017EF9C[0][i++] = D_800B8628[idx].unkC >> 8;
+        D_8017EF9C[0][i++] = D_800B8628[idx].unkC;
+    }
+    if (D_800B8628[idx].unkE != 0xFFFF) {
+        D_8017EF9C[0][i++] = D_800B8628[idx].unkE >> 8;
+        D_8017EF9C[0][i++] = D_800B8628[idx].unkE;
+    }
+
+    col = i;
+    row = 0;
+    i = D_800B8628[idx].unk10;
+    if (i != 0xFFFF) {
+        for (; i <= D_800B8628[idx].unk12; i++) {
+            if ((i & 0xFF) == 0xFD) {
+                i += 0x43;
+                if (i >= D_800B8628[idx].unk12) {
+                    break;
+                }
+            } else if ((i & 0xFF) == 0x7F) {
+                if (++i >= D_800B8628[idx].unk12) {
+                    break;
+                }
+            }
+            D_8017EF9C[row][col] = i >> 8;
+            D_8017EF9C[row][col + 1] = i;
+            col += 2;
+            if (col == 0x24) {
+                D_8017EF9C[row][0x24] = 0x3E;
+                D_8017EF9C[row][0x25] = 0;
+                col = 0;
+                row++;
+            }
+        }
+    }
+
+    if (col != 0) {
+        D_8017EF9C[row][col] = 0x3E;
+        D_8017EF9C[row][col + 1] = 0;
+    }
+
+    maxRow = (col == 0) ? (row - 1) : row;
+    for (i = 0; i <= maxRow; i++) {
+        if (i == 8) {
+            break;
+        }
+        func_8005CB94(D_8017EF9C[i], 8, (s16)(i * 0x10 + 4), 8)->unk14 = 3;
+    }
+
+    sub->unk1B = row;
+    sub->unk1C = col >> 1;
+    sub->unk1D = 0;
+}
 
 void func_80082E90(Obj80082E90 *arg0) {
     Sub80082E90 *sub;
