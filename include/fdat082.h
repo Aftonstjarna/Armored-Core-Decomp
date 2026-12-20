@@ -580,13 +580,14 @@ typedef struct View801C9C9C {
     u8 unk3D;
     u8 unk3E;
     u8 unk3F;
-    u8 _pad40[0x1];
+    u8 unk40;
     u8 unk41;
     u8 _pad42[0x6];
     struct View801C9C9C *unk48;
     u8 _pad4C[0x4];
     void (*unk50)();
-    u8 _pad54[0xC];
+    void (*unk54)();
+    u8 _pad58[0x8];
     struct Mdl801C7DA8 *unk60;
     Sub801C4E64 unk64;
     Sub801C50B0 unkCC;
@@ -599,7 +600,13 @@ typedef struct View801C9C9C {
     u8 _pad100[0x8];
     Elem801C6B68 *unk108;
     Sub801C50B0 unk10C;
-    u8 _pad114[0x1F];
+    u8 _pad114[0x12];
+    s16 unk126;
+    u8 _pad128[0x6];
+    u16 unk12E;
+    u8 _pad130;
+    u8 unk131;
+    u8 unk132;
     u8 unk133;
     u8 unk134;
     u8 unk135;
@@ -802,6 +809,34 @@ typedef struct Elem8008FEE8 {
     u8 _pad2[0x22];
 } Elem8008FEE8;
 
+typedef struct Sub801CABB0 {
+    u8 unk0;
+    u8 _pad1[0x2C];
+    u8 unk2D;
+    u8 _pad2E[0xA];
+    u16 unk38;
+    u8 _pad3A[0x4];
+    u16 unk3E;
+    u8 _pad40[0x2];
+    u16 unk42;
+    u16 unk44;
+    u8 _pad46[0x5];
+    u8 unk4B;
+    u16 unk4C;
+    Sub801CA470 unk4E[3];
+} Sub801CABB0;
+
+typedef struct Buf801CABB0 {
+    u8 _pad0[0x4];
+    Sub801C50B0 unk4;
+    u8 _padC[0x14];
+} Buf801CABB0;
+
+typedef struct Task801CABB0 {
+    u8 _pad0[0x12];
+    s16 unk12;
+} Task801CABB0;
+
 /* @externs */
 extern Elem801C6B68 D_801CCA8C;
 void func_801CCA40(Obj801C4E64 *arg0);
@@ -969,5 +1004,14 @@ extern Elem8008FEE8 D_8008FEE8[];
 s32 func_80073714(Obj801C4E64 *arg0, s32 arg1);
 s32 func_80073924(u16 arg0);
 s32 func_80014DFC(s32 arg0, u8 *arg1, s32 arg2);
+void func_80078598(View801C9C9C *arg0);
+s32 func_800564AC(Mdl801C7DA8 *arg0, s32 arg1, Sub801C50B0 *arg2, Sub801C50B0 *arg3, s32 arg4, Buf801CABB0 *arg5);
+Task801CABB0 *func_80086F20(s32 arg0, Sub801C50B0 *arg1, s32 arg2, s32 arg3, s32 arg4, u8 *arg5, u8 *arg6, u8 *arg7, u8 *arg8);
+void func_8007C790(View801C9C9C *arg0);
+extern u8 D_801CD61C[][0x24];
+extern u8 D_801CD664[];
+extern u8 D_801CD66C[];
+extern u8 D_801CD670[];
+extern u8 D_8019F52E[];
 
 #endif /* FDAT082_H */
