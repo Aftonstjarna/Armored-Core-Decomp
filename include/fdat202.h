@@ -5047,5 +5047,7 @@ s32 func_800143B8(Sub8004DE88 *arg0, s32 arg1, s32 arg2, Sub8004DE88 *arg3);
 void func_8001467C(Sub8004DE88 *arg0, Sub8004DE88 *arg1, Sub8004DE88 *arg2, Sub8004DE88 *arg3);
 void func_8008A778(s32 arg0, s32 arg1, s32 arg2);
 void func_8008C2FC(s32 arg0, ...);
+extern Elem8006131C D_8008DB98[];
+s32 func_80052B28(Elem80052338 *arg0, s32 arg1);
 
 #endif /* FDAT202_H */

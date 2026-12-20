@@ -2371,7 +2371,127 @@ s32 func_80052A2C(s32 arg0) {
     return btn;
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80052B28);
+const s32 D_8004AEEC = 0;
+
+s32 func_80052B28(Elem80052338 *arg0, s32 arg1) {
+    s32 x;
+    s32 y;
+    u8 *str;
+    Sub8008C95C *ot;
+    s32 colorIdx;
+    u8 c;
+    Poly8005E9A8 *p;
+    s32 glyph;
+
+    x = arg0->unk8;
+    y = arg0->unkA;
+    str = (u8 *)arg0->unk10;
+    ot = &((Sub8008C95C *)D_801A5F28.unk0)[0xD];
+    colorIdx = arg0->unkF;
+    while (arg1 > 0) {
+        c = *str++;
+        if (c == 0) {
+            return 1;
+        }
+        if (c < 0x80) {
+            switch (c) {
+                case '\n':
+                    x = arg0->unk8;
+                    y += 12;
+                    break;
+                case 'C':
+                case 'c':
+                    colorIdx = func_80052350(&str);
+                    break;
+                case 'W':
+                case 'w':
+                    arg1 -= func_80052350(&str);
+                    if (arg1 <= 0) {
+                        return -1;
+                    }
+                    break;
+                case 'F':
+                case 'f':
+                    func_8005277C(arg0->unkC, -1, str);
+                    return 0;
+                case 'K':
+                case 'k':
+                    {
+                        Sub8007BA2C pos;
+
+                        pos.unk0 = x;
+                        pos.unk2 = y;
+                        func_80060B54(&pos, &D_8008DB98[func_80052350(&str)], 0, &D_801ED854[colorIdx], 0xD, 0);
+                    }
+                case ' ':
+                    x += 6;
+                    break;
+                case 'T':
+                case 't':
+                    if (arg1 == 1) {
+                        func_8004D424(func_80052350(&str), 0x78, 0x78, 0, 1);
+                    }
+                    break;
+                case 'H':
+                case 'h':
+                    if (arg1 == 1) {
+                        func_8004D424(func_80052350(&str) + 0x40, 0x78, 0x78, 0, 2);
+                    }
+                    break;
+            }
+        } else {
+            arg1--;
+            if (D_80039D10 != 0 || (arg0->unkC & 4)) {
+                p = (Poly8005E9A8 *)D_801A5F24[0]->unk8;
+                D_801A5F24[0]->unk8 += sizeof(Poly8005E9A8);
+                if ((u32)D_801A5F24[0]->unk8 > (u32)D_801A5F24[0]->unk4) {
+                    break;
+                }
+                p->unk4.w = D_801ED854[colorIdx];
+                p->unk16 = 0x1D;
+                if (c < 0xF0) {
+                    p->unk8 = p->unk18 = x;
+                    p->unkA = p->unk12 = y;
+                    p->unkE = 0x7D10;
+                    p->unk10 = p->unk20 = x + 5;
+                    p->unk1A = p->unk22 = y + 12;
+                    glyph = c - 0x80;
+                    p->unkC = (glyph % 42) * 6;
+                    p->unkD = (glyph / 42) * 12;
+                    p->unk14 = (glyph % 42) * 6 + 5;
+                    p->unk15 = (glyph / 42) * 12;
+                    p->unk1C = (glyph % 42) * 6;
+                    p->unk1D = (glyph / 42) * 12 + 12;
+                    p->unk24 = (glyph % 42) * 6 + 5;
+                    p->unk25 = (glyph / 42) * 12 + 12;
+                    x += 6;
+                } else {
+                    p->unk8 = p->unk18 = x;
+                    p->unkA = p->unk12 = y;
+                    p->unk10 = p->unk20 = x + 11;
+                    p->unk1A = p->unk22 = y + 12;
+                    glyph = ((c & 0xF) << 7) + *str++ - 2;
+                    p->unkE = ((glyph / 420) << 6) + 0x7D10;
+                    glyph %= 420;
+                    p->unkC = (glyph % 21) * 12 + 1;
+                    p->unkD = (glyph / 21) * 12;
+                    p->unk14 = (glyph % 21) * 12 + 1 + 11;
+                    p->unk15 = (glyph / 21) * 12;
+                    p->unk1C = (glyph % 21) * 12 + 1;
+                    p->unk1D = (glyph / 21) * 12 + 12;
+                    p->unk24 = (glyph % 21) * 12 + 1 + 11;
+                    p->unk25 = (glyph / 21) * 12 + 12;
+                    x += 12;
+                }
+                p->tag.unk0_24 = 9;
+                p->unk4.b[3] = 0x2C;
+                p->tag.unk0_0 = ot->unk0_0;
+                ot->unk0_0 = (u32)p;
+            }
+        }
+    }
+    return 0;
+}
 
 void func_80052F90(Obj80052F90 *arg0, Sub80052F90 *arg1) {
     if (D_80039D10 != 0 || (arg0->unkC & 4)) {
