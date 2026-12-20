@@ -3761,7 +3761,7 @@ void func_8007A1A8(Obj80073138 *arg0, s32 arg1, s32 arg2);
 s32 func_8007D6C8(Obj80073138 *arg0);
 void func_80077FF4(Obj80073138 *arg0);
 void func_80078688(Obj80073138 *arg0);
-void func_80079944();
+void func_80079944(Obj80073138 *arg0);
 void func_80055140(s32 arg0);
 void func_80055350(Scr80055EA8 *arg0, s32 arg1);
 void func_80055428(Scr80055EA8 *arg0, s32 arg1);

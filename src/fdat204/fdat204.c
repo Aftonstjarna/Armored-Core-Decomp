@@ -14292,7 +14292,82 @@ void func_80079480(Obj80073138 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_80079944);
+void func_80079944(Obj80073138 *arg0) {
+    Sub8004DE88 sp20;
+    s32 spd;
+    s32 spd2;
+    s32 newSpd;
+
+    if (arg0->unk3C != 0x20) {
+        arg0->unk36 &= ~0x10;
+    }
+    func_80077F08(arg0, D_80039D18->unk214, D_80039D18->unk216);
+    if (!(D_80039D18->unk20 & 1)) {
+        func_8007893C(arg0);
+        func_800787E8(arg0);
+    } else {
+        func_800787BC(arg0);
+    }
+    if (arg0->unk2E <= arg0->unk8.unk2 && arg0->unk2E >= arg0->unk8.unk2 - arg0->unk2A) {
+        func_80076DE4(arg0, D_80039D18->unk2B0, D_80039D18->unk2B1, 0, 0xA0, (rand() & 0x7F) + 0x12C, 0x42, D_801ADA30 + 0x1F00);
+        func_80076DE4(arg0, D_80039D18->unk2B2, D_80039D18->unk2B3, 0, 0xA0, (rand() & 0x7F) + 0x12C, -1, 0);
+    } else {
+        func_80076EC0(arg0, D_80039D18->unk2B0, D_80039D18->unk2B1);
+        func_80076EC0(arg0, D_80039D18->unk2B2, D_80039D18->unk2B3);
+    }
+    switch (arg0->unk3C) {
+        case 0x30:
+            func_80014728(arg0->unk10.unk2, &sp20);
+        move:
+            arg0->unkCC += (sp20.unk0 * D_80039D18->unk210) >> 12;
+            arg0->unkD0 += (sp20.unk4 * D_80039D18->unk210) >> 12;
+            spd = SquareRoot0(arg0->unkCC * arg0->unkCC + arg0->unkD0 * arg0->unkD0);
+            if (spd > D_80039D18->unk212) {
+                arg0->unkCC = (arg0->unkCC * D_80039D18->unk212) / spd;
+                arg0->unkD0 = (arg0->unkD0 * D_80039D18->unk212) / spd;
+            }
+            break;
+        case 0x31:
+            func_80014728(arg0->unk10.unk2 + 0x200, &sp20);
+            goto move;
+        case 0x32:
+            func_80014728(arg0->unk10.unk2 - 0x200, &sp20);
+            goto move;
+        case 0x35:
+            func_80014728(arg0->unk10.unk2 + 0x800, &sp20);
+            goto move;
+        case 0x36:
+            func_80014728(arg0->unk10.unk2 + 0x600, &sp20);
+            goto move;
+        case 0x37:
+            func_80014728(arg0->unk10.unk2 + 0xA00, &sp20);
+            goto move;
+        case 0x33:
+            func_80014728(arg0->unk10.unk2 + 0x400, &sp20);
+            goto move;
+        case 0x34:
+            func_80014728(arg0->unk10.unk2 - 0x400, &sp20);
+            goto move;
+        case 0x38:
+            spd2 = SquareRoot0(arg0->unkCC * arg0->unkCC + arg0->unkD0 * arg0->unkD0);
+            newSpd = spd2 - D_80039D18->unk210;
+            if (newSpd <= 0) {
+                arg0->unkD0 = 0;
+                arg0->unkCC = 0;
+            } else {
+                arg0->unkCC = (arg0->unkCC * newSpd) / spd2;
+                arg0->unkD0 = (arg0->unkD0 * newSpd) / spd2;
+            }
+            break;
+    }
+    if (func_8004F180(&arg0->unk64, &arg0->unk8) == 0) {
+        if (arg0->unk50 != NULL) {
+            arg0->unk50(arg0, arg0->unk41);
+        }
+    }
+}
+
+const s32 D_8004B140 = 0;
 
 void func_80079D4C(Obj80073138 *arg0) {
     Sub8004DE88 sp10;
