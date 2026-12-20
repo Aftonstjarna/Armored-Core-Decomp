@@ -3138,7 +3138,8 @@ extern s32 D_801987E4;
 Obj80087798 *func_80087798(s32 arg0, Obj80083928 *arg1, s16 *arg2, s32 arg3, s32 arg4);
 s32 rand(void);
 s32 func_8006E6B4(s16 arg0, Obj800895B0 *arg1);
-void func_80089484(Obj800895B0 *arg0, s16 *arg1, s16 arg2, s16 arg3, s32 arg4, s32 arg5);
+struct Obj80089DE4;
+struct Obj80089DE4 *func_80089484(Obj800895B0 *arg0, s16 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 extern u16 D_8019F528;
 void func_800529F0(s32 arg0, s32 arg1, s32 arg2);
 extern u8 D_80031A94[];
@@ -3972,7 +3973,11 @@ typedef struct Obj80089DE4 {
     u8 unk11;
     u8 _pad12[0x2];
     void (*unk14)();
-    u8 _pad18[0xC];
+    u8 _pad18[0x2];
+    s16 unk1A;
+    s16 unk1C;
+    s16 unk1E;
+    u8 _pad20[0x4];
     Sub8004DE88 unk24;
     u8 _pad2C[0x8C];
     Elem8008523C unkB8;
@@ -5008,6 +5013,7 @@ typedef struct Obj80088C80 {
 extern Tbl8008E530 D_8008E530[];
 extern Elem8008FEE8 D_8008FEE8[];
 void func_80088C80(Obj80088C80 *arg0);
+Obj80089DE4 *func_80089C30(s32 arg0, Sub8004DE88 *arg1, s32 arg2);
 Obj80089DE4 *func_80089DE4(s32 arg0, Sub8004DE88 *arg1);
 void func_8007C7C8(Obj8007618C *arg0, Obj8007A108 *arg1);
 
