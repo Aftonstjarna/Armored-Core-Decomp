@@ -10419,7 +10419,182 @@ s32 func_8006FBC0(Obj8006FBC0 *arg0, u32 arg1, u32 arg2, u32 arg3) {
     return 0;
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8006FC18);
+u32 func_8006FC18(Obj8006FBC0 *arg0, s32 *arg1, s32 *arg2) {
+    Sub8004DE88 *box;
+    s32 x0, y0, z0;
+    s32 x1, y1, z1;
+    s32 dx, dy, dz;
+    s32 abs_dx, abs_dy, abs_dz;
+    s32 err_x, err_y, err_z;
+    s32 step_x, step_y, step_z;
+    s32 span;
+    s32 max_d;
+    s32 axis;
+    s32 count;
+    s32 d;
+    u32 ret;
+
+    box = (Sub8004DE88 *)arg2;
+
+    x0 = arg1[0] - box[0].unk0;
+    x1 = arg1[3] - box[0].unk0;
+    span = box[1].unk0 - box[0].unk0;
+    if (span == 0) {
+        x0 = x1 = 0;
+    } else {
+        x0 = (x0 << 3) / span;
+        x1 = (x1 << 3) / span;
+    }
+
+    y0 = arg1[1] - box[0].unk2;
+    y1 = arg1[4] - box[0].unk2;
+    span = box[1].unk2 - box[0].unk2;
+    if (span == 0) {
+        y0 = y1 = 0;
+    } else {
+        y0 = (y0 << 3) / span;
+        y1 = (y1 << 3) / span;
+    }
+
+    z0 = arg1[2] - box[0].unk4;
+    z1 = arg1[5] - box[0].unk4;
+    span = box[1].unk4 - box[0].unk4;
+    if (span == 0) {
+        z0 = z1 = 0;
+    } else {
+        z0 = (z0 << 3) / span;
+        z1 = (z1 << 3) / span;
+    }
+
+    dx = x1 - x0;
+    if (dx > 0) {
+        abs_dx = dx;
+        step_x = 1;
+    } else {
+        abs_dx = -dx;
+        step_x = -1;
+    }
+
+    dy = y1 - y0;
+    if (dy > 0) {
+        abs_dy = dy;
+        step_y = 1;
+    } else {
+        abs_dy = -dy;
+        step_y = -1;
+    }
+
+    dz = z1 - z0;
+    if (dz > 0) {
+        abs_dz = dz;
+        step_z = 1;
+    } else {
+        abs_dz = -dz;
+        step_z = -1;
+    }
+
+    max_d = abs_dx;
+    axis = 0;
+    if (max_d < abs_dy) {
+        max_d = abs_dy;
+        axis = 1;
+    }
+    if (max_d < abs_dz) {
+        max_d = abs_dz;
+        axis = 2;
+    }
+
+    err_x = err_y = err_z = max_d >> 1;
+    count = max_d;
+    if (max_d > 0) {
+        switch (axis) {
+        case 0:
+            if (x0 < 0) {
+                d = -x0;
+                x0 = 0;
+            clip_x:
+                count -= d;
+                y0 += (dy * d) / max_d;
+                z0 += (dz * d) / max_d;
+            } else if (x0 > 7) {
+                d = x0 - 7;
+                x0 = 7;
+                goto clip_x;
+            }
+            if (x1 < 0) {
+                count += x1;
+            } else if (x1 > 7) {
+                count -= x1 - 7;
+            }
+            break;
+        case 1:
+            if (y0 < 0) {
+                d = -y0;
+                y0 = 0;
+            clip_y:
+                count -= d;
+                x0 += (dx * d) / max_d;
+                z0 += (dz * d) / max_d;
+            } else if (y0 > 7) {
+                d = y0 - 7;
+                y0 = 7;
+                goto clip_y;
+            }
+            if (y1 < 0) {
+                count += y1;
+            } else if (y1 > 7) {
+                count -= y1 - 7;
+            }
+            break;
+        case 2:
+            if (z0 < 0) {
+                d = -z0;
+                z0 = 0;
+            clip_z:
+                count -= d;
+                x0 += (dx * d) / max_d;
+                y0 += (dy * d) / max_d;
+            } else if (z0 > 7) {
+                d = z0 - 7;
+                z0 = 7;
+                goto clip_z;
+            }
+            if (z1 < 0) {
+                count += z1;
+            } else if (z1 > 7) {
+                count -= z1 - 7;
+            }
+            break;
+        }
+    }
+
+    ret = 0;
+    while (1) {
+        ret |= func_8006FBC0(arg0, x0, y0, z0);
+        ret |= func_8006FBC0(arg0, x0 + step_x, y0, z0);
+        ret |= func_8006FBC0(arg0, x0, y0 + step_y, z0);
+        ret |= func_8006FBC0(arg0, x0, y0, z0 + step_z);
+        if (count-- <= 0) {
+            break;
+        }
+        err_x -= abs_dx;
+        if (err_x <= 0) {
+            x0 += step_x;
+            err_x += max_d;
+        }
+        err_y -= abs_dy;
+        if (err_y <= 0) {
+            y0 += step_y;
+            err_y += max_d;
+        }
+        err_z -= abs_dz;
+        if (err_z <= 0) {
+            z0 += step_z;
+            err_z += max_d;
+        }
+    }
+    return ret;
+}
 
 Elem8006CD74 *func_800700F0(Sub8004DE88 *arg0, s32 arg1, Sub8004DE88 *arg2, s32 arg3, s32 arg4) {
     Elem8006CD74 *ret;
