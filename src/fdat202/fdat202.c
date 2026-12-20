@@ -19090,7 +19090,19 @@ void func_8008ABD4(s32 arg0) {
     D_80090920 = arg0;
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8008ABF4);
+void func_8008ABF4(void) {
+    Sub8007BA2C pos[2] = {
+        { 0, 0 },
+        { 255, 0 },
+    };
+    Elem8006131C spr[2] = {
+        { 0x7800, 0x0085, 0, 0, 0xFF, 0xF0, { 0, 0 } },
+        { 0x7800, 0x0087, 0, 0, 0x40, 0xF0, { 0, 0 } },
+    };
+
+    func_80060B54(&pos[0], &spr[0], 0, (s32 *)&D_80090920, 0, 0);
+    func_80060B54(&pos[1], &spr[1], 0, (s32 *)&D_80090920, 0, 0);
+}
 
 s32 func_8008ACE4(u8 *arg0, s32 arg1) {
     s32 div;
