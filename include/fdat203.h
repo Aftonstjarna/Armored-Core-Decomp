@@ -5042,6 +5042,7 @@ extern Elem8008BBD8 D_8008BBD8[];
 void func_80086D68(Obj800870B8 *arg0);
 void func_80087310(Obj80087660 *arg0);
 void func_8008792C(Obj8008792C *arg0);
+Obj80088A90 *func_800888DC(Sub8004F1D4 *arg0, Sub8004DE88 *arg1, s32 arg2);
 Obj80088A90 *func_80088A90(Sub8004F1D4 *arg0, Sub8004DE88 *arg1);
 typedef struct Ptr8019B488 {
     u8 *unk0;
