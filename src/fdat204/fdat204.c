@@ -1786,7 +1786,96 @@ void func_80051858(SVECTOR *arg0, s32 *arg1) {
     gte_stsxy(arg1);
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_80051878);
+void func_80051878(Elem8007C7B4 *arg0, Elem8007A240 *arg1) {
+    Sub8004DE88 rot;
+    Sub8004DE88 pos;
+    SVECTOR verts[8];
+    Sub800507B8 pts[10];
+    Mat8005BAA8 mat;
+    Obj8004F0B8 vec1;
+    Obj8004F0B8 vec2;
+    Obj80077CD8 *obj;
+    s32 sx;
+    s32 sy;
+    s32 i;
+
+    obj = D_80039D18->unk394;
+    if (arg0->unkC == 0) {
+        return;
+    }
+    pos.unk0 = obj->unk8.unk0 - D_801ADCD0.unk72E0[0];
+    pos.unk2 = obj->unk8.unk2 - D_801ADCD0.unk72E0[1];
+    pos.unk4 = obj->unk8.unk4 - D_801ADCD0.unk72E0[2];
+    ApplyMatrix(&D_801ADCD0.unk72CC, &pos, mat.t);
+    rot.unk2 = -obj->unk12;
+    rot.unk0 = -D_80039D18->unk220;
+    rot.unk4 = 0;
+    RotMatrixYXZ(&rot, &mat);
+    MulMatrix2(&D_801ADCD0.unk72CC, &mat);
+    SetRotMatrix(&mat);
+    SetTransMatrix(&mat);
+    if (arg0->unkC & 1) {
+        sx = rsin(arg0->unk1E) << 2;
+        sy = rsin(arg0->unk1C) << 2;
+        verts[0].vx = verts[5].vx = -sx + 0x200;
+        verts[1].vx = verts[4].vx = sx - 0x200;
+        verts[2].vx = verts[3].vx = sx;
+        verts[6].vx = verts[7].vx = -sx;
+        verts[0].vy = verts[1].vy = -sy;
+        verts[2].vy = verts[7].vy = -sy + 0x200;
+        verts[3].vy = verts[6].vy = sy - 0x200;
+        verts[4].vy = verts[5].vy = sy;
+        verts[0].vz = verts[1].vz = verts[2].vz = verts[3].vz =
+        verts[4].vz = verts[5].vz = verts[6].vz = verts[7].vz = 0x4000;
+        func_80051858(&verts[0], (s32 *)&pts[0]);
+        func_80051858(&verts[1], (s32 *)&pts[1]);
+        func_80051858(&verts[2], (s32 *)&pts[2]);
+        func_80051858(&verts[3], (s32 *)&pts[3]);
+        func_80051858(&verts[4], (s32 *)&pts[4]);
+        func_80051858(&verts[5], (s32 *)&pts[5]);
+        func_80051858(&verts[6], (s32 *)&pts[6]);
+        func_80051858(&verts[7], (s32 *)&pts[7]);
+        pts[8] = pts[0];
+        func_80060050(pts, &D_800894C0[10], 8, 0x10, -1);
+    }
+    if ((arg0->unkC & 2) && arg1 != NULL) {
+        i = (D_80039D18->unk398->unk34 & 3) + 1;
+        if (arg1->unk0 != 0) {
+            rot.unk2 = -obj->unk12;
+            rot.unk0 = 0;
+            RotMatrixYXZ(&rot, &mat);
+            MulMatrix2(&D_801ADCD0.unk72CC, &mat);
+            SetRotMatrix(&mat);
+            vec2.unk2 = arg1->unk1A;
+            vec2.unk0 = -arg1->unk18 - D_80039D18->unk220;
+            func_80014774(&vec2, &vec1);
+        } else {
+            vec1.unk0 = vec1.unk2 = 0;
+            vec1.unk4 = 0x1000;
+        }
+        verts[0].vx = verts[1].vx = (vec1.unk0 * i) >> 2;
+        verts[0].vy = verts[1].vy = (vec1.unk2 * i) >> 2;
+        verts[0].vz = verts[1].vz = ((vec1.unk4 * i) >> 2) + 0x400;
+        verts[0].vx -= 0x96;
+        verts[1].vx += 0x96;
+        vec1.unk0 >>= 1;
+        vec1.unk2 >>= 1;
+        vec1.unk4 >>= 1;
+        for (i = 0; i < 3; i++) {
+            func_80051858(&verts[0], (s32 *)&pts[0]);
+            func_80051858(&verts[1], (s32 *)&pts[1]);
+            func_80060050(pts, &D_800894C0[12], 1, 0x10, 1);
+            verts[0].vx += vec1.unk0;
+            verts[0].vy += vec1.unk2;
+            verts[0].vz += vec1.unk4;
+            verts[1].vx += vec1.unk0;
+            verts[1].vy += vec1.unk2;
+            verts[1].vz += vec1.unk4;
+        }
+        do {
+        } while (--i != 0);
+    }
+}
 
 void func_80051CCC(s32 arg0, s32 arg1, s16 arg2) {
     D_800895B0[-8].unk8 = D_800895B0[-7].unk8 = D_800895B0[-6].unk8 = D_800895B0[-5].unk8 = arg2;
