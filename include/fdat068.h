@@ -42,18 +42,26 @@ typedef struct Sub801C58D4 {
     u8 _pad18[0xA];
     u16 unk22;
     u16 unk24;
-    u8 _pad26[0xA];
+    u8 _pad26[0x7];
+    u8 unk2D;
+    u8 _pad2E[0x2];
     u8 unk30;
     u8 unk31;
     u8 unk32;
     u8 unk33;
-    u8 _pad34[0x6];
+    u8 _pad34[0x4];
+    u16 unk38;
     u8 unk3A;
     u8 unk3B;
-    u8 _pad3C[0xF];
+    u8 _pad3C[0x2];
+    u16 unk3E;
+    u8 _pad40[0x2];
+    u16 unk42;
+    u16 unk44;
+    u8 _pad46[0x5];
     u8 unk4B;
     u16 unk4C;
-    u8 _pad4E[0x2];
+    u8 unk4E[0x2];
     Elem801C8404A unk50[3];
     u16 unkC8;
     u16 unkCA;
@@ -221,7 +229,7 @@ typedef struct Obj801CB994 {
     s16 unk128;
     s16 unk12A;
     s16 unk12C;
-    s16 unk12E;
+    u16 unk12E;
     u8 unk130;
     u8 unk131;
     u8 unk132;
@@ -608,6 +616,22 @@ typedef struct Obj801C9734Target {
     u16 unk38;
 } Obj801C9734Target;
 
+typedef struct Sub801C9B04 {
+    u8 _pad0[0x4];
+    Sub801C63FC unk4;
+    u8 _padC[0x14];
+} Sub801C9B04;
+
+typedef struct Task801C9B04 {
+    u8 _pad0[0x12];
+    s16 unk12;
+} Task801C9B04;
+
+typedef struct Elem801C9B04 {
+    u16 unk0;
+    u8 _pad2[0x26];
+} Elem801C9B04;
+
 /* @externs */
 extern Sub801C58D4 D_801CBA34;
 void func_801CB994(Obj801CB994 *arg0);
@@ -770,5 +794,13 @@ extern Elem8008FEE8 D_8008FEE8[];
 extern Elem8008FB58 D_8008FB58[];
 extern Elem8008E530 D_8008E530[];
 extern Elem8008E610 D_8008E610[];
+s32 func_800564AC(Mdl801C7DA8 *arg0, s32 arg1, Sub801C63FC *arg2, Sub801C63FC *arg3, s32 arg4, Sub801C9B04 *arg5);
+Task801C9B04 *func_80086F20(s32 arg0, Sub801C63FC *arg1, s32 arg2, s32 arg3, s32 arg4, u8 *arg5, u8 *arg6, u8 *arg7, u8 *arg8);
+void func_8007C790(Obj801CB994 *arg0);
+extern u8 D_801CBF9C[][0x24];
+extern u8 D_801CBFE4[];
+extern u8 D_8019F52E[];
+extern u8 D_801CBFEC[];
+extern u8 D_801CBFF0[];
 
 #endif /* FDAT068_H */
