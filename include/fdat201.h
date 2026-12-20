@@ -3797,6 +3797,15 @@ typedef struct Obj80066454 {
     u8 _pad4A[0x2];
     s16 unk4C;
 } Obj80066454;
+typedef struct Elem8006599C {
+    u16 unk0;
+    u16 unk2;
+    u16 unk4;
+} Elem8006599C;
+extern Elem8006599C D_800B75B8[16];
+void func_8006599C(Obj80066454 *arg0);
+void func_80065DBC(Obj80066454 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6);
+void func_800660C4(Obj80066454 *arg0, u8 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5);
 void func_80066614(Obj80066454 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6);
 void func_80066898(Obj80066454 *arg0);
 extern Elem8006F708 D_800B7E08[];
