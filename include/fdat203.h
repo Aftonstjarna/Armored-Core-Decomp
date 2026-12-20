@@ -783,7 +783,9 @@ struct Elem80072A30;
 
 typedef struct Obj80077A7C {
     void (*unk0)();
-    u8 _pad4[0xC];
+    u8 _pad4[0x4];
+    s32 (*unk8)(s32);
+    u8 _padC[0x4];
     void (*unk10)(Obj80077854 *);
     void (*unk14)();
     u8 _pad18[0x8];
@@ -5180,6 +5182,7 @@ void func_8006CE7C(void);
 void func_80071198(Rec80071198 *arg0, u32 arg1);
 s32 func_800148E4(s16 arg0, s16 arg1, s32 arg2);
 void func_80082EA4(Obj80084F94 *arg0, Elem80084F94 *arg1, Sub8004DE88 *arg2, Sub8004DE88 *arg3, Sub8004DE88 *arg4);
+void func_80089310(s32 arg0, s32 arg1, s32 arg2);
 extern s32 D_800896D0;
 extern Elem8008AA58 D_800896D4;
 extern Sub8005218C D_800896E0;

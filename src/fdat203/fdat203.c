@@ -18818,7 +18818,7 @@ void func_80088C8C(s32 arg0, s32 arg1, ...) {
     }
 }
 
-void func_80088CF4(void) {
+void func_80088CF4(s32 arg0) {
 }
 
 void func_80088CFC(s32 arg0) {
@@ -18827,7 +18827,67 @@ void func_80088CFC(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_80088D2C);
+s32 func_80088D2C(u8 arg0, u8 arg1, u16 arg2, u8 arg3, u8 arg4) {
+    s32 speed;
+    s32 val;
+    Elem8006DC20 *p;
+
+    switch (arg0) {
+        case 1:
+            func_80088CF4(arg3);
+            while (arg1-- != 0) {
+                ((u8 *)D_801C40F0[arg2].unk38)[6] = 0;
+                arg2++;
+            }
+            break;
+        case 4:
+            speed = 0x100;
+            func_80088CF4(arg1);
+            switch (arg4) {
+                case 1:
+                    speed = 0x200;
+                    break;
+                case 2:
+                    speed = 0x80;
+                    break;
+            }
+            val = arg2 * 22;
+            func_80089310(val, speed, arg3);
+            D_8019B48C.unk8 = val;
+            break;
+        case 5:
+            if (D_8019B48C.unk4 == 0) {
+                func_80088CF4(arg1);
+                func_80088CFC(arg2);
+                func_8004BF6C(0x80);
+            }
+            break;
+        case 6:
+            if (D_8019B48C.unk4 == 0) {
+                func_80088CF4(arg1);
+                func_80088CFC(arg2);
+                func_8004BF6C(0x100);
+            }
+            break;
+        case 7:
+            func_80088CF4(arg1);
+            func_80088CFC(arg2);
+            break;
+        case 9:
+            return D_8019B484->unk8(arg2);
+        case 10:
+            func_80088CF4(arg3);
+            while (arg1-- != 0) {
+                p = &D_801C40F0[arg2];
+                if (p->unk2C != NULL && p->unk2C->unk4 != NULL) {
+                    p->unk2C->unk4(p, arg4 + 0x8200, 0);
+                }
+                arg2++;
+            }
+            break;
+    }
+    return 1;
+}
 
 void func_80088F84(void) {
     u8 *p;
@@ -18912,7 +18972,7 @@ void func_8008920C(Sub8004F1D4 *arg0, Sub8004F1D4 *arg1) {
     func_800890A4(0x8100, &saved);
 }
 
-void func_80089310(s16 arg0, s16 arg1, s8 arg2) {
+void func_80089310(s32 arg0, s32 arg1, s32 arg2) {
     D_8019B48C.unk8 = arg0;
     D_801C40CE = arg1;
     D_801C40CC = arg2;
