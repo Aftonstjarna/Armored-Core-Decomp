@@ -5789,7 +5789,37 @@ void func_8005E300(u16 arg0, Elem800736AC *arg1, Light8005C904 *arg2) {
     func_8005A57C(0, 0x1E00);
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8005E434);
+void func_8005E434(Elem800736AC *arg0) {
+    Obj8005E434 *obj = (Obj8005E434 *)arg0;
+    VECTOR vec;
+    Sub8007BA2C pos;
+    s32 flag;
+
+    if (D_801A5F28.unk6938[obj->unkE >> 5] & (1 << (obj->unkE & 0x1F))) {
+        SetRotMatrix(&D_801A5F28.unk7754);
+        SetTransMatrix((Sub8006F234 *)((u8 *)&D_801A5F28.unk7774 - (u32)((Sub8006F234 *)0)->unk14));
+        RotTrans((Sub8004DE88 *)&obj->unk0, &vec.vx, &flag);
+        if (vec.vz > 0 && vec.vz < obj->unk26) {
+            Elem8006131C sp38 = { 0x7D10, 0x003E, 0xD0, 0x70, 0x28, 0x10, { -0x8000, 0 } };
+
+            if (obj->unk28 != 0) {
+                if (func_800148E4(0x800 - obj->unk8.unk2,
+                                  ratan2(obj->unk0.unk0 - D_801A5F28.unk7754.unk14[0],
+                                         obj->unk0.unk4 - D_801A5F28.unk7754.unk14[2]),
+                                  (s16)obj->unk28) == 0) {
+                    return;
+                }
+            }
+            pos.unk0 = (vec.vx * 320) / vec.vz;
+            pos.unk2 = (vec.vy * 320) / vec.vz;
+            if (pos.unk0 >= -160 && pos.unk0 <= 160 && pos.unk2 >= -120 && pos.unk2 <= 120) {
+                pos.unk0 += 160;
+                pos.unk2 += 120;
+                func_80060B54(&pos, &sp38, 0, (s32 *)&sp38.unk8, 16, 2);
+            }
+        }
+    }
+}
 
 void func_8005E604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, Word80057A00 *arg4, Word80057A00 *arg5, Word80057A00 *arg6, Word80057A00 *arg7, s32 arg8, s32 arg9) {
     Poly8005E604 *p;
@@ -10107,7 +10137,74 @@ void func_8006F234(Obj8006F234 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8006F300);
+void func_8006F300(s32 arg0, Obj8006F08C *arg1) {
+    switch (arg0) {
+        case 0x01:
+        case 0x11:
+        case 0x21:
+            arg1->unkE4.unk0 = arg1->unk64.unk0;
+            arg1->unkE4.unk2 = arg1->unk64.unk2;
+            arg1->unkE4.unk4 = arg1->unk64.unk4;
+            func_8006F234((Obj8006F234 *)arg1);
+            break;
+        case 0x02:
+        case 0x15:
+        case 0x25:
+            arg1->unkE4.unk0 = arg1->unk6C.unk0;
+            arg1->unkE4.unk2 = arg1->unk64.unk2;
+            arg1->unkE4.unk4 = arg1->unk64.unk4;
+            func_8006F234((Obj8006F234 *)arg1);
+            break;
+        case 0x05:
+        case 0x12:
+        case 0x29:
+            arg1->unkE4.unk0 = arg1->unk64.unk0;
+            arg1->unkE4.unk2 = arg1->unk6C.unk2;
+            arg1->unkE4.unk4 = arg1->unk64.unk4;
+            func_8006F234((Obj8006F234 *)arg1);
+            break;
+        case 0x06:
+        case 0x16:
+        case 0x2D:
+            arg1->unkE4.unk0 = arg1->unk6C.unk0;
+            arg1->unkE4.unk2 = arg1->unk6C.unk2;
+            arg1->unkE4.unk4 = arg1->unk64.unk4;
+            func_8006F234((Obj8006F234 *)arg1);
+            break;
+        case 0x09:
+        case 0x19:
+        case 0x22:
+            arg1->unkE4.unk0 = arg1->unk64.unk0;
+            arg1->unkE4.unk2 = arg1->unk64.unk2;
+            arg1->unkE4.unk4 = arg1->unk6C.unk4;
+            func_8006F234((Obj8006F234 *)arg1);
+            break;
+        case 0x0A:
+        case 0x1D:
+        case 0x26:
+            arg1->unkE4.unk0 = arg1->unk6C.unk0;
+            arg1->unkE4.unk2 = arg1->unk64.unk2;
+            arg1->unkE4.unk4 = arg1->unk6C.unk4;
+            func_8006F234((Obj8006F234 *)arg1);
+            break;
+        case 0x0D:
+        case 0x1A:
+        case 0x2A:
+            arg1->unkE4.unk0 = arg1->unk64.unk0;
+            arg1->unkE4.unk2 = arg1->unk6C.unk2;
+            arg1->unkE4.unk4 = arg1->unk6C.unk4;
+            func_8006F234((Obj8006F234 *)arg1);
+            break;
+        case 0x0E:
+        case 0x1E:
+        case 0x2E:
+            arg1->unkE4.unk0 = arg1->unk6C.unk0;
+            arg1->unkE4.unk2 = arg1->unk6C.unk2;
+            arg1->unkE4.unk4 = arg1->unk6C.unk4;
+            func_8006F234((Obj8006F234 *)arg1);
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8006F3E0);
 
