@@ -5187,7 +5187,159 @@ void func_8006957C(Obj8004DEB0 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800695E8);
+void func_800695E8(Obj80068A20 *arg0) {
+    Sub800695E8 *sub;
+    Sub8006BA08Cursor *cursor;
+    Sub8006FD24 *grid;
+    s32 dx;
+    s32 dy;
+    s16 x;
+    s16 y;
+
+    sub = (Sub800695E8 *)&arg0->unk7C;
+    cursor = (Sub8006BA08Cursor *)arg0->unk98->_pad7C;
+    grid = (Sub8006FD24 *)&arg0->unk9C->unk7C;
+    if (D_801A2550.unk18 & 0x1000) {
+        D_801A2550.unk0 |= 0x1000;
+        if (D_801A2574 != 0) {
+            D_801A2550.unk4 = 6 / D_801A2574;
+            if (!(D_801A2550.unk1C & 0x1000)) {
+                D_801A2550.unk6 = 12 / D_801A2574;
+            }
+        } else {
+            D_801A2550.unk4 = 6;
+            if (!(D_801A2550.unk1C & 0x1000)) {
+                D_801A2550.unk6 = 12;
+            }
+        }
+        SsUtKeyOn(D_801A2318, 0, 1, 0x3C, 0, 0x7F, 0x7F);
+        if (sub->unk15 != 0) {
+            sub->unk15--;
+        } else {
+            sub->unk15 = 2;
+        }
+    } else if (D_801A2550.unk18 & 0x4000) {
+        D_801A2550.unk0 |= 0x4000;
+        if (D_801A2574 != 0) {
+            D_801A2550.unk4 = 6 / D_801A2574;
+            if (!(D_801A2550.unk1C & 0x4000)) {
+                D_801A2550.unk6 = 12 / D_801A2574;
+            }
+        } else {
+            D_801A2550.unk4 = 6;
+            if (!(D_801A2550.unk1C & 0x4000)) {
+                D_801A2550.unk6 = 12;
+            }
+        }
+        SsUtKeyOn(D_801A2318, 0, 1, 0x3C, 0, 0x7F, 0x7F);
+        if (sub->unk15 != 2) {
+            sub->unk15++;
+        } else {
+            sub->unk15 = 0;
+        }
+    }
+    dx = ((s16)cursor->unk2 - 0xAC) / sub->unk8;
+    dy = ((s16)cursor->unk4 - 0x24) / sub->unk8;
+    x = grid->unk0 + dx;
+    y = grid->unk2 + dy;
+    if (D_801A2550.unk18 & 0x20) {
+        D_801A2550.unk0 = D_801A2550.unk18 & 0x20;
+        SsUtKeyOn(D_801A2318, 0, 0, 0x3C, 0, 0x7F, 0x7F);
+        sub->unk8 = sub->unk9;
+        if (sub->unk9 == 2) {
+            sub->unk15 = 0;
+        } else if (sub->unk9 == 4) {
+            sub->unk15 = 1;
+        } else {
+            sub->unk15 = 2;
+        }
+        if (sub->unk15 == 1) {
+            grid->unk0 = (x - 0x10) & -2;
+            grid->unk2 = (y - 0x10) & -2;
+            sub->unk8 = 4;
+            if (grid->unk0 > 0x20) {
+                grid->unk0 = 0x20;
+            }
+            if (grid->unk2 > 0x20) {
+                grid->unk2 = 0x20;
+            }
+        } else if (sub->unk15 == 2) {
+            grid->unk0 = (x - 8) & -2;
+            grid->unk2 = (y - 8) & -2;
+            sub->unk8 = 8;
+            if (grid->unk0 > 0x30) {
+                grid->unk0 = 0x30;
+            }
+            if (grid->unk2 > 0x30) {
+                grid->unk2 = 0x30;
+            }
+        } else {
+            sub->unk8 = 2;
+            grid->unk0 = 0;
+            grid->unk2 = 0;
+        }
+        if (grid->unk0 < 0) {
+            grid->unk0 = 0;
+        }
+        if (grid->unk2 < 0) {
+            grid->unk2 = 0;
+        }
+        if (cursor->unk2 >= 0xAC && cursor->unk2 < 0x12C && cursor->unk4 >= 0x24 &&
+            cursor->unk4 < 0xA4) {
+            cursor->unk2 = (x - grid->unk0) * sub->unk8 + 0xAC;
+            cursor->unk4 = (y - grid->unk2) * sub->unk8 + 0x24;
+        }
+        func_800506EC(0xC);
+        func_8005015C(0xB)->unk1 = 1;
+        func_8005C2D0(0xBC, 0x32, 0x40, 0x40, 0xB);
+        arg0->unk74 = func_80069C80;
+    } else if (D_801A2550.unk18 & 0x5020) {
+        if (sub->unk15 == 1) {
+            grid->unk0 = (x - 0x10) & -2;
+            grid->unk2 = (y - 0x10) & -2;
+            sub->unk8 = 4;
+            if (grid->unk0 > 0x20) {
+                grid->unk0 = 0x20;
+            }
+            if (grid->unk2 > 0x20) {
+                grid->unk2 = 0x20;
+            }
+        } else if (sub->unk15 == 2) {
+            grid->unk0 = (x - 8) & -2;
+            grid->unk2 = (y - 8) & -2;
+            sub->unk8 = 8;
+            if (grid->unk0 > 0x30) {
+                grid->unk0 = 0x30;
+            }
+            if (grid->unk2 > 0x30) {
+                grid->unk2 = 0x30;
+            }
+        } else {
+            sub->unk8 = 2;
+            grid->unk0 = 0;
+            grid->unk2 = 0;
+        }
+        if (grid->unk0 < 0) {
+            grid->unk0 = 0;
+        }
+        if (grid->unk2 < 0) {
+            grid->unk2 = 0;
+        }
+        if (cursor->unk2 >= 0xAC && cursor->unk2 < 0x12C && cursor->unk4 >= 0x24 &&
+            cursor->unk4 < 0xA4) {
+            cursor->unk2 = (x - grid->unk0) * sub->unk8 + 0xAC;
+            cursor->unk4 = (y - grid->unk2) * sub->unk8 + 0x24;
+        }
+    } else if ((D_801A2550.unk18 & 0x40) && !(D_801A2550.unk1C & 0x40)) {
+        D_801A2550.unk0 |= 0x40;
+        SsUtKeyOn(D_801A2318, 0, 2, 0x3C, 0, 0x7F, 0x7F);
+        func_800506EC(0xC);
+        func_8005015C(0xB)->unk1 = 1;
+        func_8005C2D0(0xBC, 0x32, 0x40, 0x40, 0xB);
+        arg0->unk74 = func_80069490;
+    }
+    func_8006BA08(arg0);
+}
 
 void func_80069C80(Obj8004DEB0 *arg0) {
     func_8006BA08();
