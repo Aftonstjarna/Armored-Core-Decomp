@@ -5179,7 +5179,131 @@ void func_8005BFE0(void) {
 
 INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8005C294);
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8005C340);
+s32 func_8005C340(u16 arg0, Sub8004F1D4 *arg1, Sub8004F1D4 *arg2, Pair800602C8 *arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, u8 *arg9, Sub8004DE88 *arg10, s32 arg11, s32 arg12, s32 arg13, s32 arg14, s32 arg15, s32 arg16) {
+    Sub8004DE88 pos;
+    Sub8004DE88 rot;
+    s32 unused[12];
+    Mat8005BAA8 mat;
+    Obj80052658 *p;
+    Light8005BAA8 *l;
+    s32 ot;
+    s32 hit;
+    s32 ret;
+    u32 fog;
+
+    ot = arg13;
+    pos.unk0 = arg1->unk0 - D_801ADCD0.unk72E0[0];
+    pos.unk2 = arg1->unk2 - D_801ADCD0.unk72E0[1];
+    pos.unk4 = arg1->unk4 - D_801ADCD0.unk72E0[2];
+    if (pos.unk2 <= 0) {
+        ot = arg14;
+    }
+    l = &D_801ADCD0.unk658C[D_801D4488[arg12].unk30_0];
+    p = D_801ADCD0.unkC[arg0];
+    D_801ADCD0.unk8 = (u8 *)p + p->unk8;
+    SetColorMatrix(l->unk50);
+    SetBackColor(l->unk62, l->unk63, l->unk64);
+    ApplyMatrix(&D_801ADCD0.unk72CC, &pos, D_800AD348.t);
+    if (arg4 & 0x80) {
+        arg4 &= 0x7F;
+        SetLightMatrix(&l->unk0[0]);
+        if (pos.unk0 > 0x1000 || pos.unk2 > 0x1000 || pos.unk4 > 0x1000 ||
+            pos.unk0 < -0x1000 || pos.unk2 < -0x1000 || pos.unk4 < -0x1000) {
+            {
+                s32 *src = (s32 *)&D_801ADCD0.unk741C;
+                s32 *dst = (s32 *)D_800AD348.m;
+                s32 i;
+                for (i = 5; i != 0; i--) {
+                    *dst++ = *src++;
+                }
+            }
+            D_801A4964 = 1;
+            D_800AD348.t[0] <<= 1;
+            D_800AD348.t[1] <<= 1;
+            D_800AD348.t[2] <<= 1;
+            ret = 1;
+        } else {
+            {
+                s32 *src = (s32 *)&D_801ADCD0.unk743C;
+                s32 *dst = (s32 *)D_800AD348.m;
+                s32 i;
+                for (i = 5; i != 0; i--) {
+                    *dst++ = *src++;
+                }
+            }
+            {
+                s16 *m = &D_800AD348.m[0][0];
+                s32 i;
+                for (i = 9; i != 0; i--) {
+                    *m++ >>= 1;
+                }
+            }
+            D_801A4964 = 2;
+            D_800AD348.t[0] <<= 2;
+            D_800AD348.t[1] <<= 2;
+            D_800AD348.t[2] <<= 2;
+            ret = 2;
+        }
+    } else {
+        if (*(u16 *)arg10 != 0) {
+            func_8005C294((u16 *)arg10);
+        }
+        rot.unk0 = arg2->unk0;
+        rot.unk4 = arg2->unk4;
+        rot.unk2 = 0x800 - arg2->unk2;
+        RotMatrixYXZ(&rot, &D_800AD348);
+        MulMatrix0(&l->unk0[0], &D_800AD348, &mat);
+        SetLightMatrix((Rot8005BAA8 *)&mat);
+        if (pos.unk0 > 0x1000 || pos.unk2 > 0x1000 || pos.unk4 > 0x1000 ||
+            pos.unk0 < -0x1000 || pos.unk2 < -0x1000 || pos.unk4 < -0x1000) {
+            fog = l->unk66;
+            if (fog != 0) {
+                SetFogNearFar((fog * 2) >> 4, (fog * 2) >> 2, 0x50);
+            }
+            D_801ADCD0.unk728C = l->unk66;
+            MulMatrix2(&D_801ADCD0.unk72FC, &D_800AD348);
+            D_801A4964 = 0;
+            ret = 1;
+        } else {
+            fog = l->unk66;
+            if (fog != 0) {
+                SetFogNearFar((fog * 2) >> 2, fog * 2, 0x50);
+            }
+            D_801ADCD0.unk728C = l->unk66;
+            MulMatrix2(&D_801ADCD0.unk72CC, &D_800AD348);
+            D_801A4964 = 2;
+            D_800AD348.t[0] <<= 2;
+            D_800AD348.t[1] <<= 2;
+            D_800AD348.t[2] <<= 2;
+            ret = 1;
+        }
+    }
+    if (p->unk5 != 0) {
+        hit = func_80066D90((Sub8004DE88 *)arg1, arg15, arg16);
+        if (func_8005379C((Obj800558A8 **)arg3, arg0, arg4, arg5, arg6, arg7, arg8, (Sub8004DE88 *)arg9) != NULL) {
+            if (hit == 0) {
+                func_80057CA8(*(Obj80064CC8 **)arg3, (Mdl80064CC8 *)p, ot, *(u16 *)arg10, arg11, 0);
+            } else {
+                func_80064CC8(*(Obj80064CC8 **)arg3, (Mdl80064CC8 *)p, ot, hit, *(u16 *)arg10, arg11, 0);
+            }
+        }
+    } else {
+        hit = func_80066D90((Sub8004DE88 *)arg1, arg15, arg16);
+        SetRotMatrix(&D_800AD348);
+        SetTransMatrix(&D_800AD348);
+        D_801ADCD0.unk61C = ((Part8005C910 *)((D_801ADCD0.unk8 + 0xC + arg4 * 0x20) - arg4 * 4))->unk0;
+        if (hit == 0) {
+            if (*(u16 *)arg10 == 0) {
+                func_800571F0(arg4, ot, arg11 & (1 << arg4));
+            } else {
+                func_8005833C(arg4, ot, *(u16 *)arg10, arg11 & (1 << arg4));
+            }
+        } else {
+            func_80063F18(arg4, ot, hit, *(u16 *)arg10, arg11 & (1 << arg4));
+        }
+    }
+    return ret;
+}
 
 void func_8005C910(s32 arg0, Cv8005C910 *arg1, s32 arg2) {
     Spad8005C910 *sp;

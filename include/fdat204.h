@@ -1617,7 +1617,9 @@ typedef struct Draw8005C910 {
     Mat8005BAA8 unk731C[4];
     Mat8005BAA8 unk739C[4];
     Rot8005BAA8 unk741C;
-    u8 _pad7430[0x4C];
+    u8 _pad7430[0xC];
+    Rot8005BAA8 unk743C;
+    u8 _pad7450[0x2C];
     Elem80060C54 unk747C[256];
     u8 _pad847C[0x300];
     struct Elem80064B94 *unk877C;
@@ -3728,7 +3730,8 @@ void func_8005CE20(s32 arg0, u16 arg1, Sv80060B08 *arg2, Sub8004F1D4 *arg3, s32 
 void func_8005DAFC(s32 arg0, u8 arg1, u8 *arg2);
 void func_8005D47C(u16 arg0, Elem8007286C *arg1, Light8005BAA8 *arg2);
 void func_8005D3A8(u16 arg0, Sub8004F1D4 *arg1, Light8005BAA8 *arg2);
-void func_8005C340(u16 arg0, Sub8004F1D4 *arg1, Sub8004F1D4 *arg2, Pair800602C8 *arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, u8 *arg9, Sub8004DE88 *arg10, s32 arg11, s32 arg12, s32 arg13, s32 arg14, s32 arg15, s32 arg16);
+s32 func_8005C340(u16 arg0, Sub8004F1D4 *arg1, Sub8004F1D4 *arg2, Pair800602C8 *arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, u8 *arg9, Sub8004DE88 *arg10, s32 arg11, s32 arg12, s32 arg13, s32 arg14, s32 arg15, s32 arg16);
+void func_80063F18(u16 arg0, s32 arg1, s32 arg2, u16 arg3, s32 arg4);
 void func_80060C54(s32 arg0);
 s32 func_8005B7D4(Sub8004F1D4 *arg0);
 void func_8005EB3C(Sub8004F1D4 *arg0, Sub8004F1D4 *arg1, Elem800602C8 *arg2, Pair800602C8 *arg3, s32 arg4);
