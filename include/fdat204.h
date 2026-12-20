@@ -4849,4 +4849,29 @@ extern s32 D_80089498[];
 extern s32 D_8008949C[];
 extern s32 D_800894A0[];
 
+typedef struct Sub80071708 {
+    u8 _pad0[0x8];
+    Obj8004F0B8 unk8;
+} Sub80071708;
+
+typedef struct Obj80071708 {
+    Obj8004F0B8 unk0;
+    Obj8004F0B8 unk8;
+    Obj8004F0B8 unk10;
+    Sub8004D004 unk18;
+    u8 _pad28[0x4];
+    Sub80071708 *unk2C;
+    u8 _pad30[0x10];
+} Obj80071708;
+
+typedef struct Elem80071708 {
+    Sub80075350 *unk0;
+    u8 _pad4[0x4];
+    Obj8004F0B8 unk8;
+    u8 _pad10[0x18];
+    u16 unk28;
+    u16 unk2A;
+    u8 _pad2C[0x144];
+} Elem80071708;
+
 #endif /* FDAT204_H */
