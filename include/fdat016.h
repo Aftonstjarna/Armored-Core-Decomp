@@ -105,19 +105,42 @@ typedef struct Obj801C6A60 {
     u8 _pad166[0xA];
 } Obj801C6A60;
 
+typedef struct Sub801CBD44_4E {
+    u16 unk0;
+    u8 _pad2[0x26];
+} Sub801CBD44_4E;
+
+typedef struct Buf801CBD44 {
+    u8 _pad0[0x4];
+    Sub801C52D0 unk4;
+    u8 _padC[0x14];
+} Buf801CBD44;
+
 typedef struct Sub801C52C0 {
     u8 unk0;
     u8 _pad1[0x23];
     u16 unk24;
-    u8 _pad26[0xA];
+    u8 _pad26[0x7];
+    u8 unk2D;
+    u8 _pad2E[0x2];
     u8 unk30;
     u8 unk31;
     u8 unk32;
     u8 unk33;
-    u8 _pad34[0x6];
+    u8 _pad34[0x4];
+    u16 unk38;
     u8 unk3A;
     u8 unk3B;
-    u8 _pad3C[0x508];
+    u8 _pad3C[0x2];
+    u16 unk3E;
+    u8 _pad40[0x2];
+    u16 unk42;
+    u16 unk44;
+    u8 _pad46[0x5];
+    u8 unk4B;
+    u16 unk4C;
+    Sub801CBD44_4E unk4E[3];
+    u8 _padC6[0x47E];
 } Sub801C52C0;
 
 typedef struct Sub801C5550 {
@@ -166,7 +189,13 @@ typedef struct Obj801C52C0 {
     u8 _pad100[0x8];
     Sub801C52C0 *unk108;
     Sub801C52D0 unk10C;
-    u8 _pad114[0x1F];
+    u8 _pad114[0x12];
+    s16 unk126;
+    u8 _pad128[0x6];
+    u16 unk12E;
+    u8 unk130;
+    u8 unk131;
+    u8 unk132;
     u8 unk133;
     u8 unk134;
     u8 unk135;
@@ -846,7 +875,7 @@ void func_801C8D40();
 void func_801CC5A0(Obj801C52C0_fdat000 *arg0);
 void func_801CC8A4(Obj801CC640 *arg0, s32 arg1);
 s32 func_801CA644(Obj801C52C0_fdat000 *arg0, s32 arg1, ...);
-void func_801CBD44();
+void func_801CBD44(Obj801C52C0 *arg0);
 void func_801CC254(Obj801CC640 *arg0, Sub801C6080 *arg1, s32 arg2, s32 arg3, s32 arg4);
 u16 func_80073904(void);
 s32 func_80073714(Obj801C52C0_fdat000 *arg0, s32 arg1);
@@ -1027,5 +1056,11 @@ void func_80078CFC(Elem801C85FC *arg0);
 void func_8004C318(s32 arg0);
 void func_8008C2FC(s32 arg0);
 s32 func_80052338(void);
+s32 func_800564AC(Mdl801C7DA8 *arg0, s32 arg1, Sub801C52D0 *arg2, Sub801C52D0 *arg3, s32 arg4, Buf801CBD44 *arg5);
+void func_8007C790(Obj801C52C0 *arg0);
+extern u8 D_801CE33C[][0x24];
+extern Sub801C52D0 D_801CE384;
+extern u8 D_801CE38C[];
+extern u8 D_801CE390[];
 
 #endif /* FDAT016_H */
