@@ -18470,7 +18470,45 @@ void func_800876DC(Obj800876DC *arg0) {
     func_800864C4(&arg0->unk0, spr, e->unk19, e->unk1A, e->unk1B, &sp38, &sp40, e->unk13);
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_80087BB8);
+static const Sub80084288 D_8004BD84 = { { 0x80, 0x80, 0x80, 0 } };
+
+Obj800876DC *func_80087BB8(Obj80073138 *arg0, Obj8004F0B8 *arg1, Obj8004F0B8 *arg2, Obj8004F0B8 *arg3, s32 arg4, s32 arg5, s32 arg6, Obj8004F0B8 *arg7) {
+    Obj8004F0B8 sp18;
+    Obj800876DC *obj;
+    Tbl8007AFC8 *e;
+
+    e = &D_8008BA04[arg5];
+    obj = (Obj800876DC *)func_80088928(1);
+    if (obj == (Obj800876DC *)&D_8008A7A4) {
+        return obj;
+    }
+    func_800841C0((Obj80085394 *)obj, (s32)arg0, (s32)arg1, -1);
+    if (arg5 < 6) {
+        func_80084248((Obj80084248 *)obj, e->unk6, 0, arg7);
+        obj->unkC6 = rand() & 1;
+    } else {
+        Obj8004F0B8 sp20;
+        Sub80084288 sp28;
+
+        sp28 = D_8004BD84;
+        sp20.unk0 = sp20.unk2 = sp20.unk4 = e->unk2;
+        func_80084288((Obj80084288 *)obj, e->unk6, arg7, &sp20, &sp28);
+        obj->unk11 = 1;
+    }
+    obj->unk1E = arg5;
+    obj->unk18 = *(Sub80082384 *)arg3;
+    obj->unk20.unk6 = arg4 / e->unk0;
+    obj->unk14 = func_800876DC;
+    obj->unk30 = e->unk1C;
+    obj->unk34 = e->unk20;
+    VectorNormalSS(arg2, &sp18);
+    obj->unk20.unk0 = (sp18.unk0 * e->unk0) >> 12;
+    obj->unk20.unk2 = (sp18.unk2 * e->unk0) >> 12;
+    obj->unk20.unk4 = (sp18.unk4 * e->unk0) >> 12;
+    obj->unk28.unk6 = 0;
+    obj->unk38 = func_80084558((Obj80084FF4 *)obj, &obj->unk20, (s32)&sp18, 0, arg4, &obj->unk28);
+    func_8004CECC(e->unk8, arg1, 100, 0);
+}
 
 void func_80087DE8(Obj8008800C *arg0) {
     if (--arg0->unk2A == 0) {
@@ -18748,7 +18786,7 @@ void func_80088A3C(Obj80088DA0 *arg0, s32 arg1, ...) {
     }
 }
 
-void func_80088AA4(void) {
+void func_80088AA4(s32 arg0) {
 }
 
 void func_80088AAC(s32 arg0) {
@@ -18757,7 +18795,67 @@ void func_80088AAC(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_80088ADC);
+s32 func_80088ADC(u8 arg0, u8 arg1, u16 arg2, u8 arg3, u8 arg4) {
+    s32 sp;
+    s32 tmp;
+
+    switch (arg0) {
+        case 1:
+            func_80088AA4(arg3);
+            while (arg1-- != 0) {
+                ((Sub80088ADC *)D_801D4488[arg2].unk38)->unk6 = 0;
+                arg2++;
+            }
+            break;
+        case 4:
+            sp = 0x100;
+            func_80088AA4(arg1);
+            switch (arg4) {
+                case 1:
+                    sp = 0x200;
+                    break;
+                case 2:
+                    sp = 0x80;
+                    break;
+            }
+            tmp = arg2 * 22;
+            func_800890C0(tmp, sp, arg3);
+            D_801AB684.unk8 = tmp;
+            break;
+        case 5:
+            if (D_801AB684.unk4 == 0) {
+                func_80088AA4(arg1);
+                func_80088AAC(arg2);
+                func_8004BF14(0x80);
+            }
+            break;
+        case 6:
+            if (D_801AB684.unk4 == 0) {
+                func_80088AA4(arg1);
+                func_80088AAC(arg2);
+                func_8004BF14(0x100);
+            }
+            break;
+        case 7:
+            func_80088AA4(arg1);
+            func_80088AAC(arg2);
+            break;
+        case 9:
+            return D_801AB67C->unk8(arg2);
+        case 10:
+            func_80088AA4(arg3);
+            while (arg1-- != 0) {
+                Elem8007229C *elem = &D_801D4488[arg2];
+
+                if (elem->unk2C != NULL && elem->unk2C->unk4 != NULL) {
+                    elem->unk2C->unk4(elem, arg4 + 0x8200, 0);
+                }
+                arg2++;
+            }
+            break;
+    }
+    return 1;
+}
 
 void func_80088D34(void) {
     u32 tmp;
@@ -18836,7 +18934,7 @@ void func_80088FBC(Sub8004DE88 *arg0, Sub8004DE88 *arg1) {
     func_80088E54(0x8100, &sp38);
 }
 
-void func_800890C0(s16 arg0, s16 arg1, s8 arg2) {
+void func_800890C0(s32 arg0, s32 arg1, s32 arg2) {
     D_801AB684.unk8 = arg0;
     D_801D4466 = arg1;
     D_801D4464 = arg2;
