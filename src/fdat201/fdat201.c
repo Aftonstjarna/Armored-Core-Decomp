@@ -13987,7 +13987,76 @@ void func_8007DF2C(Obj8004DEB0 *arg0) {
 
 INCLUDE_RODATA("asm/USA/fdat201/nonmatchings/fdat201", D_8004C544);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8007DFF0);
+const char D_8004C594[] = "000000";
+const char D_8004C59C[] = "    GENERAL     ";
+const s32 D_8004C5B0 = 0;
+
+void func_8007DFF0(Obj8004DEB0 *arg0) {
+    Sub8007DFF0 *sub;
+    Obj8004DEB0 *task;
+    s16 i;
+
+    if (func_80050078(func_8005BA2C) == &D_801BC4F8) {
+        sub = (Sub8007DFF0 *)&arg0->unk7C;
+        func_8005D754(2, D_800B8484, 0, 8, 4);
+        func_8005D754(1, D_800B83DC, 0, 0, 4);
+        func_8005D754(1, D_800B83E8, 0x88, 0, 4);
+        sub->unk10 = func_8005D754(3, D_800B8490, 0xA0, 0xB1, 2);
+        func_8005D2DC((u8 *)D_8004C594, 0x3C0, 0x84);
+        sub->unk14 = func_8005D754(1, D_800B849C, 0x128, 0xB9, 2);
+        sub->unk18 = func_8005D754(1, D_800B84A8, 0x128, 0xC1, 2);
+        sub->unk1C = func_8005D754(1, D_800B84B4, 0x128, 0xC9, 2);
+        sub->unk20 = func_8007F7B0('R', (Obj8007F9C4 *)arg0);
+        sub->unk24 = func_8007F7B0('G', (Obj8007F9C4 *)arg0);
+        sub->unk28 = func_8007F7B0('B', (Obj8007F9C4 *)arg0);
+        sub->unk2C = func_8007FB44((Obj8007F9C4 *)arg0);
+        sub->unkA = 'B';
+        sub->unkB = 'R';
+        func_8005DE08(0x3C0, 0x9C, 0xF);
+        func_8005D15C(D_800B85BC, 0x3C0, 0x8C);
+        func_8005D754(2, D_800B84C0, 4, 4, 8);
+        func_8005D754(1, D_800B84CC, 0, 0, 8);
+        switch (sub->unk9) {
+        case 'G':
+            func_8005D15C((u8 *)D_8004C59C, 0x3C2, 0x74);
+            task = func_80080224(6, &D_801BC4F8, 0);
+            func_80080224(4, task, 0);
+            func_80080224(3, task, 0);
+            if (D_80031A63 < 0x15 || D_80031A63 == 0xFF || D_80031A5B >= 8) {
+                func_80080224(5, task, 0);
+                func_80080224(5, task, 1);
+            } else {
+                func_80080224(5, task, 2);
+                func_80080224(5, task, 3);
+            }
+            break;
+        case 'H':
+            func_800800A4(3, 2, 4);
+            func_8005D15C(D_800B824C[0], 0x3C2, 0x74);
+            break;
+        case 'C':
+            func_800800A4(4, 0, 0);
+            func_8005D15C(D_800B8250, 0x3C2, 0x74);
+            break;
+        case 'A':
+            func_800800A4(5, 3, 2);
+            func_8005D15C(D_800B8254, 0x3C2, 0x74);
+            break;
+        case 'B':
+            func_800800A4(6, 0xB, 1);
+            func_8005D15C(D_800B8258, 0x3C2, 0x74);
+            break;
+        }
+        for (i = 0; i < 4; i++) {
+            D_801BCDE8[i][0] = D_80031A64[i][0];
+            D_801BCDE8[i][1] = D_80031A64[i][1];
+            D_801BCDE8[i][2] = D_80031A64[i][2];
+            D_801BCDE8[i][3] = D_80031A64[i][3];
+        }
+        sub->unk30 = func_8007F2A8(arg0);
+        arg0->unk74 = func_8007E450;
+    }
+}
 
 INCLUDE_RODATA("asm/USA/fdat201/nonmatchings/fdat201", D_8004C5D4);
 
