@@ -17,7 +17,15 @@ typedef struct MATRIX {
 } MATRIX;
 
 typedef struct Sub800501BC {
-    u8 _pad0[0x38];
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    MATRIX unk18;
 } Sub800501BC;
 
 typedef struct Obj8004DEB0 {
@@ -2466,7 +2474,7 @@ void func_8005D544(Obj8004DEB0 *arg0);
 extern Obj801A2550 D_801A2550;
 extern u8 D_801A2570;
 extern s32 D_801A2574;
-extern s8 D_801A2578;
+extern u8 D_801A2578;
 extern s8 D_801A2579;
 void EnterCriticalSection(void);
 void ExitCriticalSection(void);
@@ -3242,7 +3250,7 @@ void func_800A4198(Obj8004DEB0 *arg0);
 void func_80086EC8(void);
 void func_8008C3DC(void);
 void func_8009646C(void);
-extern s8 D_80039CAF;
+extern u8 D_80039CAF;
 extern s32 D_80048608;
 extern s32 D_8004860C;
 extern Obj80048610 D_80048610;
@@ -4994,7 +5002,7 @@ Obj8007F7B0 *func_8007F7B0(u8 arg0, Obj8007F9C4 *arg1);
 Obj8007FED0 *func_8007FB44(Obj8007F9C4 *arg0);
 
 extern MATRIX D_800B6ECC;
-extern Sub800501BC D_801A2320;
+extern Sub800501BC D_801A2320[];
 extern Sub800501BC D_801A2358;
 extern Sub800501BC D_801A2390;
 extern Sub800501BC D_801A23C8;
@@ -5333,5 +5341,46 @@ extern u8 D_8017EF0C[][9];
 extern u8 D_8017EF20[];
 extern u8 D_8017EF30[][7];
 void func_8008630C(Obj8004DEB0 *arg0);
+
+typedef struct VECTOR {
+    s32 vx;
+    s32 vy;
+    s32 vz;
+    s32 pad;
+} VECTOR;
+
+typedef struct DbInit8009B414 {
+    DrawEnv8009A83C draw;
+    DispEnv800A46AC disp;
+} DbInit8009B414;
+
+typedef struct ObjList8009B414 {
+    Obj8004DEB0 **end;
+    Obj8004DEB0 *ptrs[0x1FE];
+} ObjList8009B414;
+
+extern s16 D_801A2560;
+extern Rect8004FDF4 D_8017F3E0;
+extern Rect8004FDF4 D_800BCB68;
+extern Rect8004FDF4 D_800BCB70;
+extern Rect8004FDF4 D_800BCB78;
+extern Rect8004FDF4 D_800BCB80;
+extern Rect8004FDF4 D_800BCB88;
+extern Rect8004FDF4 D_800BCB90;
+extern Rect8004FDF4 D_800BCB98;
+extern MATRIX D_800B8D84[];
+extern ObjList8009B414 D_801BC5E8;
+
+void func_80012298(void);
+void func_80050D58(void);
+void ClearOTagR(u32 *ot, s32 n);
+void DrawOTag(u32 *p);
+s32 FntFlush(s32 id);
+MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
+MATRIX *TransMatrix(MATRIX *m, VECTOR *v);
+MATRIX *CompMatrix(MATRIX *m0, MATRIX *m1, MATRIX *m2);
+MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
+void SetLightMatrix(MATRIX *m);
+MATRIX *ScaleMatrix(MATRIX *m, VECTOR *v);
 
 #endif /* FDAT201_H */
