@@ -7958,7 +7958,89 @@ void func_80069CD4(Obj8004DEB0 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80069D40);
+void func_80069D40(Obj80068A20 *arg0) {
+    Sub80068FBC *sub;
+    u32 *ptr;
+    u32 *end;
+
+    sub = (Sub80068FBC *)&arg0->unk7C;
+    if (D_801A2550.unk18 & 0x1000) {
+        D_801A2550.unk0 |= 0x1000;
+        if (D_801A2574 != 0) {
+            D_801A2550.unk4 = 6 / D_801A2574;
+            if (!(D_801A2550.unk1C & 0x1000)) {
+                D_801A2550.unk6 = 12 / D_801A2574;
+            }
+        } else {
+            D_801A2550.unk4 = 6;
+            if (!(D_801A2550.unk1C & 0x1000)) {
+                D_801A2550.unk6 = 12;
+            }
+        }
+        SsUtKeyOn(D_801A2318, 0, 1, 0x3C, 0, 0x7F, 0x7F);
+        if (sub->unk15 != 0) {
+            sub->unk15--;
+        } else {
+            sub->unk15 = 4;
+        }
+    } else if (D_801A2550.unk18 & 0x4000) {
+        D_801A2550.unk0 |= 0x4000;
+        if (D_801A2574 != 0) {
+            D_801A2550.unk4 = 6 / D_801A2574;
+            if (!(D_801A2550.unk1C & 0x4000)) {
+                D_801A2550.unk6 = 12 / D_801A2574;
+            }
+        } else {
+            D_801A2550.unk4 = 6;
+            if (!(D_801A2550.unk1C & 0x4000)) {
+                D_801A2550.unk6 = 12;
+            }
+        }
+        SsUtKeyOn(D_801A2318, 0, 1, 0x3C, 0, 0x7F, 0x7F);
+        if (sub->unk15 != 4) {
+            sub->unk15++;
+        } else {
+            sub->unk15 = 0;
+        }
+    }
+    if ((D_801A2550.unk18 & 0x20) && !(D_801A2550.unk1C & 0x20)) {
+        SsUtKeyOn(D_801A2318, 0, 0, 0x3C, 0, 0x7F, 0x7F);
+        func_800506EC(0xC);
+        func_8005015C(0xB)->unk1 = 1;
+        func_8005C2D0(0x38, 0x76, 0x40, 0x60, 0xB);
+        arg0->unk74 = func_8006B194;
+    } else if ((D_801A2550.unk18 & 0x40) && !(D_801A2550.unk1C & 0x40)) {
+        SsUtKeyOn(D_801A2318, 0, 2, 0x3C, 0, 0x7F, 0x7F);
+        D_801A2550.unk0 |= 0x40;
+        switch (sub->unk15) {
+            case 0:
+                func_8006F590(arg0);
+                break;
+            case 1:
+                ptr = sub->unkC;
+                end = ptr + 0x200;
+                func_8006F55C();
+                for (; ptr < end; ptr++) {
+                    *ptr = 0;
+                }
+                break;
+            case 2:
+                func_8005BA2C(0x10, 0x30, 0x11C, 0x90, 0xD, 1, 0);
+                SsUtKeyOn(D_801A2318, 0, 6, 0x3C, 0, 0x7F, 0x7F);
+                arg0->unk74 = func_8006A14C;
+                break;
+            case 3:
+                func_8005D8D4(D_8004B758, &sub->unk48, 0x10, 0);
+                arg0->unk74 = func_8006B080;
+                break;
+            case 4:
+                func_8005D8D4(D_8004B770, &sub->unk48, 0x10, 1);
+                arg0->unk74 = func_8006AFA0;
+                break;
+        }
+    }
+    func_8006BA08(arg0);
+}
 
 void func_8006A14C(Obj8006AB34 *arg0) {
     func_8006BA08();

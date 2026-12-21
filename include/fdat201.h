@@ -5098,6 +5098,7 @@ void func_8006957C();
 void func_8006A14C();
 void func_8006AFA0();
 void func_8006B080();
+void func_8006B194(Obj8004DEB0 *arg0);
 void func_8006F590();
 
 #endif /* FDAT201_H */
