@@ -839,9 +839,18 @@ typedef struct Tbl8008E610 {
     u16 unk6;
 } Tbl8008E610;
 
+typedef struct Sub801C5E88 {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+} Sub801C5E88;
+
 /* @externs */
 void func_801C5844(Obj801C52C0 *arg0, s32 arg1);
-void func_801C5E88();
+s32 func_801C5E88(Obj801C6A60 *arg0, s32 arg1, ...);
 void func_801C6080(Obj801C6A60 *arg0, Sub801C6080 *arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_801C62CC();
 void func_801C69BC(Obj801C6A60 *arg0);
@@ -1064,5 +1073,6 @@ extern u8 D_801CE33C[][0x24];
 extern Sub801C52D0 D_801CE384;
 extern u8 D_801CE38C[];
 extern u8 D_801CE390[];
+s32 func_800705D8(Sub801C5E88 *arg0, Sub801C52D0 *arg1, s32 arg2);
 
 #endif /* FDAT016_H */
