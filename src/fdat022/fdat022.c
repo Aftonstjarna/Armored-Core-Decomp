@@ -3,7 +3,74 @@
 
 INCLUDE_RODATA("asm/USA/fdat022/nonmatchings/fdat022", D_801C4B40);
 
-INCLUDE_ASM("asm/USA/fdat022/nonmatchings/fdat022", func_801C4CFC);
+void func_801C4CFC(Obj801C5848 *arg0) {
+    Sub801C6C1C vec;
+    s32 var1;
+    s32 var2;
+    s32 speed;
+
+    func_80075FC0(arg0);
+    switch (D_801A5DC4 % 3) {
+    case 0:
+        var1 = 9;
+        var2 = 0;
+        break;
+    case 1:
+        var1 = 8;
+        var2 = 1;
+        break;
+    case 2:
+        var1 = 5;
+        var2 = 4;
+        break;
+    }
+    func_80078250(arg0, var1, var2, 0, 0x8C, (rand() & 0x7F) + 0xFA, 0x42, D_801A5DC0->unk1F00);
+    switch (arg0->unk3C) {
+    case 1:
+        func_80014728(arg0->unk10.unk2, &vec);
+    accel:
+        arg0->unkCC.unk0 += (vec.unk0 * 0x140) >> 12;
+        arg0->unkCC.unk4 += (vec.unk4 * 0x140) >> 12;
+        speed = SquareRoot0(arg0->unkCC.unk0 * arg0->unkCC.unk0 + arg0->unkCC.unk4 * arg0->unkCC.unk4);
+        if (speed > 0xC80) {
+            arg0->unkCC.unk0 = (arg0->unkCC.unk0 * 0xC80) / speed;
+            arg0->unkCC.unk4 = (arg0->unkCC.unk4 * 0xC80) / speed;
+        }
+        break;
+    case 2:
+        func_80014728(arg0->unk10.unk2 + 0x200, &vec);
+        goto accel;
+    case 3:
+        func_80014728(arg0->unk10.unk2 - 0x200, &vec);
+        goto accel;
+    case 6:
+        func_80014728(arg0->unk10.unk2 + 0x800, &vec);
+        goto accel;
+    case 4:
+        func_80014728(arg0->unk10.unk2 + 0x600, &vec);
+        goto accel;
+    case 5:
+        func_80014728(arg0->unk10.unk2 + 0xA00, &vec);
+        goto accel;
+    case 7:
+        if (arg0->unkCC.unk6 == 0) {
+            arg0->unk36 &= ~0x10;
+        } else {
+            arg0->unkCC.unk6--;
+        }
+        goto accel;
+    default:
+        func_800143B8(&arg0->unkCC, 0x140, 0xC80, &arg0->unkCC);
+        break;
+    }
+    if (func_8004F080(&arg0->unk64, &arg0->unk8) == 0) {
+        if (arg0->unk50 != NULL) {
+            arg0->unk50(arg0, arg0->unk41);
+        }
+    }
+}
+
+const s32 D_801C4C7C = 0;
 
 void func_801C4FD0(Obj801C50C8 *arg0, s32 arg1) {
     if (arg0->unk36 & 0x10) {
