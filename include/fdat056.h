@@ -767,8 +767,8 @@ typedef struct Task80086F20 {
 /* @externs */
 void func_801C5518(Obj801C4EB8 *arg0);
 void func_801C63EC(Obj801C5D08 *arg0);
-void func_801C58FC();
-void func_801C603C();
+void func_801C58FC(Obj801C4F4C *arg0, s32 arg1);
+s32 func_801C603C(Obj801C4F4C *arg0, s32 arg1, ...);
 void func_801C625C(Obj801C5D08 *arg0, Sub801C625C *arg1, s32 arg2, s32 arg3, s32 arg4);
 s16 func_800132CC(s16 arg0, s16 arg1, s16 arg2);
 extern s32 D_801AC860[];
@@ -865,6 +865,7 @@ void func_8004EA3C(Sub801C69F8 *arg0, s32 arg1, u8 *arg2);
 s32 func_80074FA4(Obj801CBB48 *arg0, Sub8004DE88 *arg1);
 void func_80076578(Obj801CBB48 *arg0, s32 arg1, s32 arg2, void (*arg3)());
 void func_800765E8(Obj801CBB48 *arg0, s32 arg1, s32 arg2, void (*arg3)());
+void func_80076658(Obj801C4F4C *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, void (*arg6)());
 void func_800766E0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 *arg5, void (*arg6)());
 void func_80076E20(void *arg0, s32 arg1, s32 arg2, void (*arg3)());
 void func_80076A84(Obj801CBB48 *arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, void (*arg5)());
