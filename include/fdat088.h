@@ -25,7 +25,8 @@ typedef struct Seg801C7DA8 {
 typedef struct Obj8007A19C {
     u8 _pad0[0x1000];
     u8 unk1000[0x300];
-    u8 unk1300[1];
+    u8 unk1300[0xC00];
+    u8 unk1F00[1];
 } Obj8007A19C;
 
 typedef struct Sub801C55D0 {
@@ -326,6 +327,11 @@ typedef struct Sub801CA040 {
     u8 _pad2[0x26];
 } Sub801CA040;
 
+typedef struct Pair801C6D70 {
+    u8 unk0;
+    u8 unk1;
+} Pair801C6D70;
+
 typedef struct Sub801C5634 {
     u8 unk0;
     u8 _pad1[0x5];
@@ -337,10 +343,14 @@ typedef struct Sub801C5634 {
     u16 unk18;
     u16 unk1A;
     u16 unk1C;
-    u8 _pad1E[0xE];
+    u16 unk1E;
+    u16 unk20;
+    u8 _pad22[0xA];
     u8 unk2C;
     u8 unk2D;
-    u8 _pad2E[0xA];
+    u8 _pad2E;
+    u8 unk2F;
+    Pair801C6D70 unk30[4];
     u16 unk38;
     u8 _pad3A[0x2];
     Sub801C7AD0 unk3C;
@@ -464,7 +474,9 @@ typedef struct Obj801CA93C {
     Sub8004DE88 unkCC;
     u8 _padD4[0x34];
     Elem801C52DC *unk108;
-    u8 _pad10C[0x29];
+    u8 _pad10C[0x16];
+    s16 unk122;
+    u8 _pad124[0x11];
     u8 unk135;
     u8 _pad136[0x12];
     u16 unk148;
@@ -840,5 +852,8 @@ Task801CA040 *func_80086F20(s32 arg0, Sub8004DE88 *arg1, s32 arg2, s32 arg3, s32
 s32 func_800754D0(Obj801C52DC *arg0, Ent801CC9EC *arg1);
 void func_80078E1C(Obj801C52DC *arg0);
 void func_8007C790(Obj801C52DC *arg0);
+extern s32 D_801A5DC4;
+s32 func_800143B8(Sub8004DE88 *arg0, s32 arg1, s32 arg2, Sub8004DE88 *arg3);
+s16 func_80013390(s16 arg0, s32 arg1, s32 arg2);
 
 #endif /* FDAT088_H */
