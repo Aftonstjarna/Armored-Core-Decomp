@@ -3,7 +3,94 @@
 
 INCLUDE_RODATA("asm/USA/fdat074/nonmatchings/fdat074", D_801C4B40);
 
-INCLUDE_ASM("asm/USA/fdat074/nonmatchings/fdat074", func_801C4D48);
+void func_801C4D50(Obj801C5AF0 *arg0) {
+    Sub801C4C94 vec;
+    s32 len;
+
+    func_800784F8(arg0, 400, 300, 500);
+    if (arg0->unk3C == 0x81) {
+        if (arg0->unkCC.unk6 == 0) {
+            arg0->unk36 &= ~0x10;
+        } else {
+            arg0->unkCC.unk6--;
+        }
+    }
+    if (arg0->unk40 != 0xFF && rand() < 0x2667) {
+        arg0->unkCC.unk2 += 8;
+        if (arg0->unkCC.unk2 > 300) {
+            arg0->unkCC.unk2 = 300;
+        }
+    } else {
+        func_80075FC0(arg0);
+        func_80075BC0(arg0, &vec);
+        if (vec.unk2 <= 0 || arg0->unkCC.unk2 > 0x4B0) {
+            arg0->unkCC.unk2 -= 0x40;
+            if (arg0->unkCC.unk2 < -0x780) {
+                arg0->unkCC.unk2 = -0x780;
+            }
+        } else {
+            arg0->unkCC.unk2 += 0x100;
+            if (arg0->unkCC.unk2 > 0x2580) {
+                arg0->unkCC.unk2 = 0x2580;
+            }
+        }
+    }
+    switch (arg0->unk3C) {
+        case 3:
+            func_80014728(arg0->unk12, &vec);
+        move_slow:
+            vec.unk0 >>= 1;
+            vec.unk4 >>= 1;
+            arg0->unkCC.unk0 += vec.unk0;
+            arg0->unkCC.unk4 += vec.unk4;
+            len = arg0->unkCC.unk0 * arg0->unkCC.unk0 + arg0->unkCC.unk4 * arg0->unkCC.unk4;
+            if (len > 0x500 * 0x500) {
+                len = SquareRoot0(len);
+                arg0->unkCC.unk0 = (arg0->unkCC.unk0 * 0x500) / len;
+                arg0->unkCC.unk4 = (arg0->unkCC.unk4 * 0x500) / len;
+            }
+            break;
+        move_fast:
+            vec.unk0 >>= 1;
+            vec.unk4 >>= 1;
+            arg0->unkCC.unk0 += vec.unk0;
+            arg0->unkCC.unk4 += vec.unk4;
+            len = arg0->unkCC.unk0 * arg0->unkCC.unk0 + arg0->unkCC.unk4 * arg0->unkCC.unk4;
+            if (len > 0xA00 * 0xA00) {
+                len = SquareRoot0(len);
+                arg0->unkCC.unk0 = (arg0->unkCC.unk0 * 0xA00) / len;
+                arg0->unkCC.unk4 = (arg0->unkCC.unk4 * 0xA00) / len;
+            }
+            break;
+        case 4:
+            func_80014728(arg0->unk12 + 0x800, &vec);
+            goto move_slow;
+        case 5:
+            func_80014728(arg0->unk12 + 0x400, &vec);
+            goto move_slow;
+        case 6:
+            func_80014728(arg0->unk12 - 0x400, &vec);
+            goto move_slow;
+        case 8:
+            func_80014728(arg0->unk12 + 0x400, &vec);
+            goto move_fast;
+        case 9:
+            func_80014728(arg0->unk12 - 0x400, &vec);
+            goto move_fast;
+        case 10:
+            func_80014728(arg0->unk12, &vec);
+            goto move_fast;
+        default:
+            func_800143B8(&arg0->unkCC, 0x80, 0x500, &arg0->unkCC);
+            break;
+    }
+    func_8004CC30(0x89, &D_801A5DC0->unk1000, &arg0->unk8, 100, 8000, 8500, 0);
+    if (func_8004F080(&arg0->unk64, &arg0->unk8) == 0) {
+        if (arg0->unk50 != NULL) {
+            arg0->unk50(arg0, arg0->unk41);
+        }
+    }
+}
 
 void func_801C5138(Obj801C5AF0 *arg0, s32 arg1) {
     if ((arg0->unk36 & 0x10) != 0) {
@@ -16,30 +103,30 @@ void func_801C5138(Obj801C5AF0 *arg0, s32 arg1) {
             break;
         case 1:
             if (arg0->unk64 == 1) {
-                func_800775B8(arg0, 1, 1, 0x200, &arg0->unkCC, (void (*)())((u8 *)func_801C4D48 + 8));
+                func_800775B8(arg0, 1, 1, 0x200, &arg0->unkCC, func_801C4D50);
             } else {
                 arg0->unkCC.unk2 = -0x40;
                 arg0->unkCC.unk0 = arg0->unkCC.unk4 = arg0->unkCC.unk6 = 0;
-                func_800775B8(arg0, 1, 1, 0x200, &arg0->unkCC, (void (*)())((u8 *)func_801C4D48 + 8));
+                func_800775B8(arg0, 1, 1, 0x200, &arg0->unkCC, func_801C4D50);
             }
             break;
         case 2:
-            func_800775B8(arg0, 2, 1, 0x200, &arg0->unkCC, (void (*)())((u8 *)func_801C4D48 + 8));
+            func_800775B8(arg0, 2, 1, 0x200, &arg0->unkCC, func_801C4D50);
             break;
         case 3:
         case 10:
-            func_800775B8(arg0, 3, 1, 0x200, &arg0->unkCC, (void (*)())((u8 *)func_801C4D48 + 8));
+            func_800775B8(arg0, 3, 1, 0x200, &arg0->unkCC, func_801C4D50);
             break;
         case 4:
-            func_800775B8(arg0, 4, 1, 0x200, &arg0->unkCC, (void (*)())((u8 *)func_801C4D48 + 8));
+            func_800775B8(arg0, 4, 1, 0x200, &arg0->unkCC, func_801C4D50);
             break;
         case 5:
         case 8:
-            func_800775B8(arg0, 5, 1, 0x200, &arg0->unkCC, (void (*)())((u8 *)func_801C4D48 + 8));
+            func_800775B8(arg0, 5, 1, 0x200, &arg0->unkCC, func_801C4D50);
             break;
         case 6:
         case 9:
-            func_800775B8(arg0, 6, 1, 0x200, &arg0->unkCC, (void (*)())((u8 *)func_801C4D48 + 8));
+            func_800775B8(arg0, 6, 1, 0x200, &arg0->unkCC, func_801C4D50);
             break;
         case 7:
             if (arg0->unk64 == 1 && arg0->unk6E == 0) {
@@ -51,7 +138,7 @@ void func_801C5138(Obj801C5AF0 *arg0, s32 arg1) {
             }
             break;
         case 0x81:
-            func_800775B8(arg0, arg0->unk64, 0, 0x200, &arg0->unkCC, (void (*)())((u8 *)func_801C4D48 + 8));
+            func_800775B8(arg0, arg0->unk64, 0, 0x200, &arg0->unkCC, func_801C4D50);
             break;
     }
     if ((arg0->unk36 & 0x10) == 0) {
@@ -256,7 +343,7 @@ void func_801C596C(Obj801C5AF0 *arg0, Sub801C596C *arg1, s32 arg2, s32 arg3, s32
         }
         arg0->unk3C = 0x81;
         arg0->unk36 |= 0x10;
-        func_800775B8(arg0, var_s1, 0, 0x200, &arg0->unkCC, (void (*)())((u8 *)func_801C4D48 + 8));
+        func_800775B8(arg0, var_s1, 0, 0x200, &arg0->unkCC, func_801C4D50);
     }
     if (arg0->unk160 == 0) {
         func_80075418(arg0, arg1, arg4, 100, 0x100);
@@ -761,8 +848,6 @@ Obj801C5AF0 *func_801C6EF4(void) {
 }
 
 void func_801C6FA0(void) {
-    Sub801C6FA0 sp28;
-    Sub801C4C94 sp30;
     Obj801C5AF0 *obj;
     s32 i;
 
@@ -773,7 +858,9 @@ void func_801C6FA0(void) {
         } else if (D_801C7314 > 0x528) {
             if (D_801C731C < 3 && func_80052338() != 0) {
                 if (D_801C7318 == 0) {
-                    sp28 = *(Sub801C6FA0 *)func_801C4D48;
+                    Sub801C6FA0 sp28 = { 7, 10000, 16 };
+                    Sub801C4C94 sp30;
+
                     i = 6;
                     do {
                         obj = func_801C6EF4();
