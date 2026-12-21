@@ -745,6 +745,7 @@ void func_80075B08(Obj801C5454 *arg0, s32 arg1, Elem801C7BF0 *arg2);
 s32 func_80075FC0(Obj801C9F44 *arg0);
 s32 func_8004F024(Sub801C6124 *arg0, Sub8004DE88 *arg1);
 void func_80078250(Obj801C9F44 *arg0, u8 arg1, u8 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
+void func_8007832C(Obj801C9F44 *arg0, u8 arg1, u8 arg2);
 void func_8007847C(Obj801C9F44 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 extern Tbl801C7DA8 D_8008E658[];
 extern Hdr801C7DA8 *D_801A6134[];
