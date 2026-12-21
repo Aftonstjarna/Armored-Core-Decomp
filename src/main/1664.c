@@ -1203,7 +1203,34 @@ s32 func_80014C10(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 1;
 }
 
-INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_80014C40);
+s32 func_80014C40(Obj80013430 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    s32 dx;
+    s32 dz;
+    s32 dist;
+
+    dx = arg0->unk0 - arg1;
+    if (dx >= -arg4 && dx <= arg4) {
+        dz = arg0->unk8 - arg3;
+        if (dz >= -arg4 && dz <= arg4) {
+            if (arg2 != 0xFFFF) {
+                if (arg0->unk4 < arg2) {
+                    if (arg0->unk4 < arg2 - arg6) {
+                        return -1;
+                    }
+                } else if (arg2 < arg0->unk4 - arg5) {
+                    return -1;
+                }
+            }
+            dx >>= 3;
+            dz >>= 3;
+            dist = SquareRoot0(dx * dx + dz * dz) << 3;
+            if (dist <= arg4) {
+                return dist;
+            }
+        }
+    }
+    return -1;
+}
 
 s32 func_80014D30(s32 arg0) {
     s32 r;
