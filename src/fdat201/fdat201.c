@@ -2500,7 +2500,144 @@ void func_80054258(Obj80052334 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800542F0);
+void func_800542F0(Obj8004DEB0 *arg0) {
+    Obj800542F0 *self;
+    Sub800542F0 *work;
+    u8 total;
+    u8 visible;
+
+    self = (Obj800542F0 *)arg0;
+    work = &self->unk7C;
+    if (D_800B6FC8 != 0) {
+        self->unk7C.unk14 = func_8005CAE0(D_800B91AC, 0x94, 0x30, 2);
+        self->unk7C.unk14->unk16 = 0xB;
+        self->unk7C.unk14->unk2 = 0;
+        self->unk7C.unk18 = func_8005CAE0(D_800B91B8, 0x94, 0xD4, 2);
+        self->unk7C.unk18->unk16 = 0xB;
+        self->unk7C.unk18->unk2 = 0;
+        D_800B6FC8 = 0;
+    }
+    if (func_800685A8(self->unk7C.unk28) != 0) {
+        D_800B6FC8 = 1;
+        self->unk7C.unk14->unk1 = 1;
+        self->unk7C.unk18->unk1 = 1;
+        self->unk74 = func_8005489C;
+    }
+    total = D_801A257C;
+    visible = total;
+    if (self->unk7C.unk2B != 0) {
+        total++;
+        visible = total;
+    }
+    if (visible >= 6) {
+        visible = 5;
+    }
+    if (D_800B6FC8 == 0) {
+        if (self->unk7C.unk2A != 0) {
+            self->unk7C.unk14->unk2 = 1;
+        } else {
+            self->unk7C.unk14->unk2 = 0;
+        }
+        if (total - work->unk2A >= 6) {
+            work->unk18->unk2 = 1;
+        } else {
+            work->unk18->unk2 = 0;
+        }
+    }
+    if (D_801A2550.unk18 & 0x4000) {
+        D_801A2550.unk0 |= 0x4000;
+        if (D_801A2574 != 0) {
+            D_801A2550.unk4 = 6 / D_801A2574;
+            if (!(D_801A2550.unk1C & 0x4000)) {
+                D_801A2550.unk6 = 12 / D_801A2574;
+            }
+        } else {
+            D_801A2550.unk4 = 6;
+            if (!(D_801A2550.unk1C & 0x4000)) {
+                D_801A2550.unk6 = 12;
+            }
+        }
+        SsUtKeyOn(D_801A2318, 0, 1, 0x3C, 0, 0x7F, 0x7F);
+        if (work->unk26 == visible - 1) {
+            if (total - work->unk2A >= 6) {
+                work->unk2A++;
+                func_800506EC(8);
+                func_80051C44(&work->unk26, 0x4C);
+                func_80051C44(&work->unk26, 0x52);
+                func_80053E98((Obj80053AB4 *)self);
+            }
+        } else {
+            work->unk26++;
+        }
+    } else if (D_801A2550.unk18 & 0x1000) {
+        D_801A2550.unk0 |= 0x1000;
+        if (D_801A2574 != 0) {
+            D_801A2550.unk4 = 6 / D_801A2574;
+            if (!(D_801A2550.unk1C & 0x1000)) {
+                D_801A2550.unk6 = 12 / D_801A2574;
+            }
+        } else {
+            D_801A2550.unk4 = 6;
+            if (!(D_801A2550.unk1C & 0x1000)) {
+                D_801A2550.unk6 = 12;
+            }
+        }
+        SsUtKeyOn(D_801A2318, 0, 1, 0x3C, 0, 0x7F, 0x7F);
+        if (work->unk26 == 0) {
+            if (work->unk2A != 0) {
+                work->unk2A--;
+                func_800506EC(8);
+                func_80051C44(&work->unk26, 0x4C);
+                func_80051C44(&work->unk26, 0x52);
+                func_80053E98((Obj80053AB4 *)self);
+            }
+        } else {
+            work->unk26--;
+        }
+    } else if (D_801A2550.unk18 & 0x20) {
+        D_801A2550.unk0 |= 0x20;
+        SsUtKeyOn(D_801A2318, 0, 0, 0x3C, 0, 0x7F, 0x7F);
+        if (work->unk4 == NULL) {
+            D_800B6FC8 = 1;
+            work->unk14->unk1 = 1;
+            work->unk18->unk1 = 1;
+            self->unk74 = func_8005489C;
+        } else {
+            D_800B6FC8 = 1;
+            work->unk14->unk1 = 1;
+            work->unk18->unk1 = 1;
+            self->unk74 = func_8005489C;
+        }
+    } else if (D_801A2550.unk18 & 0x40) {
+        D_801A2550.unk0 |= 0x40;
+        SsUtKeyOn(D_801A2318, 0, 2, 0x3C, 0, 0x7F, 0x7F);
+        if (work->unk29 == 'S') {
+            if (work->unk2A + work->unk26 < D_801A257C) {
+                func_8005D8D4((u8 *)"~^8Do you want to ;overwrite?>", &work->unk27, 0xA, 1);
+            } else {
+                func_8005D8D4((u8 *)"~^8Do you want to ;create new data?>", &work->unk27, 0xA, 0);
+            }
+            D_800B6FC8 = 1;
+            work->unk14->unk1 = 1;
+            work->unk18->unk1 = 1;
+            self->unk74 = func_80054AB0;
+        } else {
+            if (work->unk2A + work->unk26 < D_801A257C) {
+                func_8005D8D4(D_8004B190, &work->unk27, 0xA, 0);
+                D_800B6FC8 = 1;
+                work->unk14->unk1 = 1;
+                work->unk18->unk1 = 1;
+                self->unk74 = func_80054F1C;
+            } else {
+                func_8005D8D4(D_8004B1AC, &work->unk27, 0xA, 0);
+                D_800B6FC8 = 1;
+                work->unk14->unk1 = 1;
+                work->unk18->unk1 = 1;
+                self->unk74 = func_80055580;
+            }
+        }
+    }
+}
 
 void func_8005489C(Obj80053C98 *arg0) {
     u16 n;
