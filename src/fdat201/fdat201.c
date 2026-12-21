@@ -16936,13 +16936,159 @@ Obj8004DEB0 *func_800855CC(Obj8004DEB0 *arg0, void (*arg1)()) {
     return task;
 }
 
-INCLUDE_RODATA("asm/USA/fdat201/nonmatchings/fdat201", D_8004CA68);
-INCLUDE_RODATA("asm/USA/fdat201/nonmatchings/fdat201", D_8004CA70);
-INCLUDE_RODATA("asm/USA/fdat201/nonmatchings/fdat201", D_8004CA78);
-INCLUDE_RODATA("asm/USA/fdat201/nonmatchings/fdat201", D_8004CA88);
-INCLUDE_RODATA("asm/USA/fdat201/nonmatchings/fdat201", D_8004CA94);
+void func_80085640(Obj8004DEB0 *arg0) {
+    u8 *grades[5] = {
+        (u8 *)"POOR",
+        (u8 *)"AVERAGE",
+        (u8 *)"ABOVE AVERAGE",
+        (u8 *)"EXCELLENT",
+        (u8 *)"SUPERFINE",
+    };
+    Obj800411F4 *ptr;
+    u32 offense;
+    u32 defShell;
+    u32 defEnergy;
+    double dShell;
+    double dEnergy;
+    s32 defense;
+    u16 stability;
+    s32 moveSpeed;
+    s32 turnSpeed;
+    s32 boost;
+    s32 radarRange;
+    s32 fcs;
+    s32 sum;
+    s32 overall;
+    s16 i;
+    s16 j;
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80085640);
+    func_80071A18();
+    for (i = 0; i < 11; i++) {
+        if (((u16)D_80039CA0 >> i) & 1) {
+            D_8004AC38.unkC += D_800BB140[i].unk0;
+        }
+    }
+    func_8005D80C(1, D_8004BEBC, 0x10, 8, 6, 8);
+    func_8005D80C(1, D_8004BEC0, 0x10, 8, 0x16, 8);
+    func_8005D80C(1, (u8 *)"PRICE", 0x10, 8, 0x26, 8);
+    func_80085320(6, D_8017EF20, D_8004AC38.unk4);
+    func_80085320(8, D_8017EF0C[0], D_8004AC38.unk8);
+    func_80085320(8, D_8017EF0C[1], D_8004AC38.unkC);
+    func_8005D80C(1, D_8017EF20, 0x10, 0x48, 6, 8);
+    func_8005D80C(1, D_8017EF0C[0], 0x10, 0x38, 0x16, 8);
+    func_8005D80C(1, D_8017EF0C[1], 0x10, 0x38, 0x26, 8);
+    func_8005CB94(D_80031BD4, 0x10, 4, 4);
+    func_8005D80C(1, (u8 *)"OFFENSIVE POINT", 6, 8, 0x18, 4);
+    func_8005D80C(1, (u8 *)"DEFENSIVE POINT", 6, 8, 0x24, 4);
+    func_8005D80C(1, (u8 *)"STABILITY", 6, 8, 0x30, 4);
+    func_8005D80C(1, (u8 *)"MOBILITY", 6, 8, 0x3C, 4);
+    func_8005D80C(1, (u8 *)"MOVING SPEED", 6, 0x14, 0x48, 4);
+    func_8005D80C(1, (u8 *)"TURNING SPEED", 6, 0x14, 0x54, 4);
+    func_8005D80C(1, (u8 *)"BOOST ABILITY", 6, 0x14, 0x60, 4);
+    func_8005D80C(1, (u8 *)"SUPPORT SYSTEM", 6, 8, 0x6C, 4);
+    func_8005D80C(1, (u8 *)"RADAR RANGE", 6, 0x14, 0x78, 4);
+    func_8005D80C(1, (u8 *)"FCS PERFORMANCE", 6, 0x14, 0x84, 4);
+    func_8005D80C(1, (u8 *)"OVERALL", 6, 8, 0x90, 4);
+    func_8005D80C(1, (u8 *)"GRADE", 6, 8, 0xA2, 4);
+    func_8009C964(0);
+    func_80071A18();
+    ptr = &D_800411F4;
+    offense = 0;
+    if (D_80031A5B >= 8 && D_80031A5B != 0xFF) {
+        offense = D_800BB300[D_80031A5B - 8].unk14;
+    } else {
+        if (D_80031A5D != 0xFF) {
+            offense += D_800BB3C0[D_80031A5D].unk14;
+        }
+        if (D_80031A5C != 0xFF) {
+            offense += D_800BAB00[D_80031A5C].unkC;
+        }
+    }
+    if (D_80031A5E != 0xFF) {
+        offense += D_800BB540[D_80031A5E].unk14;
+    }
+    if (D_80031A5F != 0xFF) {
+        offense += D_800BB540[D_80031A5F].unk14;
+    }
+    defShell = D_800B9218[D_80031A5A].unkA;
+    defShell += D_800B9E18[D_80031A5B].unkA;
+    defShell += D_800B9518[D_80031A63].unkA;
+    defShell += D_800B9470[D_80031A58[0]].unkA;
+    defEnergy = D_800B9218[D_80031A5A].unkC;
+    defEnergy += D_800B9E18[D_80031A5B].unkC;
+    defEnergy += D_800B9518[D_80031A63].unkC;
+    defEnergy += D_800B9470[D_80031A58[0]].unkC;
+    dShell = defShell;
+    dEnergy = defEnergy;
+    if ((u16)D_80039CA0 & 0x80) {
+        dShell *= 1.15;
+    }
+    if ((u16)D_80039CA0 & 0x100) {
+        dEnergy *= 1.15;
+    }
+    defense = (s32)(dShell + dEnergy);
+    moveSpeed = D_800B9518[D_80031A63].unk12 * 10;
+    turnSpeed = D_800B9518[D_80031A63].unk14 * 10;
+    if (D_80031A63 >= 0x1B) {
+        boost = (9800 / D_8004AC38.unk8) * 1000;
+    } else {
+        boost = (D_800BABD0[D_80031A59].unk8 / D_8004AC38.unk8) * 1000;
+    }
+    radarRange = ptr->unk1C / 10;
+    fcs = D_800BACF0[D_80031A61].unkA / 10;
+    for (j = 0, sum = 0; j < 4; j++) {
+        sum += D_800BACF0[D_80031A61].unkC[j].unk0;
+    }
+    fcs += sum / 10;
+    for (j = 0, sum = 0; j < 4; j++) {
+        sum += D_800BACF0[D_80031A61].unkC[j].unk2;
+    }
+    fcs += sum / 10;
+    fcs += D_800BACF0[D_80031A61].unk8 * 100;
+    fcs -= D_800BACF0[D_80031A61].unkC[0].unk8 * 10;
+    func_80085320(6, D_8017EF30[0], offense);
+    func_80085320(6, D_8017EF30[1], defense);
+    stability = D_800B9518[D_80031A63].unk1C;
+    if ((u16)D_80039CA0 & 8) {
+        stability += 800;
+    }
+    if ((u16)D_80039CA0 & 0x10) {
+        stability += 800;
+    }
+    func_80085320(6, D_8017EF30[2], stability);
+    func_80085320(6, D_8017EF30[3], moveSpeed + turnSpeed + boost);
+    func_80085320(6, D_8017EF30[4], moveSpeed);
+    func_80085320(6, D_8017EF30[5], turnSpeed);
+    func_80085320(6, D_8017EF30[6], boost);
+    func_80085320(6, D_8017EF30[7], radarRange + fcs);
+    func_80085320(6, D_8017EF30[8], radarRange);
+    func_80085320(6, D_8017EF30[9], fcs);
+    overall = offense + defense + stability + moveSpeed + turnSpeed + boost + radarRange + fcs;
+    func_80085320(6, D_8017EF30[10], overall);
+    func_8005D80C(1, D_8017EF30[0], 6, 0x6E, 0x18, 4);
+    func_8005D80C(1, D_8017EF30[1], 6, 0x6E, 0x24, 4);
+    func_8005D80C(1, D_8017EF30[2], 6, 0x6E, 0x30, 4);
+    func_8005D80C(1, D_8017EF30[3], 6, 0x6E, 0x3C, 4);
+    func_8005D80C(1, D_8017EF30[4], 6, 0x6E, 0x48, 4);
+    func_8005D80C(1, D_8017EF30[5], 6, 0x6E, 0x54, 4);
+    func_8005D80C(1, D_8017EF30[6], 6, 0x6E, 0x60, 4);
+    func_8005D80C(1, D_8017EF30[7], 6, 0x6E, 0x6C, 4);
+    func_8005D80C(1, D_8017EF30[8], 6, 0x6E, 0x78, 4);
+    func_8005D80C(1, D_8017EF30[9], 6, 0x6E, 0x84, 4);
+    func_8005D80C(1, D_8017EF30[10], 6, 0x6E, 0x90, 4);
+    if (overall >= 25000) {
+        func_8005D80C(1, grades[4], 6, 0x4A, 0xA2, 4);
+    } else if (overall >= 20000) {
+        func_8005D80C(1, grades[3], 6, 0x4A, 0xA2, 4);
+    } else if (overall >= 15000) {
+        func_8005D80C(1, grades[2], 6, 0x4A, 0xA2, 4);
+    } else if (overall >= 10000) {
+        func_8005D80C(1, grades[1], 6, 0x4A, 0xA2, 4);
+    } else {
+        func_8005D80C(1, grades[0], 6, 0x4A, 0xA2, 4);
+    }
+    arg0->unk74 = func_8008630C;
+}
 
 void func_8008630C(Obj8004DEB0 *arg0) {
     if (D_801A2550.unk18 & 0x60) {
@@ -28696,6 +28842,7 @@ void func_800B597C(u32 *arg0) {
 }
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800B59F4);
+DATA_LABEL(__adddf3, func_800B59F4, 0);
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800B5D74);
 
@@ -28708,8 +28855,10 @@ INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800B61D0);
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800B6214);
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800B62DC);
+DATA_LABEL(__fixdfsi, func_800B62DC, 0);
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800B63DC);
+DATA_LABEL(__floatsidf, func_800B63DC, 0);
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800B64E0);
 
@@ -28722,6 +28871,7 @@ INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800B6770);
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800B6850);
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800B68C4);
+DATA_LABEL(__muldf3, func_800B68C4, 0);
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800B6BD8);
 

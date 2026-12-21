@@ -1496,7 +1496,8 @@ typedef struct Elem8008F08C_30 {
     s32 unk0;
     u16 unk4;
     u16 unk6;
-    u8 _pad8[0x28];
+    u16 unk8;
+    u8 _padA[0x26];
 } Elem8008F08C_30;
 
 typedef struct Elem8008F08C_34 {
@@ -1504,7 +1505,9 @@ typedef struct Elem8008F08C_34 {
     u16 unk4;
     u16 unk6;
     u16 unk8;
-    u8 _padA[0x2A];
+    u16 unkA;
+    u16 unkC;
+    u8 _padE[0x26];
 } Elem8008F08C_34;
 
 typedef struct Elem8008F08C_38 {
@@ -1512,7 +1515,8 @@ typedef struct Elem8008F08C_38 {
     u16 unk4;
     u16 unk6;
     u16 unk8;
-    u8 _padA[0x4];
+    u16 unkA;
+    u16 unkC;
     u16 unkE;
     u8 _pad10[0x2];
     u8 unk12;
@@ -1524,7 +1528,9 @@ typedef struct Elem8008F08C_3C {
     u16 unk4;
     u16 unk6;
     u16 unk8;
-    u8 _padA[0x32];
+    u16 unkA;
+    u16 unkC;
+    u8 _padE[0x2E];
 } Elem8008F08C_3C;
 
 typedef struct Elem8008F08C_48 {
@@ -1532,16 +1538,35 @@ typedef struct Elem8008F08C_48 {
     u16 unk4;
     u16 unk6;
     u16 unk8;
-    u8 _padA[0x4];
+    u16 unkA;
+    u16 unkC;
     u16 unkE;
-    u8 _pad10[0x38];
+    u8 _pad10[0x2];
+    u16 unk12;
+    u16 unk14;
+    u8 _pad16[0x6];
+    u16 unk1C;
+    u8 _pad1E[0x2A];
 } Elem8008F08C_48;
+
+typedef struct Sub800BACF0 {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+    s16 unk8;
+    s16 unkA;
+} Sub800BACF0;
 
 typedef struct Elem8008F08C_60 {
     s32 unk0;
     u16 unk4;
     u16 unk6;
-    u8 _pad8[0x58];
+    u8 unk8;
+    u8 _pad9;
+    u16 unkA;
+    Sub800BACF0 unkC[4];
+    u8 _pad3C[0x24];
 } Elem8008F08C_60;
 
 typedef struct Sub8007C240 {
@@ -5288,5 +5313,25 @@ void func_80062D58(Obj80064EB0 *arg0, SVECTOR *arg1);
 void func_800634C4(Obj80064EB0 *arg0, SVECTOR *arg1);
 void func_8006381C(Obj80064EB0 *arg0, SVECTOR *arg1);
 void func_80063F64(Obj80064EB0 *arg0, SVECTOR *arg1);
+
+typedef struct Obj800411F4 {
+    u8 _pad0[0x1C];
+    u16 unk1C;
+} Obj800411F4;
+
+typedef struct Elem800BB300 {
+    u8 _pad0[0x14];
+    u16 unk14;
+    u8 _pad16[0x2];
+} Elem800BB300;
+
+extern Obj800411F4 D_800411F4;
+extern Elem800BB300 D_800BB300[];
+extern Elem800BB300 D_800BB3C0[];
+extern Elem800BB300 D_800BB540[];
+extern u8 D_8017EF0C[][9];
+extern u8 D_8017EF20[];
+extern u8 D_8017EF30[][7];
+void func_8008630C(Obj8004DEB0 *arg0);
 
 #endif /* FDAT201_H */
