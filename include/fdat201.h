@@ -4929,4 +4929,41 @@ DirEntry80066CB0 *func_80029BC0(DirEntry80066CB0 *entry);
 extern u32 D_8004B6B8[];
 extern u32 D_8004B6CC[];
 
+typedef struct Sub8004E2BC {
+    u8 _pad0[0x1];
+    u8 unk1;
+    u8 _pad2[0x72];
+    void (*unk74)();
+    u8 _pad78[0x4];
+    s16 unk7C;
+    u8 _pad7E[0x2];
+    Obj8004DEB0 *unk80;
+} Sub8004E2BC;
+
+typedef struct Obj8004E2BC {
+    u8 _pad0[0x74];
+    void (*unk74)();
+    u8 _pad78[0x8];
+    Sub8004E2BC *unk80[6];
+    Obj8004DEB0 *unk98;
+    u8 _pad9C[0x4];
+    Obj8004DEB0 *unkA0;
+    Obj8004DEB0 *unkA4;
+    u8 _padA8[0x6];
+    s8 unkAE;
+    s8 unkAF;
+    u8 unkB0;
+} Obj8004E2BC;
+
+void func_8004E894(Obj8004E894 *arg0);
+void func_8004EC24(Obj8004EC24 *arg0);
+void func_8004F7E8(Obj8004DEB0 *arg0);
+void func_8004FD3C(Obj8004DEB0 *arg0);
+void func_8005B024(void);
+void func_8005F054(u8 arg0);
+void func_8005F1DC(u8 arg0);
+void func_80086E80(void);
+void func_8008C394(void);
+void func_80096424(void);
+
 #endif /* FDAT201_H */

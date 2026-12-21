@@ -114,7 +114,115 @@ void func_8004E22C(Obj8004F9D8 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8004E2BC);
+const char D_8004ADD8[] = "You don't have a CORE part.>";
+const s32 D_8004ADF8 = 0;
+
+void func_8004E2BC(Obj8004DEB0 *arg0) {
+    Obj8004E2BC *obj;
+    s32 pad[1];
+    s16 i;
+    s16 step;
+    s16 k;
+    s8 prev;
+
+    obj = (Obj8004E2BC *)arg0;
+    obj->unkA0->unk2 = 1;
+    obj->unkA4->unk2 = 1;
+    if (((D_801A2550.unk18 & 0x40) && !(D_801A2550.unk1C & 0x40)) || D_80039CAA != 0) {
+        i = obj->unkAE;
+        D_801A2550.unk0 |= 0x40;
+        step = 1;
+        switch (i) {
+        case 0:
+            *(Blk800AAC20 *)D_80042AA8 = D_80031A94;
+            func_80083A58();
+            if (D_800485A0[0] == 0 && D_800485A4 == 0) {
+                func_8005DED8((Obj8004DEB0 *)obj, func_8004E2BC, (u8 *)D_8004ADD8, 0xC);
+                obj->unk74 = func_800507FC;
+                return;
+            }
+            if (D_800B91A8 != 0) {
+                func_8005EE90(0);
+                func_8005F054(0);
+                if (D_80031A58[0] == 0xFF) {
+                    D_80031A58[0] = func_8007AA04(0);
+                }
+            } else {
+                func_8005F1DC(0);
+            }
+            break;
+        case 1:
+            func_8005B024();
+            func_8008C394();
+            break;
+        case 4:
+            func_80096424();
+            break;
+        case 5:
+            func_80051450(4, 0xA);
+            break;
+        case 2:
+            func_80086E80();
+            break;
+        }
+        SsUtKeyOn(D_801A2318, 0, 2, 0x3C, 0, 0x7F, 0x7F);
+        obj->unk98 = (Obj8004DEB0 *)func_8004FC3C(obj->unkAE);
+        obj->unk80[i++]->unk1 = 1;
+        func_80050078(func_8004FB28)->unk1 = 1;
+        func_8004F810((Obj8004F810 *)obj->unk98, 1);
+        func_8004F810((Obj8004F810 *)obj->unk98, 2);
+        func_8004F810((Obj8004F810 *)obj->unk98, 3);
+        obj->unk98->unk74 = func_8004FD3C;
+        while (1) {
+            if (i == 6) {
+                i = 0;
+            }
+            if (i == obj->unkAE) {
+                break;
+            }
+            obj->unk80[i]->unk7C = step++;
+            obj->unk80[i]->unk74 = func_8004F588;
+            obj->unk80[i]->unk80->unk74 = func_8004F7E8;
+            i++;
+        }
+        obj->unk74 = func_8004EC24;
+        func_80050078(func_8005CC48)->unk1 = 1;
+        obj->unkA0->unk1 = 1;
+        obj->unkA4->unk1 = 1;
+    } else if (D_801A2550.unk18 & 0xA000) {
+        prev = obj->unkAE;
+        if (D_801A2550.unk18 & 0x8000) {
+            SsUtKeyOn(D_801A2318, 0, 1, 0x3C, 0, 0x7F, 0x7F);
+            obj->unkAE++;
+            if (obj->unkAE == 6) {
+                obj->unkAE = 0;
+            }
+            obj->unkAF = -0x20;
+            obj->unkB0 = 0;
+        } else {
+            SsUtKeyOn(D_801A2318, 0, 1, 0x3C, 0, 0x7F, 0x7F);
+            obj->unkAE--;
+            if (obj->unkAE == -1) {
+                obj->unkAE = 5;
+            }
+            obj->unkAF = 0x20;
+            obj->unkB0 = 0;
+        }
+        obj->unk74 = func_8004E894;
+        obj->unk98->unk1 = 1;
+        obj->unkA0->unk2 = 0;
+        obj->unkA4->unk2 = 0;
+        func_80050078(func_8004FB28)->unk1 = 1;
+        func_8004FB28(obj->unkAE);
+        for (k = 0; k < 6; k++) {
+            obj->unk80[k]->unk80->unk16 = 6;
+        }
+        obj->unk80[obj->unkAE]->unk80->unk16 = 7;
+        obj->unk80[prev]->unk80->unk16 = 8;
+        (&D_800B8E44)[3] = (&D_800B8E44)[2];
+        (&D_800B8E44)[4] = D_800B8E44;
+    }
+}
 
 void func_8004E894(Obj8004E894 *arg0) {
     s16 i;
