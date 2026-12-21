@@ -165,7 +165,38 @@ void func_801C5458(Obj801C52C0 *arg0) {
 
 INCLUDE_ASM("asm/USA/fdat036/nonmatchings/fdat036", func_801C5500);
 
-INCLUDE_ASM("asm/USA/fdat036/nonmatchings/fdat036", func_801C56F8);
+void func_801C56F8(Obj801C52C0 *arg0, s32 arg1) {
+    if (arg0->unk36 & 0x10) {
+        arg1 = arg0->unk3C;
+    }
+    func_80078598(arg0);
+    switch (arg1) {
+    case 0:
+        func_8007732C(arg0, 0, 1, 0x200, &arg0->unkCC, func_801C5500);
+        break;
+    case 1:
+        func_8007732C(arg0, 1, 1, 0x200, &arg0->unkCC, func_801C5500);
+        break;
+    case 2:
+        func_8007732C(arg0, 2, 1, 0x200, &arg0->unkCC, func_801C5500);
+        break;
+    case 3:
+        func_8007732C(arg0, 3, 1, 0x200, &arg0->unkCC, func_801C5500);
+        break;
+    case 4:
+        func_8007732C(arg0, 4, 1, 0x200, &arg0->unkCC, func_801C5500);
+        break;
+    case 5:
+        func_8007732C(arg0, 5, 1, 0x200, &arg0->unkCC, func_801C5500);
+        break;
+    case 6:
+        func_8007732C(arg0, 6, 1, 0x200, &arg0->unkCC, func_801C5500);
+        break;
+    }
+    if (!(arg0->unk36 & 0x10)) {
+        arg0->unk3C = arg1;
+    }
+}
 
 s32 func_801C57F0(Obj801C52C0 *arg0) {
     Sub801C4FAC buf;
