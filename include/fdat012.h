@@ -482,7 +482,7 @@ void func_801C59E8(View801C6454 *arg0, s32 arg1);
 void func_80078598(View801C6454 *arg0);
 void D_80076078();
 void func_800765E8(View801C6454 *arg0, s32 arg1, s32 arg2, void (*arg3)());
-void func_801C5FB4();
+s32 func_801C5FB4(View801C6454 *arg0, s32 arg1, ...);
 void func_801C5D48(View801C6454 *arg0);
 void func_801C621C(View801C6454 *arg0, Sub801C621C *arg1, s32 arg2, s32 arg3, s32 arg4);
 extern u8 D_80031A94[];
