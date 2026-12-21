@@ -898,5 +898,10 @@ extern u8 D_801CC53C[];
 extern u8 D_801CC544[];
 extern u8 D_801CC548[];
 extern u8 D_8019F52E[];
+void D_8007618C();
+void func_80076E20(Obj801C4C94 *arg0, s32 arg1, s32 arg2, void (*arg3)());
+extern u8 D_801CC3F0[][8];
+s32 func_801C5648(Obj801C4C94 *arg0);
+void func_801C5798(Obj801C4C94 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 #endif /* FDAT008_H */
