@@ -1742,9 +1742,9 @@ typedef struct Obj80071A18 {
     s32 unkC;
     s32 unk10;
     s32 unk14;
-    s16 unk18;
-    s16 unk1A;
-    s16 unk1C;
+    u16 unk18;
+    u16 unk1A;
+    u16 unk1C;
 } Obj80071A18;
 
 typedef struct Arr80071A18 {
@@ -4053,6 +4053,7 @@ extern Rect8004FDF4 D_800B8114;
 
 extern u16 D_8017E620[4][256];
 extern u8 D_8017EE20[];
+extern u8 D_8017EE48[8][7];
 extern Rect8004FDF4 D_800B859C[4];
 extern u32 D_8004DBEC[];
 extern u32 D_8004DC00[];
