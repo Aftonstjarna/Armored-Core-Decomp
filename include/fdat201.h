@@ -5078,4 +5078,26 @@ void func_800566AC(Obj8004DEB0 *arg0);
 void func_800567B8(Obj8004DEB0 *arg0);
 void func_80056B60(Obj8004DEB0 *arg0);
 
+typedef struct Sub80068FBC {
+    u8 _pad0[0x8];
+    u8 unk8;
+    u8 unk9;
+    u8 _padA[0x2];
+    u32 *unkC;
+    u8 _pad10[0x4];
+    u8 unk14;
+    u8 unk15;
+    u8 _pad16[0x32];
+    u8 unk48;
+} Sub80068FBC;
+
+extern u8 D_8004B758[];
+extern u8 D_8004B770[];
+void func_80069490();
+void func_8006957C();
+void func_8006A14C();
+void func_8006AFA0();
+void func_8006B080();
+void func_8006F590();
+
 #endif /* FDAT201_H */
