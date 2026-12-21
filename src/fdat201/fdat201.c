@@ -830,7 +830,190 @@ Obj8004DEB0 *func_8005015C(s32 arg0) {
     return &D_801BC4F8;
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800501BC);
+void *func_800501BC(s16 arg0) {
+    extern u32 D_80199470[2][0x580];
+    Obj8004DEB0 *p;
+    Obj8004DEB0 *end;
+    Sub800501BC *unk68;
+    u32 *ot[2];
+
+    switch (arg0) {
+    case 0:
+        p = D_801A25E8;
+        end = &D_801A25E8[19];
+        unk68 = &D_801A2320;
+        ot[0] = D_80180868[0];
+        ot[1] = D_80180868[1];
+        break;
+    case 1:
+        p = D_801A3628;
+        end = &D_801A3628[0];
+        unk68 = &D_801A2320;
+        ot[0] = D_80180868[0];
+        ot[1] = D_80180868[1];
+        break;
+    case 2:
+        p = (Obj8004DEB0 *)D_801A36F8;
+        end = (Obj8004DEB0 *)&D_801A36F8[19];
+        unk68 = &D_801A2320;
+        ot[0] = D_80180868[0];
+        ot[1] = D_80180868[1];
+        break;
+    case 3:
+        p = D_801A4738;
+        end = &D_801A4738[1];
+        unk68 = &D_801A2358;
+        ot[0] = D_80183468[0];
+        ot[1] = D_80183468[1];
+        break;
+    case 4:
+        p = (Obj8004DEB0 *)D_801A48D8;
+        end = (Obj8004DEB0 *)&D_801A48D8[49];
+        unk68 = &D_801A2358;
+        ot[0] = D_80183468[0];
+        ot[1] = D_80183468[1];
+        break;
+    case 5:
+        p = D_801A7178;
+        end = &D_801A7178[1];
+        unk68 = &D_801A2390;
+        ot[0] = D_80186068[0];
+        ot[1] = D_80186068[1];
+        break;
+    case 6:
+        p = (Obj8004DEB0 *)D_801A7318;
+        end = (Obj8004DEB0 *)&D_801A7318[49];
+        unk68 = &D_801A2390;
+        ot[0] = D_80186068[0];
+        ot[1] = D_80186068[1];
+        break;
+    case 7:
+        p = D_801A9BB8;
+        end = &D_801A9BB8[1];
+        unk68 = &D_801A23C8;
+        ot[0] = D_80188C68[0];
+        ot[1] = D_80188C68[1];
+        break;
+    case 8:
+        p = (Obj8004DEB0 *)D_801A9D58;
+        end = (Obj8004DEB0 *)&D_801A9D58[69];
+        unk68 = &D_801A23C8;
+        ot[0] = D_80188C68[0];
+        ot[1] = D_80188C68[1];
+        break;
+    case 9:
+        p = D_801AD638;
+        end = &D_801AD638[1];
+        unk68 = &D_801A2400;
+        ot[0] = D_8018B868[0];
+        ot[1] = D_8018B868[1];
+        break;
+    case 10:
+        p = (Obj8004DEB0 *)D_801AD7D8;
+        end = (Obj8004DEB0 *)&D_801AD7D8[69];
+        unk68 = &D_801A2400;
+        ot[0] = D_8018B868[0];
+        ot[1] = D_8018B868[1];
+        break;
+    case 11:
+        p = D_801B10B8;
+        end = &D_801B10B8[1];
+        unk68 = &D_801A2438;
+        ot[0] = D_8018E470[0];
+        ot[1] = D_8018E470[1];
+        break;
+    case 12:
+        p = (Obj8004DEB0 *)D_801B1258;
+        end = (Obj8004DEB0 *)&D_801B1258[69];
+        unk68 = &D_801A2438;
+        ot[0] = D_8018E470[0];
+        ot[1] = D_8018E470[1];
+        break;
+    case 13:
+        p = D_801B4B38;
+        end = &D_801B4B38[1];
+        unk68 = &D_801A2470;
+        ot[0] = D_80191070[0];
+        ot[1] = D_80191070[1];
+        break;
+    case 14:
+        p = (Obj8004DEB0 *)D_801B4CD8;
+        end = (Obj8004DEB0 *)&D_801B4CD8[49];
+        unk68 = &D_801A2470;
+        ot[0] = D_80191070[0];
+        ot[1] = D_80191070[1];
+        break;
+    case 15:
+        p = D_801B7578;
+        end = &D_801B7578[1];
+        unk68 = &D_801A24A8;
+        ot[0] = D_80193C70[0];
+        ot[1] = D_80193C70[1];
+        break;
+    case 16:
+        p = (Obj8004DEB0 *)D_801B7718;
+        end = (Obj8004DEB0 *)&D_801B7718[29];
+        unk68 = &D_801A24A8;
+        ot[0] = D_80193C70[0];
+        ot[1] = D_80193C70[1];
+        break;
+    case 17:
+        p = D_801B8F78;
+        end = &D_801B8F78[1];
+        unk68 = &D_801A24E0;
+        ot[0] = D_80196870[0];
+        ot[1] = D_80196870[1];
+        break;
+    case 18:
+        p = (Obj8004DEB0 *)D_801B9118;
+        end = (Obj8004DEB0 *)&D_801B9118[29];
+        unk68 = &D_801A24E0;
+        ot[0] = D_80196870[0];
+        ot[1] = D_80196870[1];
+        break;
+    case 19:
+        p = D_801BA978;
+        end = &D_801BA978[1];
+        unk68 = &D_801A2518;
+        ot[0] = D_80199470[0];
+        ot[1] = D_80199470[1];
+        break;
+    case 20:
+        p = (Obj8004DEB0 *)D_801BAB18;
+        end = (Obj8004DEB0 *)&D_801BAB18[29];
+        unk68 = &D_801A2518;
+        ot[0] = D_80199470[0];
+        ot[1] = D_80199470[1];
+        break;
+    case 21:
+        p = D_801BC378;
+        end = &D_801BC378[0];
+        unk68 = &D_801A2518;
+        ot[0] = D_80199470[0];
+        ot[1] = D_80199470[1];
+        break;
+    }
+
+    for (; p <= end; p++) {
+        if (p->unk0 == 0) {
+            p->unk0 = 1;
+            p->unk1 = 0;
+            p->unk2 = 1;
+            p->unk3 = 1;
+            p->unk5 = 1;
+            p->unk6 = 0;
+            p->unk8 = arg0;
+            p->unk6C = 0;
+            p->unk4 = 0;
+            p->unk18 = ot[0];
+            p->unk1C = ot[1];
+            p->unk68 = unk68;
+            p->unk20 = D_800B6ECC;
+            return p;
+        }
+    }
+    return &D_801BC4F8;
+}
 
 void func_80050560(void) {
     Obj8004DEB0 *obj;

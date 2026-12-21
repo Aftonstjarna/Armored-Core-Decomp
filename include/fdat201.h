@@ -11,6 +11,15 @@ typedef struct Elem80078D84 {
     u8 _pad5[0x27];
 } Elem80078D84;
 
+typedef struct MATRIX {
+    s16 m[3][3];
+    s32 t[3];
+} MATRIX;
+
+typedef struct Sub800501BC {
+    u8 _pad0[0x38];
+} Sub800501BC;
+
 typedef struct Obj8004DEB0 {
     u8 unk0;
     u8 unk1;
@@ -26,7 +35,9 @@ typedef struct Obj8004DEB0 {
     s16 unkE;
     u8 _pad10[0x6];
     s16 unk16;
-    u8 _pad18[0x28];
+    u32 *unk18;
+    u32 *unk1C;
+    MATRIX unk20;
     u16 unk40;
     u16 unk42;
     u16 unk44;
@@ -38,7 +49,8 @@ typedef struct Obj8004DEB0 {
     s32 unk58;
     s32 unk5C;
     s32 unk60;
-    u8 _pad64[0x8];
+    u8 _pad64[0x4];
+    Sub800501BC *unk68;
     s32 unk6C;
     void (*unk70)();
     void (*unk74)();
@@ -1605,11 +1617,6 @@ typedef struct Elem80057190 {
     s32 unk18;
 } Elem80057190;
 
-typedef struct MATRIX {
-    s16 m[3][3];
-    s32 t[3];
-} MATRIX;
-
 typedef struct Obj80057190 {
     u8 _pad0[0xC];
     Elem80057190 unkC[1];
@@ -2433,7 +2440,7 @@ void func_80056D48(Obj8004DEB0 *arg0);
 void func_80057108(Obj8004DEB0 *arg0);
 Obj8004DEB0 *func_800AEB30(Obj8004DEB0 *arg0, void (*arg1)());
 void exit(s32 arg0);
-void *func_800501BC(s32 arg0);
+void *func_800501BC(s16 arg0);
 void func_8005B4B8(Obj8004DEB0 *arg0);
 void func_800507F4(void);
 extern u8 D_800B7418[];
@@ -4789,5 +4796,28 @@ extern u8 D_800B84D8[];
 extern u8 D_800B84E4[];
 Obj8007F7B0 *func_8007F7B0(u8 arg0, Obj8007F9C4 *arg1);
 Obj8007FED0 *func_8007FB44(Obj8007F9C4 *arg0);
+
+extern MATRIX D_800B6ECC;
+extern Sub800501BC D_801A2320;
+extern Sub800501BC D_801A2358;
+extern Sub800501BC D_801A2390;
+extern Sub800501BC D_801A23C8;
+extern Sub800501BC D_801A2400;
+extern Sub800501BC D_801A2438;
+extern Sub800501BC D_801A2470;
+extern Sub800501BC D_801A24A8;
+extern Sub800501BC D_801A24E0;
+extern Sub800501BC D_801A2518;
+extern Obj8004DEB0 D_801A3628[];
+extern Obj8004DEB0 D_801A4738[];
+extern Obj8004DEB0 D_801A7178[];
+extern Obj8004DEB0 D_801A9BB8[];
+extern Obj8004DEB0 D_801AD638[];
+extern Obj8004DEB0 D_801B10B8[];
+extern Obj8004DEB0 D_801B4B38[];
+extern Obj8004DEB0 D_801B7578[];
+extern Obj8004DEB0 D_801B8F78[];
+extern Obj8004DEB0 D_801BA978[];
+extern Obj8004DEB0 D_801BC378[];
 
 #endif /* FDAT201_H */
