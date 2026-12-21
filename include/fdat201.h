@@ -3656,6 +3656,7 @@ extern u8 D_8004D310[];
 extern u8 D_80048510[];
 extern u8 D_80031BD4[];
 u8 func_800714FC(u8 *arg0, u8 *arg1);
+void func_80071A18(void);
 void func_800A576C(void);
 void func_800A5EA4();
 void func_800A6084();

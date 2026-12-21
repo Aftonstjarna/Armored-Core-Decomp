@@ -10405,7 +10405,89 @@ void func_8007145C(Obj8004DEB0 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800714FC);
+u8 func_800714FC(u8 *arg0, u8 *arg1) {
+    u16 weight;
+
+    func_8002A470((char *)arg0, (char *)arg1);
+    if (D_80039D20 != 0) {
+        __builtin_memcpy(arg0, "\x82\x71\x82\x85\x82\x82\x82\x85\x82\x8C>", 12);
+    }
+    if (D_80031A5A == 0xFF) {
+        return 0;
+    }
+    if (D_80031A58[0] == 0xFF) {
+        return 0;
+    }
+    if (D_80031A5B == 0xFF) {
+        return 0;
+    }
+    if (D_80031A60 == 0xFF) {
+        return 0;
+    }
+    if (D_80031A61 == 0xFF) {
+        return 0;
+    }
+    if (D_80031A63 < 0x1B && D_80031A59 == 0xFF) {
+        return 0;
+    }
+    func_80071A18();
+    if (D_8004AC38.unk0 < 0) {
+        return 0;
+    }
+    weight = 0;
+    if (D_80031A5B != 0xFF) {
+        weight = D_800B9E18[D_80031A5B].unk4;
+        if (D_80031A5B < 8) {
+            if (D_80031A5D != 0xFF) {
+                weight += D_800BA158[D_80031A5D].unk4;
+            }
+            if (D_80031A5C != 0xFF) {
+                weight += D_800BAB00[D_80031A5C].unk4;
+            }
+        }
+    }
+    if (D_80031A58[0] == 0xFF || D_800B9470[D_80031A58[0]].unkE < weight) {
+        if (D_80039D22 == 0) {
+            return 0;
+        }
+        __builtin_memcpy(arg0, "Illegal machine.>", 18);
+    }
+    weight = D_800B9470[D_80031A58[0]].unk4;
+    if (D_80031A5B != 0xFF) {
+        weight += D_800B9E18[D_80031A5B].unk4;
+    }
+    if (D_80031A5A != 0xFF) {
+        weight += D_800B9218[D_80031A5A].unk4;
+    }
+    if (D_80031A60 != 0xFF) {
+        weight += D_800BAFF0[D_80031A60].unk4;
+    }
+    if (D_80031A61 != 0xFF) {
+        weight += D_800BACF0[D_80031A61].unk4;
+    }
+    if (D_80031A59 != 0xFF) {
+        weight += D_800BABD0[D_80031A59].unk4;
+    }
+    if (D_80031A5E != 0xFF) {
+        weight += D_800BA418[D_80031A5E].unk4;
+    }
+    if (D_80031A5F != 0xFF) {
+        weight += D_800BA418[D_80031A5F].unk4;
+    }
+    if (D_80031A5C != 0xFF) {
+        weight += D_800BAB00[D_80031A5C].unk4;
+    }
+    if (D_80031A5D != 0xFF) {
+        weight += D_800BA158[D_80031A5D].unk4;
+    }
+    if (D_80031A63 == 0xFF || D_800B9518[D_80031A63].unkE < weight) {
+        if (D_80039D22 == 0) {
+            return 0;
+        }
+        __builtin_memcpy(arg0, "Illegal machine.>", 18);
+    }
+    return 1;
+}
 
 INCLUDE_RODATA("asm/USA/fdat201/nonmatchings/fdat201", D_8004BDC0);
 
