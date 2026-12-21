@@ -303,7 +303,7 @@ typedef struct Obj801C50C8 {
     u8 _pad46[0x2];
     Sub801C5C00 *unk48;
     u8 _pad4C[0x4];
-    void (*unk50)(struct Obj801C50C8 *, u8);
+    void (*unk50)(struct Obj801C50C8 *, s32);
     void (*unk54)(struct Obj801C50C8 *, s32);
     void (*unk58)();
     void (*unk5C)();
@@ -484,7 +484,8 @@ s32 func_800745D0(Obj801C50C8 *arg0, Sub801C6C1C *arg1, s32 arg2, s32 arg3, s32 
 s32 func_80073C2C(Sub801C5C00 *arg0, Sub801C6C1C *arg1, s16 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, Buf801C50C8 *arg11);
 void func_80075798(Obj801C50C8 *arg0, Sub801C5688 *arg1, s32 arg2, s32 arg3, s32 arg4, Sub801C6C1C *arg5);
 s16 func_80075750(Obj801C50C8 *arg0, s32 arg1);
-void func_801C4FD0(Obj801C50C8 *arg0, u8 arg1);
+void func_801C4CFC();
+void func_801C4FD0(Obj801C50C8 *arg0, s32 arg1);
 void func_801C547C(Obj801C50C8 *arg0, s32 arg1);
 void func_801C51B8();
 void func_801C5688(Obj801C50C8 *arg0, Sub801C5688 *arg1, s32 arg2, s32 arg3, s32 arg4);
