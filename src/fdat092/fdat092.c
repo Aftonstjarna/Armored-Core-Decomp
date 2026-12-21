@@ -133,7 +133,56 @@ void func_801C56E4(Obj801C52C0 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat092/nonmatchings/fdat092", func_801C5808);
+s32 func_801C5808(Obj801C52C0_fdat000 *arg0, s32 arg1, ...) {
+    s32 dist;
+    s32 idx;
+
+    dist = func_80073714(arg0, 0x7FFFFFFF);
+    switch (arg1) {
+    case 5:
+        arg0->unkCC.unk0 = arg0->unkCC.unk2 = arg0->unkCC.unk4 = 0;
+        switch (arg0->unk41) {
+        case 1:
+            arg0->unk41 = 6;
+            break;
+        case 2:
+            arg0->unk41 = 8;
+            break;
+        case 3:
+            arg0->unk41 = 7;
+            break;
+        case 4:
+            arg0->unk41 = 5;
+            break;
+        case 5:
+            arg0->unk41 = 4;
+            break;
+        case 6:
+            arg0->unk41 = 1;
+            break;
+        case 7:
+            arg0->unk41 = 3;
+            break;
+        case 8:
+            arg0->unk41 = 2;
+            break;
+        }
+        return 0;
+    case 0:
+        if (dist > 5000) {
+            func_800759A4(arg0, 1, &D_80039C78);
+        } else {
+            idx = func_80014DFC(10, D_801CCB8C, 1);
+            if (idx != 0) {
+                func_800759A4(arg0, D_801CCB98[idx], &D_80039C78);
+            }
+        }
+        break;
+    case 0x8100:
+        return 0;
+    }
+    return 0;
+}
 
 void func_801C5940(Obj801C52C0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (arg0->unk160 == 0) {
@@ -581,7 +630,43 @@ void func_801C6800(s32 arg0) {
     D_8019F51C->unk20[obj->unk8.unk6](obj);
 }
 
-INCLUDE_ASM("asm/USA/fdat092/nonmatchings/fdat092", func_801C6880);
+void func_801C6880(void) {
+    if (D_801D0B52 == 0xA0) {
+        Sub801C5F80 sp40 = { 7, 1000, 0 };
+        Sub801C55B4 sp48;
+        Sub801C55B4 sp50;
+        Obj801C52C0 *obj1;
+        Obj801C52C0 *obj2;
+        Elem8008E530 *tbl;
+
+        obj1 = &D_8019FAB8.unk2C00[D_8019FAB8.unk0[4].unk1];
+        obj2 = &D_8019FAB8.unk2C00[D_8019FAB8.unk0[5].unk1];
+        sp50.unk0 = obj1->unk8.unk0 - obj2->unk8.unk0;
+        sp50.unk2 = obj1->unk8.unk2 - obj2->unk8.unk2;
+        sp50.unk4 = obj1->unk8.unk4 - obj2->unk8.unk4;
+        sp48.unk0 = obj2->unk8.unk0;
+        sp48.unk2 = obj2->unk8.unk2 - (obj2->unk2A >> 1);
+        sp48.unk4 = obj2->unk8.unk4;
+        tbl = &D_8008E530[0];
+        func_80085E98(
+            obj2,
+            (Sub801C55B4 *)&sp40,
+            &sp48,
+            &sp50,
+            tbl->unk8,
+            15000,
+            tbl->unk10,
+            (s32 *)&tbl->unk18,
+            tbl->unkC,
+            tbl->unkE,
+            0,
+            &tbl->unk0,
+            &tbl->unk4,
+            0,
+            tbl->unk15
+        );
+    }
+}
 
 void func_801C69E4(Obj801C52C0 *arg0) {
     arg0->unk40 = 0;
@@ -1897,7 +1982,56 @@ void func_801CAAE0(Obj801C93D4 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat092/nonmatchings/fdat092", func_801CAC1C);
+s32 func_801CAC1C(Obj801C93D4 *arg0) {
+    Elem801C52C0 *info;
+
+    info = arg0->unk108;
+    switch (arg0->unk64.unk0) {
+    case 2:
+    case 4:
+    case 6:
+        func_80076E20(arg0, 7, 1, D_8007618C);
+        arg0->unk64.unkE = info->unk22;
+        return 1;
+    case 7:
+        if (func_8004EBF8(&arg0->unk64) == 0) {
+            func_80076E20(arg0, 7, 1, D_8007618C);
+        }
+        break;
+    case 15:
+    case 17:
+    case 19:
+        func_80076E20(arg0, 0x14, 1, D_8007618C);
+        arg0->unk64.unkE = info->unk22;
+        return 1;
+    case 20:
+        if (func_8004EBF8(&arg0->unk64) == 0) {
+            func_80076E20(arg0, 0x14, 1, D_8007618C);
+        }
+        break;
+    case 9:
+        func_80076E20(arg0, 0xA, 1, D_8007618C);
+        arg0->unk64.unkE = info->unk22;
+        return 1;
+    case 10:
+        if (func_8004EBF8(&arg0->unk64) == 0) {
+            func_80076E20(arg0, 0xA, 1, D_8007618C);
+        }
+        break;
+    case 12:
+        func_80076E20(arg0, 0xD, 1, D_8007618C);
+        arg0->unk64.unkE = info->unk22;
+        return 1;
+    case 13:
+        if (func_8004EBF8(&arg0->unk64) == 0) {
+            func_80076E20(arg0, 0xD, 1, D_8007618C);
+        }
+        break;
+    }
+    return 1;
+}
+
+const s32 D_801C4D84 = 0;
 
 void func_801CAD44(Obj801C93D4 *arg0, s32 arg1) {
     Elem801C52C0 *info;
