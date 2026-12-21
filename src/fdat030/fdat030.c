@@ -99,7 +99,39 @@ void func_801C5084(Obj8007618C *arg0) {
 
 INCLUDE_RODATA("asm/USA/fdat030/nonmatchings/fdat030", D_801C4B40);
 
-INCLUDE_ASM("asm/USA/fdat030/nonmatchings/fdat030", func_801C50D8);
+s32 func_801C50D8(Obj801C504C *arg0) {
+    switch (arg0->unk64.unk0) {
+    case 2:
+        func_80076E20(arg0, 3, 1, &D_8007618C);
+        arg0->unk72 = 0x100;
+        return 1;
+    case 3:
+        if (func_8004EBF8(&arg0->unk64) != 0) {
+            return 1;
+        }
+        func_80076E20(arg0, 3, 1, &D_8007618C);
+        return 1;
+    case 5:
+        func_80076E20(arg0, 6, 1, &D_8007618C);
+        arg0->unk72 = 0x100;
+        return 1;
+    case 6:
+        if (func_8004EBF8(&arg0->unk64) != 0) {
+            return 1;
+        }
+        func_80076E20(arg0, 6, 1, &D_8007618C);
+        return 1;
+    case 8:
+        if (func_8004EBF8(&arg0->unk64) != 0) {
+            return 1;
+        }
+        func_800765E8(arg0, 8, 1, func_801C4DE4);
+        return 0;
+    }
+    return 1;
+}
+
+const s32 D_801C4C7C = 0;
 
 void func_801C51DC(Obj801C504C *arg0, s32 arg1, s32 arg2) {
     if (arg0->unk64.unk0 == 2 || arg0->unk64.unk0 == 5) {
