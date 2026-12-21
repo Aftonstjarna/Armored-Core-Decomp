@@ -276,7 +276,9 @@ typedef struct Obj801C712C {
     u16 unk2A;
     u8 _pad2C[0x2];
     s16 unk2E;
-    u8 _pad30[0xC];
+    u8 _pad30[0x6];
+    u16 unk36;
+    u8 _pad38[0x4];
     u8 unk3C;
     u8 _pad3D[0x4];
     u8 unk41;
@@ -680,6 +682,7 @@ s32 func_80075FC0();
 s32 func_8004F024(Sub801C69F8 *arg0, Sub8004DE88 *arg1);
 s32 func_8004F080(Sub801C69F8 *arg0, Sub8004DE88 *arg1);
 void func_80078250(Obj801CACF8 *arg0, u8 arg1, u8 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
+void func_8007832C(Obj801C712C *arg0, u8 arg1, u8 arg2);
 void func_8007847C(Obj801CACF8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 extern Tbl801C7DA8 D_8008E658[];
 extern Hdr801C7DA8 *D_801A6134[];
