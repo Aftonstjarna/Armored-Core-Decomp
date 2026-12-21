@@ -5218,11 +5218,16 @@ extern u8 D_800B84B4[];
 extern u8 D_800B84C0[];
 extern u8 D_800B84CC[];
 extern u8 *D_800B85BC;
+extern u8 *D_800B85C0;
+extern u8 *D_800B85C4;
+extern u8 *D_800B85C8;
+extern u8 *D_800B85CC[];
 extern u8 *D_800B8254;
 extern u8 *D_800B8258;
 extern Rgb800AAC20 D_801BCDE8[4][4];
 Obj8004DEB0 *func_8007F2A8(void *arg0);
 void func_8007E450(Obj8004DEB0 *arg0);
+void func_8007F598(Obj8007F598 *arg0);
 
 typedef struct PolyFT48005F5E8 {
     PTag8006C554 tag;
