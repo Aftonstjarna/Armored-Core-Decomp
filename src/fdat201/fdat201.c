@@ -26556,7 +26556,94 @@ Obj800B1924 *func_800B04BC(Obj8004DEB0 *arg0, void (*arg1)()) {
     return obj;
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800B0598);
+void func_800B0598(Obj800B1924 *arg0) {
+    u8 arr[12];
+    s16 i;
+    s16 j;
+
+    if (func_80050078(func_8005BA2C) == &D_801BC4F8) {
+        for (i = 0; i < 12; i++) {
+            switch (D_80048630.unk0[i]) {
+                case 0x1000:
+                    arr[i] = 0;
+                    break;
+                case 0x4000:
+                    arr[i] = 1;
+                    break;
+                case 0x8000:
+                    arr[i] = 2;
+                    break;
+                case 0x2000:
+                    arr[i] = 3;
+                    break;
+                case 0x4:
+                    arr[i] = 4;
+                    break;
+                case 0x8:
+                    arr[i] = 5;
+                    break;
+                case 0x1:
+                    arr[i] = 6;
+                    break;
+                case 0x2:
+                    arr[i] = 7;
+                    break;
+                case 0x20:
+                    arr[i] = 8;
+                    break;
+                case 0x40:
+                    arr[i] = 9;
+                    break;
+                case 0x10:
+                    arr[i] = 10;
+                    break;
+                case 0x80:
+                    arr[i] = 11;
+                    break;
+            }
+        }
+
+        D_8017F4D8[0] = func_8005D754(3, &D_800BDE18[arr[0] * 12], 0x7E, 0x10, 8);
+        D_8017F4D8[1] = func_8005D754(3, &D_800BDE18[arr[1] * 12], 0x7E, 0x20, 8);
+        D_8017F4D8[2] = func_8005D754(3, &D_800BDE18[arr[2] * 12], 0x7E, 0x30, 8);
+        D_8017F4D8[3] = func_8005D754(3, &D_800BDE18[arr[3] * 12], 0x7E, 0x40, 8);
+        D_8017F4D8[4] = func_8005D754(3, &D_800BDE18[arr[4] * 12], 0x7E, 0x50, 8);
+        D_8017F4D8[5] = func_8005D754(3, &D_800BDE18[arr[5] * 12], 0x7E, 0x60, 8);
+        D_8017F4D8[6] = func_8005D754(3, &D_800BDE18[arr[6] * 12], 0x7E, 0x70, 8);
+        D_8017F4D8[7] = func_8005D754(3, &D_800BDE18[arr[7] * 12], 0x7E, 0x80, 8);
+        D_8017F4D8[8] = func_8005D754(3, &D_800BDE18[arr[8] * 12], 0x110, 0x10, 8);
+        D_8017F4D8[9] = func_8005D754(3, &D_800BDE18[arr[9] * 12], 0x110, 0x20, 8);
+        D_8017F4D8[10] = func_8005D754(3, &D_800BDE18[arr[10] * 12], 0x110, 0x30, 8);
+        D_8017F4D8[11] = func_8005D754(3, &D_800BDE18[arr[11] * 12], 0x110, 0x40, 8);
+
+        D_8017F508[0] = (Obj80056EF4 *)func_8005D80C(3, (u8 *)"GO FORWARD", 0x10, 8, 0x10, 8);
+        D_8017F508[1] = (Obj80056EF4 *)func_8005D80C(3, (u8 *)"GO BACK", 0x10, 8, 0x20, 8);
+        D_8017F508[2] = (Obj80056EF4 *)func_8005D80C(3, (u8 *)"TURN LEFT", 0x10, 8, 0x30, 8);
+        D_8017F508[3] = (Obj80056EF4 *)func_8005D80C(3, (u8 *)"TURN RIGHT", 0x10, 8, 0x40, 8);
+        D_8017F508[4] = (Obj80056EF4 *)func_8005D80C(3, (u8 *)"MOVE LEFT", 0x10, 8, 0x50, 8);
+        D_8017F508[5] = (Obj80056EF4 *)func_8005D80C(3, (u8 *)"MOVE RIGHT", 0x10, 8, 0x60, 8);
+        D_8017F508[6] = (Obj80056EF4 *)func_8005D80C(3, (u8 *)"LOOK UP", 0x10, 8, 0x70, 8);
+        D_8017F508[7] = (Obj80056EF4 *)func_8005D80C(3, (u8 *)"LOOK DOWN", 0x10, 8, 0x80, 8);
+        D_8017F508[8] = (Obj80056EF4 *)func_8005D80C(3, (u8 *)"ACTION/SWORD", 0x10, 0x98, 0x10, 8);
+        D_8017F508[9] = (Obj80056EF4 *)func_8005D80C(3, (u8 *)"BOOST", 0x10, 0x98, 0x20, 8);
+        D_8017F508[10] = (Obj80056EF4 *)func_8005D80C(3, (u8 *)"CHANGE WEAPON", 0x10, 0x98, 0x30, 8);
+        D_8017F508[11] = (Obj80056EF4 *)func_8005D80C(3, (u8 *)"FIRE WEAPON", 0x10, 0x98, 0x40, 8);
+        func_8005D80C(3, (u8 *)"DEFAULT", 0x10, 0x98, 0x70, 8);
+        func_8005D80C(3, (u8 *)"EXIT", 0x10, 0x98, 0x80, 8);
+
+        for (i = 0; i < 12; i++) {
+            for (j = 0; j < 12; j++) {
+                if (D_80048630.unk0[i] == D_80048630.unk0[j] && i != j) {
+                    D_8017F4D8[j]->unk16 = 0xD;
+                    D_8017F508[j]->unk16 = 0xD;
+                }
+            }
+        }
+
+        func_800B1980(&arg0->unk7C, &arg0->unk7D);
+        arg0->unk74 = func_800B0CF0;
+    }
+}
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800B0CF0);
 
