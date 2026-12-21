@@ -89,7 +89,57 @@ void func_801C5698(Obj801C5698 *arg0) {
 
 INCLUDE_RODATA("asm/USA/fdat090/nonmatchings/fdat090", D_801C4B40);
 
-INCLUDE_ASM("asm/USA/fdat090/nonmatchings/fdat090", func_801C5718);
+void func_801C5718(Obj801C52C0 *arg0) {
+    Sub801C55B4 vec;
+    s32 speed;
+
+    func_80075FC0((Obj801CB5B8 *)arg0);
+    switch (arg0->unk3C) {
+    case 1:
+        func_80014728(arg0->unk12, &vec);
+    accel:
+        arg0->unkCC.unk0 += (vec.unk0 * 5) >> 6;
+        arg0->unkCC.unk4 += (vec.unk4 * 5) >> 6;
+        speed = SquareRoot0(arg0->unkCC.unk0 * arg0->unkCC.unk0 + arg0->unkCC.unk4 * arg0->unkCC.unk4);
+        if (speed > 0xC80) {
+            arg0->unkCC.unk0 = (arg0->unkCC.unk0 * 0xC80) / speed;
+            arg0->unkCC.unk4 = (arg0->unkCC.unk4 * 0xC80) / speed;
+        }
+        break;
+    case 2:
+        func_80014728(arg0->unk12 + 0x200, &vec);
+        goto accel;
+    case 3:
+        func_80014728(arg0->unk12 - 0x200, &vec);
+        goto accel;
+    case 6:
+        func_80014728(arg0->unk12 + 0x800, &vec);
+        goto accel;
+    case 4:
+        func_80014728(arg0->unk12 + 0x600, &vec);
+        goto accel;
+    case 5:
+        func_80014728(arg0->unk12 + 0xA00, &vec);
+        goto accel;
+    case 7:
+        if (arg0->unkCC.unk6 == 0) {
+            arg0->unk36 &= ~0x10;
+        } else {
+            arg0->unkCC.unk6--;
+        }
+        goto accel;
+    default:
+        func_800143B8(&arg0->unkCC, 0x140, 0xC80, &arg0->unkCC);
+        break;
+    }
+    if (func_8004F080(&arg0->unk64, &arg0->unk8) == 0) {
+        if (arg0->unk50 != NULL) {
+            arg0->unk50(arg0, arg0->unk41);
+        }
+    }
+}
+
+const s32 D_801C4C7C = 0;
 
 void func_801C5910(Obj801C52C0 *arg0, s32 arg1) {
     if (arg0->unk36 & 0x10) {
@@ -194,7 +244,98 @@ void func_801C5D50(s32 arg0, s32 arg1) {
     func_800759A4((Obj801C52C0 *)arg0, arg1, (u8 *)&vec);
 }
 
-INCLUDE_ASM("asm/USA/fdat090/nonmatchings/fdat090", func_801C5DB4);
+s32 func_801C5DB4(Obj801C52C0 *arg0, s32 arg1, ...) {
+    s32 dist;
+    u8 dir;
+
+    dist = func_80073714(arg0, 0x7FFFFFFF);
+    switch (arg1) {
+    case 0x8100:
+        break;
+    case 5:
+        arg0->unkCC.unk0 = arg0->unkCC.unk2 = arg0->unkCC.unk4 = 0;
+        switch (arg0->unk41) {
+        case 1:
+            dir = 6;
+            break;
+        case 2:
+            dir = 5;
+            break;
+        case 3:
+            dir = 4;
+            break;
+        case 6:
+            dir = 1;
+            break;
+        case 4:
+            dir = 3;
+            break;
+        case 5:
+            dir = 2;
+            break;
+        default:
+            return 0;
+        }
+        arg0->unk41 = dir;
+        break;
+    case 1:
+    case 2:
+        if (rand() < 0x2A3E) {
+            if (rand() < 0x4000) {
+                func_801C5D50((s32)arg0, 1);
+            } else {
+                func_801C5D50((s32)arg0, 6);
+            }
+        }
+        break;
+    default:
+        if (arg0->unk42 == 1) {
+            if (dist > 0x1770) {
+                if (rand() < 0x199A) {
+                    func_801C5D50((s32)arg0, 1);
+                    break;
+                }
+            } else if (dist < 0xBB8) {
+                if (rand() < 0x199A) {
+                    func_801C5D50((s32)arg0, 6);
+                    break;
+                }
+            }
+            switch (func_80014D78(0x50)) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+                func_801C5D50((s32)arg0, 1);
+                break;
+            case 6:
+            case 7:
+                func_801C5D50((s32)arg0, 2);
+                break;
+            case 8:
+            case 9:
+                func_801C5D50((s32)arg0, 3);
+                break;
+            case 10:
+            case 11:
+                func_801C5D50((s32)arg0, 6);
+                break;
+            case 16:
+            case 17:
+                func_801C5D50((s32)arg0, 4);
+                break;
+            case 18:
+            case 19:
+                func_801C5D50((s32)arg0, 5);
+                break;
+            }
+        }
+        break;
+    }
+    return 0;
+}
 
 void func_801C5FC0(Obj801C52C0 *arg0, Sub801C5FC0 *arg1, s32 arg2, s32 arg3, s32 arg4) {
     Sub801C55B4 sp18;
