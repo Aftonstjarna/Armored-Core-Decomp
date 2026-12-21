@@ -8862,7 +8862,142 @@ void func_8006CC78(Obj80068A20 *arg0) {
     ((PTag8006C554 *)&cursor->unk18[D_801EF6C8.cur][2])->addr = (u32)mode;
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8006D1D8);
+void func_8006D1D8(Obj80068A20 *arg0) {
+    Sub8006D1D8 *sub;
+    Sub8006D6E8Cursor *cursor;
+    s16 dx;
+    s16 dy;
+
+    sub = (Sub8006D1D8 *)&arg0->unk7C;
+    cursor = (Sub8006D6E8Cursor *)sub->unk1C->_pad7C;
+    if (sub->unk10 != 6) {
+        if (!(cursor->unk2 >= 0xAC && cursor->unk2 < 0x12C && cursor->unk4 >= 0x24 &&
+              cursor->unk4 < 0xA4)) {
+            if (D_801A2550.unk18 & 0x2000) {
+                dx = 8;
+            } else if (D_801A2550.unk18 & 0x8000) {
+                dx = -8;
+            } else {
+                dx = 0;
+            }
+            if (D_801A2550.unk18 & 0x1000) {
+                dy = -8;
+            } else if (D_801A2550.unk18 & 0x4000) {
+                dy = 8;
+            } else {
+                dy = 0;
+            }
+        } else {
+            if ((D_801A2550.unk18 & 0xF000) != D_800B8130 || D_800B812C == 0 || sub->unk8 == 2) {
+                D_800B812C = 1;
+                if (D_801A2550.unk18 & 0x8000) {
+                    dx = -sub->unk8;
+                } else if (D_801A2550.unk18 & 0x2000) {
+                    dx = sub->unk8;
+                } else {
+                    dx = 0;
+                }
+                if (D_801A2550.unk18 & 0x1000) {
+                    dy = -sub->unk8;
+                } else if (D_801A2550.unk18 & 0x4000) {
+                    dy = sub->unk8;
+                } else {
+                    dy = 0;
+                }
+            } else {
+                dy = 0;
+                dx = 0;
+                D_800B812C++;
+                if (D_800B812C >= (u8)(sub->unk8 >> 1)) {
+                    D_800B812C = 0;
+                }
+            }
+        }
+        D_800B8130 = D_801A2550.unk18 & 0xF000;
+        if (cursor->unk2 < 0xAC && dx < 0) {
+            dx = 0;
+        } else if (cursor->unk2 >= 0x12C && dx > 0) {
+            dx = 0;
+        }
+        if (cursor->unk4 < 0x24 && dy < 0) {
+            dy = 0;
+        } else if (cursor->unk4 >= 0xA4 && dy > 0) {
+            dy = 0;
+        }
+        if (cursor->unk2 < 0xAC && cursor->unk4 + dy >= 0x24 && cursor->unk4 + dy < 0xA4 &&
+            dx > 0) {
+            cursor->unk2 = 0xAC;
+            dx = 0;
+        } else if (cursor->unk2 >= 0x12C && cursor->unk4 + dy >= 0x24 && cursor->unk4 + dy < 0xA4 &&
+                   dx < 0) {
+            dx = 0;
+            cursor->unk2 = 0x12C - sub->unk8;
+        }
+        if (cursor->unk4 < 0x24 && cursor->unk2 + dx >= 0xAC && cursor->unk2 + dx < 0x12C &&
+            dy > 0) {
+            cursor->unk4 = 0x24;
+            dy = 0;
+        } else if (cursor->unk4 >= 0xA4 && cursor->unk2 + dx >= 0xAC && cursor->unk2 + dx < 0x12C &&
+                   dy < 0) {
+            dy = 0;
+            cursor->unk4 = 0xA4 - sub->unk8;
+        }
+        cursor->unk2 += dx;
+        cursor->unk4 += dy;
+        if (cursor->unk2 < 0xAC) {
+            cursor->unk2 = 0xA4;
+        }
+        if (cursor->unk2 >= 0x12C) {
+            cursor->unk2 = 0x12F;
+        }
+        if (cursor->unk4 < 0x24) {
+            cursor->unk4 = 0x1C;
+        }
+        if (cursor->unk4 >= 0xA4) {
+            cursor->unk4 = 0xA7;
+        }
+        if (cursor->unk2 >= 0xAC && cursor->unk2 < 0x12C && sub->unk28 != 0) {
+            sub->unk28->unk1 = 1;
+            sub->unk28 = 0;
+        }
+        if (cursor->unk4 >= 0x24 && cursor->unk4 < 0xA4 && sub->unk24 != 0) {
+            sub->unk24->unk1 = 1;
+            sub->unk24 = 0;
+        }
+        if (sub->unk24 == 0) {
+            if (cursor->unk4 < 0x24) {
+                sub->unk24 = func_8006FE58(0);
+            } else if (cursor->unk4 >= 0xA4) {
+                sub->unk24 = func_8006FE58(2);
+            }
+        }
+        if (sub->unk28 == 0) {
+            if (cursor->unk2 >= 0x12C) {
+                sub->unk28 = func_8006FE58(1);
+            } else if (cursor->unk2 < 0xAC) {
+                sub->unk28 = func_8006FE58(3);
+            }
+        }
+    }
+    switch (sub->unk10) {
+        case 0:
+            func_8006DCEC((Obj8006DCEC *)arg0);
+            break;
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+            func_8006DD54(arg0);
+            break;
+        case 5:
+            func_8006DF7C(arg0);
+            break;
+        case 6:
+            func_8006E0A8((s32)arg0);
+            break;
+    }
+    func_8006D6E8(arg0);
+}
 
 void func_8006D6E8(Obj80068A20 *arg0) {
     Sub80068A20 *sub;
