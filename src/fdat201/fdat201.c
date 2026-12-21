@@ -2092,7 +2092,47 @@ void func_80053DB4(Obj80053AB4 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80053E98);
+void func_80053E98(Obj80053AB4 *arg0) {
+    Sub80053AB4 *sub;
+    u8 count1;
+    u8 count2;
+    s16 i;
+    s16 idx;
+    s16 y;
+
+    sub = &arg0->unk7C;
+    count1 = D_801A257C;
+    if (sub->unk2B != 0) {
+        count1++;
+    }
+    if (count1 >= 6) {
+        count1 = 5;
+    }
+    for (i = 0; i < count1; i++) {
+        y = i * 0x18;
+        func_8005D754(3, D_800B6F28, 0, y, 8);
+        func_8005D754(3, D_800B6F34, 0xF8, y, 8);
+    }
+
+    count2 = D_801A257C - sub->unk2A;
+    if (count2 >= 6) {
+        count2 = 5;
+    }
+    for (i = 0, idx = sub->unk2A; i < count2; i++, idx++) {
+        func_800518D4(D_8017E474[i].unk0, (s16)(idx + 1));
+        y = i * 0x18 + 4;
+        func_8005D80C(2, D_8017E474[i].unk0, 0x10, 8, y, 8);
+        func_8005CB94(D_801F5098[idx].unk0, 0x20, y, 8)->unk14 = 2;
+        func_800519A4(D_8017E474[i].unk9, D_801F5098[idx].unk24);
+        func_8005D80C(2, D_8017E474[i].unk9, 0x10, 0xB0, y, 8);
+        func_80051A74(D_8017E474[i].unk12, D_801F5098[idx].unk28);
+        func_8005D80C(2, D_8017E474[i].unk12, 0x10, 0xD8, y, 8);
+    }
+
+    if (sub->unk2B != 0 && count1 > count2) {
+        func_8005CB94((u8 *)"\x81\x40\x81\x40\x82\x6D\x82\x64\x82\x76>", 8, count2 * 0x18 + 4, 8)->unk14 = 2;
+    }
+}
 
 INCLUDE_RODATA("asm/USA/fdat201/nonmatchings/fdat201", D_8004B0FC);
 
@@ -5312,7 +5352,89 @@ void func_80064EB0(Obj80064EB0 *arg0) {
     ((PTag8006C554 *)&arg0->unk18[D_801EF6C8.cur][otz])->addr = (u32)p[1];
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800653D4);
+void func_800653D4(Obj800653D4 *arg0) {
+    ModeSprt80064C18 *p;
+    Arg80064C18 *data;
+    s16 otz;
+    s16 idx;
+
+    otz = arg0->unk14;
+    data = arg0->unkC;
+    p = (ModeSprt80064C18 *)D_801EF6C8.next;
+    D_801EF6C8.next += sizeof(ModeSprt80064C18);
+
+    SetDrawMode(&p->mode, 0, 0, data->unk8, 0);
+    p->tag.len = 4;
+    p->rgb.unk3 = 0x64;
+    MargePrim(&p->mode, &p->tag);
+
+    switch (arg0->unk8) {
+        case 0:
+        case 1:
+        case 2:
+            idx = 0;
+            break;
+        case 3:
+        case 4:
+            idx = 1;
+            break;
+        case 5:
+        case 6:
+            idx = 2;
+            break;
+        case 7:
+        case 8:
+            idx = 3;
+            break;
+        case 9:
+        case 10:
+            idx = 4;
+            break;
+        case 11:
+        case 12:
+            idx = 5;
+            break;
+        case 13:
+        case 14:
+            idx = 6;
+            break;
+        case 15:
+        case 16:
+            idx = 7;
+            break;
+        case 17:
+        case 18:
+            idx = 8;
+            break;
+        case 19:
+        case 20:
+            idx = 9;
+            break;
+    }
+
+    p->x0 = (arg0->unk48 - D_801BCE74[D_801EF6C8.cur].sub[idx].ofs[0]) +
+            D_801BCE74[D_801EF6C8.cur].sub[idx].clip.x;
+    p->y0 = (arg0->unk4C - D_801BCE74[D_801EF6C8.cur].sub[idx].ofs[1]) +
+            D_801BCE74[D_801EF6C8.cur].sub[idx].clip.y;
+    p->uv = data->unk0;
+
+    if (arg0->unk16 != 0x15) {
+        gte_ldv0(&D_800B8D78);
+        gte_ldrgb(&D_800B8D80);
+        gte_nccs();
+        gte_strgb(&p->rgb);
+    } else {
+        p->rgb.unk2 = 0x80;
+        p->rgb.unk1 = 0x80;
+        p->rgb.unk0 = 0x80;
+    }
+
+    p->rgb.unk3 |= 2;
+    ((PTag8006C554 *)p)->addr = ((PTag8006C554 *)&arg0->unk18[D_801EF6C8.cur][otz])->addr;
+    ((PTag8006C554 *)&arg0->unk18[D_801EF6C8.cur][otz])->addr = (u32)p;
+}
+
+const s32 D_8004B558 = 0;
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800656B8);
 
