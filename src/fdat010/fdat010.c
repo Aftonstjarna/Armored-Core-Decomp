@@ -57,7 +57,7 @@ void func_801C4E58(Obj801C4C94 *arg0) {
     }
 }
 
-void func_801C4EFC(s32 arg0, s32 arg1) {
+void func_801C4EFC(Obj801C4C94 *arg0, s32 arg1) {
     Sub801C4C94 vec;
 
     vec.unk0 = func_80014D78(100) - 50;
@@ -68,7 +68,52 @@ void func_801C4EFC(s32 arg0, s32 arg1) {
 
 INCLUDE_RODATA("asm/USA/fdat010/nonmatchings/fdat010", D_801C4B40);
 
-INCLUDE_ASM("asm/USA/fdat010/nonmatchings/fdat010", func_801C4F60);
+s32 func_801C4F60(Obj801C4C94 *arg0, s32 arg1, ...) {
+    s32 dist;
+
+    dist = func_80073714(arg0, 0x7FFFFFFF);
+    switch (arg1) {
+    case 0x8100:
+        return 0;
+    case 5:
+        switch (arg0->unk41) {
+        case 1:
+            arg0->unk41 = 2;
+            break;
+        case 2:
+            arg0->unk41 = 1;
+            break;
+        }
+        return 0;
+    case 1:
+    case 2:
+        return 0;
+    }
+    if (arg0->unk42 != 1) {
+        return 0;
+    }
+    if (dist > 2500) {
+        func_801C4EFC(arg0, 1);
+    } else if (dist < 1000) {
+        func_801C4EFC(arg0, 2);
+    } else {
+        switch (func_80014D78(30)) {
+        case 0:
+        case 1:
+            func_801C4EFC(arg0, 1);
+            break;
+        case 2:
+        case 3:
+            func_801C4EFC(arg0, 2);
+            break;
+        case 4:
+        case 5:
+            func_801C4EFC(arg0, 0);
+            break;
+        }
+    }
+    return 0;
+}
 
 void func_801C50AC(Obj801C4C94 *arg0, Sub801C50AC *arg1, s32 arg2, s32 arg3, s32 arg4) {
     Sub801C4C94 vec;
