@@ -1310,9 +1310,17 @@ typedef struct Obj80053AB4 {
     Sub80053AB4 unk7C;
 } Obj80053AB4;
 
+typedef struct Sub80066994 {
+    s32 unk0;
+    char unk4[0x40];
+} Sub80066994;
+
 typedef struct Elem80053AB4 {
     u32 unk0;
-    u8 _pad4[0x888];
+    s32 unk4;
+    s32 unk8;
+    Sub80066994 unkC[16];
+    Sub80066994 unk44C[16];
 } Elem80053AB4;
 
 typedef struct Sub8005E040 {
@@ -1923,7 +1931,8 @@ typedef struct Sub8007F9C4 {
 } Sub8007F9C4;
 
 typedef struct Sub80082E90 {
-    u8 _pad0[0x8];
+    Obj8004DEB0 *unk0;
+    void (*unk4)();
     Obj8004DEB0 *unk8;
     Obj8004DEB0 *unkC;
     Obj8004DEB0 *unk10;
@@ -1954,9 +1963,16 @@ typedef struct Elem800B8628 {
 } Elem800B8628;
 
 typedef struct Obj80082E90 {
-    u8 _pad0[0x74];
+    u8 _pad0[0x2];
+    u8 unk2;
+    u8 unk3;
+    u8 _pad4[0x1];
+    u8 unk5;
+    u8 _pad6[0x66];
+    s32 unk6C;
+    void (*unk70)();
     void (*unk74)();
-    u8 _pad78[0x4];
+    void (*unk78)();
     Sub80082E90 unk7C;
 } Obj80082E90;
 
@@ -2518,7 +2534,9 @@ void func_80080B80(Obj8004DEB0 *arg0);
 void func_80080CA8(Obj8004DEB0 *arg0);
 void func_80080F40(void);
 void func_8008131C(void);
+u8 func_80081260(Elem80081260 *arg0);
 void func_80083894(u8 *arg0, u8 *arg1, s32 arg2);
+void func_80083984(Obj8005DCDC *arg0);
 extern u8 D_8004C878[];
 void func_80081C5C(Obj80082E90 *arg0);
 void func_8008240C(Obj8008240C *arg0);
@@ -2634,7 +2652,7 @@ void func_80050804(s16 arg0, s16 arg1);
 Obj80052134 *func_80052134(Obj8004DEB0 *arg0, void (*arg1)());
 void func_800A3EBC(Obj800A3EBC *arg0);
 struct Obj8005CC48 *func_8005CC48(void);
-void func_800810F0(Obj8004DEB0 *arg0, void (*arg1)(), s32 arg2);
+void func_800810F0(Obj8004DEB0 *arg0, void (*arg1)(), u8 arg2);
 void func_800A3FFC(Obj8004DEB0 *arg0);
 extern s32 D_8017F434;
 void StSetRing(s32 arg0, s32 arg1);

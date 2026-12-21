@@ -6089,7 +6089,49 @@ void func_80066974(void) {
 INCLUDE_RODATA("asm/USA/fdat201/nonmatchings/fdat201", D_8004B6B8);
 INCLUDE_RODATA("asm/USA/fdat201/nonmatchings/fdat201", D_8004B6CC);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80066994);
+void func_80066994(u8 arg0) {
+    DirEntry80066CB0 entry;
+    char pattern[0x18];
+    s32 count;
+    s32 i;
+    s32 total;
+
+    count = 0;
+    if (arg0 == 0) {
+        __builtin_memcpy(pattern, D_8004B6B8, 19);
+    } else {
+        __builtin_memcpy(pattern, D_8004B6CC, 19);
+    }
+    if (func_80029BB0(pattern, &entry) == &entry) {
+        do {
+            if (entry.name[12] != 'Z') {
+                func_8002A470(D_801EF6D0[arg0].unk44C[count].unk4, (char *)entry.name);
+                D_801EF6D0[arg0].unk44C[count].unk0 = entry.size / 0x2000;
+                count++;
+            }
+        } while (func_80029BC0(&entry) == &entry);
+    }
+    D_801EF6D0[arg0].unk8 = count;
+    count = 0;
+    if (arg0 == 0) {
+        __builtin_memcpy(pattern, "bu00:*", 7);
+    } else {
+        __builtin_memcpy(pattern, "bu10:*", 7);
+    }
+    if (func_80029BB0(pattern, &entry) == &entry) {
+        do {
+            func_8002A470(D_801EF6D0[arg0].unkC[count].unk4, (char *)entry.name);
+            D_801EF6D0[arg0].unkC[count].unk0 = entry.size / 0x2000;
+            count++;
+        } while (func_80029BC0(&entry) == &entry);
+    }
+    D_801EF6D0[arg0].unk4 = count;
+    total = 0;
+    for (i = 0; i < count; i++) {
+        total += D_801EF6D0[arg0].unkC[i].unk0;
+    }
+    D_801EF6D0[arg0].unk0 = total;
+}
 
 const char D_8004B6F0[] = "bu00:";
 const char D_8004B6F8[] = "bu10:";
@@ -13027,7 +13069,62 @@ void func_800810C0(Obj80080080 *arg0) {
     arg0->unk4C = (u8)(sub->unk8C - sub->unk8D) * 0x18;
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800810F0);
+void func_800810F0(Obj8004DEB0 *arg0, void (*arg1)(), u8 arg2) {
+    Obj80082E90 *obj;
+    Sub80082E90 *sub;
+
+    obj = func_800501BC(0);
+    obj->unk70 = func_800810F0;
+    obj->unk74 = func_80081C5C;
+    obj->unk78 = func_800507F4;
+    sub = &obj->unk7C;
+    sub->unk1E = 0x10;
+    sub->unk0 = arg0;
+    sub->unk19 = arg2;
+    sub->unk1F = 7;
+    obj->unk2 = 0;
+    obj->unk3 = 0;
+    obj->unk6C = 0;
+    obj->unk5 = 0;
+    sub->unk4 = arg1;
+    if (arg2 == 'A') {
+        sub->unk1A = func_80081260((Elem80081260 *)D_80031BD4);
+    } else {
+        sub->unk1A = func_80081260((Elem80081260 *)D_80031BE6);
+    }
+    func_80083894(&sub->unk1E, &sub->unk1F, 4);
+    func_80083984((Obj8005DCDC *)obj);
+    if (sub->unk19 == 'A') {
+        func_8005D80C(1, (u8 *)"AC NAME", 0x10, 8, 4, 6);
+        func_8005CB94(D_80031BD4, 8, 0x1C, 6)->unk14 = 3;
+    } else {
+        func_8005D80C(1, (u8 *)"PILOT NAME", 0x10, 8, 4, 6);
+        func_8005CB94(D_80031BE6, 8, 0x1C, 6)->unk14 = 3;
+    }
+    func_8008131C();
+}
+
+const u32 D_8004C700[] = {
+    0xB182A882, 0xC682BB82, 0xD982CC82, 0x4081E082, 0x4081EB82, 0x003EA984,
+    0xAF82A682, 0xC482B982, 0xD682CB82, 0x4081DF82, 0x4081EA82, 0x003EAA84,
+    0xAD82A482, 0xC282B782, 0xD382CA82, 0xE682DE82, 0xF182E982, 0x0000003E,
+    0xAB82A282, 0xBF82B582, 0xD082C982, 0xE482DD82, 0xF082E882, 0x003E6081,
+    0xA982A082, 0xBD82B382, 0xCD82C882, 0xE282DC82, 0xED82E782, 0x003E5B81,
+    0xB183B083, 0xB383B283, 0xB583B483, 0x4081B683, 0x40814081, 0x40814081,
+    0x40814081, 0xAA844081, 0x003EA984,
+    0xA0839F83, 0xA283A183, 0xA483A383, 0xA683A583, 0xA883A783, 0xAA83A983,
+    0xAC83AB83, 0xAE83AD83, 0x003EAF83,
+    0xA0849F84, 0xA284A184, 0xA484A384, 0xA684A584, 0xA884A784, 0x40814081,
+    0x5E817C81, 0x94818781, 0x003E9581,
+    0x51825082, 0x53825282, 0x55825482, 0x57825682, 0x4F825882, 0x40814081,
+    0x44814581, 0x6A816981, 0x003E7B81,
+    0x93829282, 0x95829482, 0x97829682, 0x99829882, 0x003E9A82,
+    0x82828182, 0x84828382, 0x86828582, 0x88828782, 0x8A828982, 0x8C828B82,
+    0x8E828D82, 0x90828F82, 0x003E9182,
+    0x72827182, 0x74827382, 0x76827582, 0x78827782, 0x003E7982,
+    0x61826082, 0x63826282, 0x65826482, 0x67826682, 0x69826882, 0x6B826A82,
+    0x6D826C82, 0x6F826E82, 0x003E7082,
+};
 
 u8 func_80081260(Elem80081260 *arg0) {
     s32 count;
