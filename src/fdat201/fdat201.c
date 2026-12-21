@@ -10199,7 +10199,88 @@ Obj800744A8 *func_800744A8(Obj8004DEB0 *arg0, void (*arg1)(), u8 arg2) {
     return task;
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80074A18);
+void func_80074A18(void) {
+    u8 tmp;
+
+    if (D_80031A58[2] == 0xFF) {
+        D_80031A58[2] = func_8007AA04(2);
+    }
+    if (D_80031A58[0] == 0xFF) {
+        D_80031A58[0] = func_8007AA04(0);
+    }
+    if (D_80031A58[1] == 0xFF) {
+        D_80031A58[1] = func_8007AA04(1);
+    }
+    if (D_80031A58[3] == 0xFF) {
+        D_80031A58[3] = func_8007AA04(3);
+        if (D_80031A58[3] >= 8) {
+            if (D_80031A58[4] != 0xFF) {
+                D_80031A58[4] = 0xFF;
+            }
+            if (D_80031A58[5] != 0xFF) {
+                D_80031A58[5] = 0xFF;
+            }
+        }
+    }
+    if (D_80031A58[11] != 0xFF || (D_80031A58[11] = func_8007AA04(0xB)) != 0xFF) {
+        tmp = D_80031A58[11];
+        D_80031A58[11] = tmp;
+        if (D_80031A58[11] >= 0x1B && D_80031A58[11] != 0xFF) {
+            D_80031A58[1] = 0xFF;
+            if (D_80031A58[6] >= 0x18 && D_80031A58[6] <= 0x1E) {
+                switch (D_80031A58[6]) {
+                    case 0x18:
+                    case 0x19:
+                    case 0x1A:
+                    case 0x1C:
+                    case 0x1E:
+                        D_80031A58[6] = 0xFF;
+                        break;
+                }
+            }
+            if (D_80031A58[7] >= 0x18 && D_80031A58[7] <= 0x1E) {
+                switch (D_80031A58[7]) {
+                    case 0x18:
+                    case 0x19:
+                    case 0x1A:
+                    case 0x1C:
+                    case 0x1E:
+                        D_80031A58[7] = 0xFF;
+                        break;
+                }
+            }
+        }
+    }
+    if (D_80031A58[8] == 0xFF) {
+        D_80031A58[8] = func_8007AA04(8);
+    }
+    if (D_80031A58[9] == 0xFF) {
+        D_80031A58[9] = func_8007AA04(9);
+    }
+    if (D_80031A58[5] == 0xF) {
+        switch (D_80031A58[11]) {
+            case 0x05:
+            case 0x15:
+            case 0x16:
+            case 0x17:
+            case 0x1A:
+            case 0x1B:
+            case 0x1C:
+            case 0x1E:
+            case 0x1F:
+                D_80031A58[5] = 0xFF;
+                break;
+        }
+    }
+    if (D_80031A58[3] == 5) {
+        if (D_80031A58[6] != 0xFF && (D_80031A58[6] < 0x18 || D_80031A58[6] == 0x20)) {
+            D_80031A58[6] = 0xFF;
+        }
+        if (D_80031A58[7] != 0xFF && (D_80031A58[7] < 0x18 || D_80031A58[7] == 0x20)) {
+            D_80031A58[7] = 0xFF;
+        }
+    }
+}
 
 void func_80074D40(u8 *arg0, s16 arg1) {
     s16 i;
