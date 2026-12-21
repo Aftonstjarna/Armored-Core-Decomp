@@ -4861,7 +4861,7 @@ typedef struct Elem8017E474 {
 } Elem8017E474;
 
 typedef struct Elem801F5098 {
-    u8 unk0[0x24];
+    Blk8005B2CC unk0;
     s16 unk24;
     u8 _pad26[0x2];
     s32 unk28;
@@ -4894,5 +4894,19 @@ extern Db800653D4 D_801BCE74[];
 extern Elem8006F708 D_800B8D80;
 void func_800653D4(Obj800653D4 *arg0);
 void func_800656B8(Obj800653D4 *arg0);
+
+typedef struct DirEntry80066CB0 {
+    u8 name[20];
+    s32 attr;
+    s32 size;
+    struct DirEntry80066CB0 *next;
+    s32 head;
+    u8 system[4];
+} DirEntry80066CB0;
+
+DirEntry80066CB0 *func_80029BB0(char *pattern, DirEntry80066CB0 *entry);
+DirEntry80066CB0 *func_80029BC0(DirEntry80066CB0 *entry);
+extern u32 D_8004B6B8[];
+extern u32 D_8004B6CC[];
 
 #endif /* FDAT201_H */

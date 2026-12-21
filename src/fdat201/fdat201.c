@@ -2122,7 +2122,7 @@ void func_80053E98(Obj80053AB4 *arg0) {
         func_800518D4(D_8017E474[i].unk0, (s16)(idx + 1));
         y = i * 0x18 + 4;
         func_8005D80C(2, D_8017E474[i].unk0, 0x10, 8, y, 8);
-        func_8005CB94(D_801F5098[idx].unk0, 0x20, y, 8)->unk14 = 2;
+        func_8005CB94(D_801F5098[idx].unk0.unk0, 0x20, y, 8)->unk14 = 2;
         func_800519A4(D_8017E474[i].unk9, D_801F5098[idx].unk24);
         func_8005D80C(2, D_8017E474[i].unk9, 0x10, 0xB0, y, 8);
         func_80051A74(D_8017E474[i].unk12, D_801F5098[idx].unk28);
@@ -5737,7 +5737,91 @@ void func_8006599C(Obj80066454 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80065DBC);
+void func_80065DBC(Obj80066454 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6) {
+    ModeSprt80064C18 *p;
+    s16 otz;
+    s16 idx;
+
+    otz = arg0->unk14;
+    p = (ModeSprt80064C18 *)D_801EF6C8.next;
+    D_801EF6C8.next += sizeof(ModeSprt80064C18);
+
+    SetDrawMode(&p->mode, 0, 0, arg1, 0);
+    p->tag.len = 4;
+    p->rgb.unk3 = 0x64;
+    MargePrim(&p->mode, &p->tag);
+
+    switch (arg0->unk8) {
+        case 0:
+        case 1:
+        case 2:
+            idx = 0;
+            break;
+        case 3:
+        case 4:
+            idx = 1;
+            break;
+        case 5:
+        case 6:
+            idx = 2;
+            break;
+        case 7:
+        case 8:
+            idx = 3;
+            break;
+        case 9:
+        case 10:
+            idx = 4;
+            break;
+        case 11:
+        case 12:
+            idx = 5;
+            break;
+        case 13:
+        case 14:
+            idx = 6;
+            break;
+        case 15:
+        case 16:
+            idx = 7;
+            break;
+        case 17:
+        case 18:
+            idx = 8;
+            break;
+        case 19:
+        case 20:
+            idx = 9;
+            break;
+    }
+
+    p->x0 = (arg3 - D_801BCE74[D_801EF6C8.cur].sub[idx].ofs[0]) +
+            D_801BCE74[D_801EF6C8.cur].sub[idx].clip.x;
+    p->y0 = (arg4 - D_801BCE74[D_801EF6C8.cur].sub[idx].ofs[1]) +
+            D_801BCE74[D_801EF6C8.cur].sub[idx].clip.y;
+    p->uv.w = 16;
+    p->uv.h = 16;
+    p->uv.u0 = arg5;
+    p->uv.v0 = arg6;
+    p->uv.clut = arg2;
+
+    if (arg0->unk16 != 0x15) {
+        gte_ldv0(&D_800B8D78);
+        gte_ldrgb(&D_800B8D80);
+        gte_nccs();
+        gte_strgb(&p->rgb);
+    } else {
+        p->rgb.unk2 = 0x80;
+        p->rgb.unk1 = 0x80;
+        p->rgb.unk0 = 0x80;
+    }
+
+    p->rgb.unk3 &= ~2;
+    ((PTag8006C554 *)p)->addr = ((PTag8006C554 *)&arg0->unk18[D_801EF6C8.cur][otz])->addr;
+    ((PTag8006C554 *)&arg0->unk18[D_801EF6C8.cur][otz])->addr = (u32)p;
+}
+
+const s32 D_8004B608 = 0;
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800660C4);
 
@@ -5888,7 +5972,51 @@ INCLUDE_RODATA("asm/USA/fdat201/nonmatchings/fdat201", D_8004B6CC);
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80066994);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80066CB0);
+const char D_8004B6F0[] = "bu00:";
+const char D_8004B6F8[] = "bu10:";
+
+void func_80066CB0(u8 arg0) {
+    DirEntry80066CB0 entry;
+    char pattern[0x18];
+    char path[0x28];
+    s32 count;
+    Obj80067CF0 *buf;
+    s32 fd;
+
+    count = 0;
+    buf = (Obj80067CF0 *)func_80050FC4(0xE80);
+    if (arg0 == 0) {
+        __builtin_memcpy(pattern, D_8004B6B8, 19);
+    } else {
+        __builtin_memcpy(pattern, D_8004B6CC, 19);
+    }
+    if (func_80029BB0(pattern, &entry) == &entry) {
+        do {
+            if (entry.name[12] != 'Z') {
+                if (arg0 == 0) {
+                    __builtin_memcpy(path, D_8004B6F0, 6);
+                } else {
+                    __builtin_memcpy(path, D_8004B6F8, 6);
+                }
+                strcat(path, (char *)entry.name);
+                fd = open(path, 0x10001);
+                func_80029B70(fd, (u8 *)buf, 0x280);
+                func_80029B90(fd);
+                D_801F5098[count].unk0 = buf->unk204;
+                D_801F5098[count].unk24 = buf->unk228;
+                D_801F5098[count].unk28 = buf->unk22C;
+                count++;
+                if (count == 16) {
+                    break;
+                }
+            }
+        } while (func_80029BC0(&entry) == &entry);
+        D_801A257C = count;
+    } else {
+        D_801A257C = 0;
+    }
+    func_80051078((u32 *)buf);
+}
 
 s32 func_80066F68(u8 *arg0) {
     s32 sum;
