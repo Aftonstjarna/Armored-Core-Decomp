@@ -849,7 +849,74 @@ after_y:
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat052/nonmatchings/fdat052", func_801C7E00);
+void func_801C7E00(Obj801C52C0 *arg0) {
+    Sub801C7410 sp20;
+    Elem801C52C0 *s2;
+    s32 accel;
+    s32 maxSpeed;
+    s32 speed;
+
+    s2 = arg0->unk108;
+    if (arg0->unk3C != 0x20) {
+        arg0->unk36 &= ~0x10;
+    }
+    func_80075FC0((Obj801CB414 *)arg0);
+    func_801C7410((Obj801C6864 *)arg0);
+    func_801C74B8(arg0, (Sub801C5634 *)s2);
+    if (arg0->unk2E <= arg0->unk8.unk2 && arg0->unk2E >= arg0->unk8.unk2 - arg0->unk2A) {
+        func_80078250((Obj801CB414 *)arg0, s2->unk30, s2->unk31, 0, 0xA0, (rand() & 0x7F) + 0x12C, 0x42, (s32)D_801A5DC0->unk1F00);
+        func_80078250((Obj801CB414 *)arg0, s2->unk32, s2->unk33, 0, 0xA0, (rand() & 0x7F) + 0x12C, -1, 0);
+    } else {
+        func_8007832C((Obj801CB414 *)arg0, s2->unk30, s2->unk31);
+        func_8007832C((Obj801CB414 *)arg0, s2->unk32, s2->unk33);
+    }
+    accel = s2->unk1E;
+    maxSpeed = s2->unk20;
+    switch (arg0->unk3C) {
+    case 0x30:
+        func_80014728(arg0->unk10.unk2, &sp20);
+    move:
+        arg0->unkCC.unk0 += (sp20.unk0 * accel) >> 12;
+        arg0->unkCC.unk4 += (sp20.unk4 * accel) >> 12;
+        speed = SquareRoot0(arg0->unkCC.unk0 * arg0->unkCC.unk0 + arg0->unkCC.unk4 * arg0->unkCC.unk4);
+        if (speed > maxSpeed) {
+            arg0->unkCC.unk0 = (arg0->unkCC.unk0 * maxSpeed) / speed;
+            arg0->unkCC.unk4 = (arg0->unkCC.unk4 * maxSpeed) / speed;
+        }
+        break;
+    case 0x31:
+        func_80014728(arg0->unk10.unk2 + 0x200, &sp20);
+        goto move;
+    case 0x32:
+        func_80014728(arg0->unk10.unk2 - 0x200, &sp20);
+        goto move;
+    case 0x35:
+        func_80014728(arg0->unk10.unk2 + 0x800, &sp20);
+        goto move;
+    case 0x36:
+        func_80014728(arg0->unk10.unk2 + 0x600, &sp20);
+        goto move;
+    case 0x37:
+        func_80014728(arg0->unk10.unk2 + 0xA00, &sp20);
+        goto move;
+    case 0x33:
+        func_80014728(arg0->unk10.unk2 + 0x400, &sp20);
+        goto move;
+    case 0x34:
+        func_80014728(arg0->unk10.unk2 - 0x400, &sp20);
+        goto move;
+    case 0x38:
+        func_800143B8(&arg0->unkCC, accel, maxSpeed, &arg0->unkCC);
+        break;
+    }
+    if (func_8004F080(&arg0->unk64, &arg0->unk8) == 0) {
+        if (arg0->unk50 != NULL) {
+            arg0->unk50(arg0, arg0->unk41);
+        }
+    }
+}
+
+const s32 D_801C4D6C = 0;
 
 void func_801C8104(Obj801C52C0 *arg0, Elem801C52C0 *arg1, u8 *arg2) {
     Seg801C7DA8 sp20;
