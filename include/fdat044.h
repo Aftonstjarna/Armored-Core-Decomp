@@ -797,5 +797,7 @@ extern u8 D_801CCAD0[];
 s32 func_800564AC(Mdl801C7DA8 *arg0, s32 arg1, Sub801C5C04 *arg2, s16 *arg3, s32 arg4, Buf801CA5D4 *arg5);
 Sub801C5578 *func_80086F20(s32 arg0, Sub801C5C04 *arg1, s32 arg2, s32 arg3, s32 arg4, u8 *arg5, u8 *arg6, u8 *arg7, u8 *arg8);
 void func_8007C790(Obj801C52C0 *arg0);
+void D_8007618C();
+void func_80076E20(View801CB134 *arg0, s32 arg1, s32 arg2, void (*arg3)());
 
 #endif /* FDAT044_H */
