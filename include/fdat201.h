@@ -4125,7 +4125,9 @@ extern Rect8004FDF4 D_800B8114;
 
 extern u16 D_8017E620[4][256];
 extern u8 D_8017EE20[];
+extern u8 D_8017EE2C[4][7];
 extern u8 D_8017EE48[8][7];
+extern u8 D_800BB870[];
 extern Rect8004FDF4 D_800B859C[4];
 extern u32 D_8004DBEC[];
 extern u32 D_8004DC00[];

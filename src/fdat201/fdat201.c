@@ -11807,7 +11807,105 @@ void func_80074F5C(s32 arg0, u8 *arg1) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8007509C);
+void func_8007509C(Obj80078AAC *arg0) {
+    Sub80078AAC *sub;
+    u8 *name;
+    s16 val1;
+    s16 val3;
+    s16 val4;
+    s16 val5;
+
+    sub = &arg0->unk7C;
+    if (sub->unk2A == 0xFF) {
+        name = D_800BB870;
+        val5 = -1;
+        val4 = -1;
+        val3 = -1;
+        val1 = -1;
+    } else {
+        switch (sub->unk14) {
+        case 4:
+            name = D_800B91F4[sub->unk2A];
+            val4 = D_800B9218[sub->unk2A].unk4;
+            val3 = D_800B9218[sub->unk2A].unk8;
+            val1 = D_800B9218[sub->unk2A].unk6;
+            break;
+        case 0:
+            name = D_800B944C[sub->unk2A];
+            val4 = D_800B9470[sub->unk2A].unk4;
+            val3 = D_800B9470[sub->unk2A].unk8;
+            val1 = D_800B9470[sub->unk2A].unk6;
+            break;
+        case 1:
+            name = D_800B94F4[sub->unk2A];
+            val4 = D_800B9518[sub->unk2A].unk4;
+            val3 = D_800B9518[sub->unk2A].unk8;
+            val1 = D_800B9518[sub->unk2A].unk6;
+            break;
+        case 2:
+            name = D_800B9DF4[sub->unk2A];
+            val4 = D_800B9E18[sub->unk2A].unk4;
+            val3 = D_800B9E18[sub->unk2A].unk8;
+            val1 = D_800B9E18[sub->unk2A].unk6;
+            break;
+        case 7:
+            val3 = 0;
+            name = D_800BA134[sub->unk2A];
+            val4 = D_800BA158[sub->unk2A].unk4;
+            val1 = D_800BA158[sub->unk2A].unk6;
+            break;
+        case 6:
+            val3 = 0;
+            name = D_800BA3F4[sub->unk2A];
+            val4 = D_800BA418[sub->unk2A].unk4;
+            val1 = D_800BA418[sub->unk2A].unk6;
+            break;
+        case 3:
+            val3 = 0;
+            name = D_800BAADC[sub->unk2A];
+            val4 = D_800BAB00[sub->unk2A].unk4;
+            val1 = D_800BAB00[sub->unk2A].unk6;
+            break;
+        case 5:
+            val3 = 0;
+            name = D_800BABAC[sub->unk2A];
+            val4 = D_800BABD0[sub->unk2A].unk4;
+            val1 = D_800BABD0[sub->unk2A].unk6;
+            break;
+        case 8:
+            val3 = 0;
+            name = D_800BACCC[sub->unk2A];
+            val4 = D_800BACF0[sub->unk2A].unk4;
+            val1 = D_800BACF0[sub->unk2A].unk6;
+            break;
+        case 10:
+            val3 = 0;
+            val1 = 0;
+            name = D_800BAFCC[sub->unk2A];
+            val4 = D_800BAFF0[sub->unk2A].unk4;
+            break;
+        }
+        val5 = func_80083C00(sub->unk14, sub->unk2A);
+    }
+
+    D_8017EF80->unk1 = 1;
+    D_8017EF84->unk1 = 1;
+    D_8017EF88->unk1 = 1;
+    D_8017EF8C->unk1 = 1;
+    D_8017EF90->unk1 = 1;
+    D_8017EF94->unk1 = 1;
+
+    D_8017EF80 = func_8005D80C(1, name, 6, 0x2E, 0xAC, 4);
+    D_8017EF84 = &D_801BC4F8;
+    func_80074D40(D_8017EE2C[0], val1);
+    func_80074D40(D_8017EE2C[1], val3);
+    func_80074D40(D_8017EE2C[2], val4);
+    func_80074D40(D_8017EE2C[3], val5);
+    D_8017EF88 = func_8005D80C(1, D_8017EE2C[0], 6, 0x44, 0x84, 4);
+    D_8017EF8C = &D_801BC4F8;
+    D_8017EF90 = func_8005D80C(1, D_8017EE2C[2], 6, 0x44, 0x8C, 4);
+    D_8017EF94 = &D_801BC4F8;
+}
 
 void func_80075520(void) {
     Obj8004DEB0 *obj;
