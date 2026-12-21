@@ -25318,7 +25318,54 @@ void func_800B3FFC(Obj8004DEB0 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800B4054);
+const char D_8004DBB4[] = "bu00:BASCUS-94182*";
+const char D_8004DBC8[] = "bu10:BASCUS-94182*";
+const char D_8004DBDC[] = "bu00:*";
+const char D_8004DBE4[] = "bu10:*";
+
+void func_800B4054(u8 arg0) {
+    DirEntry80066CB0 entry;
+    char pattern[0x18];
+    s32 count;
+    s32 i;
+    s32 total;
+
+    count = 0;
+    if (arg0 == 0) {
+        __builtin_memcpy(pattern, D_8004DBB4, 19);
+    } else {
+        __builtin_memcpy(pattern, D_8004DBC8, 19);
+    }
+    if (func_80029BB0(pattern, &entry) == &entry) {
+        do {
+            if (entry.name[12] == 'Z') {
+                func_8002A470(D_801EF6D0[arg0].unk44C[count].unk4, (char *)entry.name);
+                D_801EF6D0[arg0].unk44C[count].unk0 = entry.size / 0x2000;
+                count++;
+            }
+        } while (func_80029BC0(&entry) == &entry);
+    }
+    D_801EF6D0[arg0].unk8 = count;
+    count = 0;
+    if (arg0 == 0) {
+        __builtin_memcpy(pattern, D_8004DBDC, 7);
+    } else {
+        __builtin_memcpy(pattern, D_8004DBE4, 7);
+    }
+    if (func_80029BB0(pattern, &entry) == &entry) {
+        do {
+            func_8002A470(D_801EF6D0[arg0].unkC[count].unk4, (char *)entry.name);
+            D_801EF6D0[arg0].unkC[count].unk0 = entry.size / 0x2000;
+            count++;
+        } while (func_80029BC0(&entry) == &entry);
+    }
+    D_801EF6D0[arg0].unk4 = count;
+    total = 0;
+    for (i = 0; i < count; i++) {
+        total += D_801EF6D0[arg0].unkC[i].unk0;
+    }
+    D_801EF6D0[arg0].unk0 = total;
+}
 
 s32 func_800B4370(u8 *arg0) {
     s32 sum;

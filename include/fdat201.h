@@ -4070,7 +4070,7 @@ s32 open(char *path, s32 flags);
 s32 func_80029B90(s32 fd);
 char *func_8002A470(char *dst, char *src);
 char *strcat(char *dst, char *src);
-void func_800B4054(s32 arg0);
+void func_800B4054(u8 arg0);
 s32 func_800B4370(u8 *arg0);
 
 typedef struct Elem800B498C {
