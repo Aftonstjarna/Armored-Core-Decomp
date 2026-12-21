@@ -2413,7 +2413,7 @@ void func_8004F294(Obj8004DEB0 *arg0);
 Obj8004DEB0 *func_8004DCC0(void);
 Obj8004FB28 *func_8004FB28(s8 arg0);
 void func_8004E0B4(Obj8004E044 *arg0);
-void func_8005C2D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+Obj80090CEC *func_8005C2D0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
 void func_8004E2BC(Obj8004DEB0 *arg0);
 s16 func_800517C8(void);
 extern Elem800517C8 * volatile D_8004A260;
