@@ -2817,7 +2817,8 @@ extern u8 D_800B6EEC[];
 extern u8 D_800B6EF8[];
 Obj8004DEB0 *func_8005D80C(s16 arg0, u8 *arg1, s8 arg2, s16 arg3, s32 arg4, s16 arg5);
 void func_80051D38(s8 *arg0);
-void func_8005252C();
+void func_8005252C(Obj80052334 *arg0);
+void func_80052BD0(Obj80052134 *arg0);
 void func_80052F68(Obj80052334 *arg0);
 void func_80055C2C(Obj8004DEB0 *arg0);
 void func_8005700C(Obj8004DEB0 *arg0);
@@ -3764,6 +3765,7 @@ extern Rect8004FDF4 D_800CF368;
 extern Rect8004FDF4 D_800CF370;
 u8 *func_800512D4(u32 *arg0);
 void func_800519A4(u8 *arg0, s16 arg1);
+void func_80051A74(u8 *arg0, s32 arg1);
 void func_800556A8(Obj8005552C *arg0);
 void func_800558DC(Obj8004DEB0 *arg0);
 void func_80056C48(Obj8004DEB0 *arg0);
@@ -4887,6 +4889,8 @@ typedef struct Elem801F5098 {
     s32 unk28;
 } Elem801F5098;
 
+extern u8 D_8017E448[];
+extern u8 D_8017E454[][4];
 extern Elem8017E474 D_8017E474[];
 extern Elem801F5098 D_801F5098[];
 

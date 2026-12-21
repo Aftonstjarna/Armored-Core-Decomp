@@ -1934,7 +1934,110 @@ void func_80052334(Obj80052334 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8005252C);
+const char D_8004AFC0[] = "CREDITS";
+const char D_8004AFC8[] = "RANKING";
+const char D_8004AFD0[] = " MISSION REPORT";
+const char D_8004AFE0[] = "Sorties>";
+const char D_8004AFEC[] = "Success>";
+const char D_8004AFF8[] = "Failure>";
+const char D_8004B004[] = "Overall>";
+const char D_8004B010[] = "/";
+const char D_8004B014[] = "%";
+
+void func_8005252C(Obj80052334 *arg0) {
+    s32 credits;
+    u32 rank;
+    u16 sorties;
+    u16 success;
+    u16 failure;
+    s16 count;
+
+    if (func_80050078(func_8005BA2C) == &D_801BC4F8) {
+        func_8005CB94(D_80031BE6, 8, 8, 6);
+        func_8005CB94(D_80031BE6 - 0x12, 8, 0x18, 6);
+        func_8005D80C(1, (u8 *)D_8004AFC0, 0x10, 8, 0x28, 6);
+        func_8005D80C(1, (u8 *)D_8004AFC8, 0x10, 8, 0x38, 6);
+        func_8005D80C(1, (u8 *)D_8004AFD0, 0x10, 8, 0x48, 6);
+        func_8005CB94((u8 *)D_8004AFE0, 8, 0x58, 6);
+        func_8005CB94((u8 *)D_8004AFEC, 8, 0x68, 6);
+        func_8005CB94((u8 *)D_8004AFF8, 8, 0x78, 6);
+        func_8005CB94((u8 *)D_8004B004, 8, 0x88, 6);
+        credits = D_80039CA4;
+        count = 0;
+        rank = func_800B203C();
+        sorties = D_80041B10.unk2C;
+        success = D_80041B10.unk30;
+        failure = D_80041B10.unk34;
+        if (D_80031A94.unk0[0x92] != 0 || D_80031B34.unk0[0x92] != 0) {
+            count++;
+        }
+        if (D_80031A94.unk0[0x02] != 0 || D_80031B34.unk0[0x02] != 0) {
+            count++;
+        }
+        if (D_80031A94.unk0[0x59] != 0 || D_80031B34.unk0[0x59] != 0) {
+            count++;
+        }
+        if (D_80031A94.unk0[0x5F] != 0 || D_80031B34.unk0[0x5F] != 0) {
+            count++;
+        }
+        if (D_80031A94.unk0[0x6D] != 0 || D_80031B34.unk0[0x6D] != 0) {
+            count++;
+        }
+        if (D_80031A94.unk0[0x88] != 0 || D_80031B34.unk0[0x88] != 0) {
+            count++;
+        }
+        if (D_80031A94.unk0[0x8E] != 0 || D_80031B34.unk0[0x8E] != 0) {
+            count++;
+        }
+        if (D_80031A94.unk0[0x7A] != 0 || D_80031B34.unk0[0x7A] != 0) {
+            count++;
+        }
+        if (D_80031A94.unk0[0x48] != 0 || D_80031B34.unk0[0x48] != 0) {
+            count++;
+        }
+        if (D_80031A94.unk0[0x7D] != 0 || D_80031B34.unk0[0x7D] != 0) {
+            count++;
+        }
+        if (D_80031A94.unk0[0x43] != 0 || D_80031B34.unk0[0x43] != 0) {
+            count++;
+        }
+        count += func_800B1ED0();
+        func_80051A74(D_8017E448, credits);
+        func_800519A4(D_8017E454[0], rank);
+        func_800519A4(D_8017E454[1], sorties);
+        func_800519A4(D_8017E454[2], success);
+        if (sorties == 0) {
+            func_800519A4(D_8017E454[3], 0);
+        } else {
+            func_800519A4(D_8017E454[3], (success * 100) / sorties);
+        }
+        func_800519A4(D_8017E454[4], failure);
+        if (sorties == 0) {
+            func_800519A4(D_8017E454[5], 0);
+        } else {
+            func_800519A4(D_8017E454[5], 100 - (success * 100) / sorties);
+        }
+        func_800519A4(D_8017E454[6], ((count + func_80086750()) * 100) / 63);
+        func_8005D80C(1, D_8017E448, 0x10, 0x40, 0x28, 6);
+        if (rank < 10) {
+            func_8005D80C(1, D_8017E454[0], 0x10, 0x40, 0x38, 6);
+        } else {
+            func_8005D80C(1, D_8017E454[0], 0x10, 0x48, 0x38, 6);
+        }
+        func_8005D80C(1, D_8017E454[1], 0x10, 0x40, 0x58, 6);
+        func_8005D80C(1, D_8017E454[2], 0x10, 0x40, 0x68, 6);
+        func_8005D80C(1, D_8017E454[3], 0x10, 0x60, 0x68, 6);
+        func_8005D80C(1, D_8017E454[4], 0x10, 0x40, 0x78, 6);
+        func_8005D80C(1, D_8017E454[5], 0x10, 0x60, 0x78, 6);
+        func_8005D80C(1, D_8017E454[6], 0x10, 0x68, 0x88, 6);
+        func_8005D80C(1, (u8 *)D_8004B010, 0x10, 0x58, 0x68, 6);
+        func_8005D80C(1, (u8 *)D_8004B010, 0x10, 0x58, 0x78, 6);
+        func_8005D80C(1, (u8 *)D_8004B014, 0x10, 0x78, 0x68, 6);
+        func_8005D80C(1, (u8 *)D_8004B014, 0x10, 0x78, 0x78, 6);
+        func_8005D80C(1, (u8 *)D_8004B014, 0x10, 0x80, 0x88, 6);
+        arg0->unk74 = func_80052BD0;
+    }
+}
 
 void func_80052BD0(Obj80052134 *arg0) {
     Sub80052134 *work;
