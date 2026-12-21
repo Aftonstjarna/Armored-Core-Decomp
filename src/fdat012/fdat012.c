@@ -198,7 +198,92 @@ void func_801C5588(Obj801C4C94 *arg0) {
 
 INCLUDE_RODATA("asm/USA/fdat012/nonmatchings/fdat012", D_801C4B40);
 
-INCLUDE_ASM("asm/USA/fdat012/nonmatchings/fdat012", func_801C5600);
+void func_801C5600(View801C6454 *arg0) {
+    Sub801C4C94 vec;
+    s32 len;
+
+    func_800784F8(arg0, 0x190, 0x12C, 0x1F4);
+    if (arg0->unk3C.unk0_b[0] == 0x81) {
+        if (arg0->unkCC.unk6 == 0) {
+            arg0->unk36 &= ~0x10;
+        } else {
+            arg0->unkCC.unk6--;
+        }
+    }
+    if (arg0->unk40 != 0xFF && rand() < 0x2667) {
+        arg0->unkCC.unk2 += 8;
+        if (arg0->unkCC.unk2 > 0x12C) {
+            arg0->unkCC.unk2 = 0x12C;
+        }
+    } else {
+        func_80075FC0(arg0);
+        func_80075BC0(arg0, &vec);
+        if (vec.unk2 <= 0 || arg0->unkCC.unk2 > 0x4B0) {
+            arg0->unkCC.unk2 -= 0x40;
+            if (arg0->unkCC.unk2 < -0x780) {
+                arg0->unkCC.unk2 = -0x780;
+            }
+        } else {
+            arg0->unkCC.unk2 += 0x100;
+            if (arg0->unkCC.unk2 > 0x2580) {
+                arg0->unkCC.unk2 = 0x2580;
+            }
+        }
+    }
+    switch (arg0->unk3C.unk0_b[0]) {
+    case 3:
+        func_80014728(arg0->unk10.unk2, &vec);
+    slow:
+        vec.unk0 >>= 1;
+        vec.unk4 >>= 1;
+        arg0->unkCC.unk0 += vec.unk0;
+        arg0->unkCC.unk4 += vec.unk4;
+        len = arg0->unkCC.unk0 * arg0->unkCC.unk0 + arg0->unkCC.unk4 * arg0->unkCC.unk4;
+        if (len > 0x190000) {
+            len = SquareRoot0(len);
+            arg0->unkCC.unk0 = (arg0->unkCC.unk0 * 0x500) / len;
+            arg0->unkCC.unk4 = (arg0->unkCC.unk4 * 0x500) / len;
+        }
+        break;
+    fast:
+        vec.unk0 >>= 1;
+        vec.unk4 >>= 1;
+        arg0->unkCC.unk0 += vec.unk0;
+        arg0->unkCC.unk4 += vec.unk4;
+        len = arg0->unkCC.unk0 * arg0->unkCC.unk0 + arg0->unkCC.unk4 * arg0->unkCC.unk4;
+        if (len > 0x640000) {
+            len = SquareRoot0(len);
+            arg0->unkCC.unk0 = (arg0->unkCC.unk0 * 0xA00) / len;
+            arg0->unkCC.unk4 = (arg0->unkCC.unk4 * 0xA00) / len;
+        }
+        break;
+    case 4:
+        func_80014728(arg0->unk10.unk2 + 0x800, &vec);
+        goto slow;
+    case 5:
+        func_80014728(arg0->unk10.unk2 + 0x400, &vec);
+        goto slow;
+    case 6:
+        func_80014728(arg0->unk10.unk2 - 0x400, &vec);
+        goto slow;
+    case 8:
+        func_80014728(arg0->unk10.unk2 + 0x400, &vec);
+        goto fast;
+    case 9:
+        func_80014728(arg0->unk10.unk2 - 0x400, &vec);
+        goto fast;
+    case 10:
+        func_80014728(arg0->unk10.unk2, &vec);
+        goto fast;
+    default:
+        func_800143B8(&arg0->unkCC, 0x80, 0x500, &arg0->unkCC);
+        break;
+    }
+    func_8004CC30(0x89, D_801A5DC0->unk1000, &arg0->unk8, 0x64, 0x1F40, 0x2134, 0);
+    if (func_8004F080(&arg0->unk64, &arg0->unk8) == 0 && arg0->unk50 != NULL) {
+        arg0->unk50(arg0, arg0->unk41);
+    }
+}
 
 void func_801C59E8(View801C6454 *arg0, s32 arg1) {
     if (arg0->unk36 & 0x10) {
