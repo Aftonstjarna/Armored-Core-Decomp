@@ -597,6 +597,7 @@ s32 func_80075FC0(Obj801C993C *arg0);
 s32 func_8004F024(Sub801C5B1C *arg0, Sub801C5938 *arg1);
 s32 func_8004F080(Sub801C5B1C *arg0, Sub801C5938 *arg1);
 void func_80078250(Obj801C993C *arg0, u8 arg1, u8 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
+void func_8007832C(Obj801C993C *arg0, u8 arg1, u8 arg2);
 void func_8007847C(Obj801C993C *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 Task801C52F0 *func_80072120(s32 arg0);
 void func_801C52F0(Obj801C52F0 *arg0);
