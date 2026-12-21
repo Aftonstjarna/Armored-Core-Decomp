@@ -3,7 +3,54 @@
 
 INCLUDE_RODATA("asm/USA/fdat070/nonmatchings/fdat070", D_801C4B40);
 
-INCLUDE_ASM("asm/USA/fdat070/nonmatchings/fdat070", func_801C4CA0);
+void func_801C4CA0(Obj801C4FD0 *arg0) {
+    Sub801C4DD8 v;
+    s16 angle;
+    s32 ofs;
+
+    angle = func_80075EB4();
+    ofs = 0;
+    switch (arg0->unk3C) {
+    case 1:
+    turn:
+        arg0->unk12 = func_800132CC(arg0->unk12, angle, arg0->unk4->unk8);
+        func_80014728(arg0->unk12 + ofs, &v);
+        func_80014338(&v, 0x3E8, &arg0->unkCC);
+        break;
+    case 2:
+        angle += 0x200;
+        goto turn;
+    case 3:
+        angle -= 0x200;
+        goto turn;
+    case 6:
+        angle += 0x800;
+        ofs = 0x800;
+        goto turn;
+    case 7:
+        angle += 0x600;
+        ofs = 0x800;
+        goto turn;
+    case 8:
+        angle += 0xA00;
+        ofs = 0x800;
+        goto turn;
+    case 4:
+        angle += 0x400;
+        goto turn;
+    case 5:
+        angle -= 0x400;
+        goto turn;
+    default:
+        func_800143B8(&arg0->unkCC, 0x1F4, 0x3E8, &arg0->unkCC);
+        break;
+    }
+    if (func_8004F080(&arg0->unk64, &arg0->unk8) == 0) {
+        if (arg0->unk50 != NULL) {
+            arg0->unk50(arg0, arg0->unk41);
+        }
+    }
+}
 
 void func_801C4DD8(Obj801C4FD0 *arg0, s32 arg1) {
     Box801C4DD8 box;
@@ -72,7 +119,56 @@ void func_801C4FD0(Obj801C4FD0 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat070/nonmatchings/fdat070", func_801C51A8);
+s32 func_801C51A8(Obj801C4FD0 *arg0, s32 arg1, ...) {
+    s32 dist;
+    s32 idx;
+
+    dist = func_80073714(arg0, 0x7FFFFFFF);
+    switch (arg1) {
+    case 0x8100:
+        break;
+    case 5:
+        arg0->unkCC.unk0 = arg0->unkCC.unk2 = arg0->unkCC.unk4 = 0;
+        switch (arg0->unk41) {
+        case 1:
+            arg0->unk41 = 6;
+            break;
+        case 2:
+            arg0->unk41 = 8;
+            break;
+        case 3:
+            arg0->unk41 = 7;
+            break;
+        case 4:
+            arg0->unk41 = 5;
+            break;
+        case 5:
+            arg0->unk41 = 4;
+            break;
+        case 6:
+            arg0->unk41 = 1;
+            break;
+        case 7:
+            arg0->unk41 = 3;
+            break;
+        case 8:
+            arg0->unk41 = 2;
+            break;
+        }
+        return 0;
+    case 0:
+        if (dist > 5000) {
+            func_800759A4(arg0, 1, &D_80039C78);
+        } else {
+            idx = func_80014DFC(10, D_801C5864, 1);
+            if (idx != 0) {
+                func_800759A4(arg0, D_801C5870[idx], &D_80039C78);
+            }
+        }
+        break;
+    }
+    return 0;
+}
 
 void func_801C52E0(Obj801C4FD0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (arg0->unk160 == 0) {
