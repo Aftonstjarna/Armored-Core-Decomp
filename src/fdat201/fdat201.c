@@ -3825,7 +3825,110 @@ Obj80090CEC *func_8005B648(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16
 
 const s32 D_8004B380 = 0;
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8005BA2C);
+Obj80090CEC *func_8005BA2C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6) {
+    Obj80090CEC *obj;
+    s16 w;
+    s16 h;
+    s16 tmp;
+
+    obj = func_800501BC(arg4);
+    obj->unk70 = func_8005BA2C;
+    obj->unk74 = func_8005BF0C;
+    obj->unk78 = func_800507F4;
+    obj->unkA = 5;
+    obj->unk3 = 0;
+    obj->unk16 = 0;
+    obj->unk5 = 0;
+    obj->unk84 = arg5;
+    obj->unk86 = arg6;
+    switch (arg4) {
+        case 1:
+            obj->unk14 = 0x57E;
+            obj->unk88 = 0;
+            break;
+        case 3:
+            obj->unk14 = 0x57E;
+            obj->unk88 = 1;
+            break;
+        case 5:
+            obj->unk14 = 0x57E;
+            obj->unk88 = 2;
+            break;
+        case 7:
+            obj->unk14 = 0x57E;
+            obj->unk88 = 3;
+            break;
+        case 9:
+            obj->unk14 = 0x57E;
+            obj->unk88 = 4;
+            break;
+        case 11:
+            obj->unk14 = 0x57E;
+            obj->unk88 = 5;
+            break;
+        case 13:
+            obj->unk14 = 0x57E;
+            obj->unk88 = 6;
+            break;
+        case 15:
+            obj->unk14 = 0x57E;
+            obj->unk88 = 7;
+            break;
+        case 17:
+            obj->unk14 = 0x57E;
+            obj->unk88 = 8;
+            break;
+        case 19:
+            obj->unk14 = 0x57E;
+            obj->unk88 = 9;
+            break;
+    }
+    obj->unk48 = 0;
+    obj->unk4C = 0;
+    obj->unk50 = 0;
+    obj->unk40 = 0;
+    obj->unk42 = 0;
+    obj->unk44 = 0;
+    obj->unk8A = arg0;
+    obj->unk8C = arg1;
+    obj->unk8E = arg2;
+    obj->unk90 = arg3;
+    if (arg2 > arg3) {
+        tmp = arg3 & ~1;
+        obj->unk7C = arg0 - (arg2 - tmp) / 2 + arg2 / 2;
+        obj->unk7E = arg1 + arg3 / 2;
+        obj->unk80 = arg2 - tmp;
+        obj->unk82 = 0;
+    } else if (arg2 < arg3) {
+        tmp = arg2 & ~1;
+        obj->unk7C = arg0 + arg2 / 2;
+        obj->unk7E = arg1 - (arg3 - tmp) / 2 + arg3 / 2;
+        obj->unk80 = 0;
+        obj->unk82 = arg3 - tmp;
+    } else {
+        obj->unk7C = arg0 + arg2 / 2;
+        obj->unk7E = arg1 + arg3 / 2;
+        obj->unk80 = 0;
+        obj->unk82 = 0;
+    }
+    w = obj->unk80;
+    h = obj->unk82;
+    if (obj->unk7C + w > 0x140) {
+        w = 0x140 - obj->unk7C;
+    }
+    if (obj->unk7E + h > 0xF0) {
+        h = 0xF0 - obj->unk7E;
+    }
+    SetDefDrawEnv(&D_801BCE88[obj->unk88], obj->unk7C, obj->unk7E, w, h);
+    SetDefDrawEnv(&D_801D62E0[obj->unk88], obj->unk7C, obj->unk7E + 0xF0, w, h);
+    D_801BCE88[obj->unk88].ofs[0] = D_801BCE88[obj->unk88].clip.x + (D_801BCE88[obj->unk88].clip.w - 0x140) / 2;
+    D_801BCE88[obj->unk88].ofs[1] = D_801BCE88[obj->unk88].clip.y + (D_801BCE88[obj->unk88].clip.h - 0xF0) / 2;
+    D_801D62E0[obj->unk88].ofs[0] = D_801D62E0[obj->unk88].clip.x + (D_801D62E0[obj->unk88].clip.w - 0x140) / 2;
+    D_801D62E0[obj->unk88].ofs[1] = D_801D62E0[obj->unk88].clip.y + (D_801D62E0[obj->unk88].clip.h - 0xF0) / 2;
+    return obj;
+}
+
+const s32 D_8004B3D0 = 0;
 
 void func_8005BF0C(Obj8005BF0C *arg0) {
     Sub8005BF0C *sub;

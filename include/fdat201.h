@@ -515,6 +515,9 @@ typedef struct Obj80090CEC {
     s16 unk86;
     s16 unk88;
     s16 unk8A;
+    s16 unk8C;
+    s16 unk8E;
+    s16 unk90;
 } Obj80090CEC;
 
 typedef struct Obj800A2EB0 {
@@ -2452,7 +2455,7 @@ Obj8004DEB0 *func_8005015C(s32 arg0);
 void func_800506EC(s16 arg0);
 void func_80053988(Obj8004DEB0 *arg0);
 extern u8 D_8004B0B0[];
-void func_8005BA2C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+Obj80090CEC *func_8005BA2C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6);
 Obj80056EF4 *func_8005CB94(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_80053A84(Obj8004DEB0 *arg0);
 void func_80053AB4(Obj8004DEB0 *arg0);
