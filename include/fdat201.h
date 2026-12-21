@@ -2317,7 +2317,7 @@ typedef struct Sub80052134 {
     Obj80056EF4 *unk8;
     u8 _padC[0x18];
     u8 unk24;
-    u8 unk25;
+    s8 unk25;
     u8 unk26;
     u8 _pad27[0x2];
     u8 unk29;
@@ -2800,6 +2800,9 @@ extern u8 D_800B6EF8[];
 Obj8004DEB0 *func_8005D80C(s16 arg0, u8 *arg1, s8 arg2, s16 arg3, s32 arg4, s16 arg5);
 void func_80051D38(s8 *arg0);
 void func_8005252C();
+void func_80052F68(Obj80052334 *arg0);
+void func_80055C2C(Obj8004DEB0 *arg0);
+void func_8005700C(Obj8004DEB0 *arg0);
 void func_80053008(Obj80052334 *arg0);
 void func_800530A0(Obj80052334 *arg0);
 extern u8 D_8004B02C[];
