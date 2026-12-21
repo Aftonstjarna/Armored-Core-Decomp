@@ -439,7 +439,9 @@ typedef struct Obj801C95A8 {
     u8 _pad54[0x10];
     Sub801C6E3C unk64;
     Sub801C7910 unkCC;
-    u8 _padD4[0x34];
+    u8 _padD4[0x28];
+    u8 unkFC;
+    u8 _padFD[0xB];
     Elem801C659C *unk108;
     Seg801C7DA8 unk10C;
     u8 _pad11C[0x19];
@@ -1051,5 +1053,11 @@ extern u8 D_801CD6C8[];
 extern u8 D_8019F52E[];
 extern u8 D_801CD6D0[];
 extern u8 D_801CD6D4[];
+
+void D_8007618C();
+void func_80076E20(Obj801C95A8 *arg0, s32 arg1, s32 arg2, void (*arg3)());
+extern u8 D_801CCEF4[][8];
+s32 func_801C56CC(Obj801C95A8 *arg0);
+void func_801C581C(Obj801C95A8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 #endif /* FDAT042_H */
