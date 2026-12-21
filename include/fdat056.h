@@ -70,6 +70,14 @@ typedef struct Sub801C69F8 {
     u8 _pad1A[0x4E];
 } Sub801C69F8;
 
+typedef struct Obj801C5638 {
+    u8 _pad0[0x64];
+    Sub801C69F8 unk64;
+    Sub8004DE88 unkCC;
+    u8 _padD4[0x28];
+    u8 unkFC;
+} Obj801C5638;
+
 typedef struct Sub801C9B4CWeapon {
     u8 _pad0[0xD];
     u8 unkD;
@@ -842,6 +850,7 @@ extern s32 D_801A5DC8;
 void D_80076014();
 void D_80076078();
 void D_800760DC();
+void D_8007618C();
 void D_800764C4();
 void func_801C8534();
 void func_801C8B28();
@@ -856,7 +865,8 @@ void func_8004EA3C(Sub801C69F8 *arg0, s32 arg1, u8 *arg2);
 s32 func_80074FA4(Obj801CBB48 *arg0, Sub8004DE88 *arg1);
 void func_80076578(Obj801CBB48 *arg0, s32 arg1, s32 arg2, void (*arg3)());
 void func_800765E8(Obj801CBB48 *arg0, s32 arg1, s32 arg2, void (*arg3)());
-void func_800766E0(Obj801CBB48 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 *arg5, void (*arg6)());
+void func_800766E0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 *arg5, void (*arg6)());
+void func_80076E20(void *arg0, s32 arg1, s32 arg2, void (*arg3)());
 void func_80076A84(Obj801CBB48 *arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, void (*arg5)());
 void func_80077170(Obj801CBB48 *arg0, s32 arg1, s32 arg2, Sub8004DE88 *arg3, void (*arg4)());
 void func_8007732C(Obj801CBB48 *arg0, s32 arg1, s32 arg2, s32 arg3, Sub8004DE88 *arg4, void (*arg5)());
@@ -940,5 +950,8 @@ extern u8 D_8019F52E[];
 extern u8 D_801CD7DC[];
 extern u8 D_801CD7E0[];
 extern u8 D_801CD78C[][0x24];
+extern u8 D_801CD128[][8];
+s32 func_801C5638(Obj801C5638 *arg0);
+void func_801C5788(Obj801C5638 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 #endif /* FDAT056_H */
