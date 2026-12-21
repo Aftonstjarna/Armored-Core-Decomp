@@ -4336,6 +4336,10 @@ typedef struct Obj80064EB0 {
     MATRIX unk20;
     u8 _pad40[0x3C];
     s16 unk7C;
+    u8 _pad7E[0x6];
+    s16 unk84;
+    u8 _pad86[0x4];
+    s16 unk8A;
 } Obj80064EB0;
 
 typedef struct LineF280064874 {
@@ -5219,5 +5223,65 @@ extern u8 *D_800B8258;
 extern Rgb800AAC20 D_801BCDE8[4][4];
 Obj8004DEB0 *func_8007F2A8(void *arg0);
 void func_8007E450(Obj8004DEB0 *arg0);
+
+typedef struct PolyFT48005F5E8 {
+    PTag8006C554 tag;
+    Elem8006F708 rgb0;
+    s32 xy0;
+    u8 u0;
+    u8 v0;
+    u16 clut;
+    s32 xy1;
+    u8 u1;
+    u8 v1;
+    u16 tpage;
+    s32 xy2;
+    u8 u2;
+    u8 v2;
+    u16 pad1;
+    s32 xy3;
+    u8 u3;
+    u8 v3;
+    u16 pad2;
+} PolyFT48005F5E8;
+
+typedef union XY8005F5E8 {
+    s32 xy;
+    struct {
+        s16 x;
+        s16 y;
+    } p;
+} XY8005F5E8;
+
+typedef struct PolyG48005F5E8 {
+    PTag8006C554 tag;
+    Elem8006F708 rgb0;
+    XY8005F5E8 v0;
+    Elem8006F708 rgb1;
+    XY8005F5E8 v1;
+    Elem8006F708 rgb2;
+    XY8005F5E8 v2;
+    Elem8006F708 rgb3;
+    XY8005F5E8 v3;
+} PolyG48005F5E8;
+
+extern Elem8006F708 D_800B755C;
+extern Rect8004FDF4 D_800B7560[];
+extern Elem8006F708 D_800B7570;
+extern Elem8006F708 D_800B7574;
+extern Rect8004FDF4 D_800B7578[];
+void SetTexWindow(Mode8006CC78 *p, Rect8004FDF4 *tw);
+void func_8005F5E8(Obj80064EB0 *arg0);
+void func_80060168(Obj80064EB0 *arg0);
+void func_80060ABC(Obj80064EB0 *arg0, SVECTOR *arg1);
+void func_80060E10(Obj80064EB0 *arg0, SVECTOR *arg1);
+void func_80061164(Obj80064EB0 *arg0, SVECTOR *arg1);
+void func_800617A8(Obj80064EB0 *arg0, SVECTOR *arg1);
+void func_80061B00(Obj80064EB0 *arg0, SVECTOR *arg1);
+void func_80061E58(Obj80064EB0 *arg0, SVECTOR *arg1);
+void func_80062D58(Obj80064EB0 *arg0, SVECTOR *arg1);
+void func_800634C4(Obj80064EB0 *arg0, SVECTOR *arg1);
+void func_8006381C(Obj80064EB0 *arg0, SVECTOR *arg1);
+void func_80063F64(Obj80064EB0 *arg0, SVECTOR *arg1);
 
 #endif /* FDAT201_H */

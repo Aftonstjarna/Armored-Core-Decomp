@@ -5140,7 +5140,229 @@ void func_8005F49C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5) {
     LoadImage(&rect, D_8017E520);
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8005F5E8);
+void func_8005F5E8(Obj80064EB0 *arg0) {
+    SVECTOR v[4];
+    Mode8006CC78 *twPrim[2];
+    Rect8004FDF4 tw0 = { 0, 0, 0x40, 0x40 };
+    Rect8004FDF4 tw1 = { 0, 0, 0x100, 0x100 };
+    s32 sxy[4];
+    Rect8004FDF4 area0;
+    Rect8004FDF4 area1;
+    PolyFT48005F5E8 *pft4;
+    PolyG48005F5E8 *pg4;
+    s16 otz;
+    s16 idx;
+    s16 w1;
+    s16 h1;
+    s16 w2;
+    s16 h2;
+
+    otz = arg0->unk14;
+    if (arg0->unk8 == 1) {
+        func_80060168(arg0);
+        return;
+    }
+
+    twPrim[0] = (Mode8006CC78 *)D_801EF6C8.next;
+    D_801EF6C8.next += sizeof(Mode8006CC78);
+    twPrim[1] = (Mode8006CC78 *)D_801EF6C8.next;
+    D_801EF6C8.next += sizeof(Mode8006CC78);
+    SetTexWindow(twPrim[0], &tw0);
+    SetTexWindow(twPrim[1], &tw1);
+
+    switch (arg0->unk8) {
+        case 1:
+            idx = 0;
+            break;
+        case 3:
+            idx = 1;
+            break;
+        case 5:
+            idx = 2;
+            break;
+        case 7:
+            idx = 3;
+            break;
+        case 9:
+            idx = 4;
+            break;
+        case 11:
+            idx = 5;
+            break;
+        case 13:
+            idx = 6;
+            break;
+        case 15:
+            idx = 7;
+            break;
+        case 17:
+            idx = 8;
+            break;
+        case 19:
+            idx = 9;
+            break;
+    }
+
+    w1 = D_801BCE88[idx].clip.w;
+    h1 = D_801BCE88[idx].clip.h;
+    v[0].vz = v[1].vz = v[2].vz = v[3].vz = 0x100;
+    v[0].vx = v[2].vx = -w1 / 2 + 4;
+    v[0].vy = v[1].vy = -h1 / 2 + 3;
+    v[1].vx = v[3].vx = w1 / 2 + 4;
+    v[2].vy = v[3].vy = h1 / 2 + 3;
+
+    arg0->unk20.t[2] = 0;
+    SetRotMatrix(&arg0->unk20);
+    SetTransMatrix(&arg0->unk20);
+
+    gte_ldv3(&v[0], &v[1], &v[2]);
+    gte_rtpt();
+    gte_stsxy3(&sxy[0], &sxy[1], &sxy[2]);
+    gte_ldv0(&v[3]);
+    gte_rtps();
+    gte_stsxy(&sxy[3]);
+
+    if (arg0->unk8A == 0) {
+        Mode8006CC78 *areaPrim0;
+        Mode8006CC78 *areaPrim1;
+
+        pft4 = (PolyFT48005F5E8 *)D_801EF6C8.next;
+        D_801EF6C8.next += sizeof(PolyFT48005F5E8);
+        pft4->tag.len = 9;
+        pft4->rgb0.unk3 = 0x2E;
+        pft4->u0 = 0xC8;
+        pft4->v0 = 0xC8;
+        pft4->u1 = 0xCF;
+        pft4->v1 = 0xC8;
+        pft4->u2 = 0xC8;
+        pft4->v2 = 0xCF;
+        pft4->u3 = 0xCF;
+        pft4->v3 = 0xCF;
+        pft4->xy0 = sxy[0];
+        pft4->xy1 = sxy[1];
+        pft4->xy2 = sxy[2];
+        pft4->tpage = 0x45;
+        pft4->xy3 = sxy[3];
+        pft4->clut = 0x3817;
+
+        gte_ldv0(&D_800B8D78);
+        gte_ldrgb(&D_800B755C);
+        gte_nccs();
+        gte_strgb(&pft4->rgb0);
+
+        area0 = D_801BCE74[D_801EF6C8.cur].sub[idx].clip;
+        areaPrim0 = (Mode8006CC78 *)D_801EF6C8.next;
+        D_801EF6C8.next += sizeof(Mode8006CC78);
+        SetDrawArea(areaPrim0, &area0);
+
+        ((PTag8006C554 *)areaPrim0)->addr = ((PTag8006C554 *)&arg0->unk18[D_801EF6C8.cur][otz])->addr;
+        ((PTag8006C554 *)&arg0->unk18[D_801EF6C8.cur][otz])->addr = (u32)areaPrim0;
+        ((PTag8006C554 *)twPrim[1])->addr = ((PTag8006C554 *)&arg0->unk18[D_801EF6C8.cur][otz])->addr;
+        ((PTag8006C554 *)&arg0->unk18[D_801EF6C8.cur][otz])->addr = (u32)twPrim[1];
+        ((PTag8006C554 *)pft4)->addr = ((PTag8006C554 *)&arg0->unk18[D_801EF6C8.cur][otz])->addr;
+        ((PTag8006C554 *)&arg0->unk18[D_801EF6C8.cur][otz])->addr = (u32)pft4;
+
+        area1 = D_800B7560[D_801EF6C8.cur];
+        areaPrim1 = (Mode8006CC78 *)D_801EF6C8.next;
+        D_801EF6C8.next += sizeof(Mode8006CC78);
+        SetDrawArea(areaPrim1, &area1);
+        ((PTag8006C554 *)areaPrim1)->addr = ((PTag8006C554 *)&arg0->unk18[D_801EF6C8.cur][otz])->addr;
+        ((PTag8006C554 *)&arg0->unk18[D_801EF6C8.cur][otz])->addr = (u32)areaPrim1;
+    } else {
+        Mode8006CC78 *areaPrim0;
+        Mode8006CC78 *areaPrim1;
+        Mode8006CC78 *modePrim;
+
+        pg4 = (PolyG48005F5E8 *)D_801EF6C8.next;
+        D_801EF6C8.next += sizeof(PolyG48005F5E8);
+        pg4->tag.len = 8;
+        pg4->rgb0.unk3 = 0x3A;
+        pg4->v0.xy = sxy[0];
+        pg4->v1.xy = sxy[1];
+        pg4->v2.xy = sxy[2];
+        pg4->v3.xy = sxy[3];
+        pg4->v1.p.x -= 4;
+        pg4->v2.p.y -= 4;
+        pg4->v3.p.x -= 4;
+        pg4->v3.p.y -= 4;
+        pg4->rgb0 = D_800B7570;
+        pg4->rgb1 = D_800B7570;
+        pg4->rgb2 = D_800B7574;
+        pg4->rgb3 = D_800B7574;
+
+        area0 = D_801BCE74[D_801EF6C8.cur].sub[idx].clip;
+        areaPrim0 = (Mode8006CC78 *)D_801EF6C8.next;
+        D_801EF6C8.next += sizeof(Mode8006CC78);
+        SetDrawArea(areaPrim0, &area0);
+
+        ((PTag8006C554 *)areaPrim0)->addr = ((PTag8006C554 *)&arg0->unk18[D_801EF6C8.cur][otz])->addr;
+        ((PTag8006C554 *)&arg0->unk18[D_801EF6C8.cur][otz])->addr = (u32)areaPrim0;
+        ((PTag8006C554 *)twPrim[1])->addr = ((PTag8006C554 *)&arg0->unk18[D_801EF6C8.cur][otz])->addr;
+        ((PTag8006C554 *)&arg0->unk18[D_801EF6C8.cur][otz])->addr = (u32)twPrim[1];
+        ((PTag8006C554 *)pg4)->addr = ((PTag8006C554 *)&arg0->unk18[D_801EF6C8.cur][otz])->addr;
+        ((PTag8006C554 *)&arg0->unk18[D_801EF6C8.cur][otz])->addr = (u32)pg4;
+
+        area1 = D_800B7578[D_801EF6C8.cur];
+        areaPrim1 = (Mode8006CC78 *)D_801EF6C8.next;
+        D_801EF6C8.next += sizeof(Mode8006CC78);
+        SetDrawArea(areaPrim1, &area1);
+        ((PTag8006C554 *)areaPrim1)->addr = ((PTag8006C554 *)&arg0->unk18[D_801EF6C8.cur][otz])->addr;
+        ((PTag8006C554 *)&arg0->unk18[D_801EF6C8.cur][otz])->addr = (u32)areaPrim1;
+
+        modePrim = (Mode8006CC78 *)D_801EF6C8.next;
+        D_801EF6C8.next += sizeof(Mode8006CC78);
+        SetDrawMode(modePrim, 1, 0, 0x105, NULL);
+        ((PTag8006C554 *)modePrim)->addr = ((PTag8006C554 *)&arg0->unk18[D_801EF6C8.cur][otz])->addr;
+        ((PTag8006C554 *)&arg0->unk18[D_801EF6C8.cur][otz])->addr = (u32)modePrim;
+    }
+
+    w2 = D_801BCE88[idx].clip.w;
+    h2 = D_801BCE88[idx].clip.h;
+    v[0].vz = v[1].vz = v[2].vz = v[3].vz = 0x100;
+    v[0].vx = v[2].vx = -w2 / 2;
+    v[0].vy = v[1].vy = -h2 / 2;
+    v[1].vx = v[3].vx = w2 / 2;
+    v[2].vy = v[3].vy = h2 / 2;
+    SetColorMatrix(&D_800B8DC4[0]);
+
+    switch (arg0->unk84) {
+        case 0:
+            break;
+        case 1:
+            func_8006035C(arg0, v);
+            break;
+        case 2:
+            func_80060ABC(arg0, v);
+            break;
+        case 3:
+            func_80060E10(arg0, v);
+            break;
+        case 4:
+            func_80061164(arg0, v);
+            break;
+        case 5:
+            func_800617A8(arg0, v);
+            break;
+        case 6:
+            func_80061B00(arg0, v);
+            break;
+        case 7:
+            func_80061E58(arg0, v);
+            break;
+        case 8:
+            func_80062D58(arg0, v);
+            break;
+        case 9:
+            func_800634C4(arg0, v);
+            break;
+        case 10:
+            func_8006381C(arg0, v);
+            break;
+        case 11:
+            func_80063F64(arg0, v);
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80060168);
 
