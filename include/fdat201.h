@@ -4825,8 +4825,14 @@ extern u8 D_800BDE78[];
 extern u8 D_800BDE84[];
 extern u8 D_800BDE90[];
 extern u8 D_800BDE9C[];
+typedef struct Sub800B0CF0 {
+    u8 unk0;
+    u8 unk1;
+} Sub800B0CF0;
+
 void func_800B0CF0(Obj800B1924 *arg0);
 void func_800B146C(Obj800B1924 *arg0);
+void func_800B1924(Obj800B1924 *arg0);
 void func_800B1980(u8 *arg0, u8 *arg1);
 void func_800902A4(Obj8004DEB0 *arg0);
 void func_80090400(Obj8004DEB0 *arg0);
