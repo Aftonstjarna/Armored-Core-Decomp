@@ -3869,10 +3869,16 @@ void func_8005EE90(u8 arg0);
 extern u32 D_8017E520[];
 Obj80051C20 *func_8006AE88(s8 *arg0, s8 *arg1);
 typedef struct Obj80066454 {
-    u8 _pad0[0xC];
+    u8 _pad0[0x8];
+    u16 unk8;
+    u8 _padA[0x2];
     u8 *unkC;
     u8 unk10;
-    u8 _pad11[0x37];
+    u8 _pad11[0x3];
+    u16 unk14;
+    u16 unk16;
+    u32 *unk18[2];
+    u8 _pad20[0x28];
     s16 unk48;
     u8 _pad4A[0x2];
     s16 unk4C;
@@ -4887,5 +4893,6 @@ typedef struct Db800653D4 {
 extern Db800653D4 D_801BCE74[];
 extern Elem8006F708 D_800B8D80;
 void func_800653D4(Obj800653D4 *arg0);
+void func_800656B8(Obj800653D4 *arg0);
 
 #endif /* FDAT201_H */
