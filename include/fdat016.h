@@ -328,7 +328,8 @@ typedef struct Obj801C5458 {
     u8 _pad0[0x1000];
     u8 unk1000[0x100];
     u8 unk1100[0x200];
-    u8 unk1300[1];
+    u8 unk1300[0xC00];
+    u8 unk1F00[1];
 } Obj801C5458;
 
 typedef struct Sub801CA644_50 {
@@ -360,13 +361,15 @@ typedef struct Elem801C52C0 {
     u16 unk18;
     u16 unk1A;
     u16 unk1C;
-    u8 _pad1E[0x4];
+    u16 unk1E;
+    u16 unk20;
     u16 unk22;
     u16 unk24;
     u8 _pad26[0x6];
     u8 unk2C;
     u8 unk2D;
-    u8 _pad2E[0x2];
+    u8 _pad2E;
+    u8 unk2F;
     u8 unk30;
     u8 unk31;
     u8 unk32;
@@ -562,7 +565,9 @@ typedef struct Obj801CC640 {
     u8 _padD4[0x34];
     Elem801C52C0 *unk108;
     Sub801C52D0 unk10C[2];
-    u8 _pad11C[0x19];
+    u8 _pad11C[0x6];
+    s16 unk122;
+    u8 _pad124[0x11];
     u8 unk135;
     u8 _pad136[0x12];
     u16 unk148;
@@ -880,7 +885,7 @@ void func_8004CE44(s32 arg0, Sub801C52D0 *arg1, s32 arg2, s32 arg3);
 void func_8004CC30(s32 arg0, u8 *arg1, Sub801C52D0 *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 void func_8004DE88(Sub801C563C *arg0, Sub801C52D0 *arg1);
 void func_800775B8(Obj801C52C0 *arg0, s32 arg1, s32 arg2, s32 arg3, Sub801C52D0 *arg4, void (*arg5)());
-void func_801C8D40();
+void func_801C8D40(Obj801CC640 *arg0);
 void func_801CC5A0(Obj801C52C0_fdat000 *arg0);
 void func_801CC8A4(Obj801CC640 *arg0, s32 arg1);
 s32 func_801CA644(Obj801C52C0_fdat000 *arg0, s32 arg1, ...);
@@ -1020,7 +1025,9 @@ Sub801C7758 *func_80086854(s32 arg0, Sub801C52D0 *arg1, u8 *arg2);
 void func_800873F8(Obj801C7AB8 *arg0, Sub801C52D0 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_80073170(void);
 void func_80076548(Obj801C52C0 *arg0, s32 arg1, void (*arg2)());
-void func_801C8A74();
+void func_801C8A74(Obj801CC640 *arg0);
+s32 func_800143B8(Sub801C52D0 *arg0, s32 arg1, s32 arg2, Sub801C52D0 *arg3);
+s32 func_80013390(s32 arg0, s32 arg1, s32 arg2);
 s32 func_8004E06C(Sub801C52D0 *arg0, Sub801C52D0 *arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_80074800(Obj801C52C0 *arg0, Sub801C52D0 *arg1, Sub801C52D0 *arg2, s32 arg3);
 s32 func_800749A0(Obj801C52C0 *arg0, Sub801C52D0 *arg1, Sub801C52D0 *arg2, Sub801C52D0 *arg3);
