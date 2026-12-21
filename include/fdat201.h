@@ -3774,6 +3774,7 @@ void func_80097FDC(u32 *arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4);
 void func_800980E4(u32 *arg0);
 s8 func_8009C5C0(s8 arg0);
 void func_8009C6DC(void);
+void func_8009C928(void);
 void func_800B1F20(void);
 extern MATRIX D_800B8E44;
 extern MATRIX D_800B8F24;
