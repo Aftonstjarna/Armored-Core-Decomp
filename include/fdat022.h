@@ -297,7 +297,7 @@ typedef struct Obj801C50C8 {
     u8 unk3C;
     u8 _pad3D[0x4];
     u8 unk41;
-    s8 unk42;
+    u8 unk42;
     u8 _pad43[0x1];
     u16 unk44;
     u8 _pad46[0x2];
@@ -486,7 +486,7 @@ void func_80075798(Obj801C50C8 *arg0, Sub801C5688 *arg1, s32 arg2, s32 arg3, s32
 s16 func_80075750(Obj801C50C8 *arg0, s32 arg1);
 void func_801C4CFC();
 void func_801C4FD0(Obj801C50C8 *arg0, s32 arg1);
-void func_801C547C(Obj801C50C8 *arg0, s32 arg1);
+s32 func_801C547C(Obj801C50C8 *arg0, s32 arg1, ...);
 void func_801C51B8();
 void func_801C5688(Obj801C50C8 *arg0, Sub801C5688 *arg1, s32 arg2, s32 arg3, s32 arg4);
 u16 func_80073904(void);

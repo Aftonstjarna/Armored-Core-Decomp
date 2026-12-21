@@ -38,6 +38,8 @@ void func_801C4FD0(Obj801C50C8 *arg0, s32 arg1) {
     }
 }
 
+const s32 D_801C4C9C = 0;
+
 s32 func_801C50C8(Obj801C50C8 *arg0) {
     Buf801C50C8 buf;
     Sub801C6C1C vec;
@@ -109,7 +111,95 @@ void func_801C5418(s32 arg0, s32 arg1) {
     func_800759A4(arg0, arg1, &vec);
 }
 
-INCLUDE_ASM("asm/USA/fdat022/nonmatchings/fdat022", func_801C547C);
+s32 func_801C547C(Obj801C50C8 *arg0, s32 arg1, ...) {
+    s32 dist;
+    s32 next;
+
+    dist = func_80073714((Obj801C53A0 *)arg0, 0x7FFFFFFF);
+    switch (arg1) {
+    case 0x8100:
+        return 0;
+    case 5:
+        arg0->unkCC.unk0 = arg0->unkCC.unk2 = arg0->unkCC.unk4 = 0;
+        switch (arg0->unk41) {
+        case 1:
+            next = 6;
+            break;
+        case 2:
+            next = 5;
+            break;
+        case 3:
+            next = 4;
+            break;
+        case 6:
+            next = 1;
+            break;
+        case 4:
+            next = 3;
+            break;
+        case 5:
+            next = 2;
+            break;
+        default:
+            return 0;
+        }
+        arg0->unk41 = next;
+        break;
+    case 1:
+    case 2:
+        if (rand() < 0x2A3E) {
+            if (rand() < 0x4000) {
+                func_801C5418((s32)arg0, 1);
+            } else {
+                func_801C5418((s32)arg0, 6);
+            }
+        }
+        break;
+    default:
+        if (arg0->unk42 != 1) {
+            return 0;
+        }
+        if (dist > 6000) {
+            if (rand() < 0x199A) {
+                func_801C5418((s32)arg0, 1);
+                break;
+            }
+        } else if (dist < 3000) {
+            if (rand() < 0x199A) {
+                func_801C5418((s32)arg0, 6);
+                break;
+            }
+        }
+        switch (func_80014D78(30)) {
+        case 0:
+        case 1:
+            func_801C5418((s32)arg0, 1);
+            break;
+        case 2:
+        case 3:
+            func_801C5418((s32)arg0, 2);
+            break;
+        case 4:
+        case 5:
+            func_801C5418((s32)arg0, 3);
+            break;
+        case 6:
+        case 7:
+            func_801C5418((s32)arg0, 6);
+            break;
+        case 8:
+        case 9:
+            func_801C5418((s32)arg0, 4);
+            break;
+        case 10:
+        case 11:
+            func_801C5418((s32)arg0, 5);
+            break;
+        }
+        break;
+    }
+    return 0;
+}
 
 void func_801C5688(Obj801C50C8 *arg0, Sub801C5688 *arg1, s32 arg2, s32 arg3, s32 arg4) {
     Sub801C6C1C unused;
