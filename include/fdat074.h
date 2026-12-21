@@ -260,7 +260,7 @@ s32 rand();
 extern s32 D_801C72C8;
 extern s32 D_801C72EC;
 void func_801C5E74(Obj801C5AF0 *arg0, s32 arg1);
-void func_801C6308();
+s32 func_801C6308(Obj801C5AF0 *arg0, s32 arg1, ...);
 void func_801C60A8(Obj801C5AF0 *arg0);
 void func_801C64AC(Obj801C5AF0 *arg0, Sub801C596C *arg1, s32 arg2, s32 arg3, s32 arg4);
 extern Obj801C5AF0 D_801A26B8[];
