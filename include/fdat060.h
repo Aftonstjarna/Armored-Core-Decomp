@@ -151,9 +151,14 @@ typedef union Un801C4F4C_108 {
     u8 b;
 } Un801C4F4C_108;
 
+typedef struct Sub801C6528 {
+    u8 _pad0[0x8];
+    s16 unk8;
+} Sub801C6528;
+
 typedef struct Obj801C4F4C {
     Sub801C67E8 *unk0;
-    u8 _pad4[0x4];
+    Sub801C6528 *unk4;
     Sub8004DE88 unk8;
     Sub8004DE88 unk10;
     u8 _pad18[0x14];
@@ -628,6 +633,9 @@ void func_801C6A2C();
 void func_80078598(Obj801C4F4C *arg0);
 void func_8007732C(Obj801C4F4C *arg0, s32 arg1, s32 arg2, s32 arg3, Sub8004DE88 *arg4, void (*arg5)());
 void func_801C6528();
+s16 func_80075EB4(void);
+void func_80014338(Sub8004DE88 *arg0, s32 arg1, Sub8004DE88 *arg2);
+s32 func_800143B8(Sub8004DE88 *arg0, s32 arg1, s32 arg2, Sub8004DE88 *arg3);
 extern Sub8004DE88 D_80039C78;
 extern Elem801C89A4 D_80198B08[];
 void func_800759A4(Obj801C4F4C *arg0, s32 arg1, Sub8004DE88 *arg2);
