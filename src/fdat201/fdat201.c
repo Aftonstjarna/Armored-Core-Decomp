@@ -22718,7 +22718,65 @@ void func_800AE370(Obj8004DEB0 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800AE418);
+void func_800AE418(Obj8004DEB0 *arg0) {
+    Arg80064C18 *spr;
+    s16 x;
+    s16 y;
+
+    if (func_80050078(func_8005BA2C) == &D_801BC4F8) {
+        spr = (Arg80064C18 *)D_801A2310;
+        x = spr->unk0.u0 + ((spr->unk8 & 0xF) << 6);
+        y = spr->unk0.v0 + (((spr->unk8 & 0x800) >> 2) + ((spr->unk8 & 0x10) << 4));
+        if (D_801A2309 == 0) {
+            switch (D_801A230A) {
+            case 3:
+                func_8005D15C((u8 *)" CAN NOT BUY                    ", x, y);
+                break;
+            case 4:
+                func_8005D15C((u8 *)" CAN NOT SELL                   ", x, y);
+                break;
+            case 5:
+                func_8005D15C((u8 *)"GENERATOR FIRST                 ", x, y);
+                break;
+            case 6:
+                func_8005D15C((u8 *)" ENERGY SHORT                   ", x, y);
+                break;
+            default:
+                func_8005D15C((u8 *)" MESSAGE ERROR !!!              ", x, y);
+                break;
+            }
+            func_8005CAE0(D_801A2310, 8, 0x10, D_801A230C);
+        } else if (D_801A2309 == 1) {
+            switch (D_801A230A) {
+            case 2:
+                func_8005CB94((u8 *)"No parts to sell.>", 8, 0x10, D_801A230C);
+                break;
+            case 0:
+                func_8005CB94((u8 *)"Not enough credits.>", 8, 0x10, D_801A230C);
+                break;
+            case 1:
+                func_8005CB94((u8 *)"No parts to buy.>", 8, 0x10, D_801A230C);
+                break;
+            case 7:
+                func_8005CB94((u8 *)"Pay back your debt first.>", 8, 0x10, D_801A230C);
+                break;
+            case 8:
+                func_8005CB94((u8 *)"Your equipment is incomplete.>", 8, 0x10, D_801A230C);
+                break;
+            case 9:
+                func_8005CB94((u8 *)"You exceed the weight limit.>", 8, 0x10, D_801A230C);
+                break;
+            case 10:
+                func_8005CB94((u8 *)"You don't have enough energy.>", 8, 0x10, D_801A230C);
+                break;
+            default:
+                func_8005CB94((u8 *)"@0MESSAGE ERROR>\0\0\0\0", 8, 0x10, D_801A230C);
+                break;
+            }
+        }
+        arg0->unk74 = func_800AE644;
+    }
+}
 
 void func_800AE644(Obj8004DEB0 *arg0) {
     if (((D_801A2550.unk18 & 0x20) && !(D_801A2550.unk1C & 0x20)) ||
