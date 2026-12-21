@@ -700,6 +700,7 @@ s32 func_8008A0B0(u8 arg0, u8 arg1, u16 arg2, u8 arg3, s32 arg4);
 s32 func_80075FC0(void *arg0);
 s32 func_8004F024(Sub801C52C0 *arg0, Sub801C5C04 *arg1);
 void func_80078250(void *arg0, u8 arg1, u8 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, void *arg7);
+void func_8007832C(void *arg0, u8 arg1, u8 arg2);
 void func_8007847C(Obj801CAED0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 s32 func_80014D78(s32 arg0);
 void func_801C60BC(Obj801C60BC *arg0);
