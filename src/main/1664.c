@@ -1263,7 +1263,23 @@ u16 func_80014ED8(s16 arg0, s16 arg1, s32 arg2) {
     return (arg0 + ((diff * arg2) >> 12)) & 0xFFF;
 }
 
-INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_80014F18);
+void func_80014F18(Obj80013A88 *arg0, Obj80013A88 *arg1, Obj80013A88 *arg2, s16 arg3) {
+    s32 i;
+    u16 *p0;
+    u16 *p1;
+    u16 *p2;
+    u16 a;
+    u16 b;
+
+    p0 = (u16 *)arg0;
+    p1 = (u16 *)arg1;
+    p2 = (u16 *)arg2;
+    for (i = 8; i != -1; i--) {
+        a = *p0++;
+        b = *p1++;
+        *p2++ = a + ((((s16)b - (s16)a) * arg3) >> 12);
+    }
+}
 
 s32 func_80014F78(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5, s32 *arg6) {
     s32 a2;
@@ -1517,7 +1533,20 @@ void func_80015A08(Obj800158C8 *arg0, s32 arg1, Obj800158C8 *arg2) {
     func_8001594C(arg2, func_800158C8(arg0) + arg1);
 }
 
-INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_80015A48);
+void func_80015A48(void) {
+    Elem80015580 * volatile *p;
+
+    p = &D_8004A264;
+    for (;;) {
+        EnterCriticalSection();
+        if (p[0] == p[-1] && D_8004A264->unk0 == 0) {
+            break;
+        }
+        ExitCriticalSection();
+        func_800161F8();
+    }
+    ExitCriticalSection();
+}
 
 void func_80015AC8(u8 *arg0) {
     for (;;) {
