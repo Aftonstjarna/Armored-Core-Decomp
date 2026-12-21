@@ -5823,7 +5823,126 @@ void func_80065DBC(Obj80066454 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s1
 
 const s32 D_8004B608 = 0;
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800660C4);
+void func_800660C4(Obj80066454 *arg0, u8 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5) {
+    Sprt8006CC78 *p;
+    s16 otz;
+    s16 idx;
+    s16 w;
+    s16 h;
+    s16 u;
+    s16 v;
+
+    u = ((arg1 - 0x20) & 0x1F) * 8;
+    switch (arg4) {
+        case 0:
+            v = ((arg1 - 0x20) / 32) * 16;
+            h = 16;
+            w = 8;
+            break;
+        case 8:
+            v = ((arg1 - 0x20) / 32) * 8 + 0x30;
+            w = 8;
+            h = 8;
+            arg3 += 4;
+            break;
+        case 6:
+            v = ((arg1 - 0x20) / 32) * 8 + 0x48;
+            w = 6;
+            h = 8;
+            arg3 += 4;
+            break;
+        case 4:
+            v = ((arg1 - 0x20) / 32) * 8 + 0x60;
+            w = 4;
+            h = 8;
+            arg3 += 4;
+            break;
+    }
+
+    otz = arg0->unk14;
+    p = (Sprt8006CC78 *)D_801EF6C8.next;
+    D_801EF6C8.next += sizeof(Sprt8006CC78);
+
+    p->tag.len = 4;
+    p->code = 0x64;
+
+    switch (arg0->unk8) {
+        case 0:
+        case 1:
+        case 2:
+            idx = 0;
+            break;
+        case 3:
+        case 4:
+            idx = 1;
+            break;
+        case 5:
+        case 6:
+            idx = 2;
+            break;
+        case 7:
+        case 8:
+            idx = 3;
+            break;
+        case 9:
+        case 10:
+            idx = 4;
+            break;
+        case 11:
+        case 12:
+            idx = 5;
+            break;
+        case 13:
+        case 14:
+            idx = 6;
+            break;
+        case 15:
+        case 16:
+            idx = 7;
+            break;
+        case 17:
+        case 18:
+            idx = 8;
+            break;
+        case 19:
+        case 20:
+            idx = 9;
+            break;
+    }
+
+    p->x0 = (arg2 - D_801BCE74[D_801EF6C8.cur].sub[idx].ofs[0]) +
+            D_801BCE74[D_801EF6C8.cur].sub[idx].clip.x;
+    p->y0 = (arg3 - D_801BCE74[D_801EF6C8.cur].sub[idx].ofs[1]) +
+            D_801BCE74[D_801EF6C8.cur].sub[idx].clip.y;
+    p->w = w;
+    p->h = h;
+    p->u0 = u;
+    p->v0 = v;
+    if (arg5 == 0) {
+        p->clut = 0x3817;
+    } else {
+        p->clut = 0x3C16;
+    }
+
+    if (arg0->unk16 != 0x15) {
+        gte_ldv0(&D_800B8D78);
+        gte_ldrgb(&D_800B8D80);
+        gte_nccs();
+        gte_strgb(&p->r0);
+    } else {
+        p->b0 = 0x80;
+        p->g0 = 0x80;
+        p->r0 = 0x80;
+    }
+
+    p->code &= ~2;
+    ((PTag8006C554 *)p)->addr = ((PTag8006C554 *)&arg0->unk18[D_801EF6C8.cur][otz])->addr;
+    ((PTag8006C554 *)&arg0->unk18[D_801EF6C8.cur][otz])->addr = (u32)p;
+
+    func_80066898(arg0);
+}
+
+const s32 D_8004B660 = 0;
 
 void func_80066454(Obj80066454 *arg0) {
     u8 *ptr;
