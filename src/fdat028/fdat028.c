@@ -191,7 +191,68 @@ void func_801C5750(s32 arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_RODATA("asm/USA/fdat028/nonmatchings/fdat028", D_801C4B40);
 
-INCLUDE_ASM("asm/USA/fdat028/nonmatchings/fdat028", func_801C57C4);
+s32 func_801C57C4(Obj801C52C0_fdat000 *arg0, s32 arg1, ...) {
+    Sub801C57C4 seg;
+    Sub801C6C1C hitPos;
+    s32 yOff;
+    s32 r;
+
+    func_80073714((Obj801C53A0 *)arg0, 0x7FFFFFFF);
+    switch (arg1) {
+        case 0x8100:
+            return 0;
+        case 4:
+            if (arg0->unk40 != 0xFF) {
+                func_80078598((Obj801C53A0 *)arg0);
+                if (arg0->unk2E != 0x7FFF && arg0->unk2C != 0x7FFF) {
+                    arg0->unk8.unk2 = arg0->unk2C;
+                }
+                arg0->unk40 = 0;
+            }
+            break;
+        case 1:
+        case 2:
+            arg0->unk42 = 0;
+            arg0->unk44 = func_80073904();
+            r = rand() & 0xF;
+            goto pick;
+        case 5:
+            return 0;
+        default:
+            seg.unk0 = arg0->unk8.unk0;
+            seg.unkC = arg0->unk8.unk0 + (arg0->unkCC.unk0 >> 4);
+            seg.unk4 = arg0->unk8.unk2;
+            seg.unk10 = arg0->unk8.unk2 + (arg0->unkCC.unk2 >> 4);
+            seg.unk8 = arg0->unk8.unk4;
+            seg.unk14 = arg0->unk8.unk4 + (arg0->unkCC.unk4 >> 4);
+            yOff = (func_800705D8(&seg, &hitPos, 6) != 0) ? -500 : 0;
+            break;
+    }
+    if (arg0->unk42 != 0) {
+        return 0;
+    }
+    r = rand() & 0x3F;
+pick:
+    switch (r) {
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+            func_801C5660(arg0, 0, yOff);
+            break;
+        case 8:
+        case 9:
+            func_801C56DC((s32)arg0, 0, yOff);
+            break;
+        case 10:
+        case 11:
+            func_801C5750((s32)arg0, 0, yOff);
+            break;
+    }
+    return 0;
+}
 
 void func_801C59BC(Obj801C52C0_fdat000 *arg0, Sub801C59BC *arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 angle;
