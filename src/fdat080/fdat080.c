@@ -690,9 +690,145 @@ void func_801C6DE8(Obj801C4E64 *arg0, s32 arg1, s32 arg2, s32 arg3, Sub801C50B0 
     func_8004DFF8(&arg0->unk64, ret, &vec2);
 }
 
-INCLUDE_ASM("asm/USA/fdat080/nonmatchings/fdat080", func_801C6FA0);
+void func_801C6FA0(Obj801C4E64 *arg0) {
+    Sub801C50B0 vec;
+    Sub801C6FA0 *info;
+    s32 speed;
+    Pair801C6FA0 *pair;
 
-INCLUDE_ASM("asm/USA/fdat080/nonmatchings/fdat080", func_801C726C);
+    info = (Sub801C6FA0 *)arg0->unk108;
+    func_80075FC0((Obj801CAB6C *)arg0);
+    switch (arg0->unk3C) {
+    case 1:
+        func_80014728((s16)arg0->unk12, &vec);
+    move:
+        arg0->unkCC.unk0 += (vec.unk0 * info->unk1E) >> 12;
+        arg0->unkCC.unk4 += (vec.unk4 * info->unk1E) >> 12;
+        speed = SquareRoot0(arg0->unkCC.unk0 * arg0->unkCC.unk0 + arg0->unkCC.unk4 * arg0->unkCC.unk4);
+        if (speed > info->unk20) {
+            arg0->unkCC.unk0 = (arg0->unkCC.unk0 * info->unk20) / speed;
+            arg0->unkCC.unk4 = (arg0->unkCC.unk4 * info->unk20) / speed;
+        }
+        break;
+    case 2:
+        func_80014728((s16)arg0->unk12 + 0x200, &vec);
+        goto move;
+    case 3:
+        func_80014728((s16)arg0->unk12 - 0x200, &vec);
+        goto move;
+    case 6:
+        func_80014728((s16)arg0->unk12 + 0x800, &vec);
+        goto move;
+    case 7:
+        func_80014728((s16)arg0->unk12 + 0x600, &vec);
+        goto move;
+    case 8:
+        func_80014728((s16)arg0->unk12 + 0xA00, &vec);
+        goto move;
+    case 4:
+        func_80014728((s16)arg0->unk12 + 0x400, &vec);
+        goto move;
+    case 5:
+        func_80014728((s16)arg0->unk12 - 0x400, &vec);
+        goto move;
+    default:
+        speed = func_800143B8(&arg0->unkCC, info->unk1E, info->unk20, &arg0->unkCC);
+        break;
+    }
+    arg0->unk122 = func_80013390(arg0->unk122, speed, 0x200);
+    if (speed != 0 && arg0->unk2E <= arg0->unk8.unk2 && arg0->unk2E >= arg0->unk8.unk2 - arg0->unk2A) {
+        if (info->unk2F != 0) {
+            pair = &info->unk30[D_801A5DC4 % info->unk2F];
+            func_80078250((Obj801CAB6C *)arg0, pair->unk0, pair->unk1, 0, 0x8C, (rand() & 0x7F) + 0xFA, 0x42, (s32)D_801A5DC0->unk1F00);
+        }
+    }
+    if (func_8004F080(&arg0->unk64, &arg0->unk8) == 0 && arg0->unk50 != NULL) {
+        arg0->unk50(arg0, arg0->unk41);
+    }
+}
+
+void func_801C726C(Obj801C4E64 *arg0) {
+    Sub801C50B0 vec;
+    Elem801C6B68 *info;
+    u32 accel;
+    s32 maxSpeed;
+    s32 speed;
+    s32 minY;
+
+    info = arg0->unk108;
+    func_800784F8(arg0, 0x190, 0xA0, 0x1F4);
+    if (arg0->unk3C == 0x81) {
+        if (arg0->unkCC.unk6 != 0) {
+            arg0->unkCC.unk6--;
+            goto rise;
+        }
+        arg0->unk36 &= ~0x10;
+    }
+    func_80075FC0((Obj801CAB6C *)arg0);
+    if (arg0->unk3C != 0x4B) {
+        func_80075BC0(arg0, &vec);
+        if (vec.unk2 < 0) {
+            minY = info->unk16;
+            arg0->unkCC.unk2 -= minY;
+            func_801C6B68(arg0);
+            func_801C6C10(arg0, (Sub801C5634 *)info);
+            goto clamp_y;
+        }
+    }
+rise:
+    arg0->unkCC.unk2 += 0x100;
+    if (arg0->unkCC.unk2 > 0x2580) {
+        arg0->unkCC.unk2 = 0x2580;
+    }
+    func_801C6BE8(arg0, (Sub801C5634 *)info);
+clamp_y:
+    minY = -info->unk18;
+    if (arg0->unkCC.unk2 < minY) {
+        arg0->unkCC.unk2 = minY;
+    }
+    accel = info->unk1A;
+    maxSpeed = info->unk1C;
+    switch (arg0->unk3C) {
+    case 0x41:
+        func_80014728((s16)arg0->unk12, &vec);
+    move:
+        arg0->unkCC.unk0 += (vec.unk0 * (s32)accel) >> 12;
+        arg0->unkCC.unk4 += (vec.unk4 * (s32)accel) >> 12;
+        speed = SquareRoot0(arg0->unkCC.unk0 * arg0->unkCC.unk0 + arg0->unkCC.unk4 * arg0->unkCC.unk4);
+        if (speed > maxSpeed) {
+            arg0->unkCC.unk0 = (arg0->unkCC.unk0 * maxSpeed) / speed;
+            arg0->unkCC.unk4 = (arg0->unkCC.unk4 * maxSpeed) / speed;
+        }
+        break;
+    case 0x42:
+        func_80014728((s16)arg0->unk12 + 0x200, &vec);
+        goto move;
+    case 0x43:
+        func_80014728((s16)arg0->unk12 - 0x200, &vec);
+        goto move;
+    case 0x44:
+        func_80014728((s16)arg0->unk12 + 0x800, &vec);
+        goto move;
+    case 0x45:
+        func_80014728((s16)arg0->unk12 + 0x600, &vec);
+        goto move;
+    case 0x46:
+        func_80014728((s16)arg0->unk12 + 0xA00, &vec);
+        goto move;
+    case 0x47:
+        func_80014728((s16)arg0->unk12 + 0x400, &vec);
+        goto move;
+    case 0x48:
+        func_80014728((s16)arg0->unk12 - 0x400, &vec);
+        goto move;
+    default:
+        func_800143B8(&arg0->unkCC, accel >> 2, maxSpeed, &arg0->unkCC);
+        break;
+    }
+    if (func_8004F080(&arg0->unk64, &arg0->unk8) == 0 && arg0->unk50 != NULL) {
+        arg0->unk50(arg0, arg0->unk41);
+    }
+}
 
 INCLUDE_ASM("asm/USA/fdat080/nonmatchings/fdat080", func_801C7558);
 
