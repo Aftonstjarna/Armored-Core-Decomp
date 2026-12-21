@@ -228,10 +228,14 @@ typedef struct Sub801C5634 {
     u16 unk18;
     u16 unk1A;
     u16 unk1C;
-    u8 _pad1E[0xE];
+    u16 unk1E;
+    u16 unk20;
+    u8 _pad22[0xA];
     u8 unk2C;
     u8 unk2D;
-    u8 _pad2E[0xA];
+    u8 _pad2E;
+    u8 unk2F;
+    u8 unk30[4][2];
     u16 unk38;
     u8 _pad3A[0x2];
     u8 unk3C[0x6];
@@ -503,7 +507,9 @@ typedef struct Obj801CB5B8 {
     u8 unkFF;
     u8 _pad100[0x8];
     Elem801C52C0 *unk108;
-    u8 _pad10C[0x29];
+    u8 _pad10C[0x16];
+    s16 unk122;
+    u8 _pad124[0x11];
     u8 unk135;
     u8 _pad136[0x12];
     u16 unk148;
@@ -957,5 +963,7 @@ extern u8 D_801CD210[];
 extern u8 D_8019F52E[];
 extern u8 D_801CD218[];
 extern u8 D_801CD21C[];
+extern s32 D_801A5DC4;
+s32 func_80013390(s32 arg0, s32 arg1, s32 arg2);
 
 #endif /* FDAT090_H */
