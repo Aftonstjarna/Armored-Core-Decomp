@@ -823,6 +823,19 @@ extern s16 D_80198DB0;
 void func_80056B54(s32 arg0, Obj801C6718 *arg1, s32 arg2, s32 arg3, s32 arg4, u8 *arg5, s32 arg6);
 void SsSetMVol(s32 arg0, s32 arg1);
 s32 rsin(s32 arg0);
+s32 rcos(s32 arg0);
 Obj801C6718 *func_80086BC4(s32 arg0, Sub801C5C04 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+void func_8008A80C(void);
+s32 func_80052338(void);
+void func_8008A778(s32 arg0, s32 arg1, s32 arg2);
+void func_8008C2FC(s32 arg0);
+void func_80014774(Sub801C5C04 *arg0, Sub801C5C04 *arg1);
+Obj801C6718 *func_80085A14(s32 arg0, Sub801C5C04 *arg1, Sub801C5C04 *arg2, s32 arg3, u8 *arg4, s32 arg5);
+extern s32 D_801CCA44;
+extern s32 D_801CCA4C;
+extern s32 D_801CCA50;
+extern u8 D_801CCA54[][4];
+extern Sub801C5C04 D_801D0E38;
+extern s32 D_8019F524;
 
 #endif /* FDAT044_H */

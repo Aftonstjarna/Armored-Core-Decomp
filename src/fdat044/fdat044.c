@@ -555,7 +555,107 @@ void func_801C67A0(Obj801C6718 *arg0) {
 
 const s32 D_801C4CA0 = 0;
 
-INCLUDE_ASM("asm/USA/fdat044/nonmatchings/fdat044", func_801C6A00);
+void func_801C6A00(void) {
+    Sub801C5C04 ang;
+    Sub801C5C04 pad;
+    Sub801C5C04 vec1;
+    Sub801C5C04 vec2;
+    s32 i;
+    s32 dist;
+    s32 s;
+    s32 c;
+    s32 r;
+
+    func_8008A80C();
+    if (D_8019F528 == 0) {
+        switch (D_801CCA40) {
+        case 0:
+            if (D_801CCA44 == 0x2C) {
+                func_800529F0(0, 0, 0x30);
+            } else if (D_801CCA44 == 0x9A) {
+                func_800529F0(0, 0, 0x2F);
+            } else if (D_801CCA44 == 0x11E) {
+                func_800529F0(0, 0, 0x32);
+            } else if (D_801CCA44 > 0x11E) {
+                if (func_80052338() != 0) {
+                    func_8008A778(0xF78, 0x100, 0x8B);
+                    D_801CCA40++;
+                }
+            }
+            D_801CCA44++;
+            break;
+        case 1:
+            {
+                u16 *ptr = &D_8019F52C;
+
+                if (*ptr < 5) {
+                    *ptr = 0;
+                    func_800529F0(0, 0, 0x33);
+                    func_800529F0(0, 0, 0x34);
+                    D_801CCA40++;
+                }
+            }
+            break;
+        case 2:
+            if (func_80052338() != 0) {
+                func_8008A778(0x528, 0x100, 0x8B);
+                D_801CCA40++;
+            }
+            break;
+        case 3:
+            if (D_8019F52C <= 0x2C0) {
+                func_800529F0(0, 0, 0x35);
+                D_801CCA40++;
+            }
+            break;
+        case 4:
+            if (D_8019F52C <= 0x108) {
+                func_800529F0(0, 0, 0x36);
+                D_801CCA40++;
+            }
+            break;
+        case 5:
+            if (D_8019F52C <= 0x9A) {
+                func_800529F0(0, 0, 0x37);
+                D_801CCA40++;
+            }
+            break;
+        }
+        if (D_801CCA40 >= 3) {
+            if (D_8019F52C < 3) {
+                if (D_8019F52C == 2) {
+                    D_801CCA48 = 0;
+                    func_80086BC4(0, &D_801D0E38, 0x23, 2000, 0, 0, 0)->unk14 = func_801C67A0;
+                    func_8008C2FC(0x204);
+                    D_8019F528 = 1;
+                    D_8019F524 = 0x200;
+                }
+            } else if (D_8019F52C <= 0x528) {
+                dist = 0x526 - D_801CCA4C;
+                D_801CCA50 += D_801CCA4C >> 2;
+                for (i = 6; i != 0; i--) {
+                    s = rsin(D_801CCA50);
+                    c = rcos(D_801CCA50);
+                    ang.unk2 = ((dist * s) >> 13) + 0x800;
+                    ang.unk0 = (dist * c) >> 13;
+                    func_80014774(&ang, &vec1);
+                    vec2 = vec1;
+                    vec1.unk0 = D_801D0E38.unk0 + (vec1.unk0 >> 4);
+                    vec1.unk2 = D_801D0E38.unk2 + (vec1.unk2 >> 4);
+                    vec1.unk4 = D_801D0E38.unk4 + (vec1.unk4 >> 4) - 2000;
+                    r = D_801CCA4C + (rand() & 0x7F);
+                    r = (r * r) >> 8;
+                    vec2.unk0 = D_801D0E38.unk0 + ((vec2.unk0 * r) >> 11);
+                    vec2.unk2 = D_801D0E38.unk2 + ((vec2.unk2 * r) >> 11);
+                    vec2.unk4 = D_801D0E38.unk4 + ((vec2.unk4 * r) >> 11) - 2000;
+                    func_80085A14(0, &vec1, &vec2, 4, D_801CCA54[rand() & 3], 10)->unk12 = 0;
+                    D_801CCA50 += 0x2AA;
+                }
+                D_801CCA4C++;
+            }
+        }
+    }
+}
 
 void func_801C6ECC(Obj801C52C0 *arg0) {
     if (!(arg0->unk148 & 0xF)) {
