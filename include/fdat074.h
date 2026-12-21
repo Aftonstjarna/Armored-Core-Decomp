@@ -241,7 +241,7 @@ typedef struct Obj801C6B94 {
 /* @externs */
 s16 func_80073904(void);
 void func_801C5138(Obj801C5AF0 *arg0, s32 arg1);
-void func_801C5704();
+s32 func_801C5704(Obj801C5AF0 *arg0, s32 arg1, ...);
 void func_801C5498(Obj801C5AF0 *arg0);
 void func_801C596C(Obj801C5AF0 *arg0, Sub801C596C *arg1, s32 arg2, s32 arg3, s32 arg4);
 Sub801C68D8 *func_80072120(s32 arg0);

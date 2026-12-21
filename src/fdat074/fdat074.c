@@ -132,7 +132,101 @@ void func_801C56A4(Obj801C56A4 *arg0, s32 arg1) {
     func_80075A90(arg0, arg1, &vec);
 }
 
-INCLUDE_ASM("asm/USA/fdat074/nonmatchings/fdat074", func_801C5704);
+s32 func_801C5704(Obj801C5AF0 *arg0, s32 arg1, ...) {
+    Sub801C4C94 vec;
+    s32 dist;
+    s32 r;
+
+    dist = func_80073714(arg0, 0x7FFFFFFF);
+    switch (arg1) {
+        case 5:
+        case 0x8100:
+            return 0;
+        case 4:
+            if (arg0->unk40 != 0xFF) {
+                arg0->unk40 = 0;
+            }
+            arg0->unk3C = 7;
+            arg0->unk41 = 7;
+            arg0->unk42 = 0;
+            arg0->unk44 = func_80073904();
+            return 0;
+        case 1:
+        case 2:
+            if (arg0->unk42 == 0) {
+                goto wake_up;
+            }
+            arg0->unk42 = 1;
+            arg0->unk44 = func_80073904();
+            r = rand() & 0xF;
+            goto select_action;
+    }
+    switch (arg0->unk42) {
+        case 0:
+            if (dist >= 15000 && arg0->unkFE == 0) {
+                return 0;
+            }
+        wake_up:
+            arg0->unk42 = 1;
+            arg0->unk44 = func_80073904();
+            func_801C56A4((Obj801C56A4 *)arg0, 1);
+            return 0;
+        case 1:
+            if (dist > 18000 && arg0->unkFE == 0) {
+                arg0->unk42 = 0;
+                arg0->unk44 = func_80073904();
+                vec.unk0 = vec.unk4 = 0;
+                vec.unk2 = 0x7FFF;
+                func_80075A90((Obj801C56A4 *)arg0, 2, &vec);
+            }
+            if (dist <= 1600) {
+                if ((rand() & 1) != 0) {
+                    r = (rand() & 3) + 8;
+                } else {
+                    r = rand() & 0x1F;
+                }
+            } else {
+                r = 34;
+            }
+        select_action:
+            switch (r) {
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 5:
+                    func_801C56A4((Obj801C56A4 *)arg0, 3);
+                    break;
+                case 6:
+                case 7:
+                    func_801C56A4((Obj801C56A4 *)arg0, 2);
+                    break;
+                case 8:
+                case 9:
+                    func_801C56A4((Obj801C56A4 *)arg0, 5);
+                    break;
+                case 10:
+                case 11:
+                    func_801C56A4((Obj801C56A4 *)arg0, 6);
+                    break;
+                case 32:
+                    func_801C56A4((Obj801C56A4 *)arg0, 8);
+                    break;
+                case 33:
+                    func_801C56A4((Obj801C56A4 *)arg0, 9);
+                    break;
+                case 34:
+                    func_801C56A4((Obj801C56A4 *)arg0, 10);
+                    break;
+            }
+            break;
+    }
+    if (arg0->unkFE != 0) {
+        arg0->unkFE--;
+    }
+    return 0;
+}
 
 void func_801C596C(Obj801C5AF0 *arg0, Sub801C596C *arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 temp_v0;
