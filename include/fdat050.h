@@ -149,7 +149,9 @@ typedef struct Obj801C5454 {
     struct Mdl801C9F3C *unk60;
     Sub801C6124 unk64;
     Sub8004DE88 unkCC;
-    u8 _padD4[0x2A];
+    u8 _padD4[0x28];
+    u8 unkFC;
+    u8 _padFD;
     u8 unkFE;
     u8 _padFF;
     u8 unk100;
@@ -970,5 +972,10 @@ extern u8 D_801CD3A8[][0x24];
 extern u8 D_801CD3F0[];
 extern u8 D_801CD3F8[];
 extern u8 D_801CD3FC[];
+extern u8 D_801CD270[][8];
+void D_8007618C();
+void func_80076E20(Obj801C5454 *arg0, s32 arg1, s32 arg2, void (*arg3)());
+s32 func_801C5684(Obj801C5454 *arg0);
+void func_801C57D4(Obj801C5454 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 #endif /* FDAT050_H */
