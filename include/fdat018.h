@@ -562,7 +562,7 @@ s32 func_801C5054(Obj801C52C0 *arg0, s32 arg1, ...);
 void func_801C4EF0(Obj801C52C0 *arg0);
 void func_801C50A4(Obj801C52C0 *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_801C6518(Obj801C52C0 *arg0, s32 arg1);
-void func_801C67F4();
+s32 func_801C67F4(Obj801C52C0 *arg0, s32 arg1, ...);
 void func_801C6658();
 void func_801C6998(Obj801C52C0 *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4);
 extern Elem801C5EA8 D_801D0B68[];

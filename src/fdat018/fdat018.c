@@ -491,7 +491,68 @@ void func_801C678C(s32 arg0, s32 arg1) {
     func_80075A54(arg0, arg1, &vec);
 }
 
-INCLUDE_ASM("asm/USA/fdat018/nonmatchings/fdat018", func_801C67F4);
+s32 func_801C67F4(Obj801C52C0 *arg0, s32 arg1, ...) {
+    s32 dist;
+    s32 rnd;
+
+    dist = func_80073714(arg0, 0x7FFFFFFF);
+    switch (arg1) {
+        case 0x8100:
+            return 0;
+        case 4:
+            if (arg0->unk40 != 0xFF) {
+                arg0->unk40 = 0;
+            }
+            arg0->unk36 &= ~0x10;
+            break;
+        case 5:
+            return 0;
+        case 1:
+        case 2:
+            rnd = rand() & 0xF;
+            goto select;
+    }
+    if (dist > 7000) {
+        func_801C66B4((s32)arg0, 2);
+        return 0;
+    }
+    rnd = rand() & 0x3F;
+select:
+    switch (rnd) {
+        case 0:
+        case 1:
+        case 2:
+            func_801C66B4((s32)arg0, 2);
+            break;
+        case 3:
+            func_801C66B4((s32)arg0, 3);
+            break;
+        case 4:
+        case 5:
+            func_801C6724((s32)arg0, 2);
+            break;
+        case 6:
+        case 7:
+            func_801C678C((s32)arg0, 2);
+            break;
+        case 8:
+            func_801C6724((s32)arg0, 3);
+            break;
+        case 11:
+            func_801C678C((s32)arg0, 3);
+            break;
+        case 12:
+            func_801C66B4((s32)arg0, 4);
+            break;
+        case 13:
+            func_801C66B4((s32)arg0, 5);
+            break;
+        case 14:
+            func_801C66B4((s32)arg0, 1);
+            break;
+    }
+    return 0;
+}
 
 void func_801C6998(Obj801C52C0 *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (arg0->unk3D == 0xC0) {
