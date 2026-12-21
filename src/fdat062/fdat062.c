@@ -1661,7 +1661,60 @@ void func_801CA818(Obj801CA818 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat062/nonmatchings/fdat062", func_801CA954);
+s32 func_801CA954(Obj801CA818 *arg0) {
+    Elem801C6814 *elem;
+
+    elem = arg0->unk108;
+    switch (arg0->unk64.unk0) {
+    case 2:
+    case 4:
+    case 6:
+        func_80076E20((Obj801C4F4C *)arg0, 7, 1, D_8007618C);
+        arg0->unk64.unkE = elem->unk22;
+        return 1;
+    case 7:
+        if (func_8004EBF8(&arg0->unk64) != 0) {
+            return 1;
+        }
+        func_80076E20((Obj801C4F4C *)arg0, 7, 1, D_8007618C);
+        return 1;
+    case 15:
+    case 17:
+    case 19:
+        func_80076E20((Obj801C4F4C *)arg0, 0x14, 1, D_8007618C);
+        arg0->unk64.unkE = elem->unk22;
+        return 1;
+    case 20:
+        if (func_8004EBF8(&arg0->unk64) != 0) {
+            return 1;
+        }
+        func_80076E20((Obj801C4F4C *)arg0, 0x14, 1, D_8007618C);
+        return 1;
+    case 9:
+        func_80076E20((Obj801C4F4C *)arg0, 0xA, 1, D_8007618C);
+        arg0->unk64.unkE = elem->unk22;
+        return 1;
+    case 10:
+        if (func_8004EBF8(&arg0->unk64) != 0) {
+            return 1;
+        }
+        func_80076E20((Obj801C4F4C *)arg0, 0xA, 1, D_8007618C);
+        return 1;
+    case 12:
+        func_80076E20((Obj801C4F4C *)arg0, 0xD, 1, D_8007618C);
+        arg0->unk64.unkE = elem->unk22;
+        return 1;
+    case 13:
+        if (func_8004EBF8(&arg0->unk64) != 0) {
+            return 1;
+        }
+        func_80076E20((Obj801C4F4C *)arg0, 0xD, 1, D_8007618C);
+        return 1;
+    }
+    return 1;
+}
+
+const s32 D_801C4EB4 = 0;
 
 void func_801CAA7C(Obj801CA818 *arg0, s32 arg1) {
     Elem801C6814 *info;
