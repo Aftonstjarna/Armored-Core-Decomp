@@ -4202,7 +4202,9 @@ typedef struct PolyG480064EB0 {
 } PolyG480064EB0;
 
 typedef struct Obj80064EB0 {
-    u8 _pad0[0x14];
+    u8 _pad0[0x8];
+    u16 unk8;
+    u8 _padA[0xA];
     s16 unk14;
     u8 _pad16[0x2];
     u32 *unk18[2];
@@ -4211,8 +4213,28 @@ typedef struct Obj80064EB0 {
     s16 unk7C;
 } Obj80064EB0;
 
+typedef struct LineF280064874 {
+    PTag8006C554 tag;
+    Elem8006F708 rgb0;
+    s32 xy0;
+    s32 xy1;
+} LineF280064874;
+
+typedef struct LineF480064874 {
+    PTag8006C554 tag;
+    Elem8006F708 rgb0;
+    s32 xy0;
+    s32 xy1;
+    s32 xy2;
+    s32 xy3;
+    u32 pad;
+} LineF480064874;
+
+extern Elem8006F708 D_800B7598;
+extern Elem8006F708 D_800B759C;
 extern Elem8006F708 D_800B75B0;
 extern Elem8006F708 D_800B75B4;
+void func_80064874(Obj80064EB0 *arg0);
 void func_80064EB0(Obj80064EB0 *arg0);
 
 typedef struct Sub8006BA08Cursor {

@@ -5194,7 +5194,103 @@ void func_80063F64(Obj80064EB0 *arg0, SVECTOR *arg1) {
 
 INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800646AC);
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80064874);
+void func_80064874(Obj80064EB0 *arg0) {
+    LineF280064874 *p2;
+    LineF480064874 *p4;
+    SVECTOR v[4];
+    s32 sxy[4];
+    s32 xy0;
+    s32 xy2;
+    s16 otz;
+    s16 idx;
+    s16 w;
+    s16 h;
+
+    otz = arg0->unk14;
+    p2 = (LineF280064874 *)D_801EF6C8.next;
+    D_801EF6C8.next += sizeof(LineF280064874);
+    p4 = (LineF480064874 *)D_801EF6C8.next;
+    D_801EF6C8.next += sizeof(LineF480064874);
+
+    switch (arg0->unk8) {
+        case 1:
+            idx = 0;
+            break;
+        case 3:
+            idx = 1;
+            break;
+        case 5:
+            idx = 2;
+            break;
+        case 7:
+            idx = 3;
+            break;
+        case 9:
+            idx = 4;
+            break;
+        case 11:
+            idx = 5;
+            break;
+        case 13:
+            idx = 6;
+            break;
+        case 15:
+            idx = 7;
+            break;
+        case 17:
+            idx = 8;
+            break;
+        case 19:
+            idx = 9;
+            break;
+    }
+
+    w = D_801BCE88[idx].clip.w - 1;
+    h = D_801BCE88[idx].clip.h - 1;
+    v[0].vz = v[1].vz = v[2].vz = v[3].vz = 0x100;
+    v[0].vx = v[2].vx = -w / 2;
+    v[0].vy = v[1].vy = -h / 2;
+    v[1].vx = v[3].vx = w / 2;
+    v[2].vy = v[3].vy = h / 2;
+
+    arg0->unk20.t[2] = 0;
+    SetRotMatrix(&arg0->unk20);
+    SetTransMatrix(&arg0->unk20);
+
+    gte_ldv3(&v[0], &v[1], &v[2]);
+    gte_rtpt();
+    gte_stsxy3(&sxy[0], &sxy[1], &sxy[2]);
+    gte_ldv0(&v[3]);
+    gte_rtps();
+    gte_stsxy(&sxy[3]);
+
+    p2->tag.len = 3;
+    p2->rgb0.unk3 = 0x40;
+    p4->tag.len = 6;
+    p4->rgb0.unk3 = 0x4C;
+    p4->xy0 = xy0 = sxy[0];
+    p4->xy1 = sxy[1];
+    p4->xy2 = sxy[3];
+    p4->xy3 = xy2 = sxy[2];
+    p4->pad = 0x55555555;
+    p2->xy0 = xy0;
+    p2->xy1 = xy2;
+
+    gte_ldv0(&D_800B8D78);
+    gte_ldrgb(&D_800B7598);
+    gte_nccs();
+    gte_strgb(&p2->rgb0);
+
+    gte_ldv0(&D_800B8D78);
+    gte_ldrgb(&D_800B759C);
+    gte_nccs();
+    gte_strgb(&p4->rgb0);
+
+    ((PTag8006C554 *)p4)->addr = ((PTag8006C554 *)&arg0->unk18[D_801EF6C8.cur][otz])->addr;
+    ((PTag8006C554 *)&arg0->unk18[D_801EF6C8.cur][otz])->addr = (u32)p4;
+    ((PTag8006C554 *)p2)->addr = ((PTag8006C554 *)&arg0->unk18[D_801EF6C8.cur][otz])->addr;
+    ((PTag8006C554 *)&arg0->unk18[D_801EF6C8.cur][otz])->addr = (u32)p2;
+}
 
 void func_80064C18(Obj80064EB0 *arg0, SVECTOR *arg1, Arg80064C18 *arg2) {
     DVec80064C18 sxy;
