@@ -24468,7 +24468,161 @@ void func_800A9A38(u8 *arg0, u16 arg1) {
     *arg0 = 0;
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800A9AFC);
+void func_800A9AFC(Obj800AB584 *arg0) {
+    Sub800AB584 *sub;
+
+    sub = &arg0->unk7C;
+    if (D_801A2550.unk18 & 0x10001000) {
+        if (D_801A2550.unk18 & 0x1000) {
+            D_801A2550.unk0 |= 0x1000;
+            if (D_801A2574 != 0) {
+                D_801A2550.unk4 = 6 / D_801A2574;
+                if (!(D_801A2550.unk1C & 0x1000)) {
+                    D_801A2550.unk6 = 12 / D_801A2574;
+                }
+            } else {
+                D_801A2550.unk4 = 6;
+                if (!(D_801A2550.unk1C & 0x1000)) {
+                    D_801A2550.unk6 = 12;
+                }
+            }
+        }
+        if (D_801A2550.unk18 & 0x10000000) {
+            D_801A2550.unk0 |= 0x10000000;
+            if (D_801A2574 != 0) {
+                D_801A2550.unkC = 6 / D_801A2574;
+                if (!(D_801A2550.unk1C & 0x10000000)) {
+                    D_801A2550.unkE = 12 / D_801A2574;
+                }
+            } else {
+                D_801A2550.unkC = 6;
+                if (!(D_801A2550.unk1C & 0x10000000)) {
+                    D_801A2550.unkE = 12;
+                }
+            }
+        }
+        SsUtKeyOn(D_801A2318, 0, 1, 0x3C, 0, 0x7F, 0x7F);
+        if (sub->unk0 == 0) {
+            sub->unk0 = 3;
+        } else {
+            sub->unk0--;
+        }
+    }
+    if (D_801A2550.unk18 & 0x40004000) {
+        if (D_801A2550.unk18 & 0x4000) {
+            D_801A2550.unk0 |= 0x4000;
+            if (D_801A2574 != 0) {
+                D_801A2550.unk4 = 6 / D_801A2574;
+                if (!(D_801A2550.unk1C & 0x4000)) {
+                    D_801A2550.unk6 = 12 / D_801A2574;
+                }
+            } else {
+                D_801A2550.unk4 = 6;
+                if (!(D_801A2550.unk1C & 0x4000)) {
+                    D_801A2550.unk6 = 12;
+                }
+            }
+        }
+        if (D_801A2550.unk18 & 0x40000000) {
+            D_801A2550.unk0 |= 0x40000000;
+            if (D_801A2574 != 0) {
+                D_801A2550.unkC = 6 / D_801A2574;
+                if (!(D_801A2550.unk1C & 0x40000000)) {
+                    D_801A2550.unkE = 12 / D_801A2574;
+                }
+            } else {
+                D_801A2550.unkC = 6;
+                if (!(D_801A2550.unk1C & 0x40000000)) {
+                    D_801A2550.unkE = 12;
+                }
+            }
+        }
+        SsUtKeyOn(D_801A2318, 0, 1, 0x3C, 0, 0x7F, 0x7F);
+        if (sub->unk0 == 3) {
+            sub->unk0 = 0;
+        } else {
+            sub->unk0++;
+        }
+    }
+    if (D_801A2550.unk18 & 0x400040) {
+        D_801A2550.unk0 |= 0x40;
+        D_801A2550.unk0 |= 0x400000;
+        SsUtKeyOn(D_801A2318, 0, 2, 0x3C, 0, 0x7F, 0x7F);
+        switch (sub->unk0) {
+            case 0:
+                D_80048630 = D_80048538[0];
+                func_800AE838();
+                ((Blk800AE184 *)&D_80041594)->unk38[0] = D_80048538[1].unk0[0];
+                ((Blk800AE184 *)&D_80041594)->unk38[3] = D_80048538[1].unk0[3];
+                ((Blk800AE184 *)&D_80041594)->unk38[2] = D_80048538[1].unk0[2];
+                ((Blk800AE184 *)&D_80041594)->unk38[1] = D_80048538[1].unk0[1];
+                ((Blk800AE184 *)&D_80041594)->unk38[4] = D_80048538[1].unk0[10];
+                ((Blk800AE184 *)&D_80041594)->unk38[7] = D_80048538[1].unk0[8];
+                ((Blk800AE184 *)&D_80041594)->unk38[5] = D_80048538[1].unk0[9];
+                ((Blk800AE184 *)&D_80041594)->unk38[6] = D_80048538[1].unk0[11];
+                ((Blk800AE184 *)&D_80041594)->unk38[8] = D_80048538[1].unk0[4];
+                ((Blk800AE184 *)&D_80041594)->unk38[9] = D_80048538[1].unk0[6];
+                ((Blk800AE184 *)&D_80041594)->unk38[10] = D_80048538[1].unk0[5];
+                ((Blk800AE184 *)&D_80041594)->unk38[11] = D_80048538[1].unk0[7];
+                arg0->unk74 = func_800AA520;
+                break;
+            case 1:
+            case 2:
+                if (sub->unk0 == 2) {
+                    func_800AE184();
+                    *(Blk800AAC20 *)D_80042AA8 = D_80040E60[1];
+                    *(Blk8005B2CC *)D_80031BD4 = D_800419B8[1];
+                    func_80083A58();
+                    *(Elem800AD198 *)&D_80039D20 = D_80040E38[1];
+                    D_80048630 = D_80048538[1];
+                    D_801A2570 = 1;
+                    func_800AAC20(1, (Obj800AAC20 *)arg0);
+                } else {
+                    *(Blk800AAC20 *)D_80042AA8 = D_80040E60[0];
+                    *(Blk8005B2CC *)D_80031BD4 = D_800419B8[0];
+                    func_80083A58();
+                    *(Elem800AD198 *)&D_80039D20 = D_80040E38[0];
+                    D_80048630 = D_80048538[0];
+                    D_801A2570 = 0;
+                    func_800AAC20(0, (Obj800AAC20 *)arg0);
+                }
+                func_8005BA2C(0x48, 0x50, 0x88, 0x78, 9, 0, 0);
+                SsUtKeyOn(D_801A2318, 0, 6, 0x3C, 0, 0x7F, 0x7F);
+                arg0->unk74 = func_800AB938;
+                sub->unk1 = 0;
+                break;
+            case 3:
+                if (D_80048663[0] == 0) {
+                    sub->unk8 = func_8005CAE0(D_800BDD4C, 0xA0, 0x8C, 2);
+                    sub->unkC = func_8005CAE0(D_800BDD58, 0x12C, 0x8C, 2);
+                    sub->unk8->unk16 = 0xB;
+                    sub->unkC->unk16 = 0xB;
+                    arg0->unk7C.unk6 = D_80039CAE;
+                    arg0->unk74 = func_800AB584;
+                } else {
+                    SsUtKeyOn(D_801A2318, 0, 7, 0x3C, 0, 0x7F, 0x7F);
+                }
+                break;
+            case 4:
+                if (D_801A2550.unk18 & 0x40) {
+                    func_800ADC4C((s32)"Exit VS Mode?>", &sub->unk2, 0xC, 1, 1);
+                } else {
+                    func_800ADC4C((s32)"Exit VS Mode?>", &sub->unk2, 0xC, 1, 0);
+                }
+                arg0->unk74 = func_800AD868;
+                break;
+        }
+    } else if (D_801A2550.unk18 & 0x200020) {
+        D_801A2550.unk0 |= D_801A2550.unk18;
+        SsUtKeyOn(D_801A2318, 0, 0, 0x3C, 0, 0x7F, 0x7F);
+        if (D_801A2550.unk18 & 0x20) {
+            func_800ADC4C((s32)"Exit VS Mode?>", &sub->unk2, 0xC, 1, 1);
+        } else {
+            func_800ADC4C((s32)"Exit VS Mode?>", &sub->unk2, 0xC, 1, 0);
+        }
+        arg0->unk74 = func_800AD868;
+    }
+}
 
 void func_800AA520(Obj800AA710 *arg0) {
     s16 i;
