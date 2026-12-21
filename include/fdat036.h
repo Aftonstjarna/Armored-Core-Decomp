@@ -511,7 +511,7 @@ void func_8007732C(Obj801C52C0 *arg0, s32 arg1, s32 arg2, s32 arg3, Sub8004DE88 
 void func_801C5500(Obj801C52C0 *arg0);
 void func_801C56F8(Obj801C52C0 *arg0, s32 arg1);
 void func_801C58D4(Obj801C52C0 *arg0);
-void func_801C5B9C();
+s32 func_801C5B9C(Obj801C52C0 *arg0, s32 arg1, ...);
 s32 func_801C57F0(Obj801C52C0 *arg0);
 void func_801C5DA8(Obj801C52C0 *arg0, Sub801C5DA8 *arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_801C5E90(Obj801C5E90 *arg0);
