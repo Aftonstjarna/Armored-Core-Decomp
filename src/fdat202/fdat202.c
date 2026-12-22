@@ -172,7 +172,35 @@ void func_8004C7A8(s32 arg0, u32 *arg1, u8 *arg2) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8004C854);
+u8 *func_8004C854(u8 *arg0) {
+    u32 count;
+    u32 i;
+    u8 *hdr;
+    u8 *end;
+    u8 *body;
+    u8 *h;
+    u8 *b;
+
+    count = *(u32 *)arg0;
+    if (count != 0) {
+        hdr = arg0 + 4;
+        i = count;
+        end = hdr;
+        while (i-- != 0) {
+            end += *(u32 *)end + 4;
+        }
+        body = end;
+        for (i = count; i-- != 0;) {
+            h = hdr + 4;
+            b = body + 4;
+            hdr += *(u32 *)hdr + 4;
+            body += *(u32 *)body + 4;
+            func_8004C7A8(*(s32 *)b, (u32 *)h, b + 4);
+        }
+        arg0 = end;
+    }
+    return arg0;
+}
 
 void func_8004C91C(s32 arg0) {
     s16 id;
