@@ -5409,7 +5409,56 @@ void func_8005F5E8(Obj80064EB0 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80060168);
+void func_80060168(Obj80064EB0 *arg0) {
+    ModeSprt80060168 *p;
+    s16 otz;
+    s16 x;
+    s16 y;
+    s32 ot;
+    PrimBuf8006C554 *db;
+
+    x = 0;
+    otz = arg0->unk14;
+    if (D_801A2578 != 0) {
+        return;
+    }
+
+    p = (ModeSprt80060168 *)D_801EF6C8.next;
+    D_801EF6C8.next += sizeof(ModeSprt80060168) * 20;
+    SetColorMatrix(&D_800B8E44);
+    db = &D_801EF6C8;
+    ot = otz;
+
+    /* The column loop is a goto so GCC does not hoist the row-loop setup. */
+next_column:
+    for (y = 0; y <= 0xC0; y += 0x40) {
+        SetDrawMode(&p->mode, 0, 0, D_800B7590, NULL);
+        p->sprt.tag.len = 4;
+        p->sprt.code = 0x64;
+        MargePrim(&p->mode, &p->sprt);
+        p->sprt.w = 0x40;
+        p->sprt.h = 0x40;
+        p->sprt.x0 = x;
+        p->sprt.y0 = y;
+        p->sprt.u0 = 0;
+        p->sprt.v0 = 0xC0;
+        p->sprt.clut = D_800B758A[0];
+
+        gte_ldv0(&D_800B8D78);
+        gte_ldrgb(&D_800B8D80);
+        gte_nccs();
+        gte_strgb(&p->sprt.r0);
+
+        p->sprt.code &= ~2;
+        ((PTag8006C554 *)p)->addr = ((PTag8006C554 *)&arg0->unk18[db->cur][ot])->addr;
+        ((PTag8006C554 *)&arg0->unk18[db->cur][ot])->addr = (u32)p;
+        p++;
+    }
+    x += 0x40;
+    if (x <= 0x100) {
+        goto next_column;
+    }
+}
 
 void func_8006035C(Obj80064EB0 *arg0, SVECTOR *arg1) {
     SVECTOR vec[4];

@@ -5364,6 +5364,13 @@ extern Elem8006F708 D_800B7570;
 extern Elem8006F708 D_800B7574;
 extern Rect8004FDF4 D_800B7578[];
 void SetTexWindow(Mode8006CC78 *p, Rect8004FDF4 *tw);
+typedef struct ModeSprt80060168 {
+    Mode8006CC78 mode;
+    Sprt8006CC78 sprt;
+} ModeSprt80060168;
+
+extern u16 D_800B758A[];
+extern s32 D_800B7590;
 void func_8005F5E8(Obj80064EB0 *arg0);
 void func_80060168(Obj80064EB0 *arg0);
 void func_80060ABC(Obj80064EB0 *arg0, SVECTOR *arg1);
