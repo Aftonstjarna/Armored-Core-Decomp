@@ -1343,6 +1343,23 @@ typedef struct Obj80085BCC {
     s16 unkC0;
 } Obj80085BCC;
 
+typedef struct Sub80085D1C {
+    s16 unk0[7];
+} Sub80085D1C;
+
+typedef struct Obj80085D1C {
+    u8 _pad0[0x10];
+    u8 unk10;
+    u8 _pad11[0x3];
+    void (*unk14)();
+    Sub8004DE88 unk18;
+    Sub8004DE88 unk20;
+    u8 _pad28[0x90];
+    Sub80085D1C unkB8;
+    Sub8004DE88 unkC6;
+    s16 unkCE;
+} Obj80085D1C;
+
 typedef union Sub80086444 {
     Sub8004F1D4 unk0;
     u8 b;

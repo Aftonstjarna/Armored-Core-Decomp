@@ -18582,7 +18582,24 @@ Obj80085BCC *func_80085BCC(s32 arg0, Sub8004F1D4 *arg1, s32 arg2, s32 arg3, s32 
     return obj;
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_80085D1C);
+Obj80085D1C *func_80085D1C(s32 arg0, Sub8004F1D4 *arg1, Sub8004DE88 *arg2, Sub80085D1C *arg3,
+                           Sub8004DE88 *arg4, Sub8004DE88 *arg5, s32 arg6, s32 arg7) {
+    Obj80085D1C *obj;
+
+    obj = (Obj80085D1C *)func_80088B78(0);
+    if (obj == (Obj80085D1C *)&D_8008A978) {
+        return obj;
+    }
+    func_80084410((Obj80085500 *)obj, arg0, arg1, arg7);
+    obj->unk10 = 3;
+    obj->unkB8 = *arg3;
+    obj->unkC6 = *arg2;
+    obj->unkCE = arg6;
+    obj->unk18 = *arg4;
+    obj->unk20 = *arg5;
+    obj->unk14 = func_800841BC;
+    return obj;
+}
 
 s32 func_80085E78(s32 arg0) {
     return ((rand() * arg0) >> 15) - (arg0 >> 1);
