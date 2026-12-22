@@ -19,7 +19,7 @@ typedef struct Sub8004EE14 {
     u8 _pad0[0x4];
     u16 unk4;
     u16 unk6;
-    u8 _pad8[0x4];
+    s32 unk8;
     u16 unkC[1];
 } Sub8004EE14;
 
@@ -3631,7 +3631,7 @@ extern Obj800781F0 *D_80039D30;
 void func_80081914(u16 arg0, u16 arg1, u16 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 *arg7);
 void func_800787B0(Obj800732FC *arg0);
 void func_800788C0(Obj800732FC *arg0);
-void func_8004EF78(Obj8004EE14 *arg0);
+s32 func_8004EF78(Obj8004EE14 *arg0);
 void func_8007CB90(void);
 extern Obj800818C0 D_80194738;
 extern u8 D_80194739;

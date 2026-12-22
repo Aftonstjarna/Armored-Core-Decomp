@@ -1318,7 +1318,19 @@ s32 func_8004EF38(Sub8007618C_fdat202 *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_8004EF78);
+s32 func_8004EF78(Obj8004EE14 *arg0) {
+    Sub8004EE14 *tbl;
+    s32 len;
+
+    arg0->unk10++;
+    tbl = arg0->unk1C;
+    len = *(u16 *)((u8 *)tbl + tbl->unk8) + arg0->unk1;
+    if (arg0->unk10 >= len) {
+        arg0->unk1 = 0xFF;
+        return 1;
+    }
+    return 0;
+}
 
 void func_8004EFC8(Obj8004EE14 *arg0, Sub8004F1D4 *arg1) {
     Sub8004EFC8 *entry;
