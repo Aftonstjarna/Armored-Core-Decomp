@@ -151,6 +151,19 @@ typedef struct Obj800314A0 {
     s32 unk18;
 } Obj800314A0;
 
+typedef struct Obj8004080C {
+    s32 unk0;
+    u8 *unk4;
+    s32 unk8;
+    s32 unkC;
+} Obj8004080C;
+
+typedef struct Obj8004081C {
+    s32 unk0;
+    u8 *unk4;
+    s32 unk8;
+} Obj8004081C;
+
 typedef struct Sub80012048 {
     u8 _pad0[3];
     u8 unk3;
@@ -291,12 +304,13 @@ void func_800145E4(Obj800138F0 *arg0, s32 arg1);
 void func_80015580(Elem80015580 *arg0);
 Obj800162E8 *CdSearchFile(Obj800162E8 *arg0, u8 *arg1);
 extern Obj800303E8 *D_80039BD4;
+extern volatile u32 *D_80039BD8;
 extern Obj80030EBC *D_80039BEC;
-extern s32 D_8004080C;
+extern volatile Obj8004080C D_8004080C;
 extern volatile s32 D_80040810;
 extern volatile s32 D_80040814;
 extern volatile s32 D_80040818;
-extern s32 D_8004081C;
+extern volatile Obj8004081C D_8004081C;
 extern volatile s32 D_80040820;
 extern volatile s32 D_80040824;
 s32 func_800148E4(s32 arg0, s32 arg1, s16 arg2);
