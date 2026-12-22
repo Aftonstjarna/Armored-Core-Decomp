@@ -1975,6 +1975,8 @@ typedef struct Sub80078AAC {
     u16 unk26;
     u16 unk28;
     u16 unk2A;
+    u8 _pad2C[0x6];
+    u8 unk32;
 } Sub80078AAC;
 
 typedef struct Obj80078AAC {
@@ -4209,6 +4211,7 @@ extern u16 D_8017E620[4][256];
 extern u8 D_8017EE20[];
 extern u8 D_8017EE2C[4][7];
 extern u8 D_8017EE48[8][7];
+extern u8 D_8017EE80[][10];
 extern u8 D_800BB870[];
 extern Rect8004FDF4 D_800B859C[4];
 extern u32 D_8004DBEC[];
@@ -5429,6 +5432,7 @@ extern u8 *D_800BB9E0[];
 extern u8 *D_800BBA00[];
 extern u8 *D_800BBA20[];
 extern u8 *D_800BBA34[];
+extern u8 **D_800BBA58[];
 extern u8 *D_800BBA84[];
 extern u8 *D_800BBA8C[];
 extern u8 *D_800BBA9C;

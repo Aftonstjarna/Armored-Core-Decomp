@@ -12439,7 +12439,467 @@ void func_80075520(void) {
     func_8005D80C(1, D_8004BEC0, 6, 8, 0x30, 8);
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80075898);
+void func_80075898(arg0)
+Obj80078AAC *arg0;
+{
+    Sub80078AAC *sub;
+    u8 **tbl;
+    s16 i;
+    s16 y;
+    u8 idx;
+
+    sub = &arg0->unk7C;
+    if ((D_801A2550.unk18 & 0x10) && !(D_801A2550.unk1C & 0x10)) {
+        if (arg0->unk7C.unk32 != 0) {
+            func_800506EC(0xA);
+            func_8005015C(9)->unk1 = 1;
+            arg0->unk7C.unk32 = 0;
+        } else {
+            func_8005B648(0x30, 0x34, 0xE4, 0x90, 9, 1, 0)->unk8A = 1;
+            arg0->unk7C.unk32 = 1;
+        }
+    }
+
+    if (sub->unk32 == 0) {
+        return;
+    }
+
+    func_800506EC(0xA);
+    tbl = D_800BBA58[sub->unk14];
+
+    if (sub->unk14 == 4 && sub->unk2A != 0xFF && D_800B9218[sub->unk2A].unk12 == 0) {
+        for (i = 0, y = 8; i < 0xD; i++) {
+            func_8005D80C(1, tbl[i], 6, 8, y, 0xA);
+            y += 8;
+        }
+    } else if (sub->unk14 == 6 && D_800BA418[sub->unk2A].unk8 == 0) {
+        for (i = 0, y = 8; i < 6; i++) {
+            func_8005D80C(1, tbl[i], 6, 8, y, 0xA);
+            y += 8;
+        }
+    } else {
+        for (i = 0, y = 8; tbl[i] != NULL; i++) {
+            func_8005D80C(1, tbl[i], 6, 8, y, 0xA);
+            y += 8;
+        }
+    }
+
+    if (sub->unk14 == 7) {
+        for (i = 0; D_800BBA34[i] != NULL; i++) {
+            func_8005D80C(1, D_800BBA34[i], 6, 8, y, 0xA);
+            y += 8;
+        }
+    } else if (sub->unk14 == 2 && sub->unk2A >= 8 && sub->unk2A != 0xFF) {
+        for (i = 0; D_800BBA34[i] != NULL; i++) {
+            func_8005D80C(1, D_800BBA34[i], 6, 8, y, 0xA);
+            y += 8;
+        }
+    } else if (sub->unk14 == 6 && (sub->unk2A < 0x18 || sub->unk2A >= 0x1F || sub->unk2A == 0xFF)) {
+        for (i = 0; D_800BBA34[i] != NULL; i++) {
+            func_8005D80C(1, D_800BBA34[i], 6, 8, y, 0xA);
+            y += 8;
+        }
+    }
+
+    switch (sub->unk14) {
+    case 4:
+        if (sub->unk2A != 0xFF) {
+            func_80074F5C(D_800B9218[sub->unk2A].unk0, D_8017EE80[0]);
+            func_80074F5C(D_800B9218[sub->unk2A].unk4, D_8017EE80[1]);
+            func_80074F5C(D_800B9218[sub->unk2A].unk6, D_8017EE80[2]);
+            func_80074F5C(D_800B9218[sub->unk2A].unk8, D_8017EE80[3]);
+            func_80074F5C(D_800B9218[sub->unk2A].unkA, D_8017EE80[4]);
+            func_80074F5C(D_800B9218[sub->unk2A].unkC, D_8017EE80[5]);
+            func_80074F5C(D_800B9218[sub->unk2A].unk14, D_8017EE80[6]);
+
+            func_8005D80C(1, D_800B91F4[sub->unk2A], 6, 0x7A, 0x08, 0xA);
+            func_8005D80C(1, &D_800B91F4[sub->unk2A][0x12], 6, 0x7A, 0x10, 0xA);
+            func_8005D80C(1, D_8017EE80[0], 6, 0x7A, 0x18, 0xA);
+            func_8005D80C(1, D_8017EE80[1], 6, 0x7A, 0x20, 0xA);
+            func_8005D80C(1, D_8017EE80[2], 6, 0x7A, 0x28, 0xA);
+            func_8005D80C(1, D_8017EE80[3], 6, 0x7A, 0x30, 0xA);
+            func_8005D80C(1, D_8017EE80[4], 6, 0x7A, 0x38, 0xA);
+            func_8005D80C(1, D_8017EE80[5], 6, 0x7A, 0x40, 0xA);
+            func_8005D80C(1, D_800BBACC[D_800B9218[sub->unk2A].unkE], 6, 0x7A, 0x48, 0xA);
+            func_8005D80C(1, D_800BBAD8[D_800B9218[sub->unk2A].unkF], 6, 0x7A, 0x50, 0xA);
+            func_8005D80C(1, D_800BBA84[D_800B9218[sub->unk2A].unk10], 6, 0x7A, 0x58, 0xA);
+            func_8005D80C(1, D_800BBA84[D_800B9218[sub->unk2A].unk11], 6, 0x7A, 0x60, 0xA);
+            func_8005D80C(1, D_800BBA84[D_800B9218[sub->unk2A].unk12], 6, 0x7A, 0x68, 0xA);
+            if (sub->unk2A == 0xFF || D_800B9218[sub->unk2A].unk12 != 0) {
+                func_8005D80C(1, D_8017EE80[6], 6, 0x7A, 0x70, 0xA);
+                func_8005D80C(1, D_800BBA8C[D_800B9218[sub->unk2A].unk17], 6, 0x7A, 0x78, 0xA);
+            }
+        } else {
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x08, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x10, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x18, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x20, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x28, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x30, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x38, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x40, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x48, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x50, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x58, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x60, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x68, 0xA);
+            if (D_800B9218[sub->unk2A].unk12 != 0) {
+                func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x70, 0xA);
+                func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x78, 0xA);
+            }
+        }
+        break;
+
+    case 0:
+        if (sub->unk2A != 0xFF) {
+            func_80074F5C(D_800B9470[sub->unk2A].unk0, D_8017EE80[0]);
+            func_80074F5C(D_800B9470[sub->unk2A].unk4, D_8017EE80[1]);
+            func_80074F5C(D_800B9470[sub->unk2A].unk6, D_8017EE80[2]);
+            func_80074F5C(D_800B9470[sub->unk2A].unk8, D_8017EE80[3]);
+            func_80074F5C(D_800B9470[sub->unk2A].unkA, D_8017EE80[4]);
+            func_80074F5C(D_800B9470[sub->unk2A].unkC, D_8017EE80[5]);
+            func_80074F5C(D_800B9470[sub->unk2A].unkE, D_8017EE80[6]);
+            func_80074F5C(D_800B9470[sub->unk2A].unk10, D_8017EE80[7]);
+            func_80074F5C(D_800B9470[sub->unk2A].unk11, D_8017EE80[8]);
+            func_80074F5C(D_800B9470[sub->unk2A].unk12, D_8017EE80[9]);
+
+            func_8005D80C(1, D_800B944C[sub->unk2A], 6, 0x7A, 0x08, 0xA);
+            func_8005D80C(1, &D_800B944C[sub->unk2A][0x12], 6, 0x7A, 0x10, 0xA);
+            func_8005D80C(1, D_8017EE80[0], 6, 0x7A, 0x18, 0xA);
+            func_8005D80C(1, D_8017EE80[1], 6, 0x7A, 0x20, 0xA);
+            func_8005D80C(1, D_8017EE80[2], 6, 0x7A, 0x28, 0xA);
+            func_8005D80C(1, D_8017EE80[3], 6, 0x7A, 0x30, 0xA);
+            func_8005D80C(1, D_8017EE80[4], 6, 0x7A, 0x38, 0xA);
+            func_8005D80C(1, D_8017EE80[5], 6, 0x7A, 0x40, 0xA);
+            func_8005D80C(1, D_8017EE80[6], 6, 0x7A, 0x48, 0xA);
+            func_8005D80C(1, D_8017EE80[7], 6, 0x7A, 0x50, 0xA);
+            func_8005D80C(1, D_8017EE80[8], 6, 0x7A, 0x58, 0xA);
+            func_8005D80C(1, D_8017EE80[9], 6, 0x7A, 0x60, 0xA);
+        } else {
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x08, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x10, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x18, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x20, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x28, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x30, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x38, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x40, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x48, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x50, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x58, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x60, 0xA);
+        }
+        break;
+
+    case 1:
+        if (sub->unk2A != 0xFF) {
+            func_80074F5C(D_800B9518[sub->unk2A].unk0, D_8017EE80[0]);
+            func_80074F5C(D_800B9518[sub->unk2A].unk4, D_8017EE80[1]);
+            func_80074F5C(D_800B9518[sub->unk2A].unk6, D_8017EE80[2]);
+            func_80074F5C(D_800B9518[sub->unk2A].unk8, D_8017EE80[3]);
+            func_80074F5C(D_800B9518[sub->unk2A].unkA, D_8017EE80[4]);
+            func_80074F5C(D_800B9518[sub->unk2A].unkC, D_8017EE80[5]);
+            func_80074F5C(D_800B9518[sub->unk2A].unkE, D_8017EE80[6]);
+            func_80074F5C(D_800B9518[sub->unk2A].unk12, D_8017EE80[7]);
+            func_80074F5C(D_800B9518[sub->unk2A].unk1C, D_8017EE80[8]);
+
+            func_8005D80C(1, D_800B94F4[sub->unk2A], 6, 0x7A, 0x08, 0xA);
+            func_8005D80C(1, &D_800B94F4[sub->unk2A][0x12], 6, 0x7A, 0x10, 0xA);
+            func_8005D80C(1, D_8017EE80[0], 6, 0x7A, 0x18, 0xA);
+            func_8005D80C(1, D_8017EE80[1], 6, 0x7A, 0x20, 0xA);
+            func_8005D80C(1, D_8017EE80[2], 6, 0x7A, 0x28, 0xA);
+            func_8005D80C(1, D_8017EE80[3], 6, 0x7A, 0x30, 0xA);
+            func_8005D80C(1, D_8017EE80[4], 6, 0x7A, 0x38, 0xA);
+            func_8005D80C(1, D_8017EE80[5], 6, 0x7A, 0x40, 0xA);
+            func_8005D80C(1, D_8017EE80[6], 6, 0x7A, 0x48, 0xA);
+            func_8005D80C(1, D_8017EE80[7], 6, 0x7A, 0x50, 0xA);
+            func_8005D80C(1, D_8017EE80[8], 6, 0x7A, 0x58, 0xA);
+            func_8005D80C(1, D_800BBA84[D_800B9518[sub->unk2A].unk1E], 6, 0x7A, 0x60, 0xA);
+        } else {
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x08, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x10, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x18, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x20, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x28, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x30, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x38, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x40, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x48, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x50, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x58, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x60, 0xA);
+        }
+        break;
+
+    case 2:
+        if (sub->unk2A != 0xFF) {
+            idx = sub->unk2A - 8;
+            func_80074F5C(D_800B9E18[sub->unk2A].unk0, D_8017EE80[0]);
+            func_80074F5C(D_800B9E18[sub->unk2A].unk4, D_8017EE80[1]);
+            func_80074F5C(D_800B9E18[sub->unk2A].unk6, D_8017EE80[2]);
+            func_80074F5C(D_800B9E18[sub->unk2A].unk8, D_8017EE80[3]);
+            func_80074F5C(D_800B9E18[sub->unk2A].unkA, D_8017EE80[4]);
+            func_80074F5C(D_800B9E18[sub->unk2A].unkC, D_8017EE80[5]);
+            if (sub->unk2A >= 8) {
+                func_80074F5C(D_800BB300[idx].unk14, D_8017EE80[6]);
+                func_80074F5C(D_800BB300[idx].unk8, D_8017EE80[7]);
+                func_80074F5C(D_800BB300[idx].unkC, D_8017EE80[8]);
+                func_80074F5C(D_800BB300[idx].unkE, D_8017EE80[9]);
+                func_80074F5C(D_800BB300[idx].unkE, D_8017EE80[10]);
+                func_80074F5C(D_800BB300[idx].unk10, D_8017EE80[11]);
+                func_80074F5C(D_800BB300[idx].unk11, D_8017EE80[12]);
+            }
+
+            func_8005D80C(1, D_800B9DF4[sub->unk2A], 6, 0x7A, 0x08, 0xA);
+            func_8005D80C(1, &D_800B9DF4[sub->unk2A][0x12], 6, 0x7A, 0x10, 0xA);
+            func_8005D80C(1, D_8017EE80[0], 6, 0x7A, 0x18, 0xA);
+            func_8005D80C(1, D_8017EE80[1], 6, 0x7A, 0x20, 0xA);
+            func_8005D80C(1, D_8017EE80[2], 6, 0x7A, 0x28, 0xA);
+            func_8005D80C(1, D_8017EE80[3], 6, 0x7A, 0x30, 0xA);
+            func_8005D80C(1, D_8017EE80[4], 6, 0x7A, 0x38, 0xA);
+            func_8005D80C(1, D_8017EE80[5], 6, 0x7A, 0x40, 0xA);
+            if (sub->unk2A >= 8) {
+                func_8005D80C(1, D_800BBAA4[D_800BB300[idx].unk6], 6, 0x7A, 0x48, 0xA);
+                func_8005D80C(1, D_8017EE80[6], 6, 0x7A, 0x50, 0xA);
+                func_8005D80C(1, D_8017EE80[7], 6, 0x7A, 0x58, 0xA);
+                if (D_800BB300[idx].unk12 & 0x10) {
+                    func_8005D80C(1, D_800BBA9C, 6, 0x7A, 0x60, 0xA);
+                } else if (D_800BB300[idx].unk12 & 0x20) {
+                    func_8005D80C(1, D_800BBAA0, 6, 0x7A, 0x60, 0xA);
+                } else {
+                    func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x60, 0xA);
+                }
+                func_8005D80C(1, D_8017EE80[8], 6, 0x7A, 0x68, 0xA);
+                func_8005D80C(1, D_8017EE80[9], 6, 0x7A, 0x70, 0xA);
+                func_8005D80C(1, D_8017EE80[11], 6, 0x7A, 0x78, 0xA);
+                func_8005D80C(1, D_8017EE80[12], 6, 0x7A, 0x80, 0xA);
+            }
+        } else {
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x08, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x10, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x18, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x20, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x28, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x30, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x38, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x40, 0xA);
+        }
+        break;
+
+    case 7:
+        if (sub->unk2A != 0xFF) {
+            func_80074F5C(D_800BA158[sub->unk2A].unk0, D_8017EE80[0]);
+            func_80074F5C(D_800BA158[sub->unk2A].unk4, D_8017EE80[1]);
+            func_80074F5C(D_800BA158[sub->unk2A].unk6, D_8017EE80[9]);
+            func_80074F5C(D_800BB3C0[sub->unk2A].unk14, D_8017EE80[2]);
+            func_80074F5C(D_800BB3C0[sub->unk2A].unk8, D_8017EE80[3]);
+            func_80074F5C(D_800BB3C0[sub->unk2A].unkC, D_8017EE80[4]);
+            func_80074F5C(D_800BB3C0[sub->unk2A].unkE, D_8017EE80[5]);
+            func_80074F5C(D_800BB3C0[sub->unk2A].unk10, D_8017EE80[7]);
+            func_80074F5C(D_800BB3C0[sub->unk2A].unk11, D_8017EE80[8]);
+
+            func_8005D80C(1, D_800BA134[sub->unk2A], 6, 0x7A, 0x08, 0xA);
+            func_8005D80C(1, &D_800BA134[sub->unk2A][0x12], 6, 0x7A, 0x10, 0xA);
+            func_8005D80C(1, D_8017EE80[0], 6, 0x7A, 0x18, 0xA);
+            func_8005D80C(1, D_8017EE80[1], 6, 0x7A, 0x20, 0xA);
+            func_8005D80C(1, D_8017EE80[9], 6, 0x7A, 0x28, 0xA);
+            func_8005D80C(1, D_800BBAA4[D_800BB3C0[sub->unk2A].unk6], 6, 0x7A, 0x30, 0xA);
+            func_8005D80C(1, D_8017EE80[2], 6, 0x7A, 0x38, 0xA);
+            func_8005D80C(1, D_8017EE80[3], 6, 0x7A, 0x40, 0xA);
+            if (D_800BB3C0[sub->unk2A].unk12 & 0x10) {
+                func_8005D80C(1, D_800BBA9C, 6, 0x7A, 0x48, 0xA);
+            } else if (D_800BB3C0[sub->unk2A].unk12 & 0x20) {
+                func_8005D80C(1, D_800BBAA0, 6, 0x7A, 0x48, 0xA);
+            } else {
+                func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x48, 0xA);
+            }
+            func_8005D80C(1, D_8017EE80[4], 6, 0x7A, 0x50, 0xA);
+            func_8005D80C(1, D_8017EE80[5], 6, 0x7A, 0x58, 0xA);
+            func_8005D80C(1, D_8017EE80[7], 6, 0x7A, 0x60, 0xA);
+            func_8005D80C(1, D_8017EE80[8], 6, 0x7A, 0x68, 0xA);
+        } else {
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x08, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x10, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x18, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x20, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x28, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x30, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x38, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x40, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x48, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x50, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x58, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x60, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x68, 0xA);
+        }
+        break;
+
+    case 6:
+        if (sub->unk2A != 0xFF) {
+            func_80074F5C(D_800BA418[sub->unk2A].unk0, D_8017EE80[0]);
+            func_80074F5C(D_800BA418[sub->unk2A].unk4, D_8017EE80[1]);
+            func_80074F5C(D_800BA418[sub->unk2A].unk6, D_8017EE80[2]);
+            func_80074F5C(D_800BA418[sub->unk2A].unkA, D_8017EE80[3]);
+            if (sub->unk2A < 0x18 || sub->unk2A >= 0x1F) {
+                func_80074F5C(D_800BB540[sub->unk2A].unk14, D_8017EE80[4]);
+                func_80074F5C(D_800BB540[sub->unk2A].unk8, D_8017EE80[5]);
+                func_80074F5C(D_800BB540[sub->unk2A].unkC, D_8017EE80[6]);
+                func_80074F5C(D_800BB540[sub->unk2A].unkE, D_8017EE80[7]);
+                func_80074F5C(D_800BB540[sub->unk2A].unk10, D_8017EE80[9]);
+                func_80074F5C(D_800BB540[sub->unk2A].unk11, D_8017EE80[10]);
+            }
+
+            func_8005D80C(1, D_800BA3F4[sub->unk2A], 6, 0x7A, 0x08, 0xA);
+            func_8005D80C(1, &D_800BA3F4[sub->unk2A][0x12], 6, 0x7A, 0x10, 0xA);
+            func_8005D80C(1, D_8017EE80[0], 6, 0x7A, 0x18, 0xA);
+            func_8005D80C(1, D_8017EE80[1], 6, 0x7A, 0x20, 0xA);
+            func_8005D80C(1, D_8017EE80[2], 6, 0x7A, 0x28, 0xA);
+            func_8005D80C(1, D_800BBA84[D_800BA418[sub->unk2A].unk8], 6, 0x7A, 0x30, 0xA);
+            if (sub->unk2A < 0x18 || sub->unk2A >= 0x1F) {
+                func_8005D80C(1, D_800BBAA4[D_800BB540[sub->unk2A].unk6], 6, 0x7A, 0x38, 0xA);
+                func_8005D80C(1, D_8017EE80[4], 6, 0x7A, 0x40, 0xA);
+                func_8005D80C(1, D_8017EE80[5], 6, 0x7A, 0x48, 0xA);
+                if (D_800BB540[sub->unk2A].unk12 & 0x10) {
+                    func_8005D80C(1, D_800BBA9C, 6, 0x7A, 0x50, 0xA);
+                } else if (D_800BB540[sub->unk2A].unk12 & 0x20) {
+                    func_8005D80C(1, D_800BBAA0, 6, 0x7A, 0x50, 0xA);
+                } else {
+                    func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x50, 0xA);
+                }
+                func_8005D80C(1, D_8017EE80[6], 6, 0x7A, 0x58, 0xA);
+                func_8005D80C(1, D_8017EE80[7], 6, 0x7A, 0x60, 0xA);
+                func_8005D80C(1, D_8017EE80[9], 6, 0x7A, 0x68, 0xA);
+                func_8005D80C(1, D_8017EE80[10], 6, 0x7A, 0x70, 0xA);
+            } else {
+                func_8005D80C(1, D_8017EE80[3], 6, 0x7A, 0x38, 0xA);
+                func_8005D80C(1, D_800BBA8C[D_800BA418[sub->unk2A].unkD], 6, 0x7A, 0x40, 0xA);
+            }
+        } else {
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x08, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x10, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x18, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x20, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x28, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x30, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x38, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x40, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x48, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x50, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x58, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x60, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x68, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x70, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x78, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x80, 0xA);
+        }
+        break;
+
+    case 3:
+        if (sub->unk2A != 0xFF) {
+            func_80074F5C(D_800BAB00[sub->unk2A].unk0, D_8017EE80[0]);
+            func_80074F5C(D_800BAB00[sub->unk2A].unk4, D_8017EE80[1]);
+            func_80074F5C(D_800BAB00[sub->unk2A].unk6, D_8017EE80[2]);
+            func_80074F5C(D_800BAB00[sub->unk2A].unk8, D_8017EE80[3]);
+            func_80074F5C(D_800BAB00[sub->unk2A].unkC, D_8017EE80[4]);
+
+            func_8005D80C(1, D_800BAADC[sub->unk2A], 6, 0x7A, 0x08, 0xA);
+            func_8005D80C(1, &D_800BAADC[sub->unk2A][0x12], 6, 0x7A, 0x10, 0xA);
+            func_8005D80C(1, D_8017EE80[0], 6, 0x7A, 0x18, 0xA);
+            func_8005D80C(1, D_8017EE80[1], 6, 0x7A, 0x20, 0xA);
+            func_8005D80C(1, D_8017EE80[2], 6, 0x7A, 0x28, 0xA);
+            func_8005D80C(1, D_8017EE80[3], 6, 0x7A, 0x30, 0xA);
+            func_8005D80C(1, D_8017EE80[4], 6, 0x7A, 0x38, 0xA);
+        } else {
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x08, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x10, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x18, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x20, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x28, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x30, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x38, 0xA);
+        }
+        break;
+
+    case 5:
+        if (sub->unk2A != 0xFF) {
+            func_80074F5C(D_800BABD0[sub->unk2A].unk0, D_8017EE80[0]);
+            func_80074F5C(D_800BABD0[sub->unk2A].unk4, D_8017EE80[1]);
+            func_80074F5C(D_800BABD0[sub->unk2A].unk6, D_8017EE80[2]);
+            func_80074F5C(D_800BABD0[sub->unk2A].unk8, D_8017EE80[3]);
+            func_80074F5C(D_800BABD0[sub->unk2A].unkA, D_8017EE80[4]);
+
+            func_8005D80C(1, D_800BABAC[sub->unk2A], 6, 0x7A, 0x08, 0xA);
+            func_8005D80C(1, &D_800BABAC[sub->unk2A][0x12], 6, 0x7A, 0x10, 0xA);
+            func_8005D80C(1, D_8017EE80[0], 6, 0x7A, 0x18, 0xA);
+            func_8005D80C(1, D_8017EE80[1], 6, 0x7A, 0x20, 0xA);
+            func_8005D80C(1, D_8017EE80[2], 6, 0x7A, 0x28, 0xA);
+            func_8005D80C(1, D_8017EE80[3], 6, 0x7A, 0x30, 0xA);
+            func_8005D80C(1, D_8017EE80[4], 6, 0x7A, 0x38, 0xA);
+        } else {
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x08, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x10, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x18, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x20, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x28, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x30, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x38, 0xA);
+        }
+        break;
+
+    case 8:
+        if (sub->unk2A != 0xFF) {
+            func_80074F5C(D_800BACF0[sub->unk2A].unk0, D_8017EE80[0]);
+            func_80074F5C(D_800BACF0[sub->unk2A].unk4, D_8017EE80[1]);
+            func_80074F5C(D_800BACF0[sub->unk2A].unk6, D_8017EE80[2]);
+            func_80074F5C(D_800BACF0[sub->unk2A].unk8, D_8017EE80[3]);
+
+            func_8005D80C(1, D_800BACCC[sub->unk2A], 6, 0x7A, 0x08, 0xA);
+            func_8005D80C(1, &D_800BACCC[sub->unk2A][0x12], 6, 0x7A, 0x10, 0xA);
+            func_8005D80C(1, D_8017EE80[0], 6, 0x7A, 0x18, 0xA);
+            func_8005D80C(1, D_8017EE80[1], 6, 0x7A, 0x20, 0xA);
+            func_8005D80C(1, D_8017EE80[2], 6, 0x7A, 0x28, 0xA);
+            func_8005D80C(1, D_8017EE80[3], 6, 0x7A, 0x30, 0xA);
+            func_8005D80C(1, D_800BBAB8[D_800BACF0[sub->unk2A].unk9], 6, 0x7A, 0x38, 0xA);
+        } else {
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x08, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x10, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x18, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x20, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x28, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x30, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x38, 0xA);
+        }
+        break;
+
+    case 10:
+        if (sub->unk2A != 0xFF) {
+            func_80074F5C(D_800BAFF0[sub->unk2A].unk0, D_8017EE80[0]);
+            func_80074F5C(D_800BAFF0[sub->unk2A].unk4, D_8017EE80[1]);
+            func_80074F5C(D_800BAFF0[sub->unk2A].unk6, D_8017EE80[2]);
+            func_80074F5C(D_800BAFF0[sub->unk2A].unk8, D_8017EE80[3]);
+            func_80074F5C(D_800BAFF0[sub->unk2A].unkA, D_8017EE80[4]);
+
+            func_8005D80C(1, D_800BAFCC[sub->unk2A], 6, 0x7A, 0x08, 0xA);
+            func_8005D80C(1, &D_800BAFCC[sub->unk2A][0x12], 6, 0x7A, 0x10, 0xA);
+            func_8005D80C(1, D_8017EE80[0], 6, 0x7A, 0x18, 0xA);
+            func_8005D80C(1, D_8017EE80[1], 6, 0x7A, 0x20, 0xA);
+            func_8005D80C(1, D_8017EE80[2], 6, 0x7A, 0x28, 0xA);
+            func_8005D80C(1, D_8017EE80[3], 6, 0x7A, 0x30, 0xA);
+            func_8005D80C(1, D_8017EE80[4], 6, 0x7A, 0x38, 0xA);
+        } else {
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x08, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x10, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x18, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x20, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x28, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x30, 0xA);
+            func_8005D80C(1, (u8 *)"------", 6, 0x7A, 0x38, 0xA);
+        }
+        break;
+    }
+}
+
+const s32 D_8004BFD0 = 0;
 
 void func_800788C8(s16 arg0, s16 arg1) {
     s32 count;
