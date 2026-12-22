@@ -3758,6 +3758,19 @@ extern Elem800529A8 D_80089834[];
 void func_800520B8(s32 arg0, s32 arg1, s32 arg2, Elem800529A8 *arg3);
 extern Sub80053304 *D_8019D96C[];
 extern s32 D_8019D968;
+
+typedef struct Elem80061DBC {
+    Sub8004DE88 unk0;
+    u16 unk8;
+    s16 unkA;
+} Elem80061DBC;
+
+typedef struct Hdr80061DBC {
+    u8 _pad0[0x24];
+    Elem80061DBC *unk24;
+} Hdr80061DBC;
+
+extern s32 D_8008A190[][4];
 void func_80056ED4(Obj80053908 *arg0);
 extern Obj800558A8 D_8019DF80[];
 void func_800552A4(Obj800558A8 *arg0);
