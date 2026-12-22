@@ -17707,7 +17707,31 @@ s32 func_80082C4C(Obj80083A58 *arg0, s32 arg1, s32 arg2, Sub8004F1D4 *arg3, Sub8
     return 0;
 }
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_80082EA4);
+void func_80082EA4(Obj80084F94 *arg0, Elem80084F94 *arg1, Sub8004DE88 *arg2, Sub8004DE88 *arg3, Sub8004DE88 *arg4) {
+    Obj8008539C *obj;
+    Obj8008539C *prev;
+    Sub8004DE88 *rot;
+
+    arg4->unk0 = -arg4->unk0;
+    arg4->unk2 = -arg4->unk2;
+    arg4->unk4 = -arg4->unk4;
+    prev = (Obj8008539C *)arg0->unk30;
+    if (prev == NULL) {
+        rot = arg4;
+    } else {
+        rot = &prev->unk1C;
+        *arg2 = prev->unk0;
+        if ((Obj8008539C *)arg0 < prev) {
+            arg2->unk0 += rot->unk0;
+            arg2->unk2 += rot->unk2;
+            arg2->unk4 += rot->unk4;
+        }
+    }
+    obj = func_8008539C(0, (Sub8004F1D4 *)arg0, arg2, arg1->unk4, arg1->unk6, &arg1->unk18, &arg1->unk1C, arg4, rot,
+                        arg0->unkE);
+    arg0->unk30 = (s32)obj;
+    obj->unk12 = arg1->unk18.unk0[3];
+}
 
 void func_80082FC0(Obj80084F94 *arg0) {
     Sub8004DE88 sp28;
