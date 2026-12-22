@@ -3365,7 +3365,17 @@ Obj80077854 *func_800313F8(void) {
     return NULL;
 }
 
-INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_80031400);
+s32 func_80031400(void) {
+    D_80039BEC->unk4 &= ~0x100;
+    D_80039BD4->unkA |= 0x50;
+    D_80039BD4->unkA = *(volatile u16 *)&D_80040802;
+    SysDeqIntRP(3, D_80039BDC);
+    D_8004081C.unk0 = 0;
+    D_8004080C.unk0 = D_8004081C.unk0;
+    D_80040824 = 0;
+    D_80040814 = D_80040824;
+    return 0;
+}
 
 s32 func_800314A0(Obj800314A0 *arg0, s32 arg1) {
     s32 ret;

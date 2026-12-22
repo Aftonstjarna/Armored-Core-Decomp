@@ -305,6 +305,8 @@ void func_80015580(Elem80015580 *arg0);
 Obj800162E8 *CdSearchFile(Obj800162E8 *arg0, u8 *arg1);
 extern Obj800303E8 *D_80039BD4;
 extern volatile u32 *D_80039BD8;
+extern s32 D_80039BDC[];
+s32 SysDeqIntRP(s32 arg0, void *arg1);
 extern Obj80030EBC *D_80039BEC;
 extern volatile Obj8004080C D_8004080C;
 extern volatile s32 D_80040810;
