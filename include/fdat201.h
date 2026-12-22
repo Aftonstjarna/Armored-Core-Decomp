@@ -1505,7 +1505,8 @@ typedef struct Elem8008F08C_30 {
     u16 unk4;
     u16 unk6;
     u16 unk8;
-    u8 _padA[0x26];
+    u16 unkA;
+    u8 _padC[0x24];
 } Elem8008F08C_30;
 
 typedef struct Elem8008F08C_34 {
@@ -1518,6 +1519,18 @@ typedef struct Elem8008F08C_34 {
     u8 _padE[0x26];
 } Elem8008F08C_34;
 
+typedef struct Elem800BA418 {
+    s32 unk0;
+    u16 unk4;
+    u16 unk6;
+    u8 unk8;
+    u8 _pad9;
+    u16 unkA;
+    u8 _padC;
+    u8 unkD;
+    u8 _padE[0x26];
+} Elem800BA418;
+
 typedef struct Elem8008F08C_38 {
     s32 unk0;
     u16 unk4;
@@ -1526,7 +1539,8 @@ typedef struct Elem8008F08C_38 {
     u16 unkA;
     u16 unkC;
     u16 unkE;
-    u8 _pad10[0x2];
+    u8 unk10;
+    u8 unk11;
     u8 unk12;
     u8 _pad13[0x25];
 } Elem8008F08C_38;
@@ -1538,7 +1552,16 @@ typedef struct Elem8008F08C_3C {
     u16 unk8;
     u16 unkA;
     u16 unkC;
-    u8 _padE[0x2E];
+    u8 unkE;
+    u8 unkF;
+    u8 unk10;
+    u8 unk11;
+    u8 unk12;
+    u8 _pad13;
+    u16 unk14;
+    u8 _pad16;
+    u8 unk17;
+    u8 _pad18[0x24];
 } Elem8008F08C_3C;
 
 typedef struct Elem8008F08C_48 {
@@ -1554,7 +1577,8 @@ typedef struct Elem8008F08C_48 {
     u16 unk14;
     u8 _pad16[0x6];
     u16 unk1C;
-    u8 _pad1E[0x2A];
+    u8 unk1E;
+    u8 _pad1F[0x29];
 } Elem8008F08C_48;
 
 typedef struct Sub800BACF0 {
@@ -1571,7 +1595,7 @@ typedef struct Elem8008F08C_60 {
     u16 unk4;
     u16 unk6;
     u8 unk8;
-    u8 _pad9;
+    u8 unk9;
     u16 unkA;
     Sub800BACF0 unkC[4];
     u8 _pad3C[0x24];
@@ -3580,7 +3604,7 @@ extern Elem8008F08C_38 D_800B9470[];
 extern Elem8008F08C_48 D_800B9518[];
 extern Elem8008F08C_34 D_800B9E18[];
 extern Elem8008F08C_2C D_800BA158[];
-extern Elem8008F08C_34 D_800BA418[];
+extern Elem800BA418 D_800BA418[];
 extern Elem8008F08C_34 D_800BAB00[];
 extern Elem8008F08C_30 D_800BABD0[];
 extern Elem8008F08C_60 D_800BACF0[];
@@ -3877,7 +3901,7 @@ void func_80080EB0(Obj80080EB0 *arg0);
 void func_80082594(Obj8004DEB0 *arg0);
 void func_80084884(Obj80084670 *arg0);
 void func_80084A8C(s32 arg0);
-void func_80090E88();
+void func_80090E88(s8 arg0, s16 arg1);
 extern u8 D_8019C1AC[];
 extern Obj800960C0 D_80049EC8;
 void func_80088940(u32 *arg0);
@@ -5328,7 +5352,17 @@ typedef struct Obj800411F4 {
 } Obj800411F4;
 
 typedef struct Elem800BB300 {
-    u8 _pad0[0x14];
+    u8 _pad0[0x6];
+    u8 unk6;
+    u8 _pad7;
+    u16 unk8;
+    u8 _padA[0x2];
+    u16 unkC;
+    s16 unkE;
+    u8 unk10;
+    u8 unk11;
+    u8 unk12;
+    u8 _pad13;
     u16 unk14;
     u8 _pad16[0x2];
 } Elem800BB300;
@@ -5382,5 +5416,27 @@ MATRIX *CompMatrix(MATRIX *m0, MATRIX *m1, MATRIX *m2);
 MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
 void SetLightMatrix(MATRIX *m);
 MATRIX *ScaleMatrix(MATRIX *m, VECTOR *v);
+
+extern u8 *D_800BB898[];
+extern u8 *D_800BB8D8[];
+extern u8 *D_800BB90C[];
+extern u8 *D_800BB940[];
+extern u8 *D_800BB964[];
+extern u8 *D_800BB97C[];
+extern u8 *D_800BB9A0[];
+extern u8 *D_800BB9C0[];
+extern u8 *D_800BB9E0[];
+extern u8 *D_800BBA00[];
+extern u8 *D_800BBA20[];
+extern u8 *D_800BBA34[];
+extern u8 *D_800BBA84[];
+extern u8 *D_800BBA8C[];
+extern u8 *D_800BBA9C;
+extern u8 *D_800BBAA0;
+extern u8 *D_800BBAA4[];
+extern u8 *D_800BBAB8[];
+extern u8 *D_800BBACC[];
+extern u8 *D_800BBAD8[];
+extern u8 D_8017F358[][10];
 
 #endif /* FDAT201_H */
