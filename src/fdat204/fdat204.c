@@ -252,7 +252,34 @@ void func_8004C840(s32 arg0, u32 *arg1, u8 *arg2) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_8004C8EC);
+u8 *func_8004C8EC(u8 *arg0) {
+    s32 n;
+    s32 i;
+    u8 *hdr;
+    u8 *body;
+    u8 *cur;
+    u8 *a;
+    u8 *b;
+
+    hdr = arg0 + 4;
+    n = *(s32 *)arg0;
+    if (n == 0) {
+        return arg0;
+    }
+    body = hdr;
+    for (i = n - 1; i != -1; i--) {
+        body += *(s32 *)body + 4;
+    }
+    cur = body;
+    for (i = n - 1; i != -1; i--) {
+        a = hdr + 4;
+        b = cur + 4;
+        hdr += *(s32 *)hdr + 4;
+        cur += *(s32 *)cur + 4;
+        func_8004C840(*(s32 *)b, (u32 *)a, b + 4);
+    }
+    return body;
+}
 
 void func_8004C9B4(s32 arg0) {
     s16 id;
