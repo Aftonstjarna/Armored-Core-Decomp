@@ -1503,7 +1503,10 @@ typedef struct Elem8008C178 {
 
 typedef struct Obj8008C178 {
     u8 unk0;
-    u8 _pad1[0xB];
+    u8 _pad1;
+    u16 unk2;
+    void (*unk4)(void);
+    u8 _pad8[0x4];
     u8 *unkC;
     u8 _pad10[0x4];
     u16 *unk14;
