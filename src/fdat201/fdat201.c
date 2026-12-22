@@ -4339,7 +4339,23 @@ Obj8004DEB0 *func_8005D39C(s32 arg0) {
     return obj;
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8005D430);
+void func_8005D430(Obj8004DEB0 *arg0) {
+    s32 slot;
+
+    if (D_801BC44C.unk27 != 0) {
+        return;
+    }
+    if (D_801BC44C.unk26 != 0) {
+        return;
+    }
+    if (D_801BC44C.unk25 != 0) {
+        return;
+    }
+    slot = D_801BC44C.unk24 == 0;
+    D_801BC44C.unk4[slot] = SsVabOpenHead(D_801BC44C.unkC[slot], -1);
+    SsVabTransBody(D_801BC44C.unk14[slot], D_801BC44C.unk4[slot]);
+    arg0->unk74 = func_8005D500;
+}
 
 void func_8005D500(Obj8004DEB0 *arg0) {
     if (SsVabTransCompleted(0) != 0) {
