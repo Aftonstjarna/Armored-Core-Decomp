@@ -1569,7 +1569,36 @@ void func_80051618(void) {
     D_801BC471 = 0;
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_80051628);
+void func_80051628(void) {
+    Elem80051628 tmp;
+    Elem80051628 *e;
+    s32 i;
+    s16 j;
+
+    EnterCriticalSection();
+    tmp = *D_80049FE0.unk284;
+    e = D_80049FE0.unk0;
+    for (i = 0; i < 16; i++, e++) {
+        if (e->unk0 != 0) {
+            for (j = 0; j < 30; j++) {
+                if (D_801F36D0[j] == (s32)e->unkC) {
+                    goto next;
+                }
+            }
+            free2(e->unkC);
+        }
+    next:
+        e->unk0 = 0;
+        e->unk1 = 0;
+    }
+    D_80049FE0.unk280 = D_80049FE0.unk284 = D_80049FE0.unk0;
+    if (tmp.unk0 != 0) {
+        tmp.unk0 = 0x60;
+        *D_80049FE0.unk284 = tmp;
+        D_80049FE0.unk280++;
+    }
+    ExitCriticalSection();
+}
 
 s16 func_800517C8(void) {
     s16 ret;

@@ -2127,6 +2127,20 @@ typedef struct Elem800517C8 {
     u8 unk0;
 } Elem800517C8;
 
+typedef struct Elem80051628 {
+    u8 unk0;
+    u8 unk1;
+    u8 _pad2[0xA];
+    u32 *unkC;
+    u8 _pad10[0x18];
+} Elem80051628;
+
+typedef struct Obj80049FE0 {
+    Elem80051628 unk0[16];
+    Elem80051628 *unk280;
+    Elem80051628 *unk284;
+} Obj80049FE0;
+
 typedef struct Elem800B203C {
     u8 unk0;
     u8 _pad1[0xF];
@@ -2479,6 +2493,7 @@ void func_8004E2BC(Obj8004DEB0 *arg0);
 s16 func_800517C8(void);
 extern Elem800517C8 * volatile D_8004A260;
 extern Elem800517C8 * volatile D_8004A264;
+extern Obj80049FE0 D_80049FE0;
 void func_8004FA44(Obj8004F9D8 *arg0);
 extern u8 D_8004AE88[];
 Obj8005D9E8 *func_8005D8D4(u8 *arg0, u8 *arg1, s16 arg2, u8 arg3);
