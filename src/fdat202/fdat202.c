@@ -10496,7 +10496,127 @@ s32 func_8006E35C(s32 *arg0, s32 arg1) {
     return arg0[arg1 >> 5] & (1 << (arg1 & 0x1F));
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8006E380);
+Elem800730DC *func_8006E380(Elem800730DC *arg0, Sub8004DE88 *arg1) {
+    s32 idx;
+    Elem800730DC *best;
+    Elem800730DC *e;
+    Elem800730DC *cur;
+    s32 bestScore;
+    s32 minDist;
+    s32 minDist2;
+    s32 score;
+    s32 j;
+    s32 dx;
+    s32 dy;
+    s32 dz;
+    s32 ax;
+    s32 ay;
+    s32 az;
+    u16 *p;
+
+    func_8006DDC4(arg1, (u32 *)0x1F800000);
+    idx = func_8006FB6C((s32 *)0x1F800000, D_801E8B70);
+    best = NULL;
+    bestScore = 0x10000;
+    for (; idx != -1; idx = func_8006FB6C(NULL)) {
+        cur = &D_801D0B68[idx];
+        if (cur->unk30_9) {
+            continue;
+        }
+        if (arg1->unk0 < cur->unk0 || cur->unk8 < arg1->unk0) {
+            continue;
+        }
+        if (arg1->unk2 < cur->unk2 || cur->unkA < arg1->unk2) {
+            continue;
+        }
+        if (arg1->unk4 < cur->unk4 || cur->unkC < arg1->unk4) {
+            continue;
+        }
+        if (arg0 == NULL) {
+            goto ret;
+        }
+        if (!cur->unk30_14) {
+            score = 0;
+            if (cur == arg0) {
+            ret:
+                return cur;
+            }
+        } else {
+            score = 0x400;
+        }
+        p = arg0->unk28;
+        for (j = 1; j <= arg0->unk26; j++, p++) {
+            if ((*p & 0x1FF) == idx) {
+                score += j;
+                goto found;
+            }
+        }
+        score = 0x4000;
+    found:
+        if (score < bestScore) {
+            bestScore = score;
+            best = cur;
+        }
+    }
+    if (best != NULL) {
+        return best;
+    }
+    if (arg0 != NULL) {
+        cur = arg0;
+        minDist = 0x7FFFFFFF;
+        j = arg0->unk26;
+        p = arg0->unk28;
+        do {
+            if (!cur->unk30_9) {
+                dx = cur->unk10 - arg1->unk0;
+                if (dx < 0) {
+                    dx = -dx;
+                }
+                dy = cur->unk12 - arg1->unk2;
+                if (dy < 0) {
+                    dy = -dy;
+                }
+                dz = cur->unk14 - arg1->unk4;
+                if (dz < 0) {
+                    dz = -dz;
+                }
+                score = dx + dy + dz;
+                if (score < minDist) {
+                    best = cur;
+                    minDist = score;
+                }
+            }
+            cur = &D_801D0B68[*p++ & 0x1FF];
+        } while (--j != -1);
+        return best;
+    }
+    j = D_801E8B6C;
+    minDist2 = 0x7FFFFFFF;
+    e = D_801D0B68;
+    do {
+        if (e->unk6 != -1 && !e->unk30_9) {
+            ax = e->unk10 - arg1->unk0;
+            if (ax < 0) {
+                ax = -ax;
+            }
+            ay = e->unk12 - arg1->unk2;
+            if (ay < 0) {
+                ay = -ay;
+            }
+            az = e->unk14 - arg1->unk4;
+            if (az < 0) {
+                az = -az;
+            }
+            score = ax + ay + az;
+            if (score < minDist2) {
+                best = e;
+                minDist2 = score;
+            }
+        }
+        e++;
+    } while (--j != 0);
+    return best;
+}
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8006E6B4);
 
