@@ -127,10 +127,14 @@ typedef struct Obj800162E8 {
 } Obj800162E8;
 
 typedef struct Obj800303E8 {
-    u8 _pad0[4];
+    volatile u8 unk0;
+    u8 _pad1[3];
     volatile u16 unk4;
-    u8 _pad6[4];
+    u8 _pad6[2];
+    volatile u16 unk8;
     volatile u16 unkA;
+    u8 _padC[2];
+    volatile u16 unkE;
 } Obj800303E8;
 
 typedef struct Obj80030EBC {
@@ -316,5 +320,29 @@ void func_800228E4(void);
 void SsUtSetReverbDepth(s16 arg0, s16 arg1);
 void SsSetSerialAttr(s8 arg0, s8 arg1, s8 arg2);
 void SsSetSerialVol(s8 arg0, s16 arg1, s16 arg2);
+s32 OpenEvent(u32 arg0, s32 arg1, s32 arg2, void (*arg3)());
+s32 EnableEvent(s32 arg0);
+s32 SetRCnt(u32 arg0, u16 arg1, s32 arg2);
+s32 StartRCnt(u32 arg0);
+s32 open(u8 *arg0, s32 arg1);
+void func_80030368(void);
+extern s32 D_80049F90;
+extern s32 D_80049FCC;
+extern s32 D_80049FD0;
+extern s32 D_80049FD4;
+extern s32 D_80049FDC;
+extern s32 D_8004A278;
+extern s32 D_8004A27C;
+extern s32 D_8004A284;
+extern s32 D_8004A288;
+extern u8 D_80039C98[];
+extern u8 D_80043508[];
+extern u8 *D_8004A394;
+void DeliverEvent(u32 arg0, s32 arg1);
+extern s16 D_80039C04[];
+extern u16 D_80040800;
+extern u16 D_80040802;
+extern volatile u16 D_80040806;
+extern s32 (*D_80040808)(s32, s32);
 
 #endif /* MAIN_H */

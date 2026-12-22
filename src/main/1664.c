@@ -1949,7 +1949,58 @@ void func_800167A8(void) {
     func_800309A8(2, 3, 0);
 }
 
-INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_800167D0);
+void func_800167D0(void) {
+    u8 param[16];
+    s32 ev;
+    s32 *ev_ptr;
+    Elem80015580 *p;
+    Elem80015580 *p2;
+    Elem80015580 **q;
+    s32 i;
+
+    EnterCriticalSection();
+    D_80049F98 = 0;
+    ev = OpenEvent(0xF2000003, 2, 0x1000, func_80016220);
+    ev_ptr = &D_80049F90;
+    *ev_ptr = ev;
+    D_80049F94 = ev;
+    EnableEvent(ev);
+    p = (Elem80015580 *)((u8 *)ev_ptr + 0x50);
+    SetRCnt(0xF2000001, 0xFFFF, 0x2000);
+    StartRCnt(0xF2000001);
+    D_80049FCC = 0;
+    for (i = 0; i < 16; p++) {
+        i++;
+        p->unk0 = 0;
+        p->unk1 = 0;
+    }
+    q = &D_8004A260;
+    p2 = (Elem80015580 *)q - 16;
+    D_8004A264 = p2;
+    *q = p2;
+    D_80049FD0 = OpenEvent(0xF0000003, 0x8000, 0x1000, func_8001585C);
+    D_80049FD4 = OpenEvent(0xF0000003, 0x20, 0x1000, (void (*)())func_80015710);
+    D_80049FDC = OpenEvent(0xF0000003, 0x40, 0x1000, func_80015854);
+    EnableEvent(D_80049FD0);
+    EnableEvent(D_80049FD4);
+    EnableEvent(D_80049FDC);
+    D_8004A278 = OpenEvent(0xF000000B, 0x400, 0x2000, NULL);
+    D_8004A27C = OpenEvent(0xF000000B, 0x8000, 0x1000, func_80015864);
+    EnableEvent(D_8004A278);
+    EnableEvent(D_8004A27C);
+    func_80030368();
+    D_8004A288 = open(D_80039C98, 2);
+    D_8004A284 = open(D_80039C98, 0x8001);
+    func_800309A8(1, 3, 0x1FA400);
+    func_800309A8(1, 4, 8);
+    ExitCriticalSection();
+    D_8004A394 = D_80043508;
+    param[0] = 0x80;
+    while (CdControl(0xE, param, 0) == 0) {
+    }
+    VSync(0);
+    VSync(3);
+}
 
 s32 func_80016A3C(Obj80016A3C *arg0) {
     if (arg0->unk0 == 0) {
@@ -3156,7 +3207,59 @@ s32 func_800303E8(s32 arg0, s32 arg1) {
     return 0;
 }
 
-INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_80030448);
+s32 func_80030448(s32 arg0, s32 arg1) {
+    volatile s32 *rstat = &D_8004081C;
+    s32 retry;
+    s32 fifo_len;
+    s32 n;
+    u16 saved_ctrl;
+
+    retry = 0;
+    if (*rstat != 0) {
+        return -1;
+    }
+    fifo_len = D_80039C04[(*(volatile u16 *)&D_80040802 & 0x300) >> 8];
+    D_80040824 = arg1;
+    D_80040820 = arg0;
+    *rstat = 0;
+    D_80039BD4->unkA |= 0x20;
+    n = 0;
+    if (D_80040824 != 0) {
+        volatile s32 *p = rstat;
+        do {
+            if (D_80039BD4->unk4 & 0x38) {
+                saved_ctrl = D_80039BD4->unkA;
+                D_80039BD4->unkA = 0x50;
+                D_80039BD4->unk8 = *(volatile u16 *)&D_80040800;
+                D_80039BD4->unkE = D_80040806;
+                D_80039BD4->unkA |= 0x10;
+                D_80039BD4->unkA = saved_ctrl;
+                D_80039BD4->unkA &= ~0x20;
+                DeliverEvent(0xF000000B, 0x8000);
+                return arg1 - *(volatile s32 *)&D_80040824;
+            }
+            while ((D_80039BD4->unk4 & 2) == 0) {
+                if (D_80040808 != NULL) {
+                    if (D_80040808(1, retry++) == 0) {
+                        D_80039BD4->unkA &= ~0x20;
+                        DeliverEvent(0xF000000B, 0x100);
+                        return arg1 - *(volatile s32 *)&D_80040824;
+                    }
+                }
+            }
+            *(u8 *)D_80040820 = D_80039BD4->unk0;
+            p[1]++;
+            n++;
+            p[2]--;
+            if (n == fifo_len) {
+                D_80039BD4->unkA ^= 2;
+                n = 0;
+            }
+        } while (p[2] != 0);
+    }
+    D_80039BD4->unkA &= ~0x20;
+    return arg1 - *(volatile s32 *)&D_80040824;
+}
 
 s32 func_800306C8(s32 arg0, s32 arg1) {
     volatile s32 *flag = &D_8004080C;
