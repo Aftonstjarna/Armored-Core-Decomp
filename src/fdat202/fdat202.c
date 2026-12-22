@@ -10312,7 +10312,28 @@ void func_8006DE54(u32 *arg0, s16 arg1, s16 arg2, u32 *arg3) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8006DEF4);
+void func_8006DEF4(Sub8006F4D8 *arg0, s32 *arg1) {
+    s32 *base;
+    s32 *x;
+    s32 *y;
+    s32 i;
+    s32 j;
+
+    base = &D_801E8B70;
+    arg1[0x10] = *base;
+    arg1[0x11] = 16 - *base;
+    x = arg1 + 0x20;
+    func_8006DE54((u32 *)(base + 0x708), arg0->unk0, arg0->unk8, (u32 *)x);
+    y = arg1 + 0x30;
+    func_8006DE54((u32 *)(base + 0xB08), arg0->unk2, arg0->unkA, (u32 *)y);
+    func_8006DE54((u32 *)(base + 0xF08), arg0->unk4, arg0->unkC, (u32 *)arg1);
+    i = *base;
+    j = 0;
+    do {
+        arg1[j] &= x[j] & y[j];
+        j++;
+    } while (--i != 0);
+}
 
 void func_8006DFCC(Scr8006DFCC *arg0, u32 arg1, u32 arg2, u32 arg3) {
     u32 *base;
