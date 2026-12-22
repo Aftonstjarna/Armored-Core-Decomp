@@ -18273,7 +18273,126 @@ Obj80084470 *func_80084470(s32 arg0, s32 arg1, Obj8004F0B8 *arg2, s32 arg3, Sub8
     return obj;
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_80084558);
+s32 func_80084558(Obj80084FF4 *arg0, Obj8004F0B8 *arg1, s32 arg2, s32 arg3, s32 arg4, Obj8004F0B8 *arg5) {
+    Obj8004F0B8 unused;
+    Seg80086624 seg;
+    Obj8004F0B8 *off;
+    Elem80086624 **hit;
+    s32 len;
+    s32 n;
+    s32 x;
+    s32 y;
+    s32 z;
+    s32 dx;
+    s32 dy;
+    s32 dz;
+    s32 max;
+    s32 v;
+    s32 axis;
+    s32 num;
+    s32 den;
+    s16 r;
+
+    off = (Obj8004F0B8 *)arg2;
+    len = SquareRoot0(arg1->unk0 * arg1->unk0 + arg1->unk2 * arg1->unk2 + arg1->unk4 * arg1->unk4);
+    if (len == 0) {
+        arg0->unk12 = 0;
+        return;
+    }
+    n = arg4 / len + 1;
+    seg.unk0 = x = arg0->unk0.unk0;
+    seg.unk4 = y = arg0->unk0.unk2;
+    seg.unk8 = z = arg0->unk0.unk4;
+    if (arg3 != 0) {
+        seg.unk0 = x - ((off->unk0 * arg3) >> 12);
+        seg.unk4 = y - ((off->unk2 * arg3) >> 12);
+        seg.unk8 = z - ((off->unk4 * arg3) >> 12);
+    }
+    if (arg4 > 15000) {
+        Seg80086624 *p;
+
+        p = &seg;
+        dx = arg1->unk0 * n;
+        dy = arg1->unk2 * n;
+        dz = arg1->unk4 * n;
+        seg.unkC = arg0->unk0.unk0 + (dx >> 1);
+        seg.unk10 = arg0->unk0.unk2 + (dy >> 1);
+        seg.unk14 = arg0->unk0.unk4 + (dz >> 1);
+        hit = (Elem80086624 **)func_8006F798((Sub8004DE88 *)p, (Sub8004DE88 *)arg5, 6);
+        if (hit == NULL) {
+            seg.unk0 = seg.unkC;
+            seg.unk4 = seg.unk10;
+            seg.unk8 = seg.unk14;
+            seg.unkC = arg0->unk0.unk0 + dx;
+            seg.unk10 = arg0->unk0.unk2 + dy;
+            seg.unk14 = arg0->unk0.unk4 + dz;
+            hit = (Elem80086624 **)func_8006F798((Sub8004DE88 *)p, (Sub8004DE88 *)arg5, 6);
+            if (hit != NULL) {
+                goto found;
+            }
+            goto miss;
+        }
+    } else {
+        seg.unkC = arg0->unk0.unk0 + arg1->unk0 * n;
+        seg.unk10 = arg0->unk0.unk2 + arg1->unk2 * n;
+        seg.unk14 = arg0->unk0.unk4 + arg1->unk4 * n;
+        hit = (Elem80086624 **)func_8006F798((Sub8004DE88 *)&seg, (Sub8004DE88 *)arg5, 6);
+        if (hit == NULL) {
+            goto miss;
+        }
+    }
+found:
+    if (hit[0]->unkE & 1) {
+        arg5->unk6 = 2;
+    } else {
+        arg5->unk6 = 1;
+    }
+    if (arg1->unk0 >= 0) {
+        v = arg1->unk0;
+    } else {
+        v = -arg1->unk0;
+    }
+    max = v;
+    axis = 0;
+    if (arg1->unk2 >= 0) {
+        v = arg1->unk2;
+    } else {
+        v = -arg1->unk2;
+    }
+    if (max < v) {
+        max = v;
+        axis = 1;
+    }
+    if (arg1->unk4 >= 0) {
+        v = arg1->unk4;
+    } else {
+        v = -arg1->unk4;
+    }
+    if (max < v) {
+        num = arg5->unk4 - arg0->unk0.unk4;
+        den = arg1->unk4;
+    calc:
+        r = num / den;
+        arg0->unk12 = r;
+        if (r < 0) {
+            arg0->unk12 = 0;
+        }
+    } else {
+        if (axis != 0) {
+            num = arg5->unk2 - arg0->unk0.unk2;
+            den = arg1->unk2;
+        } else {
+            num = arg5->unk0 - arg0->unk0.unk0;
+            den = arg1->unk0;
+        }
+        goto calc;
+    }
+    return (s32)hit[1];
+miss:
+    arg5->unk6 = 0;
+    arg0->unk12 = n;
+    return 0;
+}
 
 Obj800848F4 *func_800848F4(Obj80073138 *arg0, Obj8004F0B8 *arg1, Obj8004F0B8 *arg2, Obj8004F0B8 *arg3, s32 arg4, s32 arg5, s32 arg6, s32 *arg7, s32 arg8, s32 arg9, s32 arg10, s32 *arg11, s32 *arg12, s32 arg13, s32 arg14) {
     Obj8004F0B8 sp18;
