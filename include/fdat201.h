@@ -2659,7 +2659,19 @@ void func_80084758(Obj8004DEB0 *arg0);
 void func_800851FC(Obj8004DEB0 *arg0);
 void func_80083FA0(s32 *arg0);
 u8 func_80084290(void);
-s32 func_80085258(u8);
+typedef struct Elem80085258 {
+    u8 _pad0[0x4];
+    s16 unk4;
+    u8 _pad6[0x6];
+    s32 unkC;
+} Elem80085258;
+typedef struct Data800BCB50 {
+    Elem80085258 *unk0;
+    u8 _pad4[0x14];
+} Data800BCB50;
+extern Data800BCB50 D_800BCB50;
+s32 func_80085258(s16);
+void func_8008530C(Obj8004DEB0 *arg0);
 void func_80084AE4(Obj8004DEB0 *);
 Obj8004DEB0 *func_800855CC(Obj8004DEB0 *arg0, void (*arg1)());
 void func_80085640(Obj8004DEB0 *);
