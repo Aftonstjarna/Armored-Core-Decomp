@@ -4191,6 +4191,44 @@ typedef struct Elem800731E8 {
     u8 _pad32[0x2];
 } Elem800731E8;
 
+typedef struct Prim8007863C {
+    u8 unk0[3];
+    u8 unk3;
+    u8 unk4;
+    u8 unk5;
+    u8 unk6;
+    u8 unk7;
+    s16 unk8;
+    s16 unkA;
+    u8 unkC;
+    u8 unkD;
+    u16 unkE;
+    s16 unk10;
+    s16 unk12;
+    u8 unk14;
+    u8 unk15;
+    u16 unk16;
+    s16 unk18;
+    s16 unk1A;
+    u8 unk1C;
+    u8 unk1D;
+    u16 unk1E;
+    s16 unk20;
+    s16 unk22;
+    u8 unk24;
+    u8 unk25;
+    u16 unk26;
+} Prim8007863C;
+
+typedef struct Obj80040FA8 {
+    s32 unk0;
+    u8 _pad4[0x248];
+    s32 unk24C;
+} Obj80040FA8;
+
+extern u16 D_801987D8[];
+void DrawPrim(void *arg0);
+
 Elem8006DA98 *func_80071014(Sub8004DE88 *arg0, s32 arg1, s32 arg2, Sub8004DE88 *arg3, Sub8004DE88 *arg4, s32 arg5, s32 arg6);
 void func_800731E8(u16 *arg0);
 void func_8007863C(void);

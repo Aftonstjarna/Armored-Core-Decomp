@@ -14317,7 +14317,103 @@ void func_80078598(Obj8007618C *arg0) {
     D_801A5DC8 = 0;
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8007863C);
+void func_8007863C(void) {
+    Prim8007863C prim;
+    Prim8007863C *poly;
+    Elem8005715C *e;
+    volatile u8 *busy;
+    s32 *p;
+    s32 t0;
+
+    poly = &prim;
+    if (D_80040FA8 & 0x800) {
+        D_800411F4 &= ~0x10000;
+        D_801987D8[0] &= ~1;
+        DrawSync(0);
+        e = (Elem8005715C *)&D_801A5E1C;
+        if (D_801A5E18 == 0) {
+            e++;
+        }
+        e->unk4[0x18] = 0;
+        PutDrawEnv(e->unk4);
+        e->unk4[0x18] = 1;
+        poly->unk4 = 0;
+        poly->unk5 = 0xFA;
+        poly->unk6 = 0;
+        poly->unkE = 0x7D10;
+        poly->unk16 = 0x1E;
+        poly->unk8 = 0x79;
+        poly->unkA = 0x65;
+        poly->unk10 = 0xC7;
+        poly->unk12 = 0x65;
+        poly->unk18 = 0x79;
+        poly->unk1A = 0x8B;
+        poly->unk20 = 0xC7;
+        poly->unk22 = 0x8B;
+        poly->unkC = 0x31;
+        poly->unkD = 0xC9;
+        poly->unk14 = 0x7F;
+        poly->unk15 = 0xC9;
+        poly->unk1C = 0x31;
+        poly->unk1D = 0xEF;
+        poly->unk24 = 0x7F;
+        poly->unk25 = 0xEF;
+        poly->unk3 = 9;
+        poly->unk7 = 0x2E;
+        DrawPrim(poly);
+        DrawSync(0);
+        SsSetMVol(0, 0);
+        busy = &D_80041BC2;
+        while (*busy == 0xFF) {
+        }
+        if (D_80041BBE != 0xFFFF) {
+            t0 = func_8001628C();
+            while (CdControl(9, 0, 0) == 0) {
+            }
+        }
+        while (1) {
+            VSync(2);
+            func_80079524();
+            if (!(((Obj80040FA8 *)&D_80040FA8)->unk0 & 0x800)) {
+                break;
+            }
+            if (((Obj80040FA8 *)&D_80040FA8)->unk0 == 0x890) {
+                p = &((Obj80040FA8 *)&D_80040FA8)->unk24C;
+                *p |= 0x10000;
+            }
+            if (((Obj80040FA8 *)&D_80040FA8)->unk0 == 0x860) {
+                D_801987D8[0] |= 1;
+            }
+        }
+        while (1) {
+            VSync(2);
+            func_80079524();
+            if (D_80040FA8 == 0x100) {
+                SsSetMVol(D_80041BBB.unk0, D_80041BBB.unk0);
+                if (func_80052A2C(0x63) == 1) {
+                    D_8019F52C = 0;
+                    func_8004C318(0x100);
+                }
+                break;
+            }
+            if (D_80040FA8 & 0x800) {
+                do {
+                    VSync(2);
+                    func_80079524();
+                } while (D_80040FA8 & 0x800);
+                break;
+            }
+        }
+        if (D_80041BBE != 0xFFFF) {
+            while (CdRead2(0xC8) == 0) {
+            }
+            p = &D_80041BC4;
+            *p += func_8001628C() - t0;
+        }
+        SsSetMVol(D_80041BBB.unk0, D_80041BBB.unk0);
+        D_80040FA8 = 0;
+    }
+}
 
 void func_80078970(Obj8007618C *arg0, Obj8007A19C *arg1) {
     Sub8004DE88 pos;
