@@ -10169,7 +10169,21 @@ void *func_8006D628(s32 *arg0) {
     return NULL;
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8006D8F8);
+void *func_8006D8F8(s32 arg0, Obj80085580 *arg1, s32 arg2, s32 arg3, s32 *arg4) {
+    D_8009091C = (Elem80074728 *)arg0;
+    D_80090914 = *(Sub8004DE88 *)arg1;
+    D_80090908 = arg3;
+    D_800908EC = (Elem80074728 *)D_801A26B8;
+    D_800908F8 = 0x10;
+    D_800908F0 = D_8019F308;
+    D_800908F4 = D_801D0B68;
+    D_80090904 = arg2;
+    D_80090900 = 0x200;
+    D_800908FC = (s16)D_8019F508;
+    D_8009090C = (arg2 >> 1) * (arg2 >> 1);
+    D_80090910 = (arg3 >> 1) * (arg3 >> 1);
+    return func_8006D628(arg4);
+}
 
 void func_8006D9DC(void) {
     Elem8006D9DC *p;

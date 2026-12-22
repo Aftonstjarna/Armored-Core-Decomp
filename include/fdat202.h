@@ -4581,6 +4581,7 @@ extern Elem800730DC *D_800908F4;
 extern s32 D_800908F8;
 extern s32 D_800908FC;
 extern s32 D_80090900;
+extern s32 D_80090904;
 extern s32 D_80090908;
 extern s32 D_8009090C;
 extern s32 D_80090910;
