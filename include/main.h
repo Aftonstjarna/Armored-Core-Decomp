@@ -307,6 +307,7 @@ extern Obj800303E8 *D_80039BD4;
 extern volatile u32 *D_80039BD8;
 extern s32 D_80039BDC[];
 s32 SysDeqIntRP(s32 arg0, void *arg1);
+s32 SysEnqIntRP(s32 arg0, void *arg1);
 extern Obj80030EBC *D_80039BEC;
 extern volatile Obj8004080C D_8004080C;
 extern volatile s32 D_80040810;
@@ -356,8 +357,8 @@ extern u8 D_80043508[];
 extern u8 *D_8004A394;
 void DeliverEvent(u32 arg0, s32 arg1);
 extern s16 D_80039C04[];
-extern u16 D_80040800;
-extern u16 D_80040802;
+extern volatile u16 D_80040800;
+extern volatile u16 D_80040802;
 extern volatile u16 D_80040806;
 extern s32 (*D_80040808)(s32, s32);
 

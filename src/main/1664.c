@@ -3355,7 +3355,27 @@ s32 func_80030F38(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_800312D0);
+s32 func_800312D0(void) {
+    D_80040802 = 5;
+    D_80040800 = 0xCE;
+    D_80040806 = 0xD8;
+    D_80039BD4->unkA = 0x50;
+    D_80039BD4->unk8 = D_80040800;
+    D_80039BD4->unkE = D_80040806;
+    D_80039BD4->unkA |= 0x10;
+    D_80039BD4->unkA = D_80040802;
+    SysDeqIntRP(3, D_80039BDC);
+    SysEnqIntRP(3, D_80039BDC);
+    D_80039BEC->unk4 |= 0x100;
+    D_8004081C.unk0 = 0;
+    D_8004080C.unk0 = D_8004081C.unk0;
+    D_80040820 = 0;
+    D_80040808 = NULL;
+    D_80040810 = D_80040820;
+    D_80040824 = 0;
+    D_80040814 = D_80040824;
+    return 0;
+}
 
 Obj80077854 *func_800313F0(void) {
     return NULL;
