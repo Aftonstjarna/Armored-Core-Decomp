@@ -4298,7 +4298,18 @@ void func_80056ED4(Obj80053908 *arg0) {
 
 const s32 D_8004B084 = 0;
 
-INCLUDE_ASM("asm/USA/fdat203/nonmatchings/fdat203", func_80057390);
+void func_80057390(u16 arg0, u8 *arg1) {
+    s32 *p;
+    s32 *q;
+    u32 i;
+
+    p = &D_8019D968;
+    i = arg0;
+    q = p - 1;
+    q[i] = (s32)arg1;
+    *p = (s32)arg1;
+    func_80056ED4((Obj80053908 *)arg1);
+}
 
 void func_800573D0(u16 arg0) {
     s32 unused[2];
