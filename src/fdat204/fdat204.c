@@ -11812,7 +11812,39 @@ void func_8007250C(Obj8007250C *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_80072598);
+s32 func_80072598(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    Elem8007286C **list;
+    Elem8007286C *p;
+    Elem8007286C *found;
+    Sub8004DE88 savedA;
+    Sub8004DE88 savedB;
+    s32 count;
+
+    found = NULL;
+    list = (Elem8007286C **)D_801AB468;
+    savedA = *(Sub8004DE88 *)arg1;
+    count = (s16)D_801AB668;
+    savedB = *(Sub8004DE88 *)arg4;
+    while (--count != -1) {
+        p = *list++;
+        if ((s32)p != arg0
+            && func_80012794(arg1, arg2, arg3, arg4, (Sub8004DE88 *)p, p->unk1E, p->unk20) != 0) {
+            if (arg4 != 0) {
+                if (p->unk1C & 0x2000) {
+                    *(Sub8004DE88 *)arg1 = savedA;
+                    *(Sub8004DE88 *)arg4 = savedB;
+                } else {
+                    savedA = *(Sub8004DE88 *)arg1;
+                    savedB = *(Sub8004DE88 *)arg4;
+                }
+                found = p;
+            } else {
+                return (s32)p;
+            }
+        }
+    }
+    return (s32)found;
+}
 
 s32 func_80072758(Elem8007286C *arg0, s32 arg1, s32 arg2, Sub8004DE88 *arg3) {
     Elem8007286C **list;
