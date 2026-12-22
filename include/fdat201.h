@@ -3664,6 +3664,11 @@ extern u8 D_800BDBE4[];
 s32 func_800162A0(s32 arg0);
 extern volatile s32 D_800BDCD0;
 extern volatile u8 D_800BDCD4;
+typedef struct Obj8006E148 {
+    u8 _pad0[0x88];
+    u8 *unk88;
+} Obj8006E148;
+
 void func_8006E148(s32 arg0, s32 arg1);
 extern Tbl8007C240 D_800BCAC0[];
 extern u32 D_800BE214[];

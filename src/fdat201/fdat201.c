@@ -9866,7 +9866,86 @@ void func_8006E0A8(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_8006E148);
+void func_8006E148(s32 arg0, s32 arg1) {
+    u8 tmp[32];
+    u32 row[8];
+    u8 *src;
+    u8 *dst;
+    s16 i;
+    s16 j;
+    u8 dir;
+    u32 val;
+
+    src = ((Obj8006E148 *)arg0)->unk88;
+    dir = arg1;
+    if (dir == 0x55) {
+        dst = src;
+        for (i = 0; i < 32; i++) {
+            tmp[i] = *dst++;
+        }
+        dst = src;
+        src = dst + 0x20;
+        for (i = 0; i < 0x7E0; i++) {
+            *dst++ = *src++;
+        }
+        for (i = 0; i < 32; i++) {
+            *dst++ = tmp[i];
+        }
+    } else if (dir == 0x44) {
+        dst = src + 0x7E0;
+        for (i = 0; i < 32; i++) {
+            tmp[i] = *dst++;
+        }
+        dst = src + 0x7FF;
+        src = src + 0x7DF;
+        for (i = 0; i < 0x7E0; i++) {
+            *dst-- = *src--;
+        }
+        for (i = 31; i >= 0; i--) {
+            *dst-- = tmp[i];
+        }
+    } else if (dir == 0x4C) {
+        dst = src;
+        for (j = 0; j < 64; j++) {
+            for (i = 0; i < 8; i++) {
+                val = *(u32 *)dst;
+                dst += 4;
+                row[i] = val >> 4;
+            }
+            for (i = 6; i >= 0; i--) {
+                dst -= 4;
+                row[i] |= *(u32 *)dst << 28;
+            }
+            dst -= 4;
+            row[7] |= *(u32 *)dst << 28;
+            for (i = 0; i < 8; i++) {
+                *(u32 *)dst = row[i];
+                dst += 4;
+            }
+        }
+    } else if (dir == 0x52) {
+        dst = src;
+        for (j = 0; j < 64; j++) {
+            for (i = 0; i < 8; i++) {
+                val = *(u32 *)dst;
+                dst += 4;
+                row[i] = val << 4;
+            }
+            dst -= 4;
+            val = *(u32 *)dst >> 28;
+            row[0] |= val;
+            for (i = 7; i > 0; i--) {
+                dst -= 4;
+                val = *(u32 *)dst >> 28;
+                row[i] |= val;
+            }
+            for (i = 0; i < 8; i++) {
+                *(u32 *)dst = row[i];
+                dst += 4;
+            }
+        }
+    }
+}
 
 void func_8006E490(Obj80068A20 *arg0, s16 arg1) {
     Sub8006DCEC *cursor;
