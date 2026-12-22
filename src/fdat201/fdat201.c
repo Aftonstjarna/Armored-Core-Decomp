@@ -22537,7 +22537,19 @@ void func_800968C4(void) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800968EC);
+void func_800968EC(void) {
+    s32 i;
+    s8 *q;
+    s32 n;
+
+    q = &D_8017F790;
+    n = *q - 1;
+    for (i = 0x40; i != 0; i--) {
+        if (((u8 *)q)[0x40 - i - 0xC0] & 1) {
+            D_8017F7A0[n - (((u8 *)q)[0x40 - i - 0xC0] >> 2)] = 0x40 - i;
+        }
+    }
+}
 
 const Rect8004FDF4 D_8004CE58 = { 0x3C0, 0, 2, 0x18 };
 
