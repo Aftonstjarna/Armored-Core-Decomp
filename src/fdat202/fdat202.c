@@ -8483,7 +8483,30 @@ s32 func_800674B0(Elem800730DC *arg0, s32 arg1) {
     return sp->unk4;
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80067AB4);
+u32 func_80067AB4(Sub8004DE88 *arg0, s32 arg1, s32 arg2) {
+    Elem800658B8 *p;
+    u32 ret;
+    s32 n;
+    u32 i;
+
+    n = D_801AE82C.unk304;
+    ret = 0;
+    p = &D_801AE82C.unk0[n];
+    for (i = n; i-- != 0;) {
+        p--;
+        ret <<= 1;
+        if (p->unkA == 0
+            && arg0->unk0 - arg1 <= p->unk4 + p->unk2C
+            && arg0->unk0 + arg1 >= p->unk4 - p->unk2C
+            && arg0->unk2 - arg2 <= p->unk6 + p->unk2C
+            && arg0->unk2 >= p->unk6 - p->unk2C
+            && arg0->unk4 - arg1 <= p->unk8 + p->unk2C
+            && arg0->unk4 + arg1 >= p->unk8 - p->unk2C) {
+            ret |= 1;
+        }
+    }
+    return ret;
+}
 
 INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_80067BAC);
 
