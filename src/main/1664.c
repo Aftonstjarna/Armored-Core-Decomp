@@ -3275,7 +3275,51 @@ s32 func_800306C8(s32 arg0, s32 arg1) {
     return 0;
 }
 
-INCLUDE_ASM("asm/USA/main/nonmatchings/1664", func_8003072C);
+s32 func_8003072C(s32 arg0, s32 arg1) {
+    s32 retry;
+    s32 fifo_len;
+    s32 n;
+
+    retry = 0;
+    if (D_8004080C.unk0 != 0) {
+        return -1;
+    }
+    fifo_len = D_80039C04[(*(volatile u16 *)&D_80040802 & 0x300) >> 8];
+    D_8004080C.unk8 = arg1;
+    D_8004080C.unk4 = (u8 *)arg0;
+    n = 0;
+    if (D_80040814 != 0) {
+        do {
+            while ((D_80039BD4->unk4 & 5) != 5) {
+                if (D_80040808 != NULL) {
+                    if (D_80040808(2, retry++) == 0) {
+                        DeliverEvent(0xF000000B, 0x100);
+                        return arg1 - *(volatile s32 *)&D_80040814;
+                    }
+                }
+            }
+            if (n == 0) {
+                D_80040818 = D_80039BD4->unk4 & 0x80;
+            }
+            D_80039BD4->unk0 = *(u8 *)D_80040810;
+            D_8004080C.unk4++;
+            n++;
+            D_8004080C.unk8--;
+            if (n == fifo_len) {
+                while ((D_80039BD4->unk4 & 0x80) == D_8004080C.unkC) {
+                    if (D_80040808 != NULL) {
+                        if (D_80040808(2, retry++) == 0) {
+                            DeliverEvent(0xF000000B, 0x100);
+                            return arg1 - *(volatile s32 *)&D_80040814 - 1;
+                        }
+                    }
+                }
+                n = 0;
+            }
+        } while (*(volatile s32 *)&D_80040814 != 0);
+    }
+    return arg1 - *(volatile s32 *)&D_80040814;
+}
 
 INCLUDE_RODATA("asm/USA/main/nonmatchings/1664", D_80011E14);
 
