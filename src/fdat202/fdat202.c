@@ -20346,7 +20346,33 @@ void func_8008A798(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/USA/fdat202/nonmatchings/fdat202", func_8008A80C);
+void func_8008A80C(void) {
+    s32 *p;
+    s32 *q;
+
+    if (D_8009079C < 0x25) {
+        if (D_8009079C == 0x24) {
+            p = &D_8019F524;
+            D_8019F52A = 0;
+            D_801AC80C = 1;
+            *p &= ~0x2400;
+        } else {
+            q = &D_8019F524;
+            D_801987FC[0] = 0;
+            D_801987FE = 0;
+            D_801AC80C = 0;
+            D_8019F52A = 0xFFFF;
+            *q |= 0x2400;
+            if (D_8009079C == 0) {
+                func_800529F0(0, 0, 0x65);
+            }
+            if (D_8009079C == 0x16) {
+                func_8004D178(0x23, 0, 0x50, 0x50, 0);
+            }
+        }
+        D_8009079C++;
+    }
+}
 
 void func_8008A8F8(void) {
     u16 *p;

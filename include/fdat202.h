@@ -4001,6 +4001,7 @@ typedef struct Elem8008CB5C {
 } Elem8008CB5C;
 
 extern Elem8008523C D_80090798;
+extern s32 D_8009079C;
 extern u8 D_80039C5D;
 extern s16 D_800411C2;
 extern Elem8006131C D_800907A0[];
