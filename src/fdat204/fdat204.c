@@ -6926,7 +6926,47 @@ void func_800614C8(void) {
     func_800613F4(0, 1, 8, (rsin(D_801B4114 << 9) + 0x1400) >> 1);
 }
 
-INCLUDE_ASM("asm/USA/fdat204/nonmatchings/fdat204", func_80061508);
+void func_80061508(Elem8007229C *arg0, s32 arg1) {
+    Rec80061508 pos;
+    Obj80052658 *obj;
+    u32 flags;
+    s32 mask;
+    s32 i;
+    Rec80061508 *rec;
+    s32 rot;
+    s32 attr;
+    u16 f;
+    Cur80061508 *cur;
+    s32 idx;
+
+    flags = ((u32 *)&arg0->unk2C)[1];
+    if ((flags & 0x0F000000) == 0) {
+        return;
+    }
+    idx = arg0->unk1E + 0x104;
+    obj = D_801ADCDC[idx];
+    mask = flags >> 24;
+    rot = arg0->unk16;
+    cur = (Cur80061508 *)&D_801ADCD8;
+    cur->unk0 = (Hdr80061508 *)((u8 *)obj + obj->unk8);
+    rec = ((Hdr80061508 *)D_801ADCD8)->unk24;
+    mask &= 0xF;
+    i = 4;
+    do {
+        if (mask & 1) {
+            func_8001380C((Sub8004DE88 *)rec, (Sub8004DE88 *)&pos, rot);
+            pos.unk0 = arg0->unk10 + (pos.unk0 >> 2);
+            pos.unk2 = arg0->unk12 + (pos.unk2 >> 2);
+            pos.unk4 = arg0->unk14 + (pos.unk4 >> 2);
+            f = rec->unk8;
+            attr = f & 0xFF;
+            func_80055BA0((s32)arg0, (Obj80083FDC *)&pos, attr, arg1, (f & 0x8000) ? 0xFFFF : -2,
+                          D_80089F0C[arg0->unk30_28][rec->unkA], rec->unk6 >> 2);
+        }
+        mask >>= 1;
+        rec++;
+    } while (--i != 0);
+}
 
 void func_80061698(void) {
     Elem8007229C *e;

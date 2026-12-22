@@ -3901,6 +3901,25 @@ void func_8005C294(u16 *arg0);
 void func_80064CC8(Obj80064CC8 *arg0, Mdl80064CC8 *arg1, s32 arg2, s32 arg3, u16 arg4, s32 arg5, s32 arg6);
 s32 func_80066D90(Sub8004DE88 *arg0, s32 arg1, s32 arg2);
 void func_80059720(u16 arg0, s32 arg1);
+typedef struct Rec80061508 {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+    u16 unk8;
+    s16 unkA;
+} Rec80061508;
+
+typedef struct Hdr80061508 {
+    u8 _pad0[0x24];
+    Rec80061508 *unk24;
+} Hdr80061508;
+
+typedef struct Cur80061508 {
+    Hdr80061508 *unk0;
+} Cur80061508;
+
+extern u8 *D_80089F0C[][4];
 void func_80061508(Elem8007229C *arg0, s32 arg1);
 void func_80061698(void);
 s32 func_80072E44(void *arg0, Sub8004DE88 *arg1);
