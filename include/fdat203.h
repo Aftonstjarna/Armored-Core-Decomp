@@ -4756,6 +4756,7 @@ extern Elem8006DC20 *D_8008C864;
 extern s32 D_8008C868;
 extern s32 D_8008C86C;
 extern s32 D_8008C870;
+extern s32 D_8008C874;
 extern s32 D_8008C878;
 extern s32 D_8008C87C;
 extern s32 D_8008C880;
