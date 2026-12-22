@@ -6598,7 +6598,40 @@ void func_80063F64(Obj80064EB0 *arg0, SVECTOR *arg1) {
     func_8006035C(arg0, arg1);
 }
 
-INCLUDE_ASM("asm/USA/fdat201/nonmatchings/fdat201", func_800646AC);
+void func_800646AC(Obj80064EB0 *arg0, SVECTOR *arg1, Rect8004FDF4 *arg2) {
+    DVec80064C18 sxy0;
+    DVec80064C18 sxy1;
+    ModeSprt80064C18 *p;
+
+    p = (ModeSprt80064C18 *)D_801EF6C8.next;
+    SetDrawMode(&p->mode, 0, 0, 0x45, arg2);
+    p->tag.len = 4;
+    p->rgb.unk3 = 0x64;
+    MargePrim(&p->mode, &p->tag);
+
+    gte_ldv0(arg1);
+    gte_rtps();
+    gte_stsxy(&sxy0);
+    arg1 += 3;
+    gte_ldv0(arg1);
+    gte_rtps();
+    gte_stsxy(&sxy1);
+    p->x0 = sxy0.vx;
+    p->y0 = sxy0.vy;
+    p->uv.w = sxy1.vx - sxy0.vx;
+    p->uv.h = sxy1.vy - sxy0.vy;
+    p->uv.u0 = arg2->x;
+    p->uv.v0 = arg2->y;
+    p->uv.clut = 0x3817;
+    gte_ldv0(&D_800B8D78);
+    gte_ldrgb(&D_800B7594);
+    gte_nccs();
+    gte_strgb(&p->rgb);
+
+    ((PTag8006C554 *)p)->addr = ((PTag8006C554 *)&arg0->unk18[D_801EF6C8.cur][1])->addr;
+    ((PTag8006C554 *)&arg0->unk18[D_801EF6C8.cur][1])->addr = (u32)p;
+    D_801EF6C8.next += sizeof(ModeSprt80064C18);
+}
 
 void func_80064874(Obj80064EB0 *arg0) {
     LineF280064874 *p2;

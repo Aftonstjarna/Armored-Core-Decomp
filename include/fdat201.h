@@ -4446,6 +4446,7 @@ typedef struct LineF480064874 {
     u32 pad;
 } LineF480064874;
 
+extern Elem8006F708 D_800B7594;
 extern Elem8006F708 D_800B7598;
 extern Elem8006F708 D_800B759C;
 extern Elem8006F708 D_800B75B0;
